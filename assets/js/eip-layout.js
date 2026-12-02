@@ -7,7 +7,7 @@
       {id:'delegate',label:'代理人設定',items:[{id:'delegate-settings',label:'人員代理設定',href:'pages/delegates/settings.html'},{id:'my-delegate',label:'我的代理人',href:'pages/delegates/my-delegate.html'}]}
     ]},
     operations:{label:'作業管理',href:'pages/ai-accounts/list.html',sections:[
-      {id:'ai-account',label:'AI工具帳號管理',href:'pages/ai-accounts/list.html'}
+      {id:'ai-account',label:'AI工具帳號管理',href:'pages/ai-accounts/list.html'},
     ]},
     remittance:{label:'匯款資料維護',href:'pages/remittance/vendor-list.html',sections:[
       {id:'vendor',label:'廠商匯款資料',href:'pages/remittance/vendor-list.html'},
@@ -21,6 +21,10 @@
       {id:'employees',label:'員工管理',href:'pages/employees/list.html'},
       {id:'permission-groups',label:'系統權限群組管理',href:'pages/permission-groups/list.html'},
       {id:'signoff-groups',label:'簽核資格群組管理',href:'pages/signoff-groups/list.html'}
+    ]},
+    personal:{label:'個人專區',href:'pages/delegates/my-delegate.html',sections:[
+      {id:'my-delegate',label:'我的簽核代理人',href:'pages/delegates/my-delegate.html'},
+      {id:'profile',label:'個人資料維護',href:'pages/settings/profile.html'}
     ]}
   };
   const root=(document.body.dataset.eipRoot||'').replace(/\\/g,'/');
@@ -31,16 +35,81 @@
   const allowed=(document.body.dataset.eipSections||'').split(',').map(x=>x.trim()).filter(Boolean);
   const user=document.body.dataset.eipUser||'陳庭瑋 (T037)';
   const current=modules[moduleId]||modules.overview;
-  const grid='<span class="eip-app-grid-icon" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>';
-  const l1=Object.entries(modules).map(([id,m])=>'<a class="'+(id===moduleId?'current':'')+'" href="'+href(m.href)+'">'+m.label+'</a>').join('');
-  const sections=(current.sections||[]).filter(s=>!allowed.length||allowed.includes(s.id)).map(s=>{
-    if(!s.items||!s.items.length){return '<a class="eip-app-nav-link" '+(s.id===activeL2?'aria-current="page" ':'')+'href="'+href(s.href)+'">'+s.label+'</a>';}
-    const items=s.items.map(i=>'<a class="'+(i.id===activeL3?'current':'')+'" href="'+href(i.href)+'">'+i.label+'</a>').join('');
-    return '<div class="eip-app-nav-item"><button class="eip-app-nav-trigger" type="button">'+s.label+' <span class="eip-app-caret">▼</span></button><div class="eip-app-dropdown">'+items+'</div></div>';
-  }).join('');
   const header=document.getElementById('eipAppHeader');
-  if(header){header.className='eip-app-header';header.innerHTML='<div class="eip-app-topbar"><div class="eip-app-menu"><button class="eip-app-grid" type="button" aria-label="L1 系統選單">'+grid+'</button><div class="eip-app-dropdown">'+l1+'</div></div><div class="eip-app-module">'+current.label+'</div><nav class="eip-app-sections" aria-label="功能選單">'+sections+'</nav><div class="eip-app-profile"><button class="eip-app-profile-trigger" type="button">Hi '+user+' <span class="eip-app-caret">▼</span></button><div class="eip-app-dropdown align-right"><a href="'+href('pages/settings/profile.html')+'">個人資料</a><a href="'+href('pages/login.html')+'">登出</a></div></div></div><div class="eip-app-brandbar"><img class="eip-app-brand-logo" src="'+href('assets/img/bibian-logo.svg')+'" alt="Bibian"><strong class="eip-app-brand-name">Bibian EIP 比比昂企業資訊入口平台</strong></div>'}
+  const store={get(k){try{return window.localStorage.getItem(k)}catch(e){return null}},set(k,v){try{window.localStorage.setItem(k,v)}catch(e){}}};
+  const ICON_PIN='<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M9.6 1.2l5.2 5.2-1.1 1.1-.9-.3-2.6 2.6.2 2.6-1 1L6.5 10.6 2.3 14.8 1.2 13.7l4.2-4.2L2.7 6.8l1-1 2.6.2 2.6-2.6-.3-.9z"/></svg>';
+  const ICON_CLOSE='<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M3 3l10 10M13 3L3 13"/></svg>';
+  const ICON_MENU='<svg viewBox="0 0 18 14" width="18" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M1 1.5h16M1 7h16M1 12.5h16"/></svg>';
+  /* 樹狀選單資料：L1＝模組；L2＝分類（有 items 時可展開 L3，否則直接連結）；L3＝功能頁 */
+  function treeHtml(){
+    return Object.entries(modules).map(([id,m])=>{
+      const isCur=id===moduleId;
+      if(!m.sections||!m.sections.length){
+        return '<div class="eip-nav-l1"><a class="eip-nav-row eip-nav-l1-row'+(isCur?' is-current':'')+'"'+(isCur?' aria-current="page"':'')+' href="'+href(m.href)+'">'+m.label+'</a></div>';
+      }
+      const secs=m.sections.filter(s=>!isCur||!allowed.length||allowed.includes(s.id)).map(s=>{
+        if(!s.items||!s.items.length){
+          const on=isCur&&s.id===activeL2;
+          return '<a class="eip-nav-row eip-nav-l2-row'+(on?' is-current':'')+'"'+(on?' aria-current="page"':'')+' href="'+href(s.href)+'">'+s.label+'</a>';
+        }
+        const openL2=isCur&&s.id===activeL2;
+        const items=s.items.map(i=>{const on=isCur&&i.id===activeL3;return '<a class="eip-nav-row eip-nav-l3-row'+(on?' is-current':'')+'"'+(on?' aria-current="page"':'')+' href="'+href(i.href)+'">'+i.label+'</a>'}).join('');
+        return '<div class="eip-nav-group eip-nav-l2" data-key="'+id+'/'+s.id+'" data-default-open="'+(openL2?1:0)+'"><button class="eip-nav-row eip-nav-l2-row eip-nav-toggle" type="button" aria-expanded="false"><span class="eip-nav-chev" aria-hidden="true"></span>'+s.label+'</button><div class="eip-nav-children">'+items+'</div></div>';
+      }).join('');
+      return '<div class="eip-nav-group eip-nav-l1" data-key="'+id+'" data-default-open="'+(isCur?1:0)+'"><button class="eip-nav-row eip-nav-l1-row eip-nav-toggle'+(isCur?' is-current-module':'')+'" type="button" aria-expanded="false"><span class="eip-nav-chev" aria-hidden="true"></span>'+m.label+'</button><div class="eip-nav-children">'+secs+'</div></div>';
+    }).join('');
+  }
+  if(header){
+    header.className='eip-app-header';
+    header.innerHTML='<div class="eip-app-topbar"><button class="eip-app-navbtn" type="button" aria-label="開啟選單" aria-controls="eipSideNav">'+ICON_MENU+'</button><div class="eip-app-module">'+current.label+'</div><div class="eip-app-profile"><button class="eip-app-profile-trigger" type="button">Hi '+user+' <span class="eip-app-caret">▼</span></button><div class="eip-app-dropdown align-right"><a href="'+href('pages/settings/profile.html')+'">個人資料</a><a href="'+href('pages/login.html')+'">登出</a></div></div></div><div class="eip-app-brandbar"><img class="eip-app-brand-logo" src="'+href('assets/img/bibian-logo.svg')+'" alt="Bibian"><strong class="eip-app-brand-name">Bibian EIP 比比昂企業資訊入口平台</strong></div>';
+    const nav=document.createElement('aside');
+    nav.id='eipSideNav';nav.className='eip-side-nav';nav.setAttribute('aria-label','功能選單');
+    nav.innerHTML='<div class="eip-side-head"><strong>選單</strong><span class="eip-side-tools"><button class="eip-side-pin" type="button" aria-label="釘選選單" aria-pressed="false" title="釘選選單">'+ICON_PIN+'</button><button class="eip-side-close" type="button" aria-label="關閉選單" title="關閉選單">'+ICON_CLOSE+'</button></span></div><nav class="eip-side-tree">'+treeHtml()+'</nav>';
+    const backdrop=document.createElement('div');backdrop.className='eip-nav-backdrop';
+    document.body.appendChild(nav);document.body.appendChild(backdrop);
+    const body=document.body,pinBtn=nav.querySelector('.eip-side-pin'),navBtn=header.querySelector('.eip-app-navbtn');
+    const wide=()=>window.matchMedia('(min-width:1200px)').matches;
+    const saved=store.get('eipNavPinned');
+    let pinned=saved===null?true:saved==='1';
+    let open=false;
+    function barH(){const bar=document.querySelector('.demo-preview-bar');if(!bar)return 0;const r=bar.getBoundingClientRect();return Math.max(0,Math.round(r.bottom))}
+    function place(){/* 固定在示意列下方（示意列為 sticky，取其目前底緣） */nav.style.top=barH()+'px'}
+    function apply(){
+      const dock=pinned&&wide();
+      body.classList.toggle('eip-nav-pinned',dock);
+      body.classList.toggle('eip-nav-open',!dock&&open);
+      nav.classList.toggle('is-visible',dock||open);
+      pinBtn.setAttribute('aria-pressed',dock?'true':'false');
+      pinBtn.title=dock?'取消釘選（收合為抽屜）':'釘選選單';
+      pinBtn.setAttribute('aria-label',pinBtn.title);
+      pinBtn.classList.toggle('is-on',dock);
+      pinBtn.hidden=!wide();
+      navBtn.hidden=dock;
+      navBtn.setAttribute('aria-expanded',(dock||open)?'true':'false');
+      place();
+    }
+    /* 展開狀態：本頁所在的分類預設展開，使用者展開／收合的結果記在瀏覽器 */
+    let openSet=null;try{openSet=JSON.parse(store.get('eipNavOpen')||'null')}catch(e){openSet=null}
+    nav.querySelectorAll('.eip-nav-group').forEach(g=>{
+      const key=g.dataset.key,forced=g.dataset.defaultOpen==='1'||g.querySelector('.is-current');
+      const isOpen=forced||(openSet&&openSet.indexOf(key)>=0);
+      g.classList.toggle('is-open',!!isOpen);g.querySelector(':scope>.eip-nav-toggle').setAttribute('aria-expanded',isOpen?'true':'false');
+    });
+    function saveOpen(){const keys=[...nav.querySelectorAll('.eip-nav-group.is-open')].map(g=>g.dataset.key);store.set('eipNavOpen',JSON.stringify(keys))}
+    nav.addEventListener('click',e=>{
+      const t=e.target.closest('.eip-nav-toggle');if(!t)return;
+      const g=t.parentElement,on=!g.classList.contains('is-open');
+      g.classList.toggle('is-open',on);t.setAttribute('aria-expanded',on?'true':'false');saveOpen();
+    });
+    pinBtn.addEventListener('click',()=>{if(!wide())return;pinned=!pinned;store.set('eipNavPinned',pinned?'1':'0');open=false;apply()});
+    nav.querySelector('.eip-side-close').addEventListener('click',()=>{if(pinned&&wide()){pinned=false;store.set('eipNavPinned','0')}open=false;apply()});
+    navBtn.addEventListener('click',e=>{e.stopPropagation();open=!open;apply()});
+    backdrop.addEventListener('click',()=>{open=false;apply()});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&open){open=false;apply();navBtn.focus()}});
+    window.addEventListener('resize',apply);window.addEventListener('scroll',place,{passive:true});
+    apply();
+  }
   const footer=document.getElementById('eipAppFooter');
   if(footer){footer.className='eip-app-footer';footer.textContent='Copyright © PChome Bibian Inc. All Rights Reserved.'}
-  document.addEventListener('click',e=>{const trigger=e.target.closest('.eip-app-grid,.eip-app-nav-trigger,.eip-app-profile-trigger');document.querySelectorAll('.eip-app-menu.open,.eip-app-nav-item.open,.eip-app-profile.open').forEach(x=>{if(!trigger||x!==trigger.parentElement)x.classList.remove('open')});if(trigger){trigger.parentElement.classList.toggle('open');e.stopPropagation();}});
+  document.addEventListener('click',e=>{const trigger=e.target.closest('.eip-app-profile-trigger');document.querySelectorAll('.eip-app-profile.open').forEach(x=>{if(!trigger||x!==trigger.parentElement)x.classList.remove('open')});if(trigger){trigger.parentElement.classList.toggle('open');e.stopPropagation();}});
 })();

@@ -1,28 +1,61 @@
 /* Shared EIP application frame. Keep feature-page styles outside this file. */
+:root{--eip-nav-w:260px}
 .eip-app-header{position:relative;z-index:80}
-.eip-app-topbar{position:relative;display:flex;align-items:center;gap:22px;min-height:42px;padding:10px 20px;background:#1c3f66;color:#fff;font-family:"Microsoft JhengHei","Noto Sans TC",sans-serif;font-size:15px}
-.eip-app-menu,.eip-app-nav-item,.eip-app-profile{position:relative;align-self:stretch;display:flex;align-items:center}
-.eip-app-grid,.eip-app-nav-trigger,.eip-app-profile-trigger{height:100%;padding:4px 2px;border:0;background:transparent;color:#fff;font:inherit;cursor:pointer}
-.eip-app-grid{display:flex;align-items:center}
-.eip-app-grid-icon{display:grid;width:18px;height:18px;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:2px}
-.eip-app-grid-icon i{display:block;border-radius:1px;background:#fff}
+.eip-app-topbar{position:relative;display:flex;align-items:center;gap:16px;min-height:42px;padding:10px 20px;background:#1c3f66;color:#fff;font-family:"Microsoft JhengHei","Noto Sans TC",sans-serif;font-size:15px}
+.eip-app-navbtn{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0;border:1px solid rgba(255,255,255,.35);border-radius:4px;background:transparent;color:#fff;cursor:pointer}
+.eip-app-navbtn:hover{background:rgba(255,255,255,.12)}
+.eip-app-navbtn[hidden]{display:none}
 .eip-app-module{font-size:17px;font-weight:700;white-space:nowrap}
-.eip-app-sections{display:flex;align-items:center;gap:14px}
-.eip-app-nav-trigger,.eip-app-nav-link{display:flex;align-items:center;gap:5px;padding:4px 2px;color:#fff;font-size:13px;font-weight:400;text-decoration:none;white-space:nowrap}
-.eip-app-nav-link:hover,.eip-app-nav-link[aria-current="page"],.eip-app-nav-trigger:hover,.eip-app-nav-item:focus-within>.eip-app-nav-trigger{background:rgba(255,255,255,.1)}
+.eip-app-profile{position:relative;align-self:stretch;display:flex;align-items:center;margin-left:auto}
+.eip-app-profile-trigger{height:100%;padding:4px 2px;border:0;background:transparent;color:#fff;font:inherit;font-size:13px;cursor:pointer}
 .eip-app-caret{color:rgba(255,255,255,.7);font-size:9px}
-.eip-app-profile{margin-left:auto}
-.eip-app-profile-trigger{font-size:13px}
 .eip-app-dropdown{position:absolute;z-index:200;top:100%;left:-2px;display:none;min-width:190px;border-radius:4px;overflow:hidden;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.18)}
 .eip-app-dropdown.align-right{right:-2px;left:auto;min-width:150px}
 .eip-app-dropdown a{display:block;padding:11px 18px;background:#fff;color:#2b2b2b;font-size:14px;font-weight:400;text-decoration:none;white-space:nowrap}
-.eip-app-dropdown a:hover,.eip-app-dropdown a.current{background:#eef0f2}
-.eip-app-menu:hover>.eip-app-dropdown,.eip-app-menu.open>.eip-app-dropdown,.eip-app-nav-item:hover>.eip-app-dropdown,.eip-app-nav-item.open>.eip-app-dropdown,.eip-app-profile:hover>.eip-app-dropdown,.eip-app-profile.open>.eip-app-dropdown{display:block}
+.eip-app-dropdown a:hover{background:#eef0f2}
+.eip-app-profile:hover>.eip-app-dropdown,.eip-app-profile.open>.eip-app-dropdown{display:block}
 .eip-app-brandbar{display:flex;align-items:center;gap:14px;min-height:70px;padding:14px 28px;border-bottom:3px solid #f5a623;background:#fff}
 .eip-app-brand-logo{display:block;width:auto;height:40px;object-fit:contain}
 .eip-app-brand-name{color:#1e4976;font-size:20px;font-weight:700;white-space:nowrap}
 .eip-app-footer{padding:14px 20px;border-top:1px solid #dfe3e8;background:#f8f9fa;color:#808793;text-align:center;font-size:12px}
 /* During migration, keep the original page DOM for its feature scripts but let the shared frame own the visible header/footer. */
 .eip-shared-layout>.topbar,.eip-shared-layout>.header,.eip-shared-layout>.system-topbar,.eip-shared-layout>.brandbar,.eip-shared-layout>.top,.eip-shared-layout>#appShell>.topbar,.eip-shared-layout>#appShell>.header,.eip-shared-layout>#appShell>.site-footer,.eip-shared-layout>.footer{display:none!important}
-@media(max-width:900px){.eip-app-topbar{gap:12px;overflow:visible}.eip-app-sections{min-width:0;gap:10px;overflow-x:auto}.eip-app-profile{margin-left:auto}.eip-app-brandbar{min-height:58px;padding:10px 16px}.eip-app-brand-name{font-size:17px}}
-@media(max-width:700px){.eip-app-header{z-index:220}.eip-app-topbar{overflow:visible}.eip-app-menu{flex:0 0 auto}.eip-app-menu>.eip-app-dropdown{top:calc(100% + 1px);left:0;min-width:210px}.eip-app-module{font-size:15px}.eip-app-sections{flex:1}.eip-app-profile{display:none}.eip-app-brand-name{white-space:normal}}
+/* 左側樹狀選單：釘選時固定佔左側；取消釘選時收成按鈕（☰）呼叫的抽屜 */
+.eip-side-nav{position:fixed;z-index:150;top:0;bottom:0;left:0;display:none;flex-direction:column;width:var(--eip-nav-w);max-width:86vw;background:#fff;border-right:1px solid #dfe3e8;color:#2b3440;font-family:"Microsoft JhengHei","Noto Sans TC",sans-serif}
+.eip-side-nav.is-visible{display:flex}
+body.eip-nav-open .eip-side-nav{box-shadow:6px 0 18px rgba(17,24,39,.22)}
+.eip-side-head{display:flex;align-items:center;justify-content:space-between;flex:0 0 auto;min-height:48px;padding:0 14px 0 16px;background:#1c3f66;color:#fff}
+.eip-side-head strong{font-size:16px}
+.eip-side-tools{display:flex;gap:4px}
+.eip-side-tools button{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;border:0;border-radius:4px;background:transparent;color:#fff;cursor:pointer;opacity:.85}
+.eip-side-tools button:hover{background:rgba(255,255,255,.14);opacity:1}
+.eip-side-tools button[hidden]{display:none}
+.eip-side-pin svg{transform:rotate(45deg)}
+.eip-side-pin.is-on{opacity:1}
+.eip-side-pin.is-on svg{transform:none}
+.eip-side-tree{flex:1 1 auto;overflow-y:auto;padding:10px 8px 24px}
+.eip-nav-row{display:flex;align-items:center;gap:6px;box-sizing:border-box;width:100%;min-height:38px;margin:1px 0;padding:8px 10px;border:0;border-radius:6px;background:transparent;color:#2b3440;font:inherit;font-size:14px;text-align:left;text-decoration:none;cursor:pointer}
+.eip-nav-row:hover{background:#f1f4f8}
+.eip-nav-l1-row{font-size:15px;font-weight:700;color:#1d2939}
+.eip-nav-l1-row.is-current-module{color:#1c3f66}
+.eip-nav-l2-row{padding-left:30px;color:#344054}
+.eip-nav-l2-row.eip-nav-toggle{font-weight:600;color:#1e4976}
+a.eip-nav-l2-row{font-weight:400}
+.eip-nav-l3-row{padding-left:52px;font-size:14px;color:#475467}
+.eip-nav-row.is-current{background:#eaf2fd;color:#1c4f9c;font-weight:700}
+.eip-nav-chev{flex:0 0 auto;width:7px;height:7px;margin-right:4px;border-right:2px solid #667085;border-bottom:2px solid #667085;transform:rotate(-45deg);transition:transform .15s}
+.eip-nav-group.is-open>.eip-nav-toggle>.eip-nav-chev{transform:rotate(45deg)}
+.eip-nav-l1>.eip-nav-l1-row:not(.eip-nav-toggle){padding-left:25px}
+.eip-nav-children{display:none}
+.eip-nav-group.is-open>.eip-nav-children{display:block}
+.eip-nav-backdrop{position:fixed;z-index:140;inset:0;display:none;background:rgba(17,24,39,.32)}
+body.eip-nav-open .eip-nav-backdrop{display:block}
+@media(min-width:1200px){
+  body.eip-nav-pinned{padding-left:var(--eip-nav-w)}
+  body.eip-nav-pinned>.demo-preview-bar{margin-left:calc(-1*var(--eip-nav-w))}
+  /* 各列表頁 main 原有 min-width:1120px（為全寬設計）；選單釘選時內容區少 260px，下限同步放寬，避免 1300 寬就出現橫向捲軸 */
+  body.eip-nav-pinned main{min-width:calc(1120px - var(--eip-nav-w))}
+}
+@media(max-width:900px){.eip-app-topbar{gap:12px;overflow:visible}.eip-app-brandbar{min-height:58px;padding:10px 16px}.eip-app-brand-name{font-size:17px}}
+@media(max-width:700px){.eip-app-header{z-index:220}.eip-side-nav{z-index:240}.eip-nav-backdrop{z-index:230}.eip-app-topbar{overflow:visible}.eip-app-module{font-size:15px}.eip-app-profile{display:none}.eip-app-brand-name{white-space:normal}}
+@media print{.eip-side-nav,.eip-nav-backdrop,.eip-app-navbtn{display:none!important}body.eip-nav-pinned{padding-left:0!important}body.eip-nav-pinned>.demo-preview-bar{margin-left:0!important}}
