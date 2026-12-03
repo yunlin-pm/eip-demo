@@ -1,0 +1,38 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>公司虛擬信用卡管理｜Bibian EIP Demo</title><link rel="stylesheet" href="../../assets/css/tokens.css"><link rel="stylesheet" href="../../assets/css/base.css"><link rel="stylesheet" href="../../assets/css/shell.css"><link rel="stylesheet" href="../../assets/css/claim-list.css"><link rel="stylesheet" href="../../assets/css/eip-layout.css"><link rel="stylesheet" href="../../assets/css/list-management.css"><link rel="stylesheet" href="../../assets/css/virtual-card.css"></head><body class="eip-shared-layout eip-list-page vc-list" data-eip-root="../../" data-eip-module="operations" data-eip-l2="virtual-card" data-eip-user="示範員工甲 (D001)">
+<header class="eip-shell-bar demo-preview-bar"><a class="eip-shell-brand demo-preview-brand" href="../../index.html" aria-label="返回系統功能目錄"><span class="demo-back" aria-hidden="true">‹</span><b class="demo-badge">Demo</b><strong>Bibian EIP</strong></a><label class="demo-scenario">畫面情境<select id="role"><option value="setter">發卡設定權限</option><option value="viewer">僅查詢權限</option></select></label></header><div id="eipAppHeader"></div>
+<main><div class="breadcrumb">總覽　›　作業管理　›　公司虛擬信用卡管理</div><div class="title-row"><div><h1>公司虛擬信用卡管理</h1></div><div class="title-actions"><a class="btn primary" id="newBtn" href="detail.html?mode=new">＋ 新增卡號</a></div></div>
+<div class="tabs vc-tabs" role="tablist"><button class="tab" id="tabPending" data-tab="pending" type="button" role="tab">待建卡 <span class="vc-tab-count" id="cntPending">0</span></button><button class="tab" id="tabCards" data-tab="cards" type="button" role="tab">所有虛擬卡 <span class="vc-tab-count" id="cntCards">0</span></button><button class="tab" id="tabQuota" data-tab="quota" type="button" role="tab">額度查詢</button></div>
+
+<!-- 待建卡：已核准、付款方式＝公司虛擬信用卡、尚未建過卡的請款單 -->
+<div id="panePending">
+<section class="filters vc-pending-filters"><div class="field"><label for="pCompany">公司</label><select id="pCompany"></select></div><div class="field"><label for="pState">處理狀態</label><select id="pState"><option value="todo">待建卡</option><option value="skip">不需建卡</option></select></div><div class="field"><label for="pKeyword">關鍵字</label><div class="keyword"><select id="pKeyType" aria-label="關鍵字欄位"><option value="all">全部</option><option value="no">請款單號</option><option value="applicant">使用者</option><option value="summary">摘要</option></select><input id="pKeyword" placeholder="請輸入關鍵字"></div></div><div class="field"><label>核准日</label><div class="range"><input id="pFrom" placeholder="YYYYMMDD"><span>～</span><input id="pTo" placeholder="YYYYMMDD"></div></div><div class="filter-actions"><button class="btn" id="pClear" type="button">清除</button><button class="btn primary" id="pSearch" type="button">查詢</button></div></section>
+<div class="resultbar"><span>查詢共 <b id="pCount">0</b> 筆</span><div><button class="btn compact" data-reset type="button" title="清除這個分頁中的示範操作">重設 Demo 資料</button></div></div>
+<div class="mobile-claim-list" id="pMobile"></div><div class="mobile-empty" id="pMobileEmpty" hidden>目前沒有待建卡的請款單</div>
+<div class="table-wrap"><table class="vc-pending-table"><thead id="pHead"></thead><tbody id="pRows"></tbody></table><div class="empty" id="pEmpty" hidden>目前沒有待建卡的請款單</div></div>
+</div>
+
+<!-- 所有虛擬卡 -->
+<div id="paneCards" hidden>
+<section class="filters"><div class="field"><label>公司</label><select id="fCompany"></select></div><div class="field"><label>狀態</label><select id="fState"><option value="">全部</option><option value="applying">申請中</option><option value="cvv">取得 CVV 中</option><option value="issued">已發卡</option><option value="deliverError">交付異常</option><option value="failed">申請失敗</option><option value="stopping">停卡處理中</option><option value="stopped">已停卡</option><option value="expired">已到期</option></select></div><div class="field"><label>關鍵字</label><div class="keyword"><select id="keywordType"><option value="all">全部</option><option value="id">作業編號</option><option value="claim">請款單號</option><option value="user">使用人</option><option value="purpose">用途</option><option value="last4">卡號末 4 碼</option></select><input id="keyword" placeholder="請輸入關鍵字"></div></div><div class="field"><label>終止日</label><div class="range"><input id="endFrom" placeholder="YYYYMMDD"><span>～</span><input id="endTo" placeholder="YYYYMMDD"></div></div><div class="filter-actions"><button class="btn" id="clear" type="button">清除</button><button class="btn primary" id="search" type="button">查詢</button></div></section>
+<div class="resultbar"><span>查詢共 <b id="count">0</b> 筆</span><div><button class="btn compact" data-reset type="button" title="清除這個分頁中的示範操作">重設 Demo 資料</button></div></div><div class="mobile-claim-list" id="mobileCards"></div><div class="mobile-empty" id="mobileEmpty" hidden>查無符合條件的卡片</div><div class="table-wrap"><table><thead><tr><th>狀態</th><th>操作</th><th>作業編號</th><th>請款單號</th><th>使用人</th><th>用途</th><th>卡號</th><th>已設定額度</th><th>實際消費累積</th><th>使用期間</th><th id="stopTh">停卡</th></tr></thead><tbody id="rows"></tbody></table><div class="empty" id="empty" hidden>查無符合條件的卡片</div></div><div class="pager"><button disabled>‹</button><span>1</span><button disabled>›</button></div>
+</div>
+
+<!-- 額度統計（VCM-021） -->
+<div id="paneQuota" hidden>
+<section class="filters vc-quota-filters"><div class="field"><label for="qCompany">公司</label><select id="qCompany"></select></div><div class="field"><label>查詢區間</label><div class="range"><input id="qFrom" placeholder="YYYYMMDD"><span>～</span><input id="qTo" placeholder="YYYYMMDD"></div></div><div class="filter-actions"><button class="btn" id="qClear" type="button">清除</button><button class="btn primary" id="qSearch" type="button">查詢</button></div></section>
+<div class="vc-quota-sum" id="qSum"></div>
+<p class="vc-quota-note">Demo 暫定計算方式（待確認 VCM-Q06）：已設定額度＝使用期間與查詢區間有重疊的卡（不含申請中、申請失敗）的額度加總；實際消費累積＝交易日在查詢區間內、授權成功的台幣金額加總；部門單位依使用人所屬部門。各卡的實際消費累積見「所有虛擬卡」Tab。</p>
+<div class="mobile-claim-list" id="qMobile"></div>
+<div class="table-wrap"><table class="vc-quota-table"><thead id="qHead"></thead><tbody id="qRows"></tbody></table><div class="empty" id="qEmpty" hidden>查詢區間內沒有資料</div></div>
+</div>
+
+<!-- 不需建卡 -->
+<div class="decision-modal" id="skipModal" hidden><div class="decision-backdrop" data-close></div><div class="decision-dialog"><h2>標記為不需建卡</h2><div class="vc-summary" id="skipSummary"></div>
+<div class="vc-form-row"><label class="label req" for="skipReason">原因</label><select class="control" id="skipReason"><option value="">請選擇</option></select></div>
+<div class="vc-form-row"><label class="label" id="skipNoteLabel" for="skipNote">說明</label><textarea id="skipNote" maxlength="200" placeholder="最多 200 字"></textarea></div>
+<p class="vc-dim vc-p">標記後此請款單會移到「不需建卡」，不再出現在待建卡清單；如有需要可再恢復。</p><div id="skipErr"></div>
+<div class="decision-actions"><button class="btn" data-close type="button">取消</button><button class="btn primary" id="skipOk" type="button">確認</button></div></div></div>
+<div class="decision-modal" id="restoreModal" hidden><div class="decision-backdrop" data-close></div><div class="decision-dialog"><h2>恢復待建卡</h2><div class="vc-summary" id="restoreSummary"></div>
+<p class="vc-dim vc-p">確認要將此請款單恢復為「待建卡」嗎？恢復後會回到待建卡清單，原本的不需建卡原因將被清除。</p>
+<div class="decision-actions"><button class="btn" data-close type="button">取消</button><button class="btn primary" id="restoreOk" type="button">確認恢復</button></div></div></div>
+</main><script src="../../assets/js/virtual-card-data.js"></script><script src="../../assets/js/virtual-card-list.js"></script><div id="eipAppFooter"></div><script src="../../assets/js/eip-layout.js?v=virtual-card-demo"></script></body></html>

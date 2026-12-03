@@ -1,0 +1,50 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>公司虛擬信用卡｜Bibian EIP Demo</title><link rel="stylesheet" href="../../assets/css/tokens.css"><link rel="stylesheet" href="../../assets/css/base.css"><link rel="stylesheet" href="../../assets/css/shell.css"><link rel="stylesheet" href="../../assets/css/eip-layout.css"><link rel="stylesheet" href="../../assets/css/memo.css"><link rel="stylesheet" href="../../assets/css/virtual-card.css"></head><body class="eip-shared-layout" data-eip-root="../../" data-eip-module="operations" data-eip-l2="virtual-card" data-eip-user="示範員工甲 (D001)"><header class="eip-shell-bar demo-preview-bar"><a class="eip-shell-brand demo-preview-brand" href="../../index.html"><span class="demo-back">‹</span><b class="demo-badge">Demo</b><strong>Bibian EIP</strong></a><label class="demo-scenario">畫面情境<select id="mode"></select></label></header><div id="eipAppHeader"></div>
+<main class="memo-page vc-page"><div class="crumb">總覽　›　作業管理　›　<a href="list.html">公司虛擬信用卡管理</a>　›　<span id="crumbLast">新增卡號</span></div>
+<div class="toolbar"><a class="btn" href="list.html">← 返回</a><div class="vc-actions" id="actions"></div></div>
+<div id="flash"></div>
+
+<!-- 新增卡號 -->
+<div id="formArea">
+<section class="panel"><h2>選擇請款單<small>只列出已核准、付款方式為「公司虛擬信用卡」的請款單</small></h2><div class="vc-grid">
+<div class="field"><span class="label req">請款單</span><div><select class="control vc-wide" id="claim"><option value="">請選擇請款單</option></select><small class="field-note">請款單欄位為暫記規格（VCM-022），請款單 Demo 調整前以示意資料代替。</small></div></div>
+</div><div id="claimInfo" hidden></div></section>
+
+<section class="panel" id="setPanel" hidden><h2>發卡設定<small>送出後由銀行發卡，卡號由銀行回傳</small></h2><div class="vc-grid">
+<div class="field"><span class="label req">公司</span><div><select class="control" id="company"></select><small class="field-note" id="parentNote"></small></div></div>
+<div class="field"><span class="label req">使用人</span><div><select class="control" id="user"></select><small class="field-note" id="deptNote"></small></div></div>
+<div class="field"><span class="label req">用途</span><div><input class="control" id="purpose" maxlength="50"><small class="field-note">預設帶入請款單摘要，最多 50 字</small></div></div>
+<div class="field"><span class="label req">額度</span><div><div class="vc-inline vc-amount-row"><span class="vc-unit">NT$</span><input class="control vc-amount" id="amount" inputmode="numeric" placeholder="請輸入整數金額"><button class="btn vc-mini" id="useClaimAmt" type="button">帶入請款單核准金額</button><button class="btn vc-mini" id="useSuggest" type="button" hidden>帶入建議額度</button></div><div id="amountWarn"></div><div class="vc-suggest vc-suggest-below" id="suggestBox"></div></div></div>
+<div class="field"><span class="label req">使用期間</span><div><div class="vc-inline"><input class="control vc-date" id="start" type="date"><span>～</span><input class="control vc-date" id="end" type="date"></div><small class="field-note" id="dateNote"></small><div id="dateWarn"></div></div></div>
+<div class="field"><span class="label">備註</span><div><textarea class="control" id="remark" rows="2" maxlength="100" placeholder="選填，最多 100 字（會送給銀行）"></textarea></div></div>
+</div></section>
+</div>
+
+<!-- 查看 -->
+<div id="viewArea" hidden>
+<section class="panel"><h2><span id="viewTitle"></span><span id="viewBadge"></span></h2><div class="vc-grid" id="infoRows"></div></section>
+<section class="panel"><h2>對應請款單</h2><div class="vc-grid" id="claimRows"></div></section>
+<section class="panel"><h2>銀行回傳與交付</h2><div class="vc-grid" id="bankRows"></div></section>
+<section class="panel" id="stopPanel" hidden><h2>停卡資訊</h2><div class="vc-grid" id="stopRows"></div></section>
+<section class="panel"><h2>刷卡紀錄<small>示意資料；正式資料來自銀行授權通知與每日報表</small></h2><div class="vc-table-wrap"><table class="vc-table"><thead><tr><th>交易時間</th><th>結果</th><th>商店</th><th>原始金額</th><th>台幣金額</th><th>授權碼</th></tr></thead><tbody id="txRows"></tbody></table></div></section>
+<section class="panel"><h2>處理紀錄</h2><div class="vc-table-wrap"><table class="vc-table"><thead><tr><th>時間</th><th>動作</th><th>操作人</th><th>說明</th></tr></thead><tbody id="logRows"></tbody></table></div></section>
+<section class="vc-demo" id="demoBox" hidden><b>Demo 模擬</b><span>實際由銀行回傳，這裡用按鈕模擬：</span><span id="demoBtns"></span></section>
+</div>
+</main>
+
+<!-- 送出確認 -->
+<div class="decision-modal" id="submitModal" hidden><div class="decision-backdrop" data-close></div><div class="decision-dialog"><h2>確認送出銀行申請</h2><div class="vc-summary" id="submitSummary"></div><div id="submitWarns"></div><p class="vc-warn">送出後無法修改（銀行只有新增與刪除）。卡號由銀行發卡後回傳；取得 CVV 後系統才會通知使用人。</p><div class="decision-actions"><button class="btn" data-close type="button">取消</button><button class="btn primary" id="submitOk" type="button">確認送出</button></div></div></div>
+
+<!-- 停卡 -->
+<div class="decision-modal" id="stopModal" hidden><div class="decision-backdrop" data-close></div><div class="decision-dialog"><h2>停卡（刪除銀行端卡號）</h2><div class="vc-summary" id="stopSummary"></div>
+<div class="vc-form-row"><label class="label req" for="stopReason">停卡原因</label><select class="control" id="stopReason"><option value="">請選擇</option></select></div>
+<div class="vc-form-row"><label class="label" id="stopNoteLabel" for="stopNote">說明</label><textarea id="stopNote" maxlength="200" placeholder="最多 200 字"></textarea></div>
+<p class="vc-warn danger">停卡後銀行端卡號會被刪除，<b>無法恢復</b>；綁定這張卡的訂閱將無法再扣款。若仍需使用，須重新新增卡號。</p><div id="stopErr"></div>
+<div class="decision-actions"><button class="btn" data-close type="button">取消</button><button class="btn danger-filled" id="stopOk" type="button">確認停卡</button></div></div></div>
+
+<!-- 改由他人接手 -->
+<div class="decision-modal" id="handModal" hidden><div class="decision-backdrop" data-close></div><div class="decision-dialog"><h2>改由他人接手</h2><p class="vc-dim vc-p">只更換使用人，卡片與卡號不變，不會通知銀行。原使用人的卡片資料會清除；新使用人需要卡號時，再由設定者「重新交付」。</p>
+<div class="vc-form-row"><label class="label req" for="handUser">新使用人</label><select class="control" id="handUser"></select></div>
+<div class="vc-form-row"><label class="label" for="handNote">說明</label><textarea id="handNote" maxlength="200" placeholder="例如：原使用人離職"></textarea></div><div id="handErr"></div>
+<div class="decision-actions"><button class="btn" data-close type="button">取消</button><button class="btn primary" id="handOk" type="button">確認接手</button></div></div></div>
+
+<div id="eipAppFooter"></div><script src="../../assets/js/virtual-card-data.js"></script><script src="../../assets/js/virtual-card-detail.js"></script><script src="../../assets/js/eip-layout.js?v=virtual-card-demo"></script></body></html>

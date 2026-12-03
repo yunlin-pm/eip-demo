@@ -1,0 +1,205 @@
+/* 公司虛擬信用卡管理：沿用簽呈單（memo.css）與共用列表（list-management.css）版型，僅補本功能專屬樣式；各表單 CSS 不互相引用 */
+.vc-status{display:inline-block;padding:3px 10px;border-radius:14px;color:#fff;font-size:12px;font-weight:700;white-space:nowrap}
+.vc-status.s-applying,.mobile-status.s-applying{background:#13a7bd}
+.vc-status.s-issued,.mobile-status.s-issued{background:#25a557}
+.vc-status.s-failed,.mobile-status.s-failed{background:#e63b50}
+.vc-status.s-stopping,.mobile-status.s-stopping{background:#e8890c}
+.vc-status.s-cvv,.mobile-status.s-cvv{background:#2f80c9}
+.vc-status.s-deliverError,.mobile-status.s-deliverError{background:#c2410c}
+.vc-status.s-stopped,.mobile-status.s-stopped{background:#475467}
+.vc-status.s-expired,.mobile-status.s-expired{background:#7d8792}
+.title-actions{display:flex;gap:8px}
+.nowrap{white-space:nowrap}
+.vc-mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.5px}
+.vc-num{text-align:right}
+.row-action.danger{border-color:#e3a8a3;color:#b42318}
+
+/* 內容頁 */
+.vc-page .toolbar{flex-wrap:wrap}
+.vc-actions{display:flex;gap:8px;flex-wrap:wrap}
+.vc-page #viewBadge{margin-left:12px;margin-right:auto;display:inline-flex}
+.vc-grid{display:grid;grid-template-columns:1fr;gap:14px;padding:18px 20px}
+.vc-grid>.field{display:grid;grid-template-columns:140px minmax(0,1fr);column-gap:24px;align-items:start;min-width:0;margin:0;padding:0 0 14px;border-bottom:1px solid #e4e8ed}
+.vc-grid>.field:last-child{border-bottom:0;padding-bottom:0}
+.vc-grid>.field>.label{padding-top:7px;margin:0;color:#344054;font-size:14px}
+.vc-page .vc-grid .control{width:100%;max-width:420px}
+.vc-actions .btn.danger{border-color:#d92d20;color:#b42318}
+body.vc-list table{min-width:1180px}
+.vc-page .vc-grid textarea.control{height:auto;min-height:64px;max-width:640px;line-height:1.6;resize:vertical}
+.vc-inline{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.vc-unit{font-weight:700;color:#344054}
+.vc-page .vc-grid .vc-amount{width:200px;max-width:200px}
+.vc-page .vc-grid .vc-date{width:180px;max-width:180px}
+.vc-val{min-height:34px;padding-top:7px;line-height:1.5;overflow-wrap:anywhere}
+.vc-sub{display:block;margin-top:2px;color:#667487;font-size:13px}
+.vc-dim{color:#667487}
+.vc-error{color:#b42318;font-weight:700}
+.vc-invalid{border-color:#d92d20!important;box-shadow:0 0 0 2px #fdecea}
+.vc-table-wrap{overflow-x:auto}
+.vc-table{width:100%;border-collapse:collapse}
+.vc-table th,.vc-table td{padding:9px 12px;border-bottom:1px solid #e6ebf0;text-align:left;vertical-align:middle;font-size:13px}
+.vc-table th{background:#f5f7f9;font-weight:700;white-space:nowrap}
+.vc-msg{margin:0 0 14px;padding:10px 12px;border-radius:6px;font-size:14px;line-height:1.6}
+.vc-msg.err{background:#fdecea;color:#b42318;border:1px solid #f4b6b0}
+.vc-msg.ok{background:#e8f5ec;color:#1d7a44;border:1px solid #b8dfc4}
+.vc-msg.warn{background:#fff6e0;color:#8a5a00;border:1px solid #f0d59a}
+.vc-demo{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:4px 0 16px;padding:12px 16px;border:1px dashed #9aa8b8;border-radius:8px;background:#f7f9fb;color:#475467;font-size:13px}
+.vc-demo #demoBtns{display:flex;gap:8px;flex-wrap:wrap}
+.vc-demo .btn{min-height:32px;padding:4px 12px;font-size:13px}
+/* 視窗 */
+.decision-modal[hidden]{display:none}
+.vc-summary dl{display:grid;grid-template-columns:84px minmax(0,1fr);gap:6px 12px;margin:0 0 14px;padding:12px 14px;border-radius:6px;background:#f5f7f9;font-size:14px}
+.vc-summary dt{color:#667487}.vc-summary dd{margin:0;overflow-wrap:anywhere}
+.vc-warn{margin:0 0 12px;padding:10px 12px;border-radius:6px;background:#fff6e0;color:#8a5a00;font-size:13px;line-height:1.6}
+.vc-warn.danger{background:#fdecea;color:#b42318}
+.vc-form-row{margin-bottom:12px}
+.vc-form-row select{width:100%;min-height:38px}
+.decision-dialog .vc-form-row textarea{min-height:72px}
+.vc-page [hidden]{display:none!important}
+@media(max-width:700px){
+  .vc-grid{padding:14px}
+  .vc-grid>.field{grid-template-columns:minmax(0,1fr);row-gap:6px}
+  .vc-grid>.field>.label{padding-top:0}
+  .vc-page .vc-grid .control,.vc-page .vc-grid .vc-amount{max-width:none;width:100%}
+  .vc-page .vc-grid .vc-date{width:calc(50% - 16px);min-width:0}
+  .vc-amount{flex:1}
+}
+
+/* 2026-12-02：依請款單發卡、交付、我的虛擬卡 */
+.vc-tag{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:12px;background:#fff1e6;color:#b54708;border:1px solid #f5c08a;font-size:12px;font-weight:700;white-space:nowrap}
+.vc-badges{white-space:nowrap}
+.vc-cell-sub{display:block;color:#667487;font-size:12px}
+.vc-page .vc-grid .vc-wide{max-width:640px}
+.vc-claim-box{margin:0 20px 18px;border:1px solid #d7e3f0;border-radius:8px;background:#f7fafd}
+.vc-claim-box .vc-grid{padding:14px 16px}
+.vc-claim-box>.vc-msg{margin:0 16px 14px}
+.vc-suggest{margin-bottom:8px}
+.vc-suggest-line{display:flex;align-items:center;flex-wrap:wrap;gap:10px;font-size:14px}
+.vc-suggest-line b{font-size:16px;color:#164d80}
+.vc-mini{min-height:30px;padding:3px 10px;font-size:13px}
+.vc-ul{margin:6px 0;padding-left:20px}
+.vc-ok{color:#1d7a44;font-weight:700}
+.vc-p{margin:0 0 12px;font-size:13px;line-height:1.6}
+#amountWarn .vc-msg,#dateWarn .vc-msg,#suggestBox .vc-msg{margin:8px 0 0}
+/* 我的虛擬卡：卡片 */
+.vc-card-visual{position:relative;width:min(360px,100%);aspect-ratio:1.586;border-radius:14px;padding:18px 20px;color:#fff;background:linear-gradient(135deg,#164d80,#2f80c9);box-shadow:0 6px 16px rgba(22,77,128,.25);display:flex;flex-direction:column;justify-content:space-between;box-sizing:border-box}
+.vc-card-visual.is-off{background:linear-gradient(135deg,#667487,#98a2b3)}
+.vc-card-top{display:flex;justify-content:space-between;font-size:13px;opacity:.9}
+.vc-card-no{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:20px;letter-spacing:2px;word-spacing:4px}
+.vc-card-bottom{display:flex;gap:24px;font-size:12px}
+.vc-card-bottom b{display:block;font-size:15px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:1px}
+.vc-reveal{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start;padding:18px 20px}
+.vc-reveal-side{flex:1;min-width:220px;font-size:14px;line-height:1.7}
+.vc-count{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:10px;background:#fff6e0;color:#8a5a00;font-weight:700;font-size:13px}
+.vc-my-table td,.vc-my-table th{white-space:nowrap;padding-left:5px;padding-right:5px}
+@media(max-width:700px){
+  .vc-claim-box{margin:0 12px 14px}
+  .vc-card-no{font-size:17px;letter-spacing:1px}
+  .vc-reveal{padding:14px}
+}
+@media(min-width:900px){
+  .vc-claim-box .vc-grid{grid-template-columns:1fr 1fr;column-gap:28px;row-gap:10px}
+  .vc-claim-box .vc-grid>.field{grid-template-columns:96px minmax(0,1fr);column-gap:12px;padding-bottom:10px}
+  .vc-claim-box .vc-grid>.field:nth-last-child(2){border-bottom:0;padding-bottom:0}
+}
+.vc-page-note{margin:4px 0 0;color:#667487;font-size:14px}
+body.vc-my table{min-width:0}
+.vc-my-filters{grid-template-columns:minmax(160px,260px) minmax(140px,200px) minmax(260px,400px) auto;border-top:1px solid var(--line,#d7dee7);margin-top:12px}
+.vc-my-filters .filter-actions{grid-column:4;justify-self:end;white-space:nowrap}
+.vc-my-table td.vc-period{white-space:normal}.vc-my-table td.vc-period span{white-space:nowrap}
+.vc-my-table td.vc-purpose{white-space:normal;min-width:72px}
+.vc-my-table .vc-mono{letter-spacing:0;font-size:13px}
+@media(max-width:900px){.vc-my-filters{grid-template-columns:1fr}.vc-my-filters .filter-actions{grid-column:1}}
+
+/* 卡片頁：查看區（參考 2026-12-02 設計建議） */
+.vc-title-id{margin-left:6px;font-weight:400;color:var(--muted,#667487);font-size:.9em}
+.vc-reveal{gap:28px;align-items:stretch}
+.vc-card-visual{width:min(440px,100%);padding:22px 24px;border-radius:18px}
+.vc-card-top{font-size:15px}
+.vc-card-no{font-family:inherit;font-size:26px;font-weight:700;letter-spacing:1px;word-spacing:6px;text-align:center}
+.vc-card-bottom{gap:44px;font-size:13px}
+.vc-card-bottom b{font-family:inherit;font-size:16px;margin-top:4px}
+.vc-reveal-side{display:flex;flex-direction:column;min-width:260px}
+.vc-side-head{display:flex;align-items:center;gap:10px;font-size:16px;color:#17202a}
+.vc-side-head svg,.vc-side-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.vc-side-head.is-warn{color:#b54708}.vc-side-head.is-err{color:#c0392b}
+.vc-side-text{margin:8px 0 12px;color:#344054}
+.vc-side-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;align-self:flex-start;width:auto;min-height:40px;padding:8px 18px;font-size:15px;border-radius:8px}
+.vc-side-btn svg{width:18px;height:18px}
+.vc-side-help{margin:10px 0 0;color:var(--muted,#667487);font-size:14px}
+.vc-deadline{margin-top:18px;padding-top:16px;border-top:1px solid var(--line,#d7dee7);display:flex;flex-direction:column;gap:6px}
+.vc-deadline-label{color:var(--muted,#667487);font-size:15px}
+.vc-deadline-date{color:#9a3412;font-size:20px;font-weight:600;letter-spacing:.5px}
+.vc-deadline-date.is-past{color:var(--muted,#667487)}
+.vc-deadline small{color:var(--muted,#667487);font-size:12.5px;line-height:1.6}
+@media(max-width:600px){.vc-card-no{font-size:20px}.vc-card-bottom{gap:28px}.vc-reveal-side{min-width:0}}
+.vc-side-help .vc-count{margin:0 2px}
+
+/* 管理列表：Tab（VCM-026） */
+.vc-tabs{margin-top:4px}
+/* 查詢區塊放在各頁籤的內容區裡，不是緊接在頁籤後面，所以另外補與頁籤的間距 */
+.vc-list .vc-tabs~div>.filters:first-child{margin-top:16px}
+.vc-tabs .tab[hidden]{display:none}
+.vc-tab-count{display:inline-block;min-width:22px;margin-left:4px;padding:0 7px;border-radius:11px;background:#e8eef5;color:#41546b;font-size:12px;line-height:20px;text-align:center}
+.vc-tabs .tab.active .vc-tab-count{background:#176aa6;color:#fff}
+.vc-pending-filters{grid-template-columns:repeat(2,minmax(180px,260px)) minmax(260px,1fr)}
+.vc-pending-filters .filter-actions{grid-column:3}
+.vc-row-acts{display:flex;gap:6px;align-items:center}
+.row-action.primary{background:#176aa6;border-color:#176aa6;color:#fff}
+button.row-action{font:inherit;cursor:pointer}
+.vc-wait-long{color:#b54708;font-weight:700}
+.vc-list table.vc-pending-table{min-width:0}
+.vc-pending-table th,.vc-pending-table td{padding-left:5px;padding-right:5px}
+.vc-pending-table td.vc-period span{display:inline-block;white-space:nowrap}
+.vc-pending-table td.vc-wrap{white-space:normal;min-width:84px}
+.vc-list .decision-modal{position:fixed;inset:0;z-index:3000;display:grid;place-items:center;padding:20px}
+.vc-list .decision-modal[hidden]{display:none}
+.vc-list .decision-backdrop{position:absolute;inset:0;background:rgba(15,31,48,.48)}
+.vc-list .decision-dialog{position:relative;width:min(520px,100%);padding:22px;border-radius:9px;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.24)}
+.vc-list .decision-dialog h2{margin:0 0 18px;font-size:20px}
+.vc-list .decision-dialog textarea{width:100%;min-height:90px;padding:10px;border:1px solid #aebdcb;border-radius:5px;font:inherit;line-height:1.55;resize:vertical;box-sizing:border-box}
+.vc-list .decision-dialog .label{display:block;margin-bottom:6px;font-weight:700}
+.vc-list .decision-dialog .label.req::after{content:" *";color:#c6283d}
+.vc-list .decision-dialog select{width:100%;height:38px;border:1px solid #b9c5d1;border-radius:4px;background:#fff;font:inherit;padding:5px 9px}
+.vc-list .decision-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:18px}
+@media(max-width:900px){.vc-list .vc-tabs{display:flex}.vc-pending-filters{grid-template-columns:1fr}.vc-pending-filters .filter-actions{grid-column:1}.mobile-claim-foot .btn.compact{min-height:30px}}
+.vc-pending-table td.vc-period{white-space:normal;min-width:88px}
+.vc-pending-table .row-action{padding-left:6px;padding-right:6px}
+
+.vc-page .vc-grid[hidden]{display:none}
+.vc-page .vc-grid[hidden]+#claimInfo .vc-claim-box{margin-top:18px}
+
+.vc-rules{margin-top:10px;padding:10px 12px;border:1px solid #e3e8ef;border-radius:6px;background:#fafbfc;font-size:13px;color:#475467;max-width:640px}
+.vc-rules ul{margin:6px 0 4px;padding-left:18px}
+.vc-rules li{margin:2px 0}
+.vc-rules li.on{color:#17202a;font-weight:700}
+.vc-rule-on{margin-left:6px;padding:0 6px;border-radius:8px;background:#e8f1fa;color:#176aa6;font-style:normal;font-size:12px;font-weight:700}
+.vc-rules small{color:#667487}
+.vc-suggest-below{margin-top:10px}
+.vc-page select.control:disabled{background:#f3f5f7;color:#17202a;opacity:1;cursor:not-allowed}
+.vc-sg-val{color:#176aa6}
+.vc-suggest-below .vc-suggest-line{display:block}
+@media(max-width:600px){.vc-inline.vc-amount-row{flex-wrap:wrap}.vc-amount-row .vc-amount{flex:1 1 200px;min-width:0}}
+
+/* 額度 Tab（VCM-021） */
+.vc-quota-filters{grid-template-columns:minmax(200px,300px) minmax(280px,360px) 1fr}
+.vc-quota-filters .filter-actions{grid-column:3;justify-self:end;white-space:nowrap}
+.vc-quota-filters .filter-actions .btn{white-space:nowrap}
+.title-actions [hidden]{display:none!important}
+.vc-quota-sum div:first-child b{font-size:15px}
+.vc-quota-table th.r{text-align:right}
+.vc-quota-sum{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:14px 0 8px}
+.vc-quota-sum div{padding:12px 14px;border:1px solid var(--line,#d7dee7);border-radius:8px;background:#fff}
+.vc-quota-sum span{display:block;color:#667487;font-size:13px}
+.vc-quota-sum b{display:block;margin-top:4px;font-size:18px;color:#17202a}
+.vc-quota-note{margin:4px 0 10px;color:#667487;font-size:12.5px}
+.vc-list table.vc-quota-table{min-width:0}
+.vc-quota-table td{vertical-align:middle}
+.vc-bar{display:inline-block;width:90px;height:8px;border-radius:4px;background:#e8eef5;vertical-align:middle;overflow:hidden}
+.vc-bar span{display:block;height:100%;background:#176aa6}
+.vc-bar span.over{background:#c0392b}
+.vc-bar-txt{margin-left:8px;color:#475467}
+.vc-subtotal td{background:#f6f8fb;font-weight:700}
+@media(max-width:900px){.vc-quota-filters{grid-template-columns:1fr}.vc-quota-filters .filter-actions{grid-column:1;justify-self:stretch}.vc-quota-sum{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.vc-quota-table td.vc-wrap{white-space:normal;min-width:110px}.vc-quota-table th,.vc-quota-table td{padding-left:7px;padding-right:7px}
+.vc-quota-table td.vc-dept{padding-left:28px}
