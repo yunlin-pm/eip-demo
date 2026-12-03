@@ -126,3 +126,5 @@ body.readonly .inquiry-table td:nth-child(2){width:26%}body.readonly .inquiry-ta
 body.readonly .log-table th:last-child,body.readonly .log-table td:last-child{display:table-cell}
 #procureUnitManager{display:block;width:fit-content;max-width:100%;box-sizing:border-box;margin-top:6px;padding:4px 10px;border-left:4px solid #164d80;border-radius:4px;background:#e8f1fb;color:#164d80;font-size:14px;font-weight:700}
 #procureUnitManager+.field-note{display:block;margin-top:4px;color:#c2410c;font-size:13px;font-weight:700}
+/* 採購請購單管理（純簽核版）列表頁頂部說明（2026-12-03） */
+.list-note{margin:0 0 14px;padding:9px 14px;border-left:4px solid #164d80;border-radius:4px;background:#e8f1fb;color:#164d80;font-size:14px;font-weight:700;line-height:1.6}

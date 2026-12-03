@@ -5,7 +5,7 @@ const ME='陳庭瑋 (T037)';
 const DOC_NO={view:'CBS-HTR-2026-00012',viewOwn:'CBS-HTR-2026-00012',approve:'CBS-HTR-2026-00008',approveHR:'CBS-HTR-2026-00012',approved:'CBS-HTR-2026-00011',edit:'CBS-HTR-2026-00009',voided:'CBS-HTR-2026-00005'};
 // 範例資料：新增為空白；其他情境載入範例；複製（?copy=1）帶入範例但清除單號、日期與簽核資料
 const SAMPLE={applicant:'T037',agent:'T021',reason:'拜訪日本合作倉儲，確認 2027 年度跨境集運流程與作業 SLA，並與當地物流業者洽談旺季加開班次。',place:'日本 東京、大阪',start:'2026-12-07',end:'2026-12-11',
- advance:'yes',cur:['新台幣','其他'],curOther:'日幣',amounts:{'新台幣':'5000','其他':'150000'},
+ advance:'yes',cur:['新台幣','日幣'],curOther:'',amounts:{'新台幣':'5000','日幣':'150000'},
  traffic:'company',ticket:['飛機票'],ticketOther:'',trafficNote:'去程 12/07 桃園→成田（上午班機），回程 12/11 關西→桃園；東京往大阪新幹線自行購買。',
  hotel:'company',hotelNote:'東京 12/07～12/09 共 2 晚、大阪 12/09～12/11 共 2 晚，希望靠近車站。',
  itinerary:'12/07 抵達東京，下午拜訪合作倉儲\n12/08 倉儲作業流程盤點與 SLA 會議\n12/09 移動至大阪，拜訪關西物流業者\n12/10 旺季班次洽談\n12/11 返台',remark:''};

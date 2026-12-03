@@ -94,3 +94,5 @@ td.summary{white-space:nowrap}
 
 .voided{background:#475467}.mobile-status.voided{background:#475467}
 #voidRow:not(:disabled){color:#c0263b;border-color:#e3a3ac}
+/* 請款單管理列表頁頂部說明（2026-12-03） */
+.list-note{margin:0 0 14px;padding:9px 14px;border-left:4px solid #164d80;border-radius:4px;background:#e8f1fb;color:#164d80;font-size:14px;font-weight:700;line-height:1.6}
