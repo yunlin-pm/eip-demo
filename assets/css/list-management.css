@@ -3,7 +3,9 @@
 .eip-list-page .title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:18px}
 .eip-list-page .title-row h1{margin:0;font-size:24px;line-height:1.4}
 .eip-list-page .tabs{display:flex;border-bottom:1px solid #d7dee7}
-.eip-list-page .filters{background:#f5f7fa;border-color:#d7dee7}
+/* 查詢區塊（灰底）四邊都有框線（原共用樣式只有「緊貼頁籤」時才省略上邊框，沒有頁籤的列表會少一條上線）；與頁籤之間保持間距 */
+.eip-list-page .filters{background:#f5f7fa;border:1px solid #d7dee7;border-radius:4px}
+.eip-list-page .tabs+.filters{margin-top:16px}
 .eip-list-page .resultbar{min-height:50px}
 .eip-list-page .table-wrap{width:100%;margin-right:0;margin-left:0}
 .eip-list-page .mobile-list-category,.eip-list-page .mobile-claim-list,.eip-list-page .mobile-empty{display:none}
@@ -19,6 +21,7 @@
   .eip-list-page .mobile-list-category label{display:block;margin-bottom:5px;font-weight:700}
   .eip-list-page .mobile-list-category select{width:100%;height:42px;padding:6px 10px;border:1px solid #b9c5d1;border-radius:5px;background:#fff;font:inherit}
   .eip-list-page .filters{grid-template-columns:1fr;gap:11px;padding:14px 12px;border:1px solid #d7dee7;border-radius:6px;background:#fff}
+  .eip-list-page .tabs+.filters{margin-top:0;border-radius:6px}
   .eip-list-page .filter-actions{grid-column:1}
   .eip-list-page .filter-actions .btn{flex:1;min-height:40px}
   .eip-list-page .resultbar{min-height:42px;padding:8px 2px}
