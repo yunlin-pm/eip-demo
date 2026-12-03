@@ -8,6 +8,7 @@
     ]},
     operations:{label:'作業管理',href:'pages/ai-accounts/list.html',sections:[
       {id:'ai-account',label:'AI工具帳號管理',href:'pages/ai-accounts/list.html'},
+      {id:'yahoo-account',label:'Yahoo API 帳號管理',href:'pages/yahoo-accounts/list.html'},
     ]},
     remittance:{label:'匯款資料維護',href:'pages/remittance/vendor-list.html',sections:[
       {id:'vendor',label:'廠商匯款資料',href:'pages/remittance/vendor-list.html'},
