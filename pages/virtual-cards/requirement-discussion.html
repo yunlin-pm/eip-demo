@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>虛擬卡新方向簡報</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work：給主管看的方向說明，結論先、圖解、表格清楚
+   IDEA 交通局路線圖：一條從申請到請款的路線，站點清楚
+   PICTURE 首屏：五站流程路線；第二張：一張卡一年的額度階梯圖
+   COLOUR 深綠 #00463c 首屏、白底內文、萊姆白 #e6f5c8 強調、珊瑚 #ff6f59 標風險
+   TYPE Inter Tight 700 標題 + Inter / Noto Sans TC 內文
+   LAYOUT 首屏結論在上、路線全寬在下；手機改直排 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1715);--ink:light-dark(#14201d,#e8eeec);--mut:light-dark(#5b6b67,#9fb0ab);--line:light-dark(#dfe5e3,#2a3633);--panel:light-dark(#f4f7f6,#16211f);--green:#00463c;--lime:#e6f5c8;--coral:#ff6f59;--acc:light-dark(#00695a,#8fd3c2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight","Noto Sans TC",sans-serif;letter-spacing:-.02em;line-height:1.15;margin:0}
+h1{font-size:clamp(30px,4.2vw,48px);text-wrap:balance}
+h2{font-size:clamp(22px,2.6vw,30px);margin-bottom:6px}
+h3{font-size:18px;margin-bottom:6px}
+p{margin:0 0 10px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.hero{background:var(--green);color:#fff}
+.hero .lead{font-size:clamp(17px,1.6vw,19px);max-width:62ch;color:#dfeee9;margin:14px 0 0}
+.hero .meta{color:#a9cfc6;font-size:14px;margin-top:10px}
+.route{margin-top:clamp(24px,3vw,40px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative}
+.route::before{content:"";position:absolute;left:10%;right:10%;top:27px;height:6px;border-radius:3px;background:var(--lime)}
+.stop{position:relative;text-align:center;padding:0 6px}
+.dot{width:60px;height:60px;margin:0 auto 12px;border-radius:50%;background:var(--green);border:6px solid var(--lime);display:grid;place-items:center;font:700 20px "Inter Tight",sans-serif;color:#fff;position:relative}
+.stop.key .dot{background:var(--lime);color:var(--green)}
+.stop b{display:block;font-size:17px;color:#fff}
+.stop span{display:block;font-size:14px;color:#bcd9d2;margin-top:4px}
+.where{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:14px;font-size:13px;color:#a9cfc6;text-align:center}
+.where div{border-top:1px solid #2f6a60;padding-top:6px;margin:0 6px}
+.nav{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:14px;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+.nav a{color:var(--acc);text-decoration:none}
+.nav a:hover{text-decoration:underline}
+section+section{border-top:1px solid var(--line)}
+.sub{color:var(--mut);margin-bottom:18px;max-width:70ch}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+thead th{font-size:13px;color:var(--mut);font-weight:600;border-bottom:2px solid var(--ink)}
+td.old{color:var(--mut)}
+td.new{font-weight:500}
+.tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;font-weight:600;background:var(--lime);color:var(--green);white-space:nowrap}
+.tag.c{background:color-mix(in srgb,var(--coral) 22%,transparent);color:light-dark(#a4321f,#ffb3a6)}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.fig{position:relative;min-height:300px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px Inter,"Noto Sans TC",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+.note{font-size:13px;color:var(--mut);margin-top:8px}
+.events{list-style:none;margin:0;padding:0}
+.events li{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.events time{font-weight:600;color:var(--acc);white-space:nowrap}
+.cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.mock{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}
+.mock h3{font-size:15px;padding:10px 14px;margin:0;background:var(--panel);border-bottom:1px solid var(--line)}
+.mock .in{padding:14px}
+.mrow{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:5px 0;border-bottom:1px dashed var(--line)}
+.mrow b{white-space:nowrap}
+.chk{font-size:14px;margin:2px 0}
+.field{font-size:13px;color:var(--mut);margin-top:8px}
+.box{border:1px solid var(--line);border-radius:6px;padding:6px 9px;font-size:14px;margin-top:3px;background:var(--panel)}
+.big{font:700 26px "Inter Tight",sans-serif;color:var(--acc)}
+.meter{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:8px 0 4px}
+.meter i{display:block;height:100%;background:var(--acc)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:10px;font-size:13px;flex-wrap:wrap}
+.tabs span{padding:5px 8px}
+.tabs .on{border-bottom:2px solid var(--acc);color:var(--acc);font-weight:600}
+.roles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:6px 0 18px}
+.role{border-left:4px solid var(--acc);padding:6px 12px;background:var(--panel);border-radius:0 8px 8px 0}
+.role b{display:block}
+.role span{font-size:14px;color:var(--mut)}
+.risk{background:light-dark(#fff4f1,#2a1714);border:1px solid color-mix(in srgb,var(--coral) 45%,transparent);border-radius:10px;padding:18px 20px}
+.risk h2{color:light-dark(#a4321f,#ffb3a6)}
+ol.q{margin:8px 0 0;padding-left:22px}
+ol.q li{margin:6px 0}
+.sample{font-size:13px;color:var(--mut)}
+footer{font-size:13px;color:var(--mut)}
+@media(max-width:900px){.cards3{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}.roles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+.route{grid-template-columns:minmax(0,1fr);gap:14px}
+.route::before{left:29px;right:auto;top:20px;bottom:20px;width:6px;height:auto}
+.stop{display:grid;grid-template-columns:60px minmax(0,1fr);gap:12px;text-align:left;align-items:center}
+.dot{margin:0}
+.where{display:none}
+table{font-size:13px}th,td{padding:7px 5px}
+.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mut);font-weight:600;flex:none}
+.roles{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+<div class="wrap">
+<h1>公司虛擬卡改為「額度申請」：比照個人信用卡</h1>
+<p class="lead">員工先申請額度，簽核通過後，系統在員工專屬的虛擬卡上開卡或調整額度；收到發票後再請款。卡號跟著員工長期使用，額度可以調高、調降或臨時調高，到期或停卡才失效。</p>
+<p class="meta">2026/12/03 會議後方向整理．尚待銀行確認是否支援修改額度與期限</p>
+<div class="route" role="list" aria-label="新流程">
+<div class="stop key" role="listitem"><div class="dot">1</div><div><b>額度申請</b><span>附佐證，例如 AI 工具使用申請</span></div></div>
+<div class="stop" role="listitem"><div class="dot">2</div><div><b>簽核</b><span>請款層級 → 財務 → 虛擬卡設定人員</span></div></div>
+<div class="stop key" role="listitem"><div class="dot">3</div><div><b>執行</b><span>開新卡或調整既有卡，送銀行</span></div></div>
+<div class="stop" role="listitem"><div class="dot">4</div><div><b>刷卡</b><span>循環額度，繳款後恢復</span></div></div>
+<div class="stop" role="listitem"><div class="dot">5</div><div><b>請款</b><span>收到發票後開請款單，選卡號</span></div></div>
+</div>
+<div class="where" aria-hidden="true"><div>表單申請／簽核</div><div>表單申請／簽核</div><div>作業管理</div><div>銀行</div><div>請款單</div></div>
+</div>
+</header>
+
+<nav class="nav" aria-label="章節">
+<a href="#diff">新舊對照</a><a href="#types">申請類型</a><a href="#roles">角色與簽核</a><a href="#screens">畫面示意</a><a href="#perm">權限與通知</a><a href="#bank">銀行前提</a><a href="#open">待決定</a>
+</nav>
+
+<section class="band" id="diff"><div class="wrap">
+<h2>從「一張請款單一張卡」改成「一位員工一張卡、調整額度」</h2>
+<p class="sub">舊做法是請款單核准後才發卡，每次都開新卡；新做法先申請額度，卡號長期跟著員工。</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>項目</th><th>舊做法（12/02 Demo）</th><th>新方向</th></tr></thead>
+<tbody>
+<tr><td data-l="項目">發卡依據</td><td class="old" data-l="舊">已核准的請款單</td><td class="new" data-l="新">已核准的「虛擬卡額度申請」</td></tr>
+<tr><td data-l="項目">先後順序</td><td class="old" data-l="舊">請款 → 發卡 → 刷卡</td><td class="new" data-l="新">申請額度 → 發卡／調整 → 刷卡 → 收到發票再請款</td></tr>
+<tr><td data-l="項目">卡與人</td><td class="old" data-l="舊">每張請款單開一張卡</td><td class="new" data-l="新">卡號對應員工，同一張卡增減額度；必要時可另開</td></tr>
+<tr><td data-l="項目">額度</td><td class="old" data-l="舊">每張卡一個額度，用完即止</td><td class="new" data-l="新">循環額度，繳款後恢復；可調高、調降、臨時調高</td></tr>
+<tr><td data-l="項目">一次性大額</td><td class="old" data-l="舊">一次性卡，14 天</td><td class="new" data-l="新">臨時調高額度，期滿自動恢復</td></tr>
+<tr><td data-l="項目">卡片失效</td><td class="old" data-l="舊">一次性到期、週期性到期、停卡</td><td class="new" data-l="新">只有有效期限到期或手動停卡</td></tr>
+<tr><td data-l="項目">請款單</td><td class="old" data-l="舊">要加幣別、刷卡類型、起迄日等欄位</td><td class="new" data-l="新">付款方式選「公司虛擬卡」，卡號必選（只有一張自動帶入）</td></tr>
+<tr><td data-l="項目">查看卡號</td><td class="old" data-l="舊">發卡時暫存，期限到自動清除</td><td class="new" data-l="新">按「查看」時才即時向銀行查詢，EIP 不保存</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="types"><div class="wrap two">
+<div>
+<h2>三種申請，都要附佐證</h2>
+<p class="sub">申請人填期望值，管理人員執行時設定實際值；實際值只能等於或低於核准值，不同時要寫原因。</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>申請類型</th><th>內容</th><th>期間</th></tr></thead>
+<tbody>
+<tr><td data-l="類型"><b>調整額度</b></td><td data-l="內容">調高或調降一般額度；不可調到 0，要停用就停卡</td><td data-l="期間">長期有效</td></tr>
+<tr><td data-l="類型"><b>臨時調高額度</b></td><td data-l="內容">單筆高額消費（例如買設備），期滿自動回到一般額度</td><td data-l="期間">有起迄、有天數上限</td></tr>
+<tr><td data-l="類型"><b>延長有效期限</b></td><td data-l="內容">延長卡片期限，可單獨申請或與額度一起申請</td><td data-l="期間">—</td></tr>
+</tbody></table></div>
+<p class="note">第一次申請時沒有卡：核准後建立新卡。佐證可選 EIP 關聯單據，或自行上傳。外幣消費只在表單上用文字提醒手續費，不另設幣別欄。</p>
+</div>
+<div>
+<h3>一張卡一年的額度變化（示意）</h3>
+<div class="fig" id="limitFig" role="img" aria-label="員工 A 的卡片額度隨時間變化示意"><svg id="limitSvg"></svg></div>
+<ul class="events">
+<li><time>1/5</time><span>第一次申請核准，建立新卡，額度 10,000，有效至 6/30</span></li>
+<li><time>2/8</time><span>臨時調高到 80,000 購買設備，至 3/20 自動恢復</span></li>
+<li><time>4/1</time><span>新增 AI 工具訂閱，申請調高到 15,000</span></li>
+<li><time>6/20</time><span>申請延長有效期限至 12/31</span></li>
+</ul>
+<p class="sample">以上為示意資料。</p>
+</div>
+</div></section>
+
+<section class="band" id="roles"><div class="wrap">
+<h2>簽核把關預算與額度，執行在作業管理</h2>
+<p class="sub">表單簽核歸「表單申請／簽核」；簽完後進入「作業管理 › 公司虛擬信用卡管理」執行，銀行回覆成功自動標記已執行。</p>
+<div class="roles">
+<div class="role"><b>申請人</b><span>提出額度、期限需求，附佐證</span></div>
+<div class="role"><b>請款簽核層級</b><span>比照請款單，依調整後總額度</span></div>
+<div class="role"><b>財務人員</b><span>把關公司預算</span></div>
+<div class="role"><b>虛擬卡設定人員</b><span>把關員工放行額度</span></div>
+</div>
+<div class="scroll"><table class="stack">
+<thead><tr><th>執行結果</th><th>簽核狀態</th><th>執行狀態</th><th>說明</th></tr></thead>
+<tbody>
+<tr><td data-l="結果">等待執行</td><td data-l="簽核">已核准</td><td data-l="執行"><span class="tag">尚未執行</span></td><td data-l="說明">出現在「申請待處理」，通知有發卡設定權限的人</td></tr>
+<tr><td data-l="結果">銀行處理成功</td><td data-l="簽核">已核准</td><td data-l="執行"><span class="tag">已執行</span></td><td data-l="說明">自動標記，通知申請人</td></tr>
+<tr><td data-l="結果">銀行處理失敗</td><td data-l="簽核">已核准</td><td data-l="執行"><span class="tag">尚未執行</span></td><td data-l="說明">留在申請待處理，通知執行者重新處理</td></tr>
+<tr><td data-l="結果">管理人員判斷不放行</td><td data-l="簽核">已核准</td><td data-l="執行"><span class="tag c">不執行</span></td><td data-l="說明">必填原因、通知申請人；不影響額度，可複製原單重新申請</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="screens"><div class="wrap">
+<h2>畫面示意</h2>
+<p class="sub">三個主要畫面：員工申請、員工查看自己的卡、管理端執行與查詢。</p>
+<div class="cards3">
+<div class="mock"><h3>虛擬卡額度申請（表單）</h3><div class="in">
+<div class="chk">☑ 調整額度　☐ 臨時調高　☑ 延長期限</div>
+<div class="field">目前</div><div class="box">4532 78** **** 4312．額度 10,000．至 2026/06/30</div>
+<div class="field">期望額度</div><div class="box">NT$ 15,000</div>
+<div class="field">期望延長至</div><div class="box">2026/12/31</div>
+<div class="field">用途說明</div><div class="box">新增 ChatGPT 團隊方案</div>
+<div class="field">佐證</div><div class="box">AI 工具使用申請（已核准）＋附件</div>
+</div></div>
+<div class="mock"><h3>個人專區 › 我的虛擬卡</h3><div class="in">
+<div class="field">剩餘可用</div><div class="big">NT$ 6,820</div>
+<div class="meter"><i style="width:54.5%"></i></div>
+<div class="mrow"><span>目前額度</span><b>NT$ 15,000</b></div>
+<div class="mrow"><span>本期已刷</span><b>NT$ 8,180</b></div>
+<div class="mrow"><span>卡號有效期間</span><b>至 2026/12/31</b></div>
+<div class="mrow"><span>查看完整卡號</span><b>即時向銀行取得</b></div>
+<div class="field">申請歷程</div>
+<div class="mrow"><span>調高＋延長</span><b>已執行</b></div>
+<div class="mrow"><span>臨時調高 80,000</span><b>已執行</b></div>
+</div></div>
+<div class="mock"><h3>作業管理 › 公司虛擬信用卡管理</h3><div class="in">
+<div class="tabs"><span class="on">申請待處理 3</span><span>所有虛擬卡</span><span>額度查詢</span></div>
+<div class="mrow"><span>陳庭瑋．調高＋延長</span><b>10,000→15,000</b></div>
+<div class="mrow"><span>王曉明．臨時調高</span><b>至 80,000</b></div>
+<div class="mrow"><span>林家筠．新卡</span><b>20,000</b></div>
+<div class="field">操作：執行（選既有卡或開新卡、確認實際額度與期限）、不執行（附原因）</div>
+</div></div>
+</div>
+<p class="sample">畫面內容為示意資料。</p>
+</div></section>
+
+<section class="band" id="perm"><div class="wrap two">
+<div>
+<h2>權限分「看得到」與「能操作」</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>權限</th><th>作用</th></tr></thead>
+<tbody>
+<tr><td data-l="權限">查詢申請待處理</td><td data-l="作用">看得到「申請待處理」</td></tr>
+<tr><td data-l="權限">查詢所有虛擬卡</td><td data-l="作用">看得到「所有虛擬卡」與卡片內容</td></tr>
+<tr><td data-l="權限">查詢額度</td><td data-l="作用">看得到「額度查詢」</td></tr>
+<tr><td data-l="權限"><b>發卡設定</b></td><td data-l="作用">可操作：執行、不執行、停卡、主動調降（需原因）</td></tr>
+</tbody></table></div>
+</div>
+<div>
+<h2>通知</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>時機</th><th>寄給</th></tr></thead>
+<tbody>
+<tr><td data-l="時機">申請簽核完成，等待執行</td><td data-l="寄給">有申請待處理＋發卡設定權限者</td></tr>
+<tr><td data-l="時機">新卡已發放／額度或期限已調整</td><td data-l="寄給">申請人（寫出申請值與實際設定值）</td></tr>
+<tr><td data-l="時機">銀行處理失敗</td><td data-l="寄給">執行者</td></tr>
+<tr><td data-l="時機">臨時調高期滿前 7 天</td><td data-l="寄給">申請人</td></tr>
+<tr><td data-l="時機">卡片到期前 7 天</td><td data-l="寄給">申請人</td></tr>
+<tr><td data-l="時機">不執行／主動調降／停卡</td><td data-l="寄給">申請人（附原因）</td></tr>
+</tbody></table></div>
+</div>
+</div></section>
+
+<section class="band" id="bank"><div class="wrap">
+<div class="risk">
+<h2>前提：要先確認銀行能不能「修改」</h2>
+<p>目前中信串接文件只有<b>新增</b>與<b>刪除</b>子卡。新方向要成立，銀行至少要支援下列功能；若不能修改額度與期限，每次調整都得刪卡重開，卡號會一直變，「卡號跟著員工」就做不到。</p>
+<ol class="q">
+<li>能否修改既有子卡的<b>額度</b>？</li>
+<li>能否修改既有子卡的<b>有效期限</b>？</li>
+<li>子卡額度是否為<b>循環額度</b>，母卡繳款後會自動恢復？</li>
+<li>有沒有<b>臨時調高額度</b>（期滿自動恢復）的功能？</li>
+</ol>
+<p class="note">另有 N05～N11（結帳日與繳款日、期限上限、修改後卡號是否改變、查詢可用額度、回覆方式、CVV 查詢時間與次數限制等），已列入《銀行規格釐清》文件。</p>
+</div>
+</div></section>
+
+<section class="band" id="open"><div class="wrap two">
+<div>
+<h2>尚待決定</h2>
+<ul>
+<li>調降額度的簽核路徑是否比調高簡化</li>
+<li>臨時調高的天數上限：建議涵蓋到下一個繳款日，需銀行提供結帳日、繳款日</li>
+<li>申請人能否在執行前自行作廢已核准的申請</li>
+</ul>
+</div>
+<div>
+<h2>下一步</h2>
+<ul>
+<li>向中信確認 N01～N04，決定方向是否可行</li>
+<li>方向確認後，改寫規格文件（虛擬卡管理、我的虛擬卡、請款單）與 Demo</li>
+</ul>
+<footer>整理：2026/12/03．來源：當日會議討論</footer>
+</div>
+</div></section>
+
+<script>
+{
+const svg=document.getElementById('limitSvg');
+const days=d=>{const [m,dd]=d.split('/').map(Number);return (new Date(2026,m-1,dd)-new Date(2026,0,1))/864e5};
+const seg=[{a:'1/5',b:'2/8',v:10000},{a:'2/8',b:'3/20',v:80000,t:1},{a:'3/20',b:'4/1',v:10000},{a:'4/1',b:'12/31',v:15000}];
+const draw=()=>{
+const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+const L=56,R=16,T=22,B=40,max=90000,span=365;
+const x=d=>L+(W-L-R)*days(d)/span,y=v=>T+(H-T-B)*(1-v/max);
+const narrow=W<520;
+let s='';
+[0,20000,40000,60000,80000].forEach(v=>{s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${v?(v/1000)+'k':'0'}</text>`});
+const months=narrow?[1,4,7,10]:[1,2,3,4,5,6,7,8,9,10,11,12];
+months.forEach(m=>{const xx=x(m+'/1');s+=`<text x="${xx}" y="${H-B+20}" text-anchor="start">${m} 月</text>`});
+let p=`M${x(seg[0].a)},${y(0)}`;seg.forEach(g=>{p+=` L${x(g.a)},${y(g.v)} L${x(g.b)},${y(g.v)}`});p+=` L${x('12/31')},${y(0)} Z`;
+s+=`<path d="${p}" fill="color-mix(in srgb,var(--acc) 18%,transparent)" stroke="none"/>`;
+let ln=`M${x(seg[0].a)},${y(seg[0].v)}`;seg.forEach(g=>{ln+=` L${x(g.a)},${y(g.v)} L${x(g.b)},${y(g.v)}`});
+s+=`<path d="${ln}" fill="none" stroke="var(--acc)" stroke-width="3"/>`;
+const ex1=x('6/30'),ex2=x('12/31');
+s+=`<line x1="${ex1}" x2="${ex1}" y1="${T}" y2="${H-B}" stroke="#ff6f59" stroke-dasharray="4 4"/><text x="${ex1+6}" y="${T+12}">原有效期限 6/30</text>`;
+s+=`<text x="${x('2/8')+6}" y="${y(80000)-8}">臨時調高 80k</text>`;
+s+=`<text x="${x('4/1')+6}" y="${y(15000)-8}">一般額度 15k</text>`;
+s+=`<text x="${ex2-6}" y="${T+12}" text-anchor="end">延長至 12/31</text>`;
+svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=s;
+};
+const ro=new ResizeObserver(draw);ro.observe(svg);
+}
+</script>
+</body>
+</html>
