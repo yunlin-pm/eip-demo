@@ -362,7 +362,7 @@
 <li><a href="#s2-nav">系統導覽</a></li>
 <li><a href="#s2">總覽頁面</a></li>
 <li><a href="#s3">表單共通操作</a><ul class="toc-sub"><li><a href="#s3-1">5.1 表單管理列表</a></li><li><a href="#s3-2">5.2 申請與送出</a></li><li><a href="#s3-3">5.3 簽核</a></li><li><a href="#s3-4">5.4 通知信</a></li></ul></li>
-<li><a href="#s4">表單速查</a><ul class="toc-sub"><li><a href="#f-payment">請款單</a></li><li><a href="#f-memo">簽呈單</a></li></ul></li>
+<li><a href="#s4">表單速查</a><ul class="toc-sub"><li><a href="#f-payment">請款單</a></li><li><a href="#f-memo">簽呈單</a></li><li><a href="#f-cloud-resource">雲端服務與資源申請</a></li><li><a href="#f-cloud-permission">雲端權限申請</a></li><li><a href="#f-system-connection">系統連線申請</a></li></ul></li>
 <li><a href="#s5">簽核代理人設定</a></li>
 <li><a href="#s6">登出</a></li>
 </ol>
@@ -373,8 +373,11 @@
 <p>本手冊說明 Bibian EIP 的共通操作方式。所有表單的列表、申請、簽核、撤回與通知規則皆相同，寫在「表單共通操作」；各表單的位置、簽核路徑與特殊規定，請查閱「表單速查」。</p>
 <h4>目前上線表單</h4>
 <div class="table-scroll"><table class="form-index"><tr><th>表單</th><th>位置</th><th>適用公司</th><th>簽核依據</th></tr>
-<tr><td><a href="#f-payment">請款單</a></td><td>行政相關表單 ▾ → 請款單管理</td><td>網家跨境服務股份有限公司</td><td>請款總金額（含稅）</td></tr>
-<tr><td><a href="#f-memo">簽呈單</a></td><td>行政相關表單 ▾ → 簽呈單管理</td><td>網家跨境服務股份有限公司</td><td>固定路徑＋會簽單位</td></tr>
+<tr><td><a href="#f-payment">請款單</a></td><td>表單申請／簽核 › 行政相關表單 › 請款單管理</td><td>依申請人可使用的公司</td><td>請款總金額（含稅）</td></tr>
+<tr><td><a href="#f-memo">簽呈單</a></td><td>表單申請／簽核 › 行政相關表單 › 簽呈單管理</td><td>依申請人可使用的公司</td><td>固定路徑＋會簽單位</td></tr>
+<tr><td><a href="#f-cloud-resource">雲端服務與資源申請</a></td><td>表單申請／簽核 › 資訊相關表單 › 雲端服務與資源申請管理</td><td>依申請人可使用的公司</td><td>預估費用</td></tr>
+<tr><td><a href="#f-cloud-permission">雲端權限申請</a></td><td>表單申請／簽核 › 資訊相關表單 › 雲端權限申請管理</td><td>依申請人可使用的公司</td><td>申請人職級（固定四關）</td></tr>
+<tr><td><a href="#f-system-connection">系統連線申請</a></td><td>表單申請／簽核 › 資訊相關表單 › 系統連線申請管理</td><td>依申請人可使用的公司</td><td>申請人職級（固定四關）</td></tr>
 </table></div>
 </section>
 
@@ -387,7 +390,22 @@
 <div class="note"><b>無法連線或登入？</b>請先確認 NetBird 已連線並重新整理頁面；仍無法使用時，請聯絡系統管理員。</div>
 </section>
 
-<section id="s2-nav"><h2>系統導覽</h2><p class="section-desc">登入後，可透過頁面上方的導覽列快速切換功能。</p><h3>3.1 切換主要功能</h3><p>點擊左上角九宮格圖示，可切換「總覽」及「表單申請／簽核」。</p><img alt="九宮格選單" class="shot shot-nav" src="images/02-main-menu.png"/><h3>3.2 切換子功能</h3><p>將滑鼠移至導覽列的功能分類，例如「行政相關表單」，即可展開子選單。點擊「請款單管理」後，可進入對應的操作頁面。</p><img alt="子選單展開" class="shot shot-nav" src="images/03-sub-menu.png"/><h3>3.3 確認目前位置</h3><p>Logo 下方的麵包屑會顯示目前所在位置，例如「總覽 &gt; 表單申請／簽核 &gt; 行政相關表單 &gt; 請款單管理」，可協助確認目前操作頁面。</p><h3>3.4 使用者選單</h3><p>點擊右上角的使用者名稱，可開啟使用者選單並登出系統。實際顯示功能會依帳號權限而有所不同。</p></section>
+<section id="s2-nav"><h2>系統導覽</h2><p class="section-desc">登入後，所有功能都從畫面左側的「選單」進入。</p>
+<h3>3.1 左側選單</h3>
+<p>選單分為三層：<b>模組</b>（例如「表單申請／簽核」）→ <b>分類</b>（例如「行政相關表單」）→ <b>功能</b>（例如「請款單管理」）。點擊模組或分類可展開／收合，點擊功能即可進入該頁面。</p>
+<ul>
+<li>目前所在的模組與分類會自動展開，目前頁面以淺藍底標示。</li>
+<li>選單內容會依帳號權限而有所不同。</li>
+</ul>
+<h3>3.2 釘選與收合選單</h3>
+<div class="table-scroll"><table>
+<tr><th>狀態</th><th>說明</th></tr>
+<tr><td>釘選（預設）</td><td>螢幕寬度足夠時，選單固定顯示在左側。點擊選單標題列的釘選圖示可取消釘選並收起選單。</td></tr>
+<tr><td>收合</td><td>點擊頂部藍色列左側的 ☰ 按鈕開啟選單；點擊選單外的區域、選單右上角的 ✕ 或按 Esc 即可關閉。開啟後也可再點釘選圖示固定。</td></tr>
+</table></div>
+<div class="note"><b>提醒：</b>螢幕較窄（例如筆電縮小視窗或手機）時，選單一律以 ☰ 開啟。系統會記住您的釘選狀態與展開的分類。</div>
+<h3>3.3 確認目前位置</h3><p>頂部藍色列會顯示目前所在的模組名稱；Logo 下方的麵包屑會顯示完整位置，例如「表單申請／簽核 &gt; 行政相關表單 &gt; 請款單管理」。</p>
+<h3>3.4 使用者選單</h3><p>點擊右上角的使用者名稱，可開啟使用者選單，進入個人資料或登出系統。</p></section>
 
 <section id="s2"><h2>總覽頁面</h2>
 <a class="image-link" href="images/04-dashboard-v2.png" target="_blank" rel="noopener" title="開啟原尺寸圖片"><img alt="總覽頁面" class="shot" src="images/04-dashboard-v2.png"/></a>
@@ -498,8 +516,8 @@
 <div class="form-card" id="f-payment">
 <h3>請款單</h3>
 <div class="card-grid">
-<div class="k">位置</div><div>行政相關表單 ▾ → 請款單管理</div>
-<div class="k">適用公司</div><div>網家跨境服務股份有限公司</div>
+<div class="k">位置</div><div>表單申請／簽核 › 行政相關表單 › 請款單管理</div>
+<div class="k">適用公司</div><div>依申請人可使用的公司</div>
 <div class="k">簽核依據</div><div>請款總金額（含稅），未達門檻的關卡自動略過</div>
 <div class="k">通知信</div><div>同共通通知，無額外通知</div>
 <div class="k">核准後</div><div>列印已核准請款單，連同附件及單據正本送交財務單位</div>
@@ -522,8 +540,8 @@
 <div class="form-card" id="f-memo">
 <h3>簽呈單</h3>
 <div class="card-grid">
-<div class="k">位置</div><div>行政相關表單 ▾ → 簽呈單管理</div>
-<div class="k">適用公司</div><div>網家跨境服務股份有限公司</div>
+<div class="k">位置</div><div>表單申請／簽核 › 行政相關表單 › 簽呈單管理</div>
+<div class="k">適用公司</div><div>依申請人可使用的公司</div>
 <div class="k">簽核依據</div><div>不分金額，固定路徑；會簽單位由申請人自行設定</div>
 <div class="k">通知信</div><div>同共通通知；另於核准後通知知會單位主管</div>
 <div class="k">核准後</div><div>系統以 Email 通知知會單位主管，知會主管可於「知會我的」頁籤查看</div>
@@ -545,9 +563,62 @@
 </ul>
 </div>
 
+
+<div class="form-card" id="f-cloud-resource">
+<h3>雲端服務與資源申請</h3>
+<div class="card-grid"><div class="k">位置</div><div>表單申請／簽核 › 資訊相關表單 › 雲端服務與資源申請管理</div><div class="k">適用公司</div><div>依申請人可使用的公司</div><div class="k">簽核依據</div><div>預估費用：選「預期不產生額外費用」或「無法預估」簽至技術部長；選「產生額外費用」加簽副總經理，金額超過 NT$100,000 再加簽總經理</div><div class="k">通知信</div><div>同共通通知；另有：核准後通知 SRE 執行、執行完成通知申請人、使用期限為「限期」者於到期前 7 天及前 1 天各通知資源權責人一次</div><div class="k">核准後</div><div>由 SRE 執行，完成後系統通知申請人</div></div>
+<h4>簽核路徑</h4>
+<div class="approval-flow"><div class="flow-step"><span class="flow-num">1</span><span class="flow-role">課級主管</span><span class="flow-cond">必經</span></div><span class="flow-arrow">→</span><div class="flow-step"><span class="flow-num">2</span><span class="flow-role">部級主管</span><span class="flow-cond">必經</span></div><span class="flow-arrow">→</span><div class="flow-step"><span class="flow-num">3</span><span class="flow-role">SRE 審核</span><span class="flow-cond">必經</span></div><span class="flow-arrow">→</span><div class="flow-step"><span class="flow-num">4</span><span class="flow-role">技術副部長</span><span class="flow-cond">必經</span></div><span class="flow-arrow">→</span><div class="flow-step"><span class="flow-num">5</span><span class="flow-role">技術部長</span><span class="flow-cond">必經</span></div><span class="flow-arrow">→</span><div class="flow-step"><span class="flow-num">6</span><span class="flow-role">副總經理</span><span class="flow-cond">產生額外費用</span></div><span class="flow-arrow">→</span><div class="flow-step flow-final"><span class="flow-num">7</span><span class="flow-role">總經理</span><span class="flow-cond">產生額外費用<br/>≥ NT$100,001</span></div></div>
+<p class="flow-footnote">預估費用選「<b>預期不產生額外費用</b>」或「<b>無法預估</b>」時，簽至技術部長即完成。</p>
+<h4>填寫注意事項</h4>
+<ul>
+<li><b>資源權責人：</b>資源的主要負責及聯繫窗口，預設為申請人；到期提醒會寄給權責人。</li>
+<li>課級、部級主管依表單所選的「申請單位」判斷。</li>
+</ul>
+<h4>與共通流程的差異</h4>
+<ul>
+<li>列表多一個「<b>執行管理</b>」頁籤，僅具 SRE 執行權限者可見；清單另有「執行狀態」（尚未執行／已執行）。</li>
+<li>不提供「退回（僅本關重審）」，退回後一律從第一關重新簽核。</li>
+</ul>
+</div>
+
+<div class="form-card" id="f-cloud-permission">
+<h3>雲端權限申請</h3>
+<div class="card-grid"><div class="k">位置</div><div>表單申請／簽核 › 資訊相關表單 › 雲端權限申請管理</div><div class="k">適用公司</div><div>依申請人可使用的公司</div><div class="k">簽核依據</div><div>固定四關，無金額；第一關依申請人職級決定</div><div class="k">通知信</div><div>同共通通知；另有：核准後通知 SRE 執行、執行完成通知申請人、使用期限為「限期」者於到期前 7 天及前 1 天各通知申請人一次</div><div class="k">核准後</div><div>由 SRE 執行，完成後系統通知申請人</div></div>
+<h4>簽核路徑</h4>
+<div class="approval-flow"><div class="flow-step"><span class="flow-num">1</span><span class="flow-role">直屬主管</span><span class="flow-cond">依申請人職級</span></div><span class="flow-arrow">→</span><div class="flow-step"><span class="flow-num">2</span><span class="flow-role">SRE 審核</span><span class="flow-cond">必經</span></div><span class="flow-arrow">→</span><div class="flow-step"><span class="flow-num">3</span><span class="flow-role">技術副部長</span><span class="flow-cond">必經</span></div><span class="flow-arrow">→</span><div class="flow-step flow-final"><span class="flow-num">4</span><span class="flow-role">技術部長</span><span class="flow-cond">必經</span></div></div>
+<h4>填寫注意事項</h4>
+<ul>
+<li><b>直屬主管依申請人職級決定：</b>一般員工 → 課長；課長 → 部長。部長、副總經理、總經理暫不支援，皆無法送出此申請。</li>
+<li>直屬主管職位空缺時，一律無法送出申請。</li>
+</ul>
+<h4>與共通流程的差異</h4>
+<ul>
+<li>列表多一個「<b>執行管理</b>」頁籤，僅具 SRE 執行權限者可見；清單另有「執行狀態」（尚未執行／已執行）。</li>
+<li>不提供「退回（僅本關重審）」，退回後一律從第一關重新簽核。</li>
+</ul>
+</div>
+
+<div class="form-card" id="f-system-connection">
+<h3>系統連線申請</h3>
+<div class="card-grid"><div class="k">位置</div><div>表單申請／簽核 › 資訊相關表單 › 系統連線申請管理</div><div class="k">適用公司</div><div>依申請人可使用的公司</div><div class="k">簽核依據</div><div>固定四關，無金額；第一關依申請人職級決定</div><div class="k">通知信</div><div>同共通通知；另有：核准後通知 SRE 執行、執行完成通知申請人、使用期限為「限期」者於到期前 7 天及前 1 天各通知需求權責人一次</div><div class="k">核准後</div><div>由 SRE 執行，完成後系統通知申請人</div></div>
+<h4>簽核路徑</h4>
+<div class="approval-flow"><div class="flow-step"><span class="flow-num">1</span><span class="flow-role">直屬主管</span><span class="flow-cond">依申請人職級</span></div><span class="flow-arrow">→</span><div class="flow-step"><span class="flow-num">2</span><span class="flow-role">SRE 審核</span><span class="flow-cond">必經</span></div><span class="flow-arrow">→</span><div class="flow-step"><span class="flow-num">3</span><span class="flow-role">技術副部長</span><span class="flow-cond">必經</span></div><span class="flow-arrow">→</span><div class="flow-step flow-final"><span class="flow-num">4</span><span class="flow-role">技術部長</span><span class="flow-cond">必經</span></div></div>
+<h4>填寫注意事項</h4>
+<ul>
+<li><b>直屬主管依申請人職級決定：</b>一般員工 → 課長；課長 → 部長。部長、副總經理、總經理暫不支援，皆無法送出此申請。</li>
+<li>直屬主管職位空缺時，一律無法送出申請。</li>
+<li><b>需求權責人：</b>本次連線的主要負責及聯繫窗口；到期提醒會寄給需求權責人。</li>
+</ul>
+<h4>與共通流程的差異</h4>
+<ul>
+<li>列表多一個「<b>執行管理</b>」頁籤，僅具 SRE 執行權限者可見；清單另有「執行狀態」（尚未執行／已執行）。</li>
+<li>不提供「退回（僅本關重審）」，退回後一律從第一關重新簽核。</li>
+</ul>
+</div>
 </section>
 
-<section id="s5"><h2>簽核代理人設定 <span class="role-tag role-approver">簽核者</span></h2><p>當您因休假、出差或其他原因無法親自處理簽核時，可事先設定代理人及代理期間。代理期間生效後，相關待簽核表單可由指定代理人協助處理。</p><p><b>進入方式：</b>「代理人設定 ▾」→「我的代理人」。</p><a class="image-link" href="images/11-my-delegate.png" target="_blank" rel="noopener" title="開啟原尺寸圖片"><img alt="我的代理人設定頁" class="shot" src="images/11-my-delegate.png"/></a><h4>設定方式</h4>
+<section id="s5"><h2>簽核代理人設定 <span class="role-tag role-approver">簽核者</span></h2><p>當您因休假、出差或其他原因無法親自處理簽核時，可事先設定代理人及代理期間。代理期間生效後，相關待簽核表單可由指定代理人協助處理。</p><p><b>進入方式</b>（以下兩種皆可）：</p><ul><li>表單申請／簽核 › 代理人設定 › 我的代理人</li><li>個人專區 › 我的簽核代理人</li></ul><a class="image-link" href="images/11-my-delegate.png" target="_blank" rel="noopener" title="開啟原尺寸圖片"><img alt="我的代理人設定頁" class="shot" src="images/11-my-delegate.png"/></a><h4>設定方式</h4>
 <ol>
 <li>於欲設定的公司區塊選擇「代理簽核者」。</li>
 <li>點擊「＋新增期間」，設定代理開始日與結束日。</li>
