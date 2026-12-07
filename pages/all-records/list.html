@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>全部表單紀錄｜Bibian EIP Demo</title>
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/shell.css">
+  <link rel="stylesheet" href="../../assets/css/claim-list.css">
+  <link rel="stylesheet" href="../../assets/css/eip-layout.css">
+  <link rel="stylesheet" href="../../assets/css/list-management.css">
+  <link rel="stylesheet" href="../../assets/css/all-records.css">
+</head>
+<body class="eip-shared-layout eip-list-page ar-page" data-eip-root="../../" data-eip-module="forms" data-eip-sections="" data-eip-l2="all-records" data-eip-user="示範員工A (T037)">
+  <header class="eip-shell-bar demo-preview-bar"><a class="eip-shell-brand demo-preview-brand" href="../../index.html" aria-label="返回系統功能目錄"><span class="demo-back" aria-hidden="true">‹</span><b class="demo-badge">Demo</b><strong>Bibian EIP</strong></a></header><div id="eipAppHeader"></div>
+
+  <main>
+    <div class="breadcrumb"><a href="../overview.html">總覽</a>　›　表單申請／簽核　›　全部表單紀錄</div>
+    <div class="title-row"><div><h1>全部表單紀錄</h1></div></div>
+
+    <section class="filters ar-filters" id="filters" aria-label="查詢條件">
+      <div class="field"><label for="fForm">表單</label><select id="fForm"><option value="">全部</option>
+        <optgroup label="行政相關表單"><option>請款單</option><option>採購請購單</option><option>採購請購單(純簽核)</option><option>國外出差申請</option><option>國外出差請款單</option><option>簽呈單</option><option>公司印鑑申請</option><option>合約送審申請</option><option>虛擬卡額度申請</option></optgroup>
+        <optgroup label="資訊相關表單"><option>雲端服務與資源申請</option><option>雲端權限申請</option><option>系統連線申請</option><option>AI 工具使用申請</option><option>系統需求單</option></optgroup>
+      </select></div>
+      <div class="field"><label for="fStatus">簽核狀態</label><select id="fStatus"><option value="">全部</option><option>申請中</option><option>簽核中</option><option>已核准</option><option>已退回</option><option>已作廢</option></select></div>
+      <div class="field wide"><label for="keyword">關鍵字</label><div class="keyword"><select id="keywordType"><option value="all">全部</option><option value="no">單據編號</option><option value="applicant">申請人</option><option value="sender">送簽人</option><option value="pending">待簽核人</option></select><input id="keyword" placeholder="表單／送簽人"></div></div>
+      <div class="field ar-adv"><label for="fCompany">公司</label><select id="fCompany"><option value="">全部</option><option>網家跨境服務股份有限公司</option><option>比比昂株式會社</option><option>空中補給股份有限公司</option></select></div>
+      <div class="field ar-adv"><label>送簽時間</label><div class="range"><input id="sendFrom" placeholder="開始日期"><span>~</span><input id="sendTo" placeholder="結束日期"></div></div>
+      <div class="ar-filter-foot"><button class="ar-adv-toggle" id="advToggle" type="button" aria-expanded="true">收合進階篩選</button><div class="filter-actions"><button class="btn" id="clear" type="button">清除</button><button class="btn primary" id="search" type="button">查詢</button></div></div>
+    </section>
+
+    <div class="resultbar"><span>查詢共 <b id="count">0</b> 筆</span></div>
+
+    <div class="mobile-claim-list" id="mobileCards"></div>
+    <div class="mobile-empty" id="mobileEmpty" hidden>查無符合條件的表單紀錄</div>
+
+    <div class="table-wrap ar-table-wrap">
+      <table class="ar-table">
+        <thead><tr id="headRow"></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div class="empty" id="empty" hidden>查無符合條件的表單紀錄</div>
+    </div>
+    <div class="pager" id="pager"></div>
+  </main>
+  <div id="eipAppFooter"></div>
+  <script src="../../assets/js/all-records-list.js"></script>
+  <script src="../../assets/js/eip-layout.js?v=b187670"></script>
+</body>
+</html>

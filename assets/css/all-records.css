@@ -1,0 +1,30 @@
+/* 全部表單紀錄（Demo）：版型比照請款單管理（claim-list.css＋list-management.css），只補本頁專屬樣式。
+   唯讀查詢頁（權限：查詢），沒有頁籤與新增、編輯功能。 */
+.ar-filters .field.wide{grid-column:auto}
+.ar-filters.is-collapsed .ar-adv{display:none}
+.ar-filter-foot{grid-column:1/-1;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:4px}
+.ar-filter-foot .filter-actions{grid-column:auto}
+.ar-adv-toggle{padding:0 0 0 10px;border:0;background:none;color:#176aa6;font:inherit;font-weight:700;cursor:pointer}
+.ar-adv-toggle:hover{text-decoration:underline}
+body.ar-page table.ar-table{min-width:1280px}
+.ar-table th{position:relative}
+.ar-table th.is-sort{cursor:pointer;user-select:none}
+.ar-sort{display:inline-block;margin-left:4px;font-size:11px;color:#26384b}
+.ar-table th.ar-chooser-th{width:40px;text-align:center;padding:0}
+.ar-chooser-btn{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border:0;border-radius:4px;background:none;color:#26384b;cursor:pointer}
+.ar-chooser-btn:hover,.ar-chooser-btn[aria-expanded=true]{background:#e3e9f0}
+.ar-chooser{position:absolute;top:calc(100% - 2px);right:6px;z-index:15;min-width:190px;padding:8px 4px;border:1px solid #d7dee7;border-radius:4px;background:#fff;box-shadow:0 4px 14px rgba(18,42,66,.18);text-align:left;font-weight:400}
+.ar-chooser[hidden]{display:none}
+.ar-chooser label{display:flex;align-items:center;gap:8px;padding:6px 12px;cursor:pointer;white-space:nowrap}
+.ar-chooser label:hover{background:#f3f5f7}
+.ar-chooser input{margin:0}
+.ar-table td.col-ar-company{white-space:nowrap}
+.ar-pager button{min-width:32px;height:32px;border:1px solid #b8c4d1;border-radius:3px;background:#fff;color:#23384e;cursor:pointer;font:inherit}
+.ar-pager button.is-cur{background:#176aa6;border-color:#176aa6;color:#fff;cursor:default}
+.ar-pager button:disabled{opacity:.45;cursor:default}
+@media(max-width:700px){
+  .ar-filter-foot{flex-direction:column;align-items:stretch}
+  .ar-adv-toggle{align-self:flex-start;padding:4px 0}
+  .ar-filter-foot .filter-actions{width:100%}
+  .ar-page .pager{display:flex;padding:14px 0}
+}

@@ -1,0 +1,134 @@
+/* Bibian 動態（近期營運動態／產業動態／員工活動紀錄）共用樣式：內容標籤、營運狀態、投稿彈窗、列表頁、內容頁。
+   列表頁沿用 claim-list.css／list-management.css，內容頁沿用 memo.css 與 announcement.css 的 .ann-article 結構；此檔只放動態專屬樣式。 */
+
+/* 內容標籤：依標籤名稱上色，與公告類型標籤同尺寸 */
+.nw-tag{flex:0 0 auto;display:inline-flex;padding:2px 8px;border-radius:4px;background:#eef1f5;color:#4a5b6e;font-size:12px;font-weight:800;line-height:1.5;white-space:nowrap}
+.nw-tag[data-tag="行銷檔期"]{background:#fdeaf3;color:#a3255f}
+.nw-tag[data-tag="倉庫調整"]{background:#fff1e0;color:#a35a00}
+.nw-tag[data-tag="物流異動"]{background:#e5f0fb;color:#165b94}
+.nw-tag[data-tag="市場趨勢"]{background:#e5f0fb;color:#165b94}
+.nw-tag[data-tag="競業動態"]{background:#efebfc;color:#5a3fb5}
+.nw-tag[data-tag="技術新知"]{background:#e2f5f3;color:#0d6f68}
+.nw-tag[data-tag="尾牙"]{background:#fdecee;color:#b8283a}
+.nw-tag[data-tag="員工旅遊"]{background:#fff6d9;color:#8a6100}
+.nw-tag[data-tag="部門聚餐"]{background:#fff1e0;color:#a35a00}
+.nw-tag[data-tag="教育訓練"]{background:#e5f0fb;color:#165b94}
+.nw-tag[data-tag="公益活動"]{background:#e6f6ec;color:#17773d}
+.nw-tag[data-tag="節慶活動"]{background:#fdf0dc;color:#9a5b00}
+/* 營運動態狀態 */
+.nw-state{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:11px;font-size:12px;font-weight:800;line-height:1.5;white-space:nowrap}
+.nw-state::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.nw-state.on{background:#e6f6ec;color:#17773d}
+.nw-state.soon{background:#fff4dc;color:#946200}
+.nw-state.off{background:#eef1f5;color:#6b7a8a}
+/* 活動封面：有照片顯示照片，沒有照片顯示色塊示意 */
+.nw-cover{position:relative;display:grid;place-items:center;overflow:hidden;aspect-ratio:16/10;border-radius:8px;background:#eef2f6;font-size:34px}
+.nw-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.nw-cover.green{background:#e3f3e8}.nw-cover.blue{background:#e3eefa}.nw-cover.orange{background:#fdeedd}.nw-cover.yellow{background:#fdf3d4}.nw-cover.red{background:#fce6e8}
+.nw-cover .nw-photos{position:absolute;right:8px;bottom:8px;padding:2px 8px;border-radius:10px;background:rgba(18,32,48,.72);color:#fff;font-size:12px;font-weight:700}
+
+/* 投稿按鈕（區塊標題列右側，跟「更多 ›」並排） */
+.nw-submit{display:inline-flex;align-items:center;gap:4px;padding:4px 11px;border:1px solid #b9cbe0;border-radius:15px;background:#fff;color:#175b91;font:inherit;font-size:13px;font-weight:800;line-height:1.4;white-space:nowrap;cursor:pointer}
+.nw-submit:hover{border-color:#175b91;background:#f1f7fc}
+.nw-submit::before{content:'＋';font-size:12px}
+
+/* 投稿彈窗 */
+body.ns-open{overflow:hidden}
+.ns-backdrop{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(16,30,46,.48)}
+.ns-backdrop[hidden]{display:none}
+.ns-dialog{display:flex;flex-direction:column;width:min(640px,100%);max-height:calc(100vh - 40px);border-radius:10px;background:#fff;box-shadow:0 18px 48px rgba(10,25,41,.28)}
+.ns-head{display:flex;align-items:center;justify-content:space-between;padding:16px 22px;border-bottom:1px solid #e3e8ee}
+.ns-head h2{margin:0;color:#172f49;font-size:19px}
+.ns-close{width:32px;height:32px;border:0;border-radius:50%;background:none;color:#5b6b7c;font-size:24px;line-height:1;cursor:pointer}
+.ns-close:hover{background:#f1f4f7}
+.ns-body{display:flex;flex-direction:column;gap:14px;overflow:auto;padding:18px 22px}
+.ns-note{margin:0;padding:10px 12px;border-left:4px solid #1f6fa8;background:#f4f8fc;color:#344054;font-size:13px;line-height:1.6}
+.ns-row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ns-field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.ns-field>label{color:#26384b;font-size:14px;font-weight:700}
+.ns-field>label i{margin-left:2px;color:#d23a4c;font-style:normal}
+.ns-field input:not([type=file]),.ns-field select,.ns-field textarea{width:100%;min-height:36px;padding:6px 10px;border:1px solid #b9c5d1;border-radius:4px;background:#fff;color:#17202a;font:inherit;font-size:14px}
+.ns-field textarea{resize:vertical;line-height:1.6}
+.ns-field .is-invalid{border-color:#d23a4c;box-shadow:0 0 0 2px rgba(210,58,76,.12)}
+.ns-err{color:#c22a3c;font-size:12px}.ns-err:empty{display:none}
+.ns-hint{color:#7a8796;font-size:12px}
+.ns-range{display:flex;align-items:center;gap:8px}.ns-range input{flex:1}
+.ns-extra[hidden],.ns-field[hidden]{display:none}
+.ns-opt{margin-left:4px;color:#7a8796;font-size:12px;font-weight:400}
+.ns-urlrow{display:flex;gap:8px}.ns-urlrow input{flex:1}.ns-urlrow .ns-btn{white-space:nowrap}
+.ns-btn:disabled{opacity:.55;cursor:wait}
+.ns-preview{display:flex;flex-direction:column;gap:6px;margin:-4px 0 0}
+.ns-preview[hidden]{display:none}
+.ns-pv-card{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:start;padding:10px;border:1px solid #d6dce3;border-radius:8px;background:#f7f9fb}
+.ns-pv-card.has-thumb{grid-template-columns:120px minmax(0,1fr)}
+.ns-pv-body{display:flex;flex-direction:column;gap:3px;min-width:0}
+.ns-pv-body strong{color:#17324d;font-size:14px;line-height:1.45}
+.ns-pv-body small{color:#5b6b7c;font-size:12px;line-height:1.5}
+.ns-pv-body em{margin-top:2px;color:#946200;font-size:12px;font-style:normal}
+.ns-pv-ok{color:#17773d;font-size:12px}
+.ns-pv-loading{padding:12px;border:1px dashed #b9c5d1;border-radius:8px;color:#6b7a8a;font-size:13px;text-align:center}
+.ns-pv-fail{padding:10px 12px;border-left:4px solid #e0a100;background:#fff8e6;color:#6b4f00;font-size:13px;line-height:1.6}
+.ns-upload{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px dashed #b9c5d1;border-radius:6px;background:#f8fafc;cursor:pointer}
+.ns-upload input{position:absolute;width:1px;height:1px;opacity:0}
+.ns-upload span{padding:4px 10px;border:1px solid #b9c5d1;border-radius:4px;background:#fff;color:#23384e;font-size:13px;font-weight:700;white-space:nowrap}
+.ns-upload em{overflow:hidden;color:#6b7a8a;font-size:13px;font-style:normal;text-overflow:ellipsis;white-space:nowrap}
+.ns-upload:focus-within{outline:2px solid #164d80;outline-offset:1px}
+.ns-foot{display:flex;justify-content:flex-end;gap:8px;padding:14px 22px;border-top:1px solid #e3e8ee}
+.ns-btn{min-height:36px;padding:6px 18px;border:1px solid #b8c4d1;border-radius:4px;background:#fff;color:#23384e;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.ns-btn:hover{border-color:#316b9d;background:#f3f8fc}
+.ns-btn.primary{border-color:#176aa6;background:#176aa6;color:#fff}
+.ns-btn.primary:hover{background:#135a8e}
+.ns-toast{position:fixed;left:50%;bottom:28px;z-index:310;max-width:min(560px,calc(100% - 32px));padding:12px 18px;border-radius:8px;background:#1d3247;color:#fff;font-size:14px;line-height:1.5;box-shadow:0 8px 24px rgba(10,25,41,.25);transform:translateX(-50%)}
+.ns-toast[hidden]{display:none}
+@media(max-width:700px){.ns-row2{grid-template-columns:1fr}.ns-backdrop{align-items:flex-end;padding:0}.ns-dialog{max-height:92vh;border-radius:12px 12px 0 0}.ns-body{padding:16px}}
+
+/* 動態列表頁 */
+.nw-list-page main{min-width:0}
+.nw-title-actions{display:flex;gap:8px;align-items:center}
+.nw-tabs{margin-bottom:0}
+.nw-tabs .tab{text-decoration:none}
+.nw-catdesc{margin:12px 2px 0;color:#697586;font-size:13px}
+.nw-table{width:100%;min-width:0;table-layout:fixed}
+.nw-table .col-date{width:118px}.nw-table .col-tag{width:110px}.nw-table .col-state{width:110px}.nw-table .col-period{width:200px}.nw-table .col-author{width:140px}
+.nw-table td{overflow:hidden;text-overflow:ellipsis}
+.nw-table td.col-title a{color:#164d80;font-weight:700;text-decoration:none}
+.nw-table td.col-title a:hover{text-decoration:underline}
+.nw-table td.col-title small{display:block;overflow:hidden;margin-top:3px;color:#6b7a8a;font-size:13px;text-overflow:ellipsis}
+.nw-table tr.is-ended td{color:#8592a1}
+.nw-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;padding:16px 0 4px}
+.nw-gallery[hidden]{display:none}
+.nw-gcard{display:flex;flex-direction:column;gap:8px;padding:10px;border:1px solid #dfe5ec;border-radius:10px;background:#fff;color:inherit;text-decoration:none}
+.nw-gcard:hover{border-color:#9db8d3;box-shadow:0 2px 8px rgba(18,45,71,.08)}
+.nw-gcard strong{color:#17324d;font-size:15px;line-height:1.4}
+.nw-gcard p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0;color:#5b6b7c;font-size:13px;line-height:1.55}
+.nw-gmeta{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#8592a1;font-size:12px}
+.nw-card .ann-card-head{flex-wrap:wrap}
+@media(max-width:700px){.nw-title-actions .btn{display:none}.nw-gallery{grid-template-columns:1fr 1fr;gap:10px;padding:12px 14px}.nw-catdesc{margin:10px 14px 0}.nw-mtabs{display:flex!important;overflow-x:auto;margin:0 0 4px;padding:0 14px;border-bottom:1px solid #d7dee7}.nw-mtabs a{flex:0 0 auto;padding:10px 12px;border-bottom:3px solid transparent;color:#526275;font-weight:700;text-decoration:none}.nw-mtabs a.active{border-bottom-color:#176aa6;color:#176aa6}}
+.nw-mtabs{display:none}
+
+/* 產業動態：縮圖（自新聞網址抓到的 og:image；沒有就不顯示） */
+.nw-src{overflow:hidden;color:#536579;font-size:13px;font-weight:700;text-overflow:ellipsis;white-space:nowrap}
+.nw-thumb{display:block;flex:0 0 auto;overflow:hidden;aspect-ratio:4/3;border-radius:6px;background:#eef2f6}
+.nw-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.nw-titlecell{display:flex;align-items:center;gap:12px;min-width:0}
+.nw-titlecell>div{min-width:0}
+.nw-titlecell .nw-thumb{width:72px}
+.nw-card-thumb{width:100%;aspect-ratio:16/9;margin-bottom:10px}
+.nw-link-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding:12px;border:1px solid #d6dce3;border-radius:8px;background:#f7f9fb;color:inherit;text-decoration:none}
+.nw-link-card.has-thumb{grid-template-columns:160px minmax(0,1fr) auto}
+.nw-link-card:hover{border-color:#176aa6;background:#f1f7fc}
+.nw-link-body{display:flex;flex-direction:column;gap:4px;min-width:0}
+.nw-link-body strong{color:#17324d;font-size:16px;line-height:1.45}
+.nw-link-body small{color:#5b6b7c;font-size:13px;line-height:1.55}
+.nw-link-body em{overflow:hidden;color:#8592a1;font-size:12px;font-style:normal;text-overflow:ellipsis;white-space:nowrap}
+.nw-link-go{color:#176aa6;font-size:14px;font-weight:800;white-space:nowrap}
+@media(max-width:700px){.nw-link-card,.nw-link-card.has-thumb{grid-template-columns:1fr}.nw-link-card .nw-thumb{aspect-ratio:16/9}}
+
+/* 動態內容頁 */
+.nw-meta-grid{display:flex;flex-wrap:wrap;gap:6px 22px;color:#697586;font-size:14px}
+.nw-meta-grid b{color:#344054;font-weight:700}
+.nw-photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.nw-photo-single img{display:block;width:100%;max-width:100%;height:auto;border-radius:8px;border:1px solid #e3e8ee}
+.nw-photo-grid .nw-cover{aspect-ratio:4/3;font-size:26px}
+.nw-source a{color:#176aa6;font-weight:700}
+.nw-review-note{margin-top:4px;color:#8592a1;font-size:12px}

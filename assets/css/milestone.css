@@ -1,0 +1,80 @@
+/* 公司大事紀：總覽區塊（最近 5 筆橫向時間軸）與大事紀內容頁（年份軸＋直式時間軸）共用。
+   節點顏色代表分類：重大合作＝紫、服務上線＝青、營運里程碑＝橘；最新一筆以青色外框強調。 */
+.ms-dot{display:block;width:14px;height:14px;border-radius:50%;background:#8a97a6;box-shadow:0 0 0 4px #fff,0 0 0 5px #d5dde6}
+.ms-dot.partner{background:#7b61d9}.ms-dot.launch{background:#12a39a}.ms-dot.growth{background:#e8902b}
+.ms-cat{display:inline-flex;padding:1px 8px;border-radius:4px;font-size:12px;font-weight:800;line-height:1.5;white-space:nowrap}
+.ms-cat.partner{background:#efebfc;color:#5a3fb5}.ms-cat.launch{background:#e2f5f3;color:#0d6f68}.ms-cat.growth{background:#fff1e0;color:#a35a00}
+.ms-legend{display:flex;flex-wrap:wrap;gap:6px 14px;color:#6b7a8a;font-size:12px}
+.ms-legend span{display:inline-flex;align-items:center;gap:6px}
+.ms-legend .ms-dot{width:9px;height:9px;box-shadow:none}
+
+/* 橫向時間軸（總覽最近 N 筆、內容頁年份軸共用）：一條橫線串起節點，節點下方為日期與卡片 */
+.ms-axis{position:relative;display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:14px;padding-top:4px}
+.ms-axis::before{content:'';position:absolute;left:calc(50% / var(--n,5));right:calc(50% / var(--n,5));top:11px;height:2px;background:linear-gradient(90deg,#d5dde6,#b8c6d6)}
+.ms-node{position:relative;display:flex;flex-direction:column;align-items:center;min-width:0;color:inherit;text-align:center;text-decoration:none}
+.ms-node .ms-dot{position:relative;z-index:1;margin:4px 0 12px}
+.ms-when{margin-bottom:10px;color:#6b7a8a;font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.ms-card{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;min-height:92px;padding:12px 10px;border:1px solid #dfe5ec;border-radius:10px;background:#fff;box-shadow:0 1px 3px rgba(18,45,71,.05)}
+.ms-card strong{color:#1d3046;font-size:14px;line-height:1.45}
+.ms-card small{color:#7a8796;font-size:12px;line-height:1.5}
+.ms-node.is-latest .ms-when{color:#0d8a82}
+.ms-node.is-latest .ms-card{border:2px solid #12a39a;padding:11px 9px}
+.ms-node.is-latest .ms-dot{box-shadow:0 0 0 4px #fff,0 0 0 6px #12a39a}
+a.ms-node:hover .ms-card{border-color:#9db8d3}
+a.ms-node.is-latest:hover .ms-card{border-color:#0d8a82}
+
+/* 總覽區塊 */
+.ms-panel .ms-body{padding:22px 26px 24px}
+.ms-panel .ms-legend{margin-top:16px;justify-content:flex-end}
+
+/* 內容頁 */
+.ms-page{max-width:1120px;margin:0 auto}
+.ms-hero{padding:26px 28px 30px;border:1px solid #dfe5ec;border-radius:12px;background:#fff;box-shadow:0 1px 4px rgba(18,45,71,.05)}
+.ms-hero-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:26px}
+.ms-hero h1{margin:4px 0 6px;color:#172f49;font-size:26px;line-height:1.3}
+.ms-hero p{margin:0;color:#697586;font-size:14px}
+.ms-hero .ms-eyebrow{margin:0;color:#1f6fa8;font-size:13px;font-weight:800;letter-spacing:.12em}
+.ms-years .ms-card{min-height:76px;justify-content:center;cursor:pointer}
+.ms-years .ms-card small{font-weight:700}
+.ms-filter{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:26px 0 6px}
+.ms-chips{display:flex;flex-wrap:wrap;gap:8px}
+.ms-chip{padding:5px 14px;border:1px solid #cfd8e2;border-radius:16px;background:#fff;color:#44556a;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.ms-chip:hover{border-color:#176aa6;color:#176aa6}
+.ms-chip.on{border-color:#176aa6;background:#176aa6;color:#fff}
+.ms-count{color:#697586;font-size:13px}
+.ms-list{position:relative;padding:2px 0 8px 4px}
+.ms-list::before{content:'';position:absolute;left:14px;top:14px;bottom:8px;width:2px;background:#dde4ec}
+.ms-list:empty::before{display:none}
+.ms-year{scroll-margin-top:80px}
+.ms-year h2{position:relative;display:flex;align-items:baseline;gap:10px;margin:26px 0 4px 40px;color:#172f49;font-size:20px}
+.ms-year h2::before{content:'';position:absolute;left:-36px;top:50%;width:10px;height:10px;border:2px solid #b8c6d6;border-radius:50%;background:#f4f6f8;transform:translateY(-50%)}
+.ms-year h2 small{color:#7a8796;font-size:13px;font-weight:700}
+.ms-item{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;margin-left:12px;padding:18px 4px 18px 28px;}
+.ms-item+.ms-item::after{content:'';position:absolute;left:28px;right:0;top:0;border-top:1px solid #e9edf2}
+.ms-item .ms-dot{position:absolute;left:-8px;top:22px}
+.ms-item-title{display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:#1d3046;font-size:16px;font-weight:800}
+.ms-item time{color:#7a8796;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ms-item p{grid-column:1/-1;margin:0;color:#5b6b7c;font-size:14px;line-height:1.6}
+.ms-empty{padding:48px;color:#8a96a5;text-align:center}
+.ms-empty[hidden]{display:none}
+
+@media(max-width:900px){
+  .ms-panel .ms-body{padding:18px 16px 20px;overflow-x:auto}
+  .ms-panel .ms-axis{min-width:640px}
+}
+@media(max-width:700px){
+  /* 手機：總覽改為直式，最新在上 */
+  .ms-panel .ms-axis{display:flex;flex-direction:column-reverse;gap:0;min-width:0;padding-left:6px}
+  .ms-panel .ms-axis::before{left:12px;right:auto;top:14px;bottom:14px;width:2px;height:auto;background:#d5dde6}
+  .ms-panel .ms-node{display:grid;grid-template-columns:22px minmax(0,1fr);grid-template-areas:"dot when" "dot card";align-items:start;column-gap:12px;padding:6px 0;text-align:left}
+  .ms-panel .ms-node .ms-dot{grid-area:dot;margin:4px 0 0}
+  .ms-panel .ms-when{grid-area:when;margin-bottom:4px}
+  .ms-panel .ms-card{grid-area:card;align-items:flex-start;min-height:0}
+  .ms-panel .ms-legend{justify-content:flex-start}
+  .ms-hero{padding:20px 16px}
+  .ms-hero-head{flex-direction:column;align-items:flex-start;margin-bottom:18px}
+  .ms-years-wrap{overflow-x:auto;margin:0 -16px;padding:0 16px}
+  .ms-years{min-width:560px}
+  .ms-year h2{margin-left:30px}.ms-year h2::before{left:-30px}.ms-list::before{left:10px}
+  .ms-item{grid-template-columns:1fr;margin-left:8px;padding-left:22px}
+}

@@ -4,6 +4,7 @@
     forms:{label:'表單申請／簽核',href:'pages/approvals/list.html',sections:[
       {id:'admin',label:'行政相關表單',items:[{id:'claims',label:'請款單管理',href:'pages/approvals/list.html'},{id:'purchases',label:'採購請購單管理',href:'pages/purchases/list.html'},{id:'purchases-lite',label:'採購請購單管理(純簽核)',href:'pages/purchases-lite/list.html'},{id:'travels',label:'國外出差申請管理',href:'pages/travels/list.html'},{id:'travel-expenses',label:'國外出差請款單管理',href:'pages/travel-expenses/list.html'},{id:'memos',label:'簽呈單管理',href:'pages/memos/list.html'},{id:'seals',label:'公司印鑑申請管理',href:'pages/seals/list.html'},{id:'contracts',label:'合約送審申請管理',href:'pages/contracts/list.html'},{id:'vq-apply',label:'虛擬卡額度申請管理',href:'pages/virtual-quota-apply/list.html'}]},
       {id:'info',label:'資訊相關表單',items:[{id:'cloud',label:'雲端服務與資源申請管理',href:'pages/cloud-resources/list.html'},{id:'cloud-permission',label:'雲端權限申請管理',href:'pages/cloud-permissions/list.html'},{id:'system-connection',label:'系統連線申請管理',href:'pages/system-connections/list.html'},{id:'ai-tool',label:'AI 工具使用申請管理',href:'pages/ai-tools/list.html'},{id:'requirement',label:'系統需求單管理',href:'pages/requirements/list.html'}]},
+      {id:'all-records',label:'全部表單紀錄',href:'pages/all-records/list.html',always:true},
       {id:'delegate',label:'代理人設定',items:[{id:'delegate-settings',label:'人員代理設定',href:'pages/delegates/settings.html'},{id:'my-delegate',label:'我的代理人',href:'pages/delegates/my-delegate.html'}]}
     ]},
     specialist:{label:'專員作業',href:'pages/yahoo-accounts/list.html',sections:[
@@ -46,7 +47,7 @@
   const activeL2=document.body.dataset.eipL2||'';
   const activeL3=document.body.dataset.eipL3||'';
   const allowed=(document.body.dataset.eipSections||'').split(',').map(x=>x.trim()).filter(Boolean);
-  const user=document.body.dataset.eipUser||'示範使用者 (D001)';
+  const user=document.body.dataset.eipUser||'示範員工A (T037)';
   const current=modules[moduleId]||modules.overview;
   const header=document.getElementById('eipAppHeader');
   const store={get(k){try{return window.localStorage.getItem(k)}catch(e){return null}},set(k,v){try{window.localStorage.setItem(k,v)}catch(e){}}};
@@ -60,7 +61,7 @@
       if(!m.sections||!m.sections.length){
         return '<div class="eip-nav-l1"><a class="eip-nav-row eip-nav-l1-row'+(isCur?' is-current':'')+'"'+(isCur?' aria-current="page"':'')+' href="'+href(m.href)+'">'+m.label+'</a></div>';
       }
-      const secs=m.sections.filter(s=>s.soon||!isCur||!allowed.length||allowed.includes(s.id)).map(s=>{
+      const secs=m.sections.filter(s=>s.soon||s.always||!isCur||!allowed.length||allowed.includes(s.id)).map(s=>{
         if(s.soon){return '<span class="eip-nav-row eip-nav-l2-row is-soon" aria-disabled="true" title="尚未開放">'+s.label+'</span>'}
         if(!s.items||!s.items.length){
           const on=isCur&&s.id===activeL2;

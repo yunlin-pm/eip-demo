@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Bibian 動態｜Bibian EIP Demo</title>
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/shell.css">
+  <link rel="stylesheet" href="../../assets/css/eip-layout.css">
+  <link rel="stylesheet" href="../../assets/css/memo.css">
+  <link rel="stylesheet" href="../../assets/css/claim-list.css">
+  <link rel="stylesheet" href="../../assets/css/list-management.css">
+  <link rel="stylesheet" href="../../assets/css/announcement.css">
+  <link rel="stylesheet" href="../../assets/css/bibian-news.css">
+</head>
+<body class="eip-shared-layout eip-list-page ann-list-page nw-list-page" data-eip-root="../../" data-eip-module="overview" data-eip-sections="" data-eip-l2="" data-eip-l3="" data-eip-user="示範員工A (T037)">
+  <header class="eip-shell-bar demo-preview-bar"><a class="eip-shell-brand demo-preview-brand" href="../../index.html" aria-label="返回系統功能目錄"><span class="demo-back" aria-hidden="true">‹</span><b class="demo-badge">Demo</b><strong>Bibian EIP</strong></a></header>
+  <div id="eipAppHeader"></div>
+  <main>
+    <div class="breadcrumb"><a href="../overview.html">總覽</a>　›　<span id="crumbCat">近期營運動態</span></div>
+    <div class="title-row"><div><h1 id="pageTitle">近期營運動態</h1><p id="pageDesc"></p></div><div class="nw-title-actions"><button type="button" class="btn primary" id="submitBtn" data-submit-cat="ops">＋ 我要投稿</button></div></div>
+    <nav class="tabs nw-tabs" id="tabs" aria-label="動態分類"></nav>
+    <nav class="nw-mtabs" id="mtabs" aria-label="動態分類"></nav>
+    <p class="nw-catdesc" id="catNote"></p>
+    <div class="resultbar"><span>共 <b id="count">0</b> 則</span></div>
+    <div class="mobile-claim-list ann-cards" id="cards"></div>
+    <div class="table-wrap" id="tableWrap"><table class="nw-table"><thead id="thead"></thead><tbody id="rows"></tbody></table><div class="empty" id="empty" hidden>目前沒有資料</div></div>
+    <div class="nw-gallery" id="gallery" hidden></div>
+    <div class="mobile-empty" id="mobileEmpty" hidden>目前沒有資料</div>
+  </main>
+  <div id="eipAppFooter"></div><script src="../../assets/js/eip-layout.js?v=b187670"></script><script src="../../assets/js/bibian-news-data.js"></script><script src="../../assets/js/bibian-news-list.js"></script><script src="../../assets/js/news-submit.js"></script>
+</body>
+</html>

@@ -37,3 +37,7 @@
 /* 最右側欄位的提示靠右展開，避免超出頁面造成橫向捲動 */
 .pm-acts>.pm-cell:last-child .pm-info::after,.pm-acts>.pm-cell:nth-last-child(2) .pm-info::after{left:auto;right:-8px}
 @media(max-width:700px){.pm-acts{position:relative}.pm-cell,.pm-info{position:static}.pm-acts>.pm-cell .pm-info::after,.pm-acts>.pm-cell:last-child .pm-info::after,.pm-acts>.pm-cell:nth-last-child(2) .pm-info::after,.pm-cell:nth-child(even) .pm-info::after{left:14px;right:14px;width:auto;max-width:none;top:calc(100% - 2px)}}
+
+/* 選單上尚未開放的項目：只列名稱，不提供勾選。 */
+.pm-soon .pm-fn span{color:#98a2b3}
+.pm-soon-note{color:#98a2b3;font-size:13px}
