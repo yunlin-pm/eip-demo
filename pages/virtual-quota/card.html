@@ -1,0 +1,23 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>虛擬卡資訊（額度版）｜Bibian EIP Demo</title><link rel="stylesheet" href="../../assets/css/tokens.css"><link rel="stylesheet" href="../../assets/css/base.css"><link rel="stylesheet" href="../../assets/css/shell.css"><link rel="stylesheet" href="../../assets/css/eip-layout.css"><link rel="stylesheet" href="../../assets/css/memo.css"><link rel="stylesheet" href="../../assets/css/virtual-card.css"><link rel="stylesheet" href="../../assets/css/virtual-quota.css"></head><body class="eip-shared-layout" data-eip-root="../../" data-eip-module="biz-ops" data-eip-l2="virtual-quota" data-eip-user="示範員工A (D001)"><header class="eip-shell-bar demo-preview-bar"><a class="eip-shell-brand demo-preview-brand" href="../../index.html"><span class="demo-back">‹</span><b class="demo-badge">Demo</b><strong>Bibian EIP</strong></a><label class="demo-scenario">畫面情境<select id="mode"></select></label></header><div id="eipAppHeader"></div>
+<main class="memo-page vc-page"><div class="crumb">總覽　›　作業管理　›　<a href="list.html#cards">公司虛擬信用卡管理（額度版）</a>　›　<span id="crumbLast"></span></div>
+<div class="toolbar"><a class="btn" href="list.html#cards">← 返回</a><div class="vc-actions" id="actions"></div></div>
+<div id="flash"></div>
+<section class="panel"><h2><span id="title"></span><span id="badge"></span></h2><div class="vc-grid" id="infoRows"></div></section>
+<section class="panel vq-tabpanel"><div class="tabs vc-tabs vq-subtabs" role="tablist"><button class="tab active" data-sub="tx" type="button" role="tab">刷卡紀錄</button><button class="tab" data-sub="apps" type="button" role="tab">申請歷程</button><button class="tab" data-sub="log" type="button" role="tab">實際異動紀錄</button></div>
+<div class="vq-range"><label for="rFrom" id="rLabel">交易日期</label><div class="vq-range-in"><input class="control" type="date" id="rFrom"><span>～</span><input class="control" type="date" id="rTo"></div><button class="btn primary" type="button" id="rSearch">查詢</button></div>
+<div data-pane="tx"><p class="vq-count">共 <b id="txCount">0</b> 筆　<span class="vc-dim">示意資料；正式資料來自銀行授權通知與每日報表</span></p><div class="vc-table-wrap"><table class="vc-table"><thead><tr><th>交易時間</th><th>結果</th><th>商店</th><th>原始金額</th><th>台幣金額</th></tr></thead><tbody id="txRows"></tbody></table></div></div>
+<div data-pane="apps" hidden><p class="vq-count">共 <b id="appCount">0</b> 筆</p><div class="vc-table-wrap"><table class="vc-table"><thead><tr><th>申請單號</th><th>核准日</th><th>申請內容</th><th>執行結果</th><th>執行狀態</th></tr></thead><tbody id="appRows"></tbody></table></div></div>
+<div data-pane="log" hidden><p class="vq-count">共 <b id="logCount">0</b> 筆</p><div class="vc-table-wrap"><table class="vc-table"><thead><tr><th>時間</th><th>異動</th><th>內容</th><th>調整依據</th><th>處理人</th></tr></thead><tbody id="logRows"></tbody></table></div></div></section>
+</main>
+
+<div class="decision-modal" id="lowerModal" hidden><div class="decision-backdrop" data-close></div><div class="decision-dialog"><h2>主動調降額度</h2><div id="lowerInfo" class="vc-p"></div>
+<div class="vc-form-row"><label class="label req" for="lowerAmt">調降後一般額度（NT$）</label><input class="control" id="lowerAmt" inputmode="numeric"></div>
+<div class="vc-form-row"><label class="label req" for="lowerReason">原因</label><textarea class="control" id="lowerReason" maxlength="200" rows="3" placeholder="會寫在通知使用人的信中"></textarea></div><div id="lowerErr"></div>
+<div class="decision-actions"><button class="btn" data-close type="button">取消</button><button class="btn primary" id="lowerOk" type="button">送出銀行</button></div></div></div>
+
+<div class="decision-modal" id="stopModal" hidden><div class="decision-backdrop" data-close></div><div class="decision-dialog"><h2>停卡</h2><p class="vc-warn">停卡後銀行刪除此卡，無法恢復；之後如需使用，請使用人重新申請。</p>
+<div class="vc-form-row"><label class="label req" for="stopReason">原因</label><select class="control" id="stopReason"></select></div>
+<div class="vc-form-row"><label class="label" id="stopNoteLabel" for="stopNote">說明</label><textarea class="control" id="stopNote" maxlength="200" rows="3"></textarea></div><div id="stopErr"></div>
+<div class="decision-actions"><button class="btn" data-close type="button">取消</button><button class="btn danger-filled" id="stopOk" type="button">確認停卡</button></div></div></div>
+
+<div id="eipAppFooter"></div><script src="../../assets/js/virtual-quota-data.js"></script><script src="../../assets/js/virtual-quota-card.js"></script><script src="../../assets/js/eip-layout.js?v=633194b"></script></body></html>

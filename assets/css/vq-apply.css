@@ -1,0 +1,137 @@
+/* 虛擬卡額度申請（行政相關表單） */
+.va-table td{vertical-align:top}
+.va-table td.va-req{white-space:nowrap;width:1%;line-height:1.5}
+.va-table td.va-purpose{min-width:260px;white-space:normal}
+.va-table .vc-cell-sub{display:block;color:#667487;font-size:12px}
+.va-page .va-text{display:block;min-height:34px;padding-top:6px;font-weight:400;line-height:1.6}
+.va-page .basic-grid label .va-text{padding-top:6px}
+.va-page .field-note{color:#667487;font-size:12px;font-weight:400}
+.va-types{display:flex;flex-wrap:wrap;gap:10px 22px}
+.va-types label{display:inline-flex;align-items:center;gap:6px;font-weight:400}
+.va-hint{color:#667487;font-size:12px;line-height:1.5}
+.va-hint b{color:#17202a}
+.va-page select.control.va-card{width:420px;max-width:100%}
+.va-cur{display:flex;flex-wrap:wrap;gap:6px 18px;padding:8px 12px;border-radius:6px;background:#f5f7fa;font-size:13px;color:#344054}
+.va-cur small{color:#667487}
+.va-money{display:flex;align-items:center;gap:8px}
+.va-money span{font-weight:700;color:#344054}
+.va-money .control{width:200px;max-width:100%;text-align:right}
+.va-period{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.va-period .control{width:160px;max-width:100%}
+.va-page textarea.va-purpose{width:100%;min-height:76px;height:auto;line-height:1.5}
+.va-page .seal-row-body.vertical{align-items:stretch}
+.va-page .seal-row-body.vertical>*{max-width:100%}
+.va-page .seal-row-body.vertical>.va-money,.va-page .seal-row-body.vertical>.va-period,.va-page .seal-row-body.vertical>input[type=date],.va-page .seal-row-body.vertical>select{align-self:flex-start}
+.va-warn{margin:0;padding:8px 12px;border-radius:6px;background:#fff4e5;color:#8a4b00}
+.va-docs{display:grid;gap:8px}
+.va-doc{display:grid;grid-template-columns:200px minmax(0,1fr) auto;gap:8px;align-items:center}
+.va-page .va-add{margin:8px 0 0}
+.va-h2req{display:inline;margin:0;font-size:inherit}
+.va-route .round-badge{font-weight:700}
+.va-route-note{margin:0;padding:0 14px 10px;color:#667487;font-size:12px}
+.va-page .detail-grid.va-single{grid-template-columns:minmax(0,1fr)}
+.va-flash{margin:0 0 14px;padding:10px 14px;border:1px solid #b7dfc4;border-radius:8px;background:#eef9f1;color:#14532d;line-height:1.6}
+.va-flash.err{border-color:#f1b4bb;background:#fff1f2;color:#7f1d2d}
+.va-flash ul{margin:4px 0 0;padding-left:20px}
+.va-err{margin:6px 0 0;color:#b42318;font-size:13px}
+.va-done{color:#1e7b3c;font-weight:700}
+.va-page .handling-table th{width:96px;white-space:nowrap}
+.va-page .handling-table td{white-space:normal;line-height:1.5}
+@media(max-width:700px){.va-doc{grid-template-columns:1fr auto}.va-doc select{grid-column:1/-1}.va-page select.control.va-card,.va-money .control{width:100%}.va-money{width:100%}}
+.va-badges{display:inline-flex;gap:6px;margin-left:8px;vertical-align:middle;font-size:12px}
+.va-page .memo-basic-panel .basic-grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+@media(max-width:700px){.va-page .memo-basic-panel .basic-grid{grid-template-columns:1fr}}
+
+/* 附件與關聯單據：比照 claim-detail.css（本頁未載入該檔） */
+.va-page .attach-body{display:grid;gap:0}
+.att-sec h3{margin:0 0 10px;font-size:14px;color:#202936}
+.att-sec+.att-sec{margin-top:18px;padding-top:16px;border-top:1px solid #e4ebf2}
+.linked-help{margin:0 0 12px;max-width:none}
+.linked-empty{padding:10px 0 2px;color:#667085;font-size:14px}
+.linked-empty[hidden],.linked-table[hidden]{display:none}
+.linked-table th,.linked-table td{vertical-align:middle}
+.linked-cell{display:flex;align-items:center;gap:10px}
+.linked-no{color:#0969c7;font-weight:700;text-decoration:none;white-space:nowrap}
+.linked-no:hover{text-decoration:underline}
+.linked-title{word-break:break-all}
+.lt-mask{display:none;color:#98a2b3}
+tr[data-foreign] .lt-real{display:none}tr[data-foreign] .lt-mask{display:inline}
+.detail-readonly tr[data-foreign] .lt-real,body:has(#approvalTop:not(.view-only)) tr[data-foreign] .lt-real{display:inline}
+.detail-readonly tr[data-foreign] .lt-mask,body:has(#approvalTop:not(.view-only)) tr[data-foreign] .lt-mask{display:none}
+.linkpick-ov{position:fixed;inset:0;z-index:1000;background:rgba(16,24,40,.45);display:flex;align-items:center;justify-content:center;padding:16px}
+.linkpick{background:#fff;border-radius:10px;box-shadow:0 12px 40px rgba(16,24,40,.28);width:min(760px,100%);max-height:min(640px,calc(100vh - 32px));display:flex;flex-direction:column;overflow:hidden}
+.linkpick-head{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid #e4ebf2}
+.linkpick-head h3{margin:0;font-size:16px}
+.linkpick-x{border:0;background:transparent;font-size:24px;line-height:1;color:#667085;cursor:pointer;padding:2px 8px;border-radius:5px}
+.linkpick-x:hover{background:#f0f3f6}
+.linkpick-filter{display:grid;grid-template-columns:170px minmax(0,1fr);gap:10px;padding:12px 18px;border-bottom:1px solid #e4ebf2}
+.linkpick-filter .control{max-width:none;width:100%}
+.linkpick-body{flex:1;overflow-y:auto;padding:0 0 6px;min-height:160px}
+.lp-group{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;padding:7px 18px;background:#f3f6f9;color:#475467;font-size:12px;font-weight:700;border-bottom:1px solid #e4ebf2}
+.lp-all{display:inline-flex;align-items:center;gap:5px;font-weight:400;cursor:pointer}
+.lp-cols,.lp-item{display:grid;grid-template-columns:24px 178px 108px minmax(0,1fr) 104px;align-items:center;gap:8px;padding:0 18px}
+.lp-cols{padding-top:6px;padding-bottom:4px;font-size:12px;color:#667085}
+.lp-item{padding-top:9px;padding-bottom:9px;border-bottom:1px solid #f0f3f6;cursor:pointer;font-size:14px}
+.lp-item:hover{background:#eaf3fc}
+.lp-item.used{color:#98a2b3;cursor:default;background:#fafbfc}
+.lp-item.used:hover{background:#fafbfc}
+.lp-no{font-weight:700;white-space:nowrap}
+.lp-kind,.lp-date{font-size:13px;color:#667085}
+.lp-title{word-break:break-all}.lp-title i{color:#98a2b3;font-style:normal}
+.lp-date em{font-style:normal;color:#98a2b3}
+.lp-empty{padding:18px;color:#667085;font-size:14px}
+.linkpick-foot{display:flex;align-items:center;gap:10px;padding:12px 18px;border-top:1px solid #e4ebf2}
+.lp-count{font-size:13px;color:#475467}.lp-spacer{flex:1}
+@media(max-width:700px){
+.linked-table th:nth-child(1),.linked-table td:nth-child(1){display:none}
+.linkpick-ov{padding:0;align-items:flex-end}
+.linkpick{width:100%;max-height:88vh;border-radius:12px 12px 0 0}
+.linkpick-filter{grid-template-columns:1fr}
+.lp-cols{display:none}
+.lp-item{grid-template-columns:24px minmax(0,1fr) auto;grid-template-areas:"c no kind" ". title title" ". date date";row-gap:2px;padding-top:10px;padding-bottom:10px}
+.lp-item input{grid-area:c}.lp-no{grid-area:no}.lp-kind{grid-area:kind}.lp-title{grid-area:title}.lp-date{grid-area:date}
+.lp-item input[type=checkbox]{width:20px;height:20px}
+.linkpick-foot .btn{height:44px}
+}
+/* 以下比照 claim-detail.css 的附件／關聯單據樣式（本頁未載入 claim-detail.css，限定在 .va-page） */
+.va-page .attachment-area{display:grid;gap:8px;justify-items:start}
+.va-page .file-card{position:relative;display:flex;align-items:center;min-width:310px;max-width:100%;height:54px;padding:5px 8px;border:1px solid #d6dce3;border-radius:6px;background:#f3f4f6;overflow:visible}
+.va-page .file-preview{display:flex;align-items:center;gap:9px;min-width:0;flex:1;border:0;background:transparent;padding:0;text-align:left;cursor:pointer}
+.va-page .file-preview:hover .file-name{color:#0969c7;text-decoration:underline}
+.va-page .file-thumb{width:38px;height:38px;border:1px solid #1594a8;border-radius:4px;background:linear-gradient(160deg,#e5fbff 55%,#58bdc8 56%);display:grid;place-items:center;color:#08798a;font-size:10px}
+.va-page .file-meta{display:grid;min-width:0}
+.va-page .file-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;max-width:none}
+.va-page .file-status{color:#168a45;font-size:12px}
+.va-page .file-action{width:30px;height:30px;border:0;border-radius:5px;background:transparent;cursor:pointer;font-size:18px;align-self:auto}
+.va-page .file-download{color:#0969c7}.va-page .file-download:hover{background:#dfeefd}
+.va-page .file-remove{position:absolute;right:-8px;top:-8px;display:none;background:#d9364b;color:#fff;border-radius:50%;width:22px;height:22px;line-height:18px;font-size:16px}
+.va-page .file-card:hover .file-remove,.va-page .file-remove:focus{display:block}
+.va-page .upload-btn{height:36px;border:1px solid #c8d1db;border-radius:6px;background:#eef1f4;padding:0 12px;font-weight:700;color:#344054;cursor:pointer}
+.va-page .linked-table{width:100%;border-collapse:collapse}
+.va-page .linked-table th,.va-page .linked-table td{padding:12px;border-bottom:1px solid var(--line,#e4ebf2);text-align:left}
+.va-page .linked-table th{background:#f7f9fb;color:#475467;font-size:13px}
+.va-page .linked-table th.detail-act,.va-page .linked-table td.detail-act{width:48px;text-align:center;padding-left:6px;padding-right:6px}
+.va-page .detail-remove{border:0;background:transparent;font-size:16px;line-height:1;cursor:pointer;padding:6px 8px;border-radius:5px;color:#d9364b}
+.va-page .detail-remove:hover{background:#fff1f2}
+.va-page .add.linked-add{margin-top:12px;border:1px dashed #77aadd;background:#f3f8fd;color:#0969c7;border-radius:7px;padding:10px 15px;font-weight:700;cursor:pointer;width:auto;height:auto;font-size:14px}
+.va-page .attach-body .help{font-size:13px;color:var(--muted,#667085);line-height:1.6;margin-top:8px}
+@media(max-width:700px){.va-page .file-card{min-width:0;width:100%}.va-page .attachment-area{justify-items:stretch}.va-page .upload-btn{height:44px}}
+.va-page .va-proof-rule{margin:14px 0 0;color:#8a4b00}
+.va-page .memo-basic-panel h2{flex-wrap:wrap;row-gap:4px;white-space:normal}
+.va-page .memo-basic-panel h2>span{min-width:0}
+.va-page .detail-grid>div,.va-page .detail-grid>aside{min-width:0}
+.va-page .linked-table td.va-amt small{display:block;color:#667085;font-size:12px}
+.va-page .linked-table .va-amt{white-space:nowrap}
+.va-amt-na{color:#667085}
+.va-amt-sum{margin-top:10px;padding:10px 12px;border-radius:6px;background:#f5f7fa;font-size:14px;line-height:1.6}
+.va-amt-sum small{display:block;color:#667085;font-size:12px}
+@media(max-width:700px){.va-page .linked-table .va-amt{white-space:normal}}
+.va-page .note-lines{margin:14px 0 6px;padding:10px 14px;border-left:4px solid #e0a000;background:#fff9e8;color:#6b4e00;font-size:13px;line-height:1.75}
+.va-amt-sum .va-amt-total{color:#d9364b}
+.va-page .linked-table th.va-amt,.va-page .linked-table td.va-amt{text-align:right}
+.va-page .linked-table .va-amt-num{color:#d9364b;font-weight:700}
+.va-amt-sum{text-align:right}
+.va-amt-sum .va-amt-total{font-size:20px}
+.va-page .linked-table td.nowrap{white-space:nowrap}
+.va-tline{display:block;white-space:nowrap}
+.va-page .va-user-note{display:block;margin-top:2px;color:#98a2b3}

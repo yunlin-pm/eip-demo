@@ -1,0 +1,12 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>我的虛擬卡｜Bibian EIP Demo</title><link rel="stylesheet" href="../../assets/css/tokens.css"><link rel="stylesheet" href="../../assets/css/base.css"><link rel="stylesheet" href="../../assets/css/shell.css"><link rel="stylesheet" href="../../assets/css/eip-layout.css"><link rel="stylesheet" href="../../assets/css/memo.css"><link rel="stylesheet" href="../../assets/css/virtual-card.css"></head><body class="eip-shared-layout vc-my" data-eip-root="../../" data-eip-module="personal" data-eip-l2="my-virtual-card" data-eip-user="示範員工A (D001)"><header class="eip-shell-bar demo-preview-bar"><a class="eip-shell-brand demo-preview-brand" href="../../index.html"><span class="demo-back">‹</span><b class="demo-badge">Demo</b><strong>Bibian EIP</strong></a><label class="demo-scenario">畫面情境<select id="mode"></select></label></header><div id="eipAppHeader"></div>
+<main class="memo-page vc-page"><div class="crumb">總覽　›　個人專區　›　<a href="my-list.html">我的虛擬卡（單據版）</a>　›　<span id="crumbLast"></span></div>
+<div class="toolbar"><a class="btn" href="my-list.html">← 返回</a><div class="vc-actions" id="actions"></div></div>
+<div id="flash"></div>
+<div id="cardArea">
+<section class="panel"><h2><span id="title"></span><span id="badge"></span></h2><div id="reveal"></div></section>
+<section class="panel"><h2>卡片資訊</h2><div class="vc-grid" id="infoRows"></div></section>
+<section class="panel"><h2>刷卡紀錄<small>示意資料；只顯示這張卡的交易</small></h2><div class="vc-table-wrap"><table class="vc-table"><thead><tr><th>交易時間</th><th>結果</th><th>商店</th><th>原始金額</th><th>台幣金額</th></tr></thead><tbody id="txRows"></tbody></table></div></section>
+</div>
+<section class="panel" id="denyArea" hidden><h2>無法查看</h2><div class="vc-grid"><p class="vc-p">您不是這張卡的使用人，無法查看。（通知信連結須登入 EIP，且只有該卡的使用人可以開啟。）</p></div></section>
+</main>
+<div id="eipAppFooter"></div><script src="../../assets/js/virtual-card-data.js"></script><script src="../../assets/js/virtual-card-my.js"></script><script src="../../assets/js/eip-layout.js?v=633194b"></script></body></html>
