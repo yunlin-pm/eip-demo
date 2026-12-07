@@ -60,3 +60,10 @@ body.eip-nav-open .eip-nav-backdrop{display:block}
 @media(max-width:900px){.eip-app-topbar{gap:12px;overflow:visible}.eip-app-brandbar{min-height:58px;padding:10px 16px}.eip-app-brand-name{font-size:17px}}
 @media(max-width:700px){.eip-app-header{z-index:220}.eip-side-nav{z-index:240}.eip-nav-backdrop{z-index:230}.eip-app-topbar{overflow:visible}.eip-app-module{font-size:15px}.eip-app-profile{display:none}.eip-app-brand-name{white-space:normal}}
 @media print{.eip-side-nav,.eip-nav-backdrop,.eip-app-navbtn{display:none!important}body.eip-nav-pinned{padding-left:0!important}body.eip-nav-pinned>.demo-preview-bar{margin-left:0!important}}
+/* 麵包屑：有網頁連結者為灰字加底線；無連結者（目前頁、純文字層級）不加底線 */
+body .crumb a,body .breadcrumb a,body .breadcrumb-bar a{color:inherit}
+body .crumb a,body .breadcrumb a,body .breadcrumb-bar a,body .crumb-item:not(.active){text-decoration:underline;text-underline-offset:2px}
+body .crumb a:hover,body .breadcrumb a:hover,body .breadcrumb-bar a:hover,body .crumb-item:not(.active):hover{color:#5b6b7f}
+body .crumb-item.active,body .crumb-static,body .breadcrumb .crumb-current{text-decoration:none}
+/* 列表頁麵包屑原有「首字藍色」的設定（claim-list.css）一併取消，整列維持灰字 */
+body .breadcrumb::first-letter,body .breadcrumb a::first-letter{color:inherit}

@@ -161,3 +161,4 @@ a.vq-proof-link{color:#0969c7;text-decoration:none;cursor:pointer}a.vq-proof-lin
 .vq-r.vq-r-stack{display:flex;flex-direction:column;align-items:flex-end;gap:2px}.vq-r.vq-r-stack small{color:#667085;font-size:12px;white-space:nowrap}
 .vq-manual{display:inline-block;padding:1px 8px;border-radius:9px;background:#f2f4f7;color:#475467;font-size:12px;font-weight:700}
 .vq-my-stop{margin:16px 20px 0}
+.vq-info-cell.r{text-align:left}

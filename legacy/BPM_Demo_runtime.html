@@ -3385,7 +3385,7 @@
     var appLevel = '<span class="crumb-static">表單申請／簽核</span>';
     var financeLevel = '<span class="crumb-static">行政相關表單</span>';
     var delegateLevel = '<span class="crumb-static">代理人設定</span>';
-    var remitLevel = '<span class="crumb-static">匯款資料維護</span>';
+    var remitLevel = '<span class="crumb-static">財務作業</span>';
     var appLabelEl = document.getElementById('topbarAppLabel');
     var submenuGroupEl = document.getElementById('topbarSubmenuGroup');
     var remitGroupEl = document.getElementById('topbarRemitGroup');
@@ -3395,7 +3395,7 @@
       submenuGroupEl.style.display = 'none';
       remitGroupEl.style.display = 'none';
     } else if (isRemitPage) {
-      appLabelEl.textContent = '匯款資料維護';
+      appLabelEl.textContent = '財務作業';
       submenuGroupEl.style.display = 'none';
       remitGroupEl.style.display = '';
       var isVendor = (id === 'remit-vendor-list' || id === 'remit-vendor-detail');
