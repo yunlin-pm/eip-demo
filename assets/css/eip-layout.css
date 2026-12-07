@@ -42,6 +42,7 @@ body.eip-nav-open .eip-side-nav{box-shadow:6px 0 18px rgba(17,24,39,.22)}
 .eip-nav-l2-row.eip-nav-toggle{font-weight:600;color:#1e4976}
 a.eip-nav-l2-row{font-weight:400}
 .eip-nav-l3-row{padding-left:52px;font-size:14px;color:#475467}
+.eip-nav-row.is-soon{color:#98a2b3;cursor:default}.eip-nav-row.is-soon:hover{background:transparent}
 .eip-nav-row.is-current{background:#eaf2fd;color:#1c4f9c;font-weight:700}
 .eip-nav-chev{flex:0 0 auto;width:7px;height:7px;margin-right:4px;border-right:2px solid #667085;border-bottom:2px solid #667085;transform:rotate(-45deg);transition:transform .15s}
 .eip-nav-group.is-open>.eip-nav-toggle>.eip-nav-chev{transform:rotate(45deg)}
