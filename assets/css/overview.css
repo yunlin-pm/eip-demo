@@ -127,31 +127,43 @@ td.summary{white-space:nowrap}
 .nw-item.has-thumb{display:grid;grid-template-columns:minmax(0,1fr) 88px;gap:12px;align-items:start}
 .nw-item-text{display:flex;flex-direction:column;gap:6px;min-width:0}
 .nw-item .nw-thumb{margin-top:2px}
-/* 近期營運動態時間軸：日期欄 52px｜軸線與節點 18px｜內容；軸線貫穿整個清單 */
-.tl-list{position:relative;padding:6px 0 10px}
-.tl-list::before{content:'';position:absolute;left:calc(20px + 52px + 10px + 8px);top:18px;bottom:22px;width:2px;background:#e1e7ee}
-.tl-item,.tl-today{position:relative;display:grid;grid-template-columns:52px 18px minmax(0,1fr);column-gap:10px;align-items:start;padding:10px 20px;color:inherit;text-decoration:none}
-.tl-item:hover{background:#f7fafc}
-.tl-item:focus-visible{outline:2px solid #164d80;outline-offset:-2px}
-.tl-date{display:flex;flex-direction:column;align-items:flex-end;padding-top:1px;font-variant-numeric:tabular-nums;line-height:1.35}
-.tl-date b{color:#25364a;font-size:14px;font-weight:800}
-.tl-date small{color:#8a96a5;font-size:12px}
-.tl-dot{position:relative;z-index:1;justify-self:center;width:12px;height:12px;margin-top:4px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px #fff}
-.tl-item.is-on .tl-dot{background:#1f9d55;border:0}
-.tl-item.is-on .tl-dot::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:2px solid rgba(31,157,85,.25)}
-.tl-item.is-soon .tl-dot{border:2px solid #e0a100}
-.tl-body{display:flex;flex-direction:column;gap:5px;min-width:0}
-.tl-body strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:#25364a;font-size:15px;font-weight:800;line-height:1.45}
-.tl-body small{overflow:hidden;color:#6b7a8a;font-size:13px;text-overflow:ellipsis;white-space:nowrap}
-.tl-hint{margin-left:auto;font-size:12px;font-weight:800;white-space:nowrap}
-.is-on .tl-hint{color:#17773d}.is-soon .tl-hint{color:#946200}
-.tl-group{padding:8px 20px 0 calc(20px + 52px + 10px + 18px + 10px);color:#7a8796;font-size:12px;font-weight:800;letter-spacing:.06em}
-.tl-today{align-items:center;padding-top:8px;padding-bottom:8px}
-.tl-today .tl-date b{color:#176aa6}
-.tl-today .tl-dot{width:10px;height:10px;margin-top:0;background:#176aa6}
-.tl-today-line{display:flex;align-items:center;gap:8px;color:#176aa6;font-size:12px;font-weight:800;white-space:nowrap}
-.tl-today-line::after{content:'';flex:1;border-top:1.5px dashed #9cc0e0}
-@media(max-width:700px){.tl-item,.tl-today{padding-left:16px;padding-right:16px}.tl-list::before{left:calc(16px + 52px + 10px + 8px)}.tl-group{padding-left:calc(16px + 52px + 38px)}}
+/* 近期營運動態（日曆議程）：日曆方塊 46px｜內容；今天＝綠色月份列、即將發生＝灰色月份列、已結束＝整塊淡灰；各組上方有分組標示 */
+.ag-list{padding:6px 0 12px}
+/* 分組：今日與進行中（綠）／即將發生（藍）／已結束（灰） */
+.ag-group{padding:4px 0 6px}
+.ag-group+.ag-group{margin-top:10px}
+.ag-head{display:flex;align-items:center;gap:10px;margin:8px 20px 6px;font-size:14px;white-space:nowrap}
+.ag-head b{font-weight:800}
+.ag-head::after{content:'';flex:1;border-top:1.5px solid currentColor;opacity:.35}
+.ag-head time{order:2;color:#6b7a8a;font-size:13px;font-weight:500;font-variant-numeric:tabular-nums}
+.ag-group-today .ag-head{color:#17773d}
+.ag-group-soon .ag-head{color:#1d5fa8}
+.ag-group-past .ag-head{color:#8a96a5}
+.ag-item{display:grid;grid-template-columns:46px minmax(0,1fr);gap:12px;align-items:center;padding:8px 20px;color:inherit;text-decoration:none}
+.ag-item:hover{background:#f7fafc}
+.ag-item:focus-visible{outline:2px solid #164d80;outline-offset:-2px}
+.ag-cal{display:flex;flex-direction:column;overflow:hidden;border:1px solid #cfd8e2;border-radius:8px;background:#fff;text-align:center;line-height:1.1;font-variant-numeric:tabular-nums}
+.ag-cal i{padding:3px 0;background:#eef2f6;color:#536579;font-size:11px;font-style:normal;font-weight:800}
+.ag-cal b{padding:4px 0 5px;color:#25364a;font-size:19px;font-weight:800}
+.ag-body{display:flex;flex-direction:column;gap:3px;min-width:0}
+.ag-body strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:#25364a;font-size:15px;font-weight:700;line-height:1.45}
+.ag-body strong .nw-tag{display:inline;margin-right:6px;padding:1px 7px;vertical-align:1px}
+.ag-body small{color:#7a8796;font-size:12px;font-variant-numeric:tabular-nums}
+/* 今日與進行中：綠色日曆、綠字日期說明 */
+.ag-item.is-on .ag-cal{border-color:#1f9d55}
+.ag-item.is-on .ag-cal i{background:#1f9d55;color:#fff}
+.ag-item.is-on .ag-body small{color:#17773d;font-weight:700}
+/* 即將發生：淺藍日曆、藍字距今天數 */
+.ag-item.is-soon .ag-cal{border-color:#b9cfe8}
+.ag-item.is-soon .ag-cal i{background:#e6eff9;color:#1d5fa8}
+.ag-days{color:#1d5fa8;font-style:normal;font-weight:700}
+.ag-item.is-soon .nw-tag{background:#e6eff9;color:#1d5fa8}   /* 即將發生的內容標籤改淺藍，與今日與進行中的淺綠區隔 */
+.ag-item.is-past .nw-tag{background:#eef1f5;color:#7a8796}
+/* 已結束：整塊淡灰 */
+.ag-item.is-past .ag-cal{border-color:#dfe5ec;background:#f6f8fa}
+.ag-item.is-past .ag-cal i{background:#eef1f5;color:#8a96a5}
+.ag-item.is-past .ag-cal b,.ag-item.is-past .ag-body strong{color:#7a8796}
+@media(max-width:700px){.ag-item{padding-left:16px;padding-right:16px}.ag-head{margin-left:16px;margin-right:16px}}
 .act-body{display:flex;flex-direction:column}
 .act-feature{display:flex;flex-direction:column;gap:8px;padding:16px 20px 14px;border-bottom:1px solid #e9edf2;color:inherit;text-decoration:none}
 .act-feature .nw-cover{aspect-ratio:16/9}

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>我的投稿｜Bibian EIP Demo</title>
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/shell.css">
+  <link rel="stylesheet" href="../../assets/css/eip-layout.css">
+  <link rel="stylesheet" href="../../assets/css/memo.css">
+  <link rel="stylesheet" href="../../assets/css/claim-list.css">
+  <link rel="stylesheet" href="../../assets/css/list-management.css">
+  <link rel="stylesheet" href="../../assets/css/announcement.css">
+  <link rel="stylesheet" href="../../assets/css/bibian-news.css">
+  <link rel="stylesheet" href="../../assets/css/news-admin.css">
+</head>
+<body class="eip-shared-layout eip-list-page na-list ms-mine" data-eip-root="../../" data-eip-module="personal" data-eip-l2="my-submissions" data-eip-l3="" data-eip-user="示範員工A (D001)">
+  <header class="eip-shell-bar demo-preview-bar"><a class="eip-shell-brand demo-preview-brand" href="../../index.html" aria-label="返回系統功能目錄"><span class="demo-back" aria-hidden="true">‹</span><b class="demo-badge">Demo</b><strong>Bibian EIP</strong></a></header>
+  <div id="eipAppHeader"></div>
+  <main>
+    <div class="breadcrumb"><a href="../overview.html">總覽</a>　›　個人專區　›　我的投稿</div>
+    <div class="title-row"><div><h1>我的投稿</h1><p>查看你投稿的近期營運動態、產業動態與 Bibian 生活誌的處理狀態。</p></div><button type="button" class="btn primary" data-submit-cat="ops">＋ 我要投稿</button></div>
+    <ul class="mine-legend"><li><span class="na-pub pending">審核中</span>管理者處理中；發佈後會以 Email 通知你</li><li><span class="na-pub live">已發佈</span>已顯示在總覽，點標題可查看</li><li><span class="na-pub hidden">不發佈</span>管理者決定不發佈，不會顯示在總覽</li></ul>
+    <nav class="tabs na-tabs" id="tabs" aria-label="處理狀態"></nav>
+    <section class="filters na-filters mine-filters" aria-label="查詢條件">
+      <div class="field"><label for="fCat">投稿分類</label><select id="fCat"><option value="">全部</option></select></div>
+      <div class="field wide"><label for="fKeyword">關鍵字</label><input id="fKeyword" placeholder="標題／摘要"></div>
+      <div class="filter-actions"><button class="btn" id="clear" type="button">清除</button><button class="btn primary" id="search" type="button">查詢</button></div>
+    </section>
+    <div class="resultbar"><span>查詢共 <b id="count">0</b> 筆</span></div>
+    <div class="mobile-claim-list" id="cards"></div>
+    <div class="table-wrap"><table class="na-table mine-table"><thead><tr><th class="col-time">投稿時間</th><th class="col-cat">投稿分類</th><th>標題／摘要</th><th class="col-pub">狀態</th><th class="col-time">發佈時間</th></tr></thead><tbody id="rows"></tbody></table><div class="empty" id="empty" hidden>目前沒有投稿</div></div>
+    <div class="mobile-empty" id="mobileEmpty" hidden>目前沒有投稿</div>
+  </main>
+  <div class="ns-backdrop" id="mineView" hidden><div class="ns-dialog" role="dialog" aria-modal="true" aria-labelledby="mvTitle"><div class="ns-head"><h2 id="mvTitle"></h2><button type="button" class="ns-close" data-mv-close aria-label="關閉">×</button></div><div class="ns-body" id="mvBody"></div><div class="ns-foot"><button type="button" class="ns-btn primary" data-mv-close>關閉</button></div></div></div>
+  <div id="eipAppFooter"></div><script src="../../assets/js/eip-layout.js?v=370b4f9"></script><script src="../../assets/js/bibian-news-data.js"></script><script src="../../assets/js/news-admin-common.js"></script><script src="../../assets/js/my-submissions.js"></script><script src="../../assets/js/news-submit.js"></script>
+</body>
+</html>

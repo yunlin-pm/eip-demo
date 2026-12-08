@@ -1,7 +1,8 @@
 const permissionGroups=[
  {id:'26PMG0001',name:'行政人員',desc:'可代他人申請行政相關表單。',perms:PERM_GROUP_GRANTS['行政人員'],editor:'示範員工A',edited:'2026/09/20 10:12:00',creator:'示範員工A',created:'2026/09/01 09:00:00'},
  {id:'26PMG0002',name:'部門主管',desc:'可代部門同仁申請行政與資訊相關表單。',perms:PERM_GROUP_GRANTS['部門主管'],editor:'示範員工A',edited:'2026/09/18 14:00:00',creator:'示範員工A',created:'2026/09/01 09:00:00'},
- {id:'26PMG0003',name:'系統管理員',desc:'組織員工管理等系統主檔、人員代理設定與全部表單紀錄的權限。',perms:PERM_GROUP_GRANTS['系統管理員'],editor:'示範員工A',edited:'2026/09/10 09:30:00',creator:'示範員工A',created:'2026/09/01 09:00:00'}
+ {id:'26PMG0003',name:'系統管理員',desc:'組織員工管理等系統主檔、人員代理設定與全部表單紀錄的權限。',perms:PERM_GROUP_GRANTS['系統管理員'],editor:'示範員工A',edited:'2026/09/10 09:30:00',creator:'示範員工A',created:'2026/09/01 09:00:00'},
+ {id:'26PMG0004',name:'高階主管',desc:'近期營運動態投稿直接發佈，不需管理者處理。',perms:PERM_GROUP_GRANTS['高階主管'],editor:'示範員工A',edited:'2026/12/08 10:45:00',creator:'示範員工A',created:'2026/12/08 10:45:00'}
 ];
 function showToast(message){const el=document.getElementById('pgToast');if(!el)return;el.textContent=message;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2200)}
 // 說明在列表最多顯示 15 字，超過的以「...」截斷，完整內容以滑入提示查看。

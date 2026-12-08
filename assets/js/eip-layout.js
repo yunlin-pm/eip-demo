@@ -23,10 +23,10 @@
     ]},
     announcement:{label:'企業資訊管理',href:'pages/announcement-admin/list.html',sections:[
       {id:'announcement-admin',label:'公告管理',href:'pages/announcement-admin/list.html'},
-      {id:'company-timeline',label:'公司大事紀',soon:true},
-      {id:'industry-news',label:'產業動態管理',soon:true},
-      {id:'ops-news',label:'近期營運動態',soon:true},
-      {id:'activity-log',label:'員工活動紀錄',soon:true}
+      {id:'company-timeline',label:'公司大事紀',href:'pages/milestone-admin/list.html'},
+      {id:'ops-news',label:'近期營運動態',href:'pages/ops-news-admin/list.html'},
+      {id:'industry-news',label:'產業動態管理',href:'pages/industry-news-admin/list.html'},
+      {id:'activity-log',label:'員工活動紀錄',href:'pages/activity-admin/list.html'}
     ]},
     organization:{label:'組織員工管理',href:'pages/organization/list.html',sections:[
       {id:'organization',label:'組織管理',href:'pages/organization/list.html'},
@@ -38,6 +38,7 @@
       {id:'my-delegate',label:'我的簽核代理人',href:'pages/delegates/my-delegate.html'},
       {id:'my-virtual-card',label:'我的虛擬卡（單據版）',href:'pages/virtual-cards/my-list.html'},
       {id:'my-virtual-quota',label:'我的虛擬卡（額度版）',href:'pages/virtual-quota/my-list.html'},
+      {id:'my-submissions',label:'我的投稿',href:'pages/my-submissions/list.html'},
       {id:'profile',label:'個人資料維護',href:'pages/settings/profile.html'}
     ]}
   };
@@ -47,7 +48,7 @@
   const activeL2=document.body.dataset.eipL2||'';
   const activeL3=document.body.dataset.eipL3||'';
   const allowed=(document.body.dataset.eipSections||'').split(',').map(x=>x.trim()).filter(Boolean);
-  const user=document.body.dataset.eipUser||'示範員工A (T037)';
+  const user=document.body.dataset.eipUser||'示範員工A (D001)';
   const current=modules[moduleId]||modules.overview;
   const header=document.getElementById('eipAppHeader');
   const store={get(k){try{return window.localStorage.getItem(k)}catch(e){return null}},set(k,v){try{window.localStorage.setItem(k,v)}catch(e){}}};

@@ -18,6 +18,8 @@ const PERM_MEMBER_ACTION={key:'member',label:'僅可異動成員'};
 const PERM_QUERY_ACTION={key:'query',label:'查詢'};
 // 「編輯」：與「查詢」成對使用（查詢＋編輯＝可進入頁面並維護資料）。功能若提供 edit，則第二欄放它（「僅可異動成員」「可代他人申請」順延到第三欄）；勾選「編輯」會一併勾選「查詢」，取消「查詢」會一併取消「編輯」。
 const PERM_EDIT_ACTION={key:'edit',label:'編輯'};
+// 「投稿直接發佈」：給老闆或特定高階主管，從總覽投稿時直接發佈、不需管理者處理。與「查詢」「編輯」各自獨立（不需後台權限也可勾選）；放在第三欄（與「可代他人申請」「僅可異動成員」同一欄位）。
+const PERM_DIRECT_ACTION={key:'direct-publish',label:'投稿直接發佈'};
 // L1＝系統一級功能分類；funcs＝其下的功能列。層級、名稱、順序與左側選單一致（2026-12-07）：
 // L1＝選單 L1，label＝選單 L2（單一 L2 且沒有 L3 的功能，直接就是該列名稱），sub＝選單 L3，顯示時以「－」連接，例如「行政相關表單－所有表單」。
 // 表單類（行政／資訊相關表單）的操作權限（查看編輯、可代他人申請、執行管理）是以整類表單為單位授權，因此 L3 合併成一列「所有表單」。
@@ -29,7 +31,7 @@ const PERM_CATALOG=[
   {id:'forms',label:'表單申請／簽核',funcs:[
     {id:'forms-admin',label:'行政相關表單',sub:'所有表單',actions:['view','proxy'],locked:['view']},
     {id:'forms-info',label:'資訊相關表單',sub:'所有表單',actions:['view','proxy','sre-exec','ai-exec'],locked:['view']},
-    {id:'forms-all-records',label:'全部表單紀錄',actions:['query'],locked:[],hints:{query:'可查詢所有行政相關表單、資訊相關表單的單據紀錄（唯讀）'}},
+    {id:'forms-all-records',label:'全部表單紀錄',actions:['query'],locked:[]},
     {id:'delegate-admin',label:'代理人設定',sub:'人員代理設定',actions:['view'],locked:[]},
     {id:'delegate-mine',label:'代理人設定',sub:'我的代理人',actions:['view'],locked:['view']}
   ]},
@@ -49,10 +51,10 @@ const PERM_CATALOG=[
   ]},
   {id:'announcement',label:'企業資訊管理',funcs:[
     {id:'announcements',label:'公告管理',actions:['query','edit'],locked:[]},
-    {id:'company-timeline',label:'公司大事紀',actions:[],locked:[],soon:true},
-    {id:'industry-news',label:'產業動態管理',actions:[],locked:[],soon:true},
-    {id:'recent-ops',label:'近期營運動態',actions:[],locked:[],soon:true},
-    {id:'employee-activity',label:'員工活動紀錄',actions:[],locked:[],soon:true}
+    {id:'company-timeline',label:'公司大事紀',actions:['query','edit'],locked:[]},
+    {id:'recent-ops',label:'近期營運動態',actions:['query','edit','direct-publish'],locked:[],hints:{'direct-publish':'從總覽投稿近期營運動態時直接發佈，不需管理者處理；適用老闆或特定高階主管'}},
+    {id:'industry-news',label:'產業動態管理',actions:['query','edit','direct-publish'],locked:[],hints:{'direct-publish':'從總覽投稿產業動態時直接發佈，不需管理者處理；適用老闆或特定高階主管'}},
+    {id:'employee-activity',label:'員工活動紀錄',actions:['query','edit','direct-publish'],locked:[],hints:{'direct-publish':'從總覽投稿 Bibian 生活誌時直接發佈，不需管理者處理；適用老闆或特定高階主管'}}
   ]},
   {id:'organization',label:'組織員工管理',funcs:[
     {id:'organization',label:'組織管理',actions:['query','edit'],locked:[]},
@@ -64,6 +66,7 @@ const PERM_CATALOG=[
     {id:'personal-delegate',label:'我的簽核代理人',actions:['view'],locked:['view']},
     {id:'personal-card-doc',label:'我的虛擬卡（單據版）',actions:['view'],locked:['view']},
     {id:'personal-card-quota',label:'我的虛擬卡（額度版）',actions:['view'],locked:['view']},
+    {id:'personal-submissions',label:'我的投稿',actions:['view'],locked:['view']},
     {id:'personal-profile',label:'個人資料維護',actions:['view'],locked:['view']}
   ]},
   // 暫存區：尚未歸入正式模組的功能，僅列幾項示意（不在選單上）；RD 若有未列在矩陣的功能，可先歸在此 L1 下，日後模組完成再移到對應 L1。
@@ -79,9 +82,10 @@ const PERM_CATALOG=[
 const PERM_GROUP_GRANTS={
   '行政人員':['forms-admin|proxy'],
   '部門主管':['forms-admin|proxy','forms-info|proxy'],
+  '高階主管':['recent-ops|direct-publish','industry-news|direct-publish','employee-activity|direct-publish'],
   '系統管理員':['forms-all-records|query','delegate-admin|view','organization|query','organization|edit','employees|query','employees|edit','permission-groups|query','permission-groups|edit','signoff-groups|query','signoff-groups|edit','signoff-groups|member']
 };
-function permActionLabel(key){return ([...PERM_ACTIONS,PERM_QUERY_ACTION,PERM_EDIT_ACTION,PERM_MEMBER_ACTION,...PERM_EXEC_ACTIONS].find(a=>a.key===key)||{}).label||key}
+function permActionLabel(key){return ([...PERM_ACTIONS,PERM_QUERY_ACTION,PERM_EDIT_ACTION,PERM_MEMBER_ACTION,PERM_DIRECT_ACTION,...PERM_EXEC_ACTIONS].find(a=>a.key===key)||{}).label||key}
 function permEscape(v){return String(v).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;')}
 function permIsLocked(f,key){return (f.locked||[]).includes(key)}
 /* 繪製權限矩陣。
@@ -100,8 +104,8 @@ function renderPermMatrix(container,grants,options){
     funcs.forEach(f=>{
       const name=`<span>${permEscape(f.sub?f.label+'－'+f.sub:f.label)}</span>`;
       html+=`<div class="pm-row${f.soon?' pm-soon':''}" data-fn="${f.id}"><div class="pm-fn">${name}</div><div class="pm-acts">${f.soon?'<span class="pm-soon-note">尚未開放（選單上為預留項目，規則待補）</span>':''}`;
-      // 依序排列：查看編輯｜可代他人申請（或僅可異動成員）｜SRE 執行管理｜AI 工具執行管理；功能沒有提供的操作直接略過，不留空欄。
-      [f.actions.includes('query')?PERM_QUERY_ACTION:PERM_ACTIONS[0],PERM_EDIT_ACTION,f.actions.includes('member')?PERM_MEMBER_ACTION:PERM_ACTIONS[1],...PERM_EXEC_ACTIONS].forEach(a=>{
+      // 依序排列：查看編輯｜可代他人申請（或僅可異動成員、投稿直接發佈）｜SRE 執行管理｜AI 工具執行管理；功能沒有提供的操作直接略過，不留空欄。
+      [f.actions.includes('query')?PERM_QUERY_ACTION:PERM_ACTIONS[0],PERM_EDIT_ACTION,f.actions.includes('member')?PERM_MEMBER_ACTION:f.actions.includes('direct-publish')?PERM_DIRECT_ACTION:PERM_ACTIONS[1],...PERM_EXEC_ACTIONS].forEach(a=>{
         if(!f.actions.includes(a.key))return;
         const locked=permIsLocked(f,a.key);
         const box=`<label class="pm-act${locked?' pm-locked':''}"${locked?' title="所有內部帳號預設具有，不可取消"':''}><input type="checkbox" data-pm-act="${f.id}|${a.key}"${locked?' data-pm-locked':''}${isOn(f,a.key)?' checked':''}${readonly||locked?' disabled':''}> <span>${a.label}</span></label>`;

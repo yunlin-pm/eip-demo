@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>公司大事紀管理｜Bibian EIP Demo</title>
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/shell.css">
+  <link rel="stylesheet" href="../../assets/css/eip-layout.css">
+  <link rel="stylesheet" href="../../assets/css/memo.css">
+  <link rel="stylesheet" href="../../assets/css/claim-list.css">
+  <link rel="stylesheet" href="../../assets/css/list-management.css">
+  <link rel="stylesheet" href="../../assets/css/announcement.css">
+  <link rel="stylesheet" href="../../assets/css/bibian-news.css">
+  <link rel="stylesheet" href="../../assets/css/milestone.css">
+  <link rel="stylesheet" href="../../assets/css/news-admin.css">
+</head>
+<body class="eip-shared-layout eip-list-page na-list" data-eip-root="../../" data-eip-module="announcement" data-eip-sections="announcement-admin,company-timeline,ops-news,industry-news,activity-log" data-eip-l2="company-timeline" data-eip-l3="" data-eip-user="示範員工A (D001)">
+  <header class="eip-shell-bar demo-preview-bar"><a class="eip-shell-brand demo-preview-brand" href="../../index.html" aria-label="返回系統功能目錄"><span class="demo-back" aria-hidden="true">‹</span><b class="demo-badge">Demo</b><strong>Bibian EIP</strong></a><label class="demo-scenario">檢視身分（Demo）<select id="roleSel"><option value="edit">查詢＋編輯</option><option value="query">僅查詢</option></select></label></header>
+  <div id="eipAppHeader"></div>
+  <main>
+    <div class="breadcrumb"><a href="../overview.html">總覽</a>　›　企業資訊管理　›　公司大事紀</div>
+    <div class="title-row"><div><h1>公司大事紀</h1><p>由管理者維護，不開放投稿；儲存後即顯示在總覽與公司大事紀內容頁（所有公司同仁皆可看到）。</p></div><a class="btn primary" id="addBtn" href="detail.html?mode=new">＋ 新增大事紀</a></div>
+    <nav class="tabs na-tabs" id="tabs" aria-label="清單"><button type="button" class="tab active" data-tab="list">大事紀<span class="na-count" id="cntList">0</span></button><button type="button" class="tab" data-tab="years">年度標語<span class="na-count" id="cntYears">0</span></button></nav>
+    <div id="paneList">
+      <section class="filters na-filters ms-filters" aria-label="查詢條件">
+        <div class="field"><label for="fCat">分類</label><select id="fCat"><option value="">全部</option></select></div>
+        <div class="field"><label for="fYear">年份</label><select id="fYear"><option value="">全部</option></select></div>
+        <div class="field wide"><label for="fKeyword">關鍵字</label><input id="fKeyword" placeholder="標題／說明"></div>
+        <div class="filter-actions"><button class="btn" id="clear" type="button">清除</button><button class="btn primary" id="search" type="button">查詢</button></div>
+      </section>
+      <div class="resultbar"><span>查詢共 <b id="count">0</b> 筆</span></div>
+      <div class="mobile-claim-list" id="cards"></div>
+      <div class="table-wrap"><table class="na-table ms-table"><thead><tr><th class="col-op">操作</th><th class="col-date">日期</th><th class="col-cat">分類</th><th>標題／說明</th><th class="col-who">最後編輯</th></tr></thead><tbody id="rows"></tbody></table><div class="empty" id="empty" hidden>查無符合條件的大事紀</div></div>
+      <div class="mobile-empty" id="mobileEmpty" hidden>查無符合條件的大事紀</div>
+    </div>
+    <div id="paneYears" hidden>
+      <p class="ms-year-note">年度標語顯示在公司大事紀內容頁上方的年份軸（每年一個節點）。未填寫時，改顯示該年最新一筆大事紀的標題。只列出有大事紀的年份。</p>
+      <div class="table-wrap"><table class="na-table ms-year-table"><thead><tr><th class="col-year">年份</th><th class="col-n">大事紀</th><th>年度標語</th><th>年份軸顯示</th></tr></thead><tbody id="yearRows"></tbody></table></div>
+      <div class="ms-year-actions" id="yearActions"><button class="btn primary" id="saveYears" type="button">儲存年度標語</button></div>
+    </div>
+  </main>
+  <div id="eipAppFooter"></div><script src="../../assets/js/eip-layout.js?v=370b4f9"></script><script src="../../assets/js/bibian-news-data.js"></script><script src="../../assets/js/news-admin-common.js"></script><script src="../../assets/js/milestone-admin-list.js"></script>
+</body>
+</html>
