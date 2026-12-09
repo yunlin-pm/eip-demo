@@ -123,7 +123,12 @@ tr[data-foreign] .lt-real{display:none}tr[data-foreign] .lt-mask{display:inline}
 .invoice-body{grid-template-columns:minmax(0,1fr)!important}
 
 /* 付款方式＝現金：隱藏付款條件、指定匯款日與整塊匯款資料，改顯示「預計領取現金日」（2026-11-03） */
-.cash-only{display:none}body.is-cash .cash-only{display:block}body.is-cash .cash-hide{display:none!important}
+.cash-only{display:none}body.is-cash .cash-only{display:block}body.is-cash .cash-hide,body.is-card .cash-hide,body.is-vcard .cash-hide{display:none!important}
+/* 付款方式＝公司虛擬信用卡：刷卡資訊（刷卡類型為週期性才顯示每期金額、期數、預計使用起迄日；一次性顯示說明） */
+.vcard-only,.vc-periodic,.vc-once{display:none}
+body.is-vcard .vcard-only{display:block}
+body.is-vkind-periodic .vc-periodic{display:block}
+body.is-vkind-once .vc-once{display:block}
 /* 請款明細：容器寬度不足（手機或視窗較窄）時，每筆明細改為堆疊排版：摘要與頻道各佔一列，下一列為金額＋複製／刪除 */
 @container (max-width:700px){.detail-table thead{display:none}
 .detail-table,.detail-table tbody{display:block}
@@ -133,3 +138,9 @@ tr[data-foreign] .lt-real{display:none}tr[data-foreign] .lt-mask{display:inline}
 .detail-table td.money{grid-column:1/3}
 .detail-table .detail-channel{height:44px}
 .detail-table td.detail-act{width:40px!important;display:flex;align-items:center;justify-content:center}}
+/* 2026-12-04：左欄實際寬度不足時（例如側邊選單展開），基本資料三欄會超出左欄、壓到右側「付款與匯款資料」。
+   改以左欄本身的寬度判斷欄數，且欄寬不再有硬性最小值。 */
+.v2-left{container-type:inline-size}
+.v2-basic-grid{grid-template-columns:minmax(0,1.3fr) minmax(0,1.35fr) minmax(0,.8fr)!important}
+@container (max-width:780px){.v2-basic-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}}
+@container (max-width:520px){.v2-basic-grid{grid-template-columns:minmax(0,1fr)!important}}
