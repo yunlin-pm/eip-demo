@@ -43,7 +43,8 @@ const PERM_CATALOG=[
   ]},
   {id:'finance',label:'財務作業',funcs:[
     {id:'vendor',label:'廠商匯款資料',actions:['query','edit'],locked:[]},
-    {id:'payroll',label:'員工帳戶資料',actions:['query','edit'],locked:[]}
+    {id:'payroll',label:'員工帳戶資料',actions:['query','edit'],locked:[]},
+    {id:'vq-ledger',label:'虛擬信用卡帳務明細',actions:['query','edit'],locked:[]}
   ]},
   {id:'biz-ops',label:'企業營運管理',funcs:[
     {id:'vc-company-doc',label:'公司虛擬信用卡管理（單據版）',actions:['query','edit'],locked:[]},
