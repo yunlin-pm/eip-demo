@@ -101,7 +101,7 @@ function vqSeed(){
   ];
   return{cards,apps,tx,posts};
 }
-const VQ_KEY='vqDemo10';
+const VQ_KEY='vqPublicDemo11';
 function vqLoad(){try{const s=sessionStorage.getItem(VQ_KEY);if(s)return JSON.parse(s)}catch(e){}return vqSeed()}
 function vqSave(db){try{sessionStorage.setItem(VQ_KEY,JSON.stringify(db))}catch(e){}}
 function vqReset(){try{sessionStorage.removeItem(VQ_KEY)}catch(e){}}
