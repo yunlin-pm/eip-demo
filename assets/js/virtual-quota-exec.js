@@ -13,7 +13,7 @@ const app=db.apps.find(a=>a.no===params.get('no'))||db.apps[0];
 const row=(l,v)=>`<div class="field"><span class="label">${l}</span><div class="vc-val">${v}</div></div>`;
 const flash=(t,h)=>{$('#flash').innerHTML=`<p class="vc-msg ${t}">${h}</p>`};
 const ME='示範員工C';
-const userCards=()=>db.cards.filter(c=>c.user===vqUser(app)&&['active','applying'].includes(vqState(c)));
+const userCards=()=>db.cards.filter(c=>c.user===vqUser(app)&&['active','paused','applying'].includes(vqState(c)));
 
 /* 畫面情境：切換示範的申請單 */
 /* 只列畫面不同的代表情境；從列表點進其他單時，另外顯示該單號 */
@@ -37,14 +37,14 @@ const R=app.req,has=t=>app.types.includes(t);
 function renderSet(){
   /* 開新卡只適用「新卡」「調高額度」；調降、臨時調高、延長期限只能套用在既有卡 */
   const cs=userCards(),allowNew=has('new')||has('raise')||!cs.length,pick=cs.length&&!has('new')?cs[0].id:'new';
-  const cardOpts=cs.map(c=>`<label class="${pick===c.id?'on':''}"><input type="radio" name="target" value="${c.id}"${pick===c.id?' checked':''}><span><b class="vc-mono">${vqMask(c.card)}</b><small>一般額度 ${vqNum(c.limit)}．本期已刷 ${vqNum(c.spent)}．有效至 ${c.validTo}</small></span></label>`).join('')
+  const cardOpts=cs.map(c=>`<label class="${pick===c.id?'on':''}"><input type="radio" name="target" value="${c.id}"${pick===c.id?' checked':''}><span><b class="vc-mono">${vqMask(c.card)}${vqState(c)==='paused'?'<em class="vq-pause-tag">暫停使用中</em>':''}</b><small>一般額度 ${vqNum(c.limit)}．本期已刷 ${vqNum(c.spent)}．有效至 ${c.validTo}</small></span></label>`).join('')
     +(allowNew?`<label class="${pick==='new'?'on':''}"><input type="radio" name="target" value="new"${pick==='new'?' checked':''}><span><b>開一張新卡</b><small>向銀行申請新的虛擬子卡</small></span></label>`:'');
   let h=row('對應卡片',`<div class="vq-cardpick" id="pick">${cardOpts}</div>`);
   const needLimit=has('new')||has('raise')||has('lower');
   h+=`<div id="limitRow">${row('一般額度',`<div class="vc-inline"><span class="vc-unit">NT$</span><input class="control vc-amount" id="limit" inputmode="numeric"></div><span class="vq-cap" id="limitCap"></span><span class="vq-diff" id="limitDiff" hidden></span>`)}</div>`;
   if(has('temp'))h+=row('臨時調高',`<div class="vc-inline"><span class="vc-unit">NT$</span><input class="control vc-amount" id="tAmt" inputmode="numeric" value="${vqNum(R.temp.amount)}"></div><div class="vc-inline" style="margin-top:8px"><input class="control vc-date" id="tStart" value="${R.temp.start}"><span>～</span><input class="control vc-date" id="tEnd" value="${R.temp.end}"></div><span class="vq-cap">核准：${vqNum(R.temp.amount)}，${R.temp.start}～${R.temp.end}；金額不可高於、期間不可超出核准範圍</span><span class="vq-diff" id="tDiff" hidden></span>`);
   h+=`<div id="validRow">${row('有效期限',`<input class="control vc-date" id="valid"><span class="vq-cap" id="validCap"></span><span class="vq-diff" id="validDiff" hidden></span>`)}</div>`;
-  h+=`<div id="reasonRow" hidden>${row('與申請不同的原因（必填）',`<textarea class="control" id="reason" rows="2" maxlength="200" placeholder="必填，會寫在通知信與申請歷程中"></textarea>`)}</div><div id="setErr" style="padding:0 20px"></div>`;
+  h+=`<div id="reasonRow" hidden>${row('與申請不同的原因（必填）',`<textarea class="control" id="reason" rows="2" maxlength="200" placeholder="必填，會寫在通知信與申請異動紀錄中"></textarea>`)}</div><div id="setErr" style="padding:0 20px"></div>`;
   $('#setRows').innerHTML=h;
   $$('#pick input').forEach(r=>r.onchange=()=>{$$('#pick label').forEach(l=>l.classList.toggle('on',l.querySelector('input').checked));syncTarget()});
   ['limit','tAmt','tStart','tEnd','valid'].forEach(id=>{const el=$('#'+id);if(el)el.oninput=check});
@@ -67,6 +67,7 @@ const num=v=>Number(String(v||'').replace(/[^\d]/g,''));
 function check(){
   const errs=[];let diff=false;
   const t=target(),c=db.cards.find(x=>x.id===t);
+  if(c&&vqState(c)==='paused')errs.push('此卡暫停使用中，請先到卡片頁「恢復使用」後再執行');
   if(!$('#limitRow').hidden){const v=num($('#limit').value),cap=R.limit!=null?R.limit:(c?c.limit:0);
     if(!v)errs.push('請輸入一般額度');else if(v>cap)errs.push('一般額度不可高於核准值');
     if(has('lower')&&c&&v>=c.limit)errs.push('調降後的額度需低於目前額度');
@@ -81,6 +82,7 @@ function check(){
     else{if(R.validTo&&v>R.validTo)errs.push('有效期限不可晚於申請日期');if(v<vqToday())errs.push('有效期限不可早於今天')}
     const d=R.validTo&&v!==R.validTo;$('#validDiff').hidden=!d;if(d){$('#validDiff').textContent=`與申請不同：申請 ${R.validTo} → 設定 ${v}`;diff=true}}
   $('#reasonRow').hidden=!diff;
+  const pz=c&&vqState(c)==='paused';$('#setErr').innerHTML=pz?`<p class="vc-msg warn">此卡暫停使用中（${vqEsc(c.pause?c.pause.reason:'')}），需先到<a href="card.html?id=${c.id}" target="_blank" rel="noopener">卡片頁</a>「恢復使用」後才能執行。</p>`:'';
   return{errs:errs.filter(x=>!x.startsWith('注意')),warns:errs.filter(x=>x.startsWith('注意')),diff};
 }
 

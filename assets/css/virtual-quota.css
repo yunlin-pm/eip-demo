@@ -162,3 +162,41 @@ a.vq-proof-link{color:#0969c7;text-decoration:none;cursor:pointer}a.vq-proof-lin
 .vq-manual{display:inline-block;padding:1px 8px;border-radius:9px;background:#f2f4f7;color:#475467;font-size:12px;font-weight:700}
 .vq-my-stop{margin:16px 20px 0}
 .vq-info-cell.r{text-align:left}
+/* 暫停使用 */
+.vc-status.s-paused,.mobile-status.s-paused{background:#b54708}
+.vq-info-pause{padding:10px 12px;border-radius:6px;background:#fff4e5;color:#93370d;font-size:14px}
+.vq-pause-tag{display:inline-block;font-style:normal;font-size:12px;line-height:1.5;padding:0 6px;border-radius:4px;background:#fff4e5;color:#93370d;margin-left:6px;white-space:nowrap}
+.vq-resume-tbl{width:100%;border-collapse:collapse;margin:4px 0 0;table-layout:fixed}
+.vq-resume-tbl td{white-space:normal;word-break:break-word}
+.vq-resume-tbl th,.vq-resume-tbl td{padding:8px 10px;border-bottom:1px solid #eaecf0;text-align:left;vertical-align:top;font-size:14px}
+.vq-resume-tbl th{width:96px;background:#f8f9fb;font-weight:600}
+.vq-resume-tbl .control{max-width:180px}
+.vq-resume-tbl small{display:block;color:#667085;margin-top:4px}
+/* 消費明細／請款狀態 */
+.vq-claim{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;line-height:1.6;white-space:nowrap;font-weight:600}
+.vq-claim.c-none{background:#fff4e5;color:#93370d}.vq-claim.c-ing{background:#e8f1fb;color:#1d4f91}.vq-claim.c-done{background:#e7f6ec;color:#1b6e3a}
+.vq-kind{display:inline-block;padding:0 6px;border-radius:4px;font-size:12px;white-space:nowrap}
+.vq-kind.k-fee{background:#f2f4f7;color:#475467}.vq-kind.k-refund{background:#fdecee;color:#9b1c2c}
+.vq-neg{color:#b42318}
+.vq-mark{display:inline-block;white-space:nowrap;color:#1b6e3a;font-weight:600;font-size:13px}.vq-mark small{display:block;font-weight:400;color:#667085;font-size:12px}
+.vq-postbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:6px 0 8px}
+.vq-postbar .vq-postsum{color:#344054;font-size:14px}.vq-postbar .vq-postsum b{color:#b42318;font-size:16px}
+.vq-post-note{margin:4px 0 8px;color:#667085;font-size:13px}
+.vq-batch{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 10px}
+.vq-batch .vq-sel{color:#344054;font-size:14px;margin-right:6px}
+.vq-sum.vq-sum6{grid-template-columns:repeat(6,minmax(0,1fr))}.vq-sum div small{display:block;color:#667085;font-size:12px;margin-top:2px}
+.vq-ffilters{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:900px){.vq-sum.vq-sum6{grid-template-columns:repeat(2,minmax(0,1fr))}.vq-ffilters{grid-template-columns:1fr}}
+.vq-tabpanel .vq-post-note{margin:10px 20px 6px}.vq-tabpanel .vq-postbar{margin:6px 20px 10px}
+.vq-plain-link{color:#1d4f91;text-decoration:underline;white-space:nowrap}
+.vq-table th small.vc-cell-sub{font-weight:400}
+.vq-fin th,.vq-fin td{padding-left:5px;padding-right:5px}.vq-fin td.wrap{min-width:110px}
+.vq-ms{position:relative;display:inline-block;min-width:170px}
+.vq-ms summary{list-style:none;cursor:pointer;height:38px;display:flex;align-items:center;padding:0 28px 0 10px;border:1px solid #b9c5d1;border-radius:6px;background:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:280px;font-size:14px;color:#17202a}
+.vq-ms summary::-webkit-details-marker{display:none}.vq-ms summary:after{content:'⌄';position:absolute;right:10px;color:#526275}
+.vq-ms-opts{position:absolute;z-index:30;top:42px;left:0;min-width:100%;background:#fff;border:1px solid #d0d5dd;border-radius:6px;box-shadow:0 6px 16px rgba(16,24,40,.12);padding:6px 0}
+.vq-ms-opts label{display:flex!important;gap:8px;align-items:center;padding:6px 12px;white-space:nowrap;cursor:pointer;font-weight:400!important;color:#344054;margin:0}
+.vq-filters .vq-ms{display:block;width:100%}.vq-filters .vq-ms summary{max-width:none;height:34px;border-radius:4px}
+.vq-ms-opts input{width:16px!important;height:16px!important;min-width:0!important;margin:0!important;padding:0!important;flex:none!important}.vq-ms-opts label{justify-content:flex-start}
+.vq-claim.c-ret{background:#fdecee;color:#9b1c2c}
+th.vq-thw{white-space:normal!important;min-width:0;width:72px;line-height:1.35}

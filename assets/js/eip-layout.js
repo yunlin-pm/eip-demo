@@ -15,7 +15,8 @@
     ]},
     finance:{label:'財務作業',href:'pages/remittance/vendor-list.html',sections:[
       {id:'vendor',label:'廠商匯款資料',href:'pages/remittance/vendor-list.html'},
-      {id:'payroll',label:'員工帳戶資料',href:'pages/remittance/payroll-list.html'}
+      {id:'payroll',label:'員工帳戶資料',href:'pages/remittance/payroll-list.html'},
+      {id:'vq-ledger',label:'虛擬信用卡帳務明細',href:'pages/virtual-quota/finance.html'}
     ]},
     'biz-ops':{label:'企業營運管理',href:'pages/virtual-cards/list.html',sections:[
       {id:'virtual-card',label:'公司虛擬信用卡管理（單據版）',href:'pages/virtual-cards/list.html'},

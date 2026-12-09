@@ -23,13 +23,13 @@ if(src){
   if(Q.get('copy')&&(MODE==='new')){/* 複製：臨時調高期間不帶入，避免帶到過去日期 */st.tStart='';st.tEnd=''}
 }else{
   if(VA_UNIT[Q.get('applicant')])st.applicant=st.user=Q.get('applicant');
-  if(Q.get('card')&&db.cards.some(c=>c.id===Q.get('card')&&c.user===st.user&&vqState(c)==='active'))st.card=Q.get('card');
+  if(Q.get('card')&&db.cards.some(c=>c.id===Q.get('card')&&c.user===st.user&&['active','paused'].includes(vqState(c))))st.card=Q.get('card');
   const t=Q.get('type');if(t&&VQ_TYPE[t])st.types.add(t);
 }
 
 /* 實際使用人須與申請人同一單位（簽核主管依申請人單位） */
 const sameUnit=a=>Object.keys(VA_UNIT).filter(p=>VA_UNIT[p]===VA_UNIT[a]);
-const myCards=()=>db.cards.filter(c=>c.user===st.user&&vqState(c)==='active');
+const myCards=()=>db.cards.filter(c=>c.user===st.user&&['active','paused'].includes(vqState(c)));
 const card=()=>db.cards.find(c=>c.id===st.card);
 const has=t=>st.types.has(t);
 const num=v=>Number(String(v).replace(/,/g,''))||0;
@@ -46,15 +46,15 @@ function header(){
 }
 
 /* 申請內容 */
-function cardLine(c){if(!c)return'';return`<div class="va-cur"><span>目前額度 <b>${vqMoney(vqEff(c))}</b>${vqTempOn(c)?`<small>（臨時調高至 ${c.temp.end}，一般額度 ${vqMoney(c.limit)}）</small>`:''}</span><span>本期已刷 <b>${vqMoney(c.spent)}</b></span><span>有效至 <b>${c.validTo}</b></span></div>`}
+function cardLine(c){if(!c)return'';return`<div class="va-cur"><span>目前額度 <b>${vqMoney(vqEff(c))}</b>${vqTempOn(c)?`<small>（臨時調高至 ${c.temp.end}，一般額度 ${vqMoney(c.limit)}）</small>`:''}</span><span>本期已刷 <b>${vqMoney(c.spent)}</b></span><span>有效至 <b>${c.validTo}</b></span></div>${vqState(c)==='paused'?'<p class="va-warn" style="margin-top:6px">此卡目前暫停使用中，仍可提出申請；核准後需待虛擬卡設定人員「恢復使用」後才會執行。</p>':''}`}
 const diffText=(base,v)=>v?`一般額度 ${vqNum(base)} → <b>${vqNum(v)}</b>（${v>=base?'+':''}${vqNum(v-base)}）`:`目前一般額度 ${vqNum(base)}`;
 function contentEdit(){
   const cs=myCards(),c=card(),isNew=has('new');
   const typeBox=ORDER.map(t=>`<label><input type="checkbox" name="vType" value="${t}"${has(t)?' checked':''}> ${VQ_TYPE[t]}</label>`).join('');
-  const cardRow=isNew?'':`<div class="va-row seal-row"><div class="seal-row-label"><span class="label req">對應卡片</span></div><div class="seal-row-body vertical">${cs.length?`<select class="control va-card" id="fCard"><option value="">請選擇要調整的卡片</option>${cs.map(x=>`<option value="${x.id}"${x.id===st.card?' selected':''}>${vqEsc(x.nick||x.id)}｜${vqMask(x.card)}</option>`).join('')}</select>${cardLine(c)}`:`<p class="va-warn">實際使用人目前沒有可調整的虛擬卡（已到期或已停卡的卡無法調整），請改選「新卡」。</p>`}</div></div>`;
+  const cardRow=isNew?'':`<div class="va-row seal-row"><div class="seal-row-label"><span class="label req">對應卡片</span></div><div class="seal-row-body vertical">${cs.length?`<select class="control va-card" id="fCard"><option value="">請選擇要調整的卡片</option>${cs.map(x=>`<option value="${x.id}"${x.id===st.card?' selected':''}>${vqEsc(x.nick||x.id)}｜${vqMask(x.card)}${vqState(x)==='paused'?'（暫停使用中）':''}</option>`).join('')}</select>${cardLine(c)}`:`<p class="va-warn">實際使用人目前沒有可調整的虛擬卡（已到期或已註銷的卡無法調整），請改選「新卡」。</p>`}</div></div>`;
   const base=c?c.limit:0,v=num(st.limit);
   const diff=c?`<small class="va-hint" id="fDiff">${diffText(base,v)}</small>`:'';
-  const limitRow=(isNew||has('raise')||has('lower'))?`<div class="va-row seal-row"><div class="seal-row-label"><span class="label req">${isNew?'期望額度':'調整後額度'}</span></div><div class="seal-row-body vertical"><div class="va-money"><span>NT$</span><input class="control" id="fLimit" inputmode="numeric" value="${st.limit===''?'':vqNum(st.limit)}" placeholder="${isNew?'請輸入期望額度':'請輸入調整後的一般額度'}"></div>${diff}<small class="va-hint">${isNew?'額度為循環額度，本期繳款後恢復；額度本身沒有期間。':has('lower')?'調降不可降為 0；如不再使用，請由虛擬卡設定人員停卡。':'填寫調整後的「一般額度」總額，不是增加的金額。'}</small></div></div>`:'';
+  const limitRow=(isNew||has('raise')||has('lower'))?`<div class="va-row seal-row"><div class="seal-row-label"><span class="label req">${isNew?'期望額度':'調整後額度'}</span></div><div class="seal-row-body vertical"><div class="va-money"><span>NT$</span><input class="control" id="fLimit" inputmode="numeric" value="${st.limit===''?'':vqNum(st.limit)}" placeholder="${isNew?'請輸入期望額度':'請輸入調整後的一般額度'}"></div>${diff}<small class="va-hint">${isNew?'額度為循環額度，本期繳款後恢復；額度本身沒有期間。':has('lower')?'調降不可降為 0；如不再使用，請由虛擬卡設定人員註銷。':'填寫調整後的「一般額度」總額，不是增加的金額。'}</small></div></div>`:'';
   const tempRow=has('temp')?`<div class="va-row seal-row"><div class="seal-row-label"><span class="label req">臨時調高</span></div><div class="seal-row-body vertical"><div class="va-money"><span>NT$</span><input class="control" id="fTAmt" inputmode="numeric" value="${st.tAmt===''?'':vqNum(st.tAmt)}" placeholder="臨時期間的額度"></div><div class="va-period"><input class="control" type="date" id="fTStart" value="${st.tStart}"><span>～</span><input class="control" type="date" id="fTEnd" value="${st.tEnd}"></div><small class="va-hint">${c?`一般額度 ${vqNum(c.limit)}；`:''}期滿自動恢復為一般額度。天數上限待銀行回覆結帳日／繳款日後訂定。</small></div></div>`:'';
   const validRow=(isNew||has('extend'))?`<div class="va-row seal-row"><div class="seal-row-label"><span class="label req">${isNew?'期望有效期限':'延長至'}</span></div><div class="seal-row-body vertical"><input class="control" type="date" id="fValid" value="${st.validTo}">${c&&has('extend')?`<small class="va-hint">目前有效至 ${c.validTo}</small>`:''}<small class="va-hint">實際有效期限由虛擬卡設定人員執行時設定，不會超過核准的期限。</small></div></div>`:'';
   return`<section class="panel"><h2>申請內容</h2><div class="panel-body seal-rows">${notice()}
@@ -208,7 +208,7 @@ function validate(){
   const v=num(st.limit);
   if(has('new')&&!v)e.push('請輸入期望額度。');
   if(c&&has('raise')){if(!v)e.push('請輸入調整後額度。');else if(v<=c.limit)e.push(`調高額度須大於目前一般額度 ${vqNum(c.limit)}。`)}
-  if(c&&has('lower')){if(!v)e.push('請輸入調整後額度；調降不可降為 0，如不再使用請由虛擬卡設定人員停卡。');else if(v>=c.limit)e.push(`調降額度須小於目前一般額度 ${vqNum(c.limit)}。`)}
+  if(c&&has('lower')){if(!v)e.push('請輸入調整後額度；調降不可降為 0，如不再使用請由虛擬卡設定人員註銷。');else if(v>=c.limit)e.push(`調降額度須小於目前一般額度 ${vqNum(c.limit)}。`)}
   if(has('temp')){const t=num(st.tAmt);if(!t)e.push('請輸入臨時調高額度。');else if(c&&t<=c.limit)e.push(`臨時調高額度須大於目前一般額度 ${vqNum(c.limit)}。`);
     if(!st.tStart||!st.tEnd)e.push('請填寫臨時調高期間。');else{if(slash(st.tStart)<T)e.push('臨時調高開始日不可早於今天。');if(st.tEnd<=st.tStart)e.push('臨時調高結束日須晚於開始日。')}}
   if(has('new')){if(!st.validTo)e.push('請填寫期望有效期限。');else if(slash(st.validTo)<=T)e.push('期望有效期限須晚於今天。')}

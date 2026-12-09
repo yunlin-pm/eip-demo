@@ -2,7 +2,7 @@
    新方向（2026-12-03 會議、12-04 主管同意）：比照個人信用卡。
    - 員工提出「虛擬卡額度申請」（附佐證）→ 簽核 → 作業管理執行（開新卡或調整既有卡）→ 刷卡 → 收到發票再請款。
    - 循環額度，額度本身沒有期間；可申請調整額度（調高／調降）、臨時調高（有期間，期滿自動恢復）、延長有效期限。
-   - 卡片只在有效期限到期或手動停卡時失效。
+   - 卡片只在有效期限到期或手動註銷時失效。
    - 管理人員執行時設定實際值，只能等於或低於核准值；不同時必填原因。
    - 查看卡號時才即時向銀行查詢，EIP 不保存卡號與 CVV。
    示意資料：日期以今天為基準換算，讓「已等待」「即將到期」等情境一直成立。 */
@@ -24,9 +24,10 @@ const VQ_DEPT={'示範員工A (D001)':'總經理室／後勤支援部／人事�
 const VQ_EMP={'示範員工A (D001)':'人事總務課','示範員工C (D003)':'人事總務課','示範員工B (D002)':'客服部','示範員工D (D004)':'代購部','示範員工E (D005)':'行銷企劃課'};
 const VQ_TYPE={new:'新卡',raise:'調高額度',lower:'調降額度',temp:'臨時調高',extend:'延長期限'};
 const VQ_EXEC={pending:'尚未執行',sending:'銀行處理中',done:'已執行',reject:'不執行'};
-const VQ_CARD_STATE={active:'有效',applying:'開卡中',expired:'已到期',stopped:'已停卡'};
+const VQ_CARD_STATE={active:'有效',paused:'暫停使用',applying:'開卡中',expired:'已到期',stopped:'已註銷'};
 const VQ_REJECT=['佐證不足','額度超出公司規範','請改用其他付款方式','重複申請','其他'];
 const VQ_STOP=['人員離職或異動','長期未使用','使用狀況異常','卡號疑似外洩','其他'];
+const VQ_PAUSE=['卡號疑似外洩（查證中）','使用狀況異常（查證中）','使用人長期休假','其他'];
 
 function vqSeed(){
   const T=vqToday(),A=n=>vqAdd(T,n);
@@ -38,9 +39,13 @@ function vqSeed(){
     {id:'VQ-2026-0003',nick:'廣告與設備採購',user:'示範員工D (D004)',card:'0000000000005521',limit:20000,temp:{amount:100000,start:A(-3),end:A(12)},validTo:'2027/03/31',spent:76000,status:'active',issued:'2026/04/08',
      log:[['2026/04/08 11:20','開卡','示範員工C','一般額度 NT$ 20,000；有效期限 2027/03/31','CBS-VCL-2026-00017'],[`${A(-3)} 09:05`,'臨時調高','示範員工C',`臨時額度 NT$ 100,000（${A(-3)}～${A(12)}）（核准 NT$ 120,000，原因：依報價單金額設定）`,'CBS-VCL-2026-00027']]},
     {id:'VQ-2026-0004',nick:'設計軟體',user:'示範員工C (D003)',card:'0000000000009034',limit:10000,temp:null,validTo:'2027/01/31',spent:0,status:'stopped',issued:'2026/02/03',stop:{at:'2026/11/20 16:30',by:'示範員工A',reason:'人員離職或異動',note:'調任海外事業部，改由新單位申請'},
-     log:[['2026/02/03 15:00','開卡','示範員工A','一般額度 NT$ 10,000；有效期限 2027/01/31','CBS-VCL-2026-00010'],['2026/11/20 16:30','停卡','示範員工A','停卡（原因：人員離職或異動：調任海外事業部，改由新單位申請）','']]},
+     log:[['2026/02/03 15:00','開卡','示範員工A','一般額度 NT$ 10,000；有效期限 2027/01/31','CBS-VCL-2026-00010'],['2026/11/20 16:30','註銷','示範員工A','註銷（原因：人員離職或異動：調任海外事業部，改由新單位申請）','']]},
     {id:'VQ-2026-0005',nick:'研討會與差旅',user:'示範員工A (D001)',card:'0000000000006610',limit:5000,temp:null,validTo:'2026/09/30',spent:0,status:'active',issued:'2026/01/12',
-     log:[['2026/01/12 10:00','開卡','示範員工C','一般額度 NT$ 5,000；有效期限 2026/09/30','CBS-VCL-2026-00008']]}
+     log:[['2026/01/12 10:00','開卡','示範員工C','一般額度 NT$ 5,000；有效期限 2026/09/30','CBS-VCL-2026-00008']]},
+    /* 暫停使用中（臨時額度仍在期間內），示範「恢復使用」 */
+    {id:'VQ-2026-0006',nick:'直播活動採購',user:'示範員工D (D004)',card:'0000000000003358',limit:30000,temp:{amount:50000,start:A(-5),end:A(10)},validTo:'2027/05/31',spent:12600,status:'paused',issued:'2026/05/20',
+     pause:{at:`${A(-1)} 14:20`,by:'示範員工C',reason:'卡號疑似外洩（查證中）',note:'收到不明商家授權通知，向使用人確認中'},
+     log:[['2026/05/20 10:30','開卡','示範員工C','一般額度 NT$ 30,000；有效期限 2027/05/31','CBS-VCL-2026-00018'],[`${A(-5)} 10:10`,'臨時調高','示範員工C',`臨時額度 NT$ 50,000（${A(-5)}～${A(10)}）`,'CBS-VCL-2026-00028'],[`${A(-1)} 14:20`,'暫停使用','示範員工C','暫停使用（原因：卡號疑似外洩（查證中）：收到不明商家授權通知，向使用人確認中）','']]}
   ];
   const P=(t,ext)=>Object.assign({no:'',applicant:'',types:[],purpose:'',proofs:[],submitted:'',approved:'',exec:'pending',card:null,cur:{},req:{},result:null},ext);
   const apps=[
@@ -55,31 +60,90 @@ function vqSeed(){
     P(0,{no:'CBS-VCL-2026-00012',applicant:'示範員工A (D001)',types:['new'],card:'VQ-2026-0001',cur:{},req:{limit:10000,validTo:'2027/06/30'},purpose:'Claude Team、Zoom 等軟體訂閱',proofs:[{kind:'form',name:'AI工具使用申請',no:'CBS-AIT-2026-00040'}],submitted:'2026/05/26',approved:'2026/05/30',exec:'done',result:{at:'2026/06/02 10:15',by:'示範員工C',limit:10000,validTo:'2027/06/30'}}),
     P(0,{no:'CBS-VCL-2026-00008',applicant:'示範員工A (D001)',types:['new'],card:'VQ-2026-0005',cur:{},req:{limit:5000,validTo:'2026/12/31'},purpose:'研討會報名與差旅訂房',proofs:[{kind:'file',name:'研討會簡章.pdf'}],submitted:'2026/01/05',approved:'2026/01/09',exec:'done',result:{at:'2026/01/12 10:00',by:'示範員工C',limit:5000,validTo:'2026/09/30',reason:'研討會於 9 月結束，期限設定至 9/30'}}),
     P(0,{no:'CBS-VCL-2026-00015',applicant:'示範員工B (D002)',types:['new'],card:'VQ-2026-0002',cur:{},req:{limit:30000,validTo:A(5)},purpose:'客服通話系統月租',proofs:[{kind:'form',name:'雲端服務與資源申請',no:'CBS-ICS-2026-00012'}],submitted:'2026/03/09',approved:'2026/03/13',exec:'done',result:{at:'2026/03/16 09:40',by:'示範員工C',limit:30000,validTo:A(5)}}),
+    P(0,{no:'CBS-VCL-2026-00028',applicant:'示範員工D (D004)',types:['temp'],card:'VQ-2026-0006',cur:{limit:30000,validTo:'2027/05/31'},req:{temp:{amount:50000,start:A(-5),end:A(10)}},purpose:'年終直播活動道具與贈品採購',proofs:[{kind:'form',name:'採購請購單',no:'CBS-PUR-2026-00219'}],submitted:A(-10),approved:A(-6),exec:'done',result:{at:`${A(-5)} 10:10`,by:'示範員工C',temp:{amount:50000,start:A(-5),end:A(10)}}}),
+    P(0,{no:'CBS-VCL-2026-00018',applicant:'示範員工D (D004)',types:['new'],card:'VQ-2026-0006',cur:{},req:{limit:30000,validTo:'2027/05/31'},purpose:'直播活動器材與道具',proofs:[{kind:'form',name:'簽呈單',no:'CBS-GSI-2026-00042'}],submitted:'2026/05/12',approved:'2026/05/19',exec:'done',result:{at:'2026/05/20 10:30',by:'示範員工C',limit:30000,validTo:'2027/05/31'}}),
     P(0,{no:'CBS-VCL-2026-00017',applicant:'示範員工D (D004)',types:['new'],card:'VQ-2026-0003',cur:{},req:{limit:20000,validTo:'2027/03/31'},purpose:'電商平台廣告儲值',proofs:[{kind:'form',name:'簽呈單',no:'CBS-GSI-2026-00031'}],submitted:'2026/04/01',approved:'2026/04/07',exec:'done',result:{at:'2026/04/08 11:20',by:'示範員工C',limit:20000,validTo:'2027/03/31'}}),
     P(0,{no:'CBS-VCL-2026-00010',applicant:'示範員工C (D003)',types:['new'],card:'VQ-2026-0004',cur:{},req:{limit:10000,validTo:'2027/01/31'},purpose:'線上設計軟體',proofs:[{kind:'form',name:'AI工具使用申請',no:'CBS-AIT-2026-00011'}],submitted:'2026/01/26',approved:'2026/01/30',exec:'done',result:{at:'2026/02/03 15:00',by:'示範員工A',limit:10000,validTo:'2027/01/31'}})
   ];
   const tx=[
-    {card:'VQ-2026-0001',at:`${A(-2)} 10:02`,merchant:'CLAUDE.AI SUBSCRIPTION',cur:'USD',orig:30,twd:1004,ok:true},
-    {card:'VQ-2026-0001',at:`${A(-6)} 08:11`,merchant:'NOTION LABS INC',cur:'USD',orig:96,twd:3176,ok:true},
-    {card:'VQ-2026-0001',at:`${A(-9)} 21:30`,merchant:'ZOOM.US',cur:'USD',orig:120,twd:4000,ok:true},
-    {card:'VQ-2026-0001',at:`${A(-12)} 23:40`,merchant:'MIDJOURNEY INC',cur:'USD',orig:300,twd:9900,ok:false,note:'超過可用額度，被拒絕'},
-    {card:'VQ-2026-0002',at:`${A(-1)} 09:00`,merchant:'TWILIO INC',cur:'USD',orig:380,twd:12400,ok:true},
-    {card:'VQ-2026-0003',at:`${A(-2)} 15:20`,merchant:'映像器材股份有限公司',cur:'TWD',orig:68000,twd:68000,ok:true},
-    {card:'VQ-2026-0003',at:`${A(-8)} 10:00`,merchant:'GOOGLE ADS',cur:'TWD',orig:8000,twd:8000,ok:true}
+    {card:'VQ-2026-0001',at:`${A(-2)} 10:02`,code:'482913',ctry:'US',merchant:'CLAUDE.AI SUBSCRIPTION',cur:'USD',orig:30,twd:1004,ok:true},
+    {card:'VQ-2026-0001',at:`${A(-6)} 08:11`,code:'730215',ctry:'US',merchant:'NOTION LABS INC',cur:'USD',orig:96,twd:3176,ok:true},
+    {card:'VQ-2026-0001',at:`${A(-9)} 21:30`,code:'118406',ctry:'US',merchant:'ZOOM.US',cur:'USD',orig:120,twd:4000,ok:true},
+    {card:'VQ-2026-0001',at:`${A(-12)} 23:40`,code:'',ctry:'US',merchant:'MIDJOURNEY INC',cur:'USD',orig:300,twd:9900,ok:false},
+    {card:'VQ-2026-0002',at:`${A(-1)} 09:00`,code:'564720',ctry:'US',merchant:'TWILIO INC',cur:'USD',orig:380,twd:12400,ok:true},
+    {card:'VQ-2026-0003',at:`${A(-2)} 15:20`,code:'902337',ctry:'TW',merchant:'映像器材股份有限公司',cur:'TWD',orig:68000,twd:68000,ok:true},
+    {card:'VQ-2026-0003',at:`${A(-8)} 10:00`,code:'271049',ctry:'IE',merchant:'GOOGLE ADS',cur:'TWD',orig:8000,twd:8000,ok:true},
+    {card:'VQ-2026-0006',at:`${A(0)} 08:40`,code:'',ctry:'TW',merchant:'SHOPEE TAIWAN',cur:'TWD',orig:3200,twd:3200,ok:false},
+    {card:'VQ-2026-0006',at:`${A(-1)} 03:12`,code:'655128',ctry:'HK',merchant:'GLOBAL DIGI STORE HK',cur:'USD',orig:49,twd:1620,ok:true},
+    {card:'VQ-2026-0006',at:`${A(-4)} 14:05`,code:'340981',ctry:'TW',merchant:'台灣道具工坊',cur:'TWD',orig:10980,twd:10980,ok:true}
   ];
-  return{cards,apps,tx};
+  /* 消費入帳明細（入帳後；來源：銀行「公司卡每日消費明細」）。claimNo／claimSt：綁定的請款單；chk：財務已核對；settle：已沖帳 */
+  const F='示範員工G (D007)',Q=(n,o)=>Object.assign({id:'85531'+String(n).padStart(18,'0'),cur:'TWD',orig:0,kind:'buy',claimNo:'',claimSt:'',chk:null,settle:null},o);
+  const posts=[
+    Q(1,{card:'VQ-2026-0001',txDate:A(-6),posted:A(-3),merchant:'NOTION LABS INC',cur:'USD',orig:96,twd:3150}),
+    Q(2,{card:'VQ-2026-0001',txDate:A(-6),posted:A(-3),merchant:'NOTION LABS INC',kind:'fee',twd:47}),
+    Q(3,{card:'VQ-2026-0001',txDate:A(-9),posted:A(-7),merchant:'ZOOM.US',cur:'USD',orig:120,twd:3960,claimNo:'CBS-FRE-2026-00125',claimSt:'簽核中'}),
+    Q(4,{card:'VQ-2026-0001',txDate:A(-9),posted:A(-7),merchant:'ZOOM.US',kind:'fee',twd:59,claimNo:'CBS-FRE-2026-00125',claimSt:'簽核中'}),
+    Q(5,{card:'VQ-2026-0001',txDate:A(-20),posted:A(-18),merchant:'CANVA PRO',cur:'USD',orig:15,twd:488}),
+    Q(6,{card:'VQ-2026-0001',txDate:A(-17),posted:A(-16),merchant:'CANVA PRO',kind:'refund',cur:'USD',orig:-15,twd:-488}),
+    Q(7,{card:'VQ-2026-0001',txDate:A(-32),posted:A(-30),merchant:'CLAUDE.AI SUBSCRIPTION',cur:'USD',orig:30,twd:975,claimNo:'CBS-FRE-2026-00098',claimSt:'已核准',chk:{by:F,at:`${A(-20)} 10:12`},settle:{by:F,at:`${A(-12)} 15:30`}}),
+    Q(8,{card:'VQ-2026-0001',txDate:A(-32),posted:A(-30),merchant:'CLAUDE.AI SUBSCRIPTION',kind:'fee',twd:15,claimNo:'CBS-FRE-2026-00098',claimSt:'已核准',chk:{by:F,at:`${A(-20)} 10:12`},settle:{by:F,at:`${A(-12)} 15:30`}}),
+    Q(9,{card:'VQ-2026-0005',txDate:'2026/09/20',posted:'2026/09/22',merchant:'台灣數位經濟研討會',twd:4000,claimNo:'CBS-FRE-2026-00072',claimSt:'已核准',chk:{by:F,at:'2026/10/02 09:40'},settle:{by:F,at:'2026/10/15 14:00'}}),
+    Q(10,{card:'VQ-2026-0002',txDate:A(-31),posted:A(-29),merchant:'TWILIO INC',cur:'USD',orig:380,twd:12300}),
+    Q(11,{card:'VQ-2026-0002',txDate:A(-31),posted:A(-29),merchant:'TWILIO INC',kind:'fee',twd:185}),
+    Q(12,{card:'VQ-2026-0003',txDate:A(-2),posted:A(-1),merchant:'映像器材股份有限公司',twd:68000}),
+    Q(13,{card:'VQ-2026-0003',txDate:A(-8),posted:A(-7),merchant:'GOOGLE ADS',twd:8000,claimNo:'CBS-FRE-2026-00131',claimSt:'已核准',chk:{by:F,at:`${A(-2)} 11:05`}}),
+    Q(14,{card:'VQ-2026-0006',txDate:A(-4),posted:A(-2),merchant:'台灣道具工坊',twd:10980}),
+    Q(15,{card:'VQ-2026-0006',txDate:A(-1),posted:A(0),merchant:'GLOBAL DIGI STORE HK',cur:'USD',orig:49,twd:1598}),
+    Q(16,{card:'VQ-2026-0006',txDate:A(-1),posted:A(0),merchant:'GLOBAL DIGI STORE HK',kind:'fee',twd:24}),
+    Q(17,{card:'VQ-2026-0004',txDate:'2026/11/14',posted:'2026/11/17',merchant:'ADOBE CREATIVE CLOUD',cur:'USD',orig:54.99,twd:1790}),
+    Q(18,{card:'VQ-2026-0004',txDate:'2026/11/14',posted:'2026/11/17',merchant:'ADOBE CREATIVE CLOUD',kind:'fee',twd:27})
+  ];
+  return{cards,apps,tx,posts};
 }
-const VQ_KEY='vqDemo5';
+const VQ_KEY='vqDemo10';
 function vqLoad(){try{const s=sessionStorage.getItem(VQ_KEY);if(s)return JSON.parse(s)}catch(e){}return vqSeed()}
 function vqSave(db){try{sessionStorage.setItem(VQ_KEY,JSON.stringify(db))}catch(e){}}
 function vqReset(){try{sessionStorage.removeItem(VQ_KEY)}catch(e){}}
 
+/* ---------- 消費入帳明細與請款 ---------- */
+const VQ_CTRY={TW:'台灣',US:'美國',HK:'香港',JP:'日本',IE:'愛爾蘭',SG:'新加坡'};
+const vqCtry=c=>c?`${VQ_CTRY[c]||c}`:'—';
+const vqTxResult=t=>t.ok?'<span class="vq-exec x-done">授權成功</span>':'<span class="vq-exec x-reject">交易阻斷</span>';
+const VQ_TX_NOTE='刷卡紀錄為銀行即時通知的刷卡當下結果，只有「授權成功」與「交易阻斷」兩種，銀行不提供阻斷原因。取消授權、刷退不會出現在刷卡紀錄，請至「消費入帳明細」查看入帳後的金額。';
+const VQ_TX_NOTE_ADMIN='刷卡紀錄為銀行即時通知的刷卡當下結果，只有「授權成功」與「交易阻斷」兩種，銀行不提供阻斷原因。取消授權、刷退不會出現在刷卡紀錄，入帳後的金額請至「消費入帳明細」查看。';
+const VQ_POST_KIND={buy:'消費',fee:'國外交易手續費',refund:'刷退'};
+const VQ_CLAIM={none:'未請款',ing:'請款中',done:'已請款'};
+const vqClaimSt=p=>!p.claimNo?'none':p.claimSt==='已核准'?'done':'ing';
+const vqClaimBadge=p=>{const s=vqClaimSt(p);return`<span class="vq-claim c-${s}">${VQ_CLAIM[s]}</span>`};
+const vqKindTag=p=>VQ_POST_KIND[p.kind];
+/* 消費地金額：手續費等發卡行調整交易沒有消費地金額；國內交易為 TWD */
+const vqOrig=p=>p.kind==='fee'?'—':`${p.cur} ${Number(p.cur==='TWD'&&!p.orig?p.twd:p.orig).toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:2})}`;
+const vqTwd=n=>(n<0?'-':'')+'NT$ '+Math.abs(Math.round(n)).toLocaleString('en-US');
+/* 帳單期（財務提供：每月 10 日結帳、28 日繳款截止；依入帳日計算，上月 11 日～本月 10 日為一期） */
+const VQ_CLOSE_DAY=10,VQ_DUE_DAY=28;
+const vqPeriod=d=>{let [y,m,dd]=String(d).split('/').map(Number);if(dd>VQ_CLOSE_DAY){m++;if(m>12){m=1;y++}}return`${y}/${vqPad(m)}`};
+const vqPeriodInfo=per=>{const [y,m]=per.split('/').map(Number),py=m===1?y-1:y,pm=m===1?12:m-1;return{from:`${py}/${vqPad(pm)}/${vqPad(VQ_CLOSE_DAY+1)}`,to:`${y}/${vqPad(m)}/${vqPad(VQ_CLOSE_DAY)}`,due:`${y}/${vqPad(m)}/${vqPad(VQ_DUE_DAY)}`}};
+const vqClaimUrl=no=>`../forms/claim-detail.html?mode=view-own&vqClaim=${encodeURIComponent(no)}`;
+/* 請款單狀態（明細綁定的請款單；未綁定為「未請款」）與多選篩選 */
+const VQ_CLAIM_ST=['未請款','申請中','簽核中','已退回','已核准'];
+const vqClaimMatch=(p,S)=>!S||!S.length||S.includes(p.claimNo?p.claimSt:'未請款');
+const vqClaimCell=p=>p.claimNo?`<a class="vq-plain-link" href="${vqClaimUrl(p.claimNo)}">${p.claimNo}</a>`:'—';
+/* 單據狀態：綁定請款單目前的簽核狀態；未請款顯示「—」 */
+const vqClaimStCell=p=>p.claimNo?`<span class="vq-claim ${{'已核准':'c-done','已退回':'c-ret'}[p.claimSt]||'c-ing'}">${vqEsc(p.claimSt)}</span>`:'—';
+const vqClaimMS=(id,S,hidden)=>`<details class="vq-ms" id="${id}"${hidden?' hidden':''}><summary>${S&&S.length?S.join('、'):'全部'}</summary><div class="vq-ms-opts"><label><input type="checkbox" value=""${!S||!S.length?' checked':''}>全部</label>${VQ_CLAIM_ST.map(x=>`<label><input type="checkbox" value="${x}"${S&&S.includes(x)?' checked':''}>${x}</label>`).join('')}</div></details>`;
+const vqClaimMSBind=id=>{const d=document.getElementById(id);if(!d)return;const bx=[...d.querySelectorAll('input')],sum=()=>{d.querySelector('summary').textContent=bx.filter(b=>b.value&&b.checked).map(b=>b.value).join('、')||'全部'};
+  bx.forEach(b=>b.onchange=()=>{if(!b.value){if(b.checked)bx.forEach(x=>{if(x.value)x.checked=false})}bx[0].checked=!bx.some(x=>x.value&&x.checked);sum()})};
+const vqClaimMSVal=id=>{const d=document.getElementById(id);return d?[...d.querySelectorAll('input')].filter(b=>b.value&&b.checked).map(b=>b.value):[]};
+document.addEventListener('click',e=>{document.querySelectorAll('details.vq-ms[open]').forEach(d=>{if(!d.contains(e.target))d.open=false})});
+const vqPosts=db=>db.posts||(db.posts=vqSeed().posts);
+
 /* 卡片狀態與額度 */
-function vqState(c){if(c.status==='stopped')return'stopped';if(c.status==='applying')return'applying';if(c.validTo<vqToday())return'expired';return'active'}
+function vqState(c){if(c.status==='stopped')return'stopped';if(c.status==='paused')return c.validTo<vqToday()?'expired':'paused';if(c.status==='applying')return'applying';if(c.validTo<vqToday())return'expired';return'active'}
 const vqTempOn=c=>!!(c.temp&&c.temp.start<=vqToday()&&c.temp.end>=vqToday());
 const vqEff=c=>vqTempOn(c)?c.temp.amount:c.limit;
 const vqAvail=c=>vqState(c)==='active'?Math.max(0,vqEff(c)-c.spent):0;
-const vqBadge=c=>{const s=vqState(c);return`<span class="vc-status s-${{active:'issued',applying:'applying',expired:'expired',stopped:'stopped'}[s]}">${VQ_CARD_STATE[s]}</span>`};
+const vqBadge=c=>{const s=vqState(c);return`<span class="vc-status s-${{active:'issued',paused:'paused',applying:'applying',expired:'expired',stopped:'stopped'}[s]}">${VQ_CARD_STATE[s]}</span>`};
 const vqExecBadge=a=>`<span class="vq-exec x-${a.exec}">${VQ_EXEC[a.exec]}</span>`;
 const vqTypes=a=>a.types.map(t=>`<span class="vq-type">${VQ_TYPE[t]}</span>`).join('');
 /* 實際使用人：卡片發給此人（未填時同申請人） */

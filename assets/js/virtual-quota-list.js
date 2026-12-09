@@ -1,5 +1,5 @@
 /* 公司虛擬信用卡管理（額度版）列表：申請待處理／所有虛擬卡／額度查詢
-   - 權限：三個查詢權限決定看得到哪個 Tab；「發卡設定」決定能不能執行、不執行、停卡、主動調降。
+   - 權限：三個查詢權限決定看得到哪個 Tab；「發卡設定」決定能不能執行、不執行、註銷、主動調降。
    - Demo 以頁首「畫面情境」切換：發卡設定權限（三個 Tab 全看得到並可操作）、僅查詢權限（只看，不能操作）。 */
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -54,7 +54,7 @@ $('#pType').onchange=renderPending;
 /* ---------- 所有虛擬卡 ---------- */
 function cList(){
   const st=$('#cState').value,q=$('#cKeyword').value.trim().toLowerCase(),kt=$('#cKeyType').value;
-  const order={active:0,applying:1,expired:2,stopped:3};
+  const order={active:0,paused:1,applying:2,expired:3,stopped:4};
   return db.cards.filter(c=>{
     if(st&&vqState(c)!==st)return false;
     const vd=String(c.validTo||'').replace(/\//g,''),vf=$('#cValFrom').value.trim(),vt=$('#cValTo').value.trim();
