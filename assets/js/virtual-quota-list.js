@@ -83,7 +83,7 @@ const bar=(u,s)=>{const p=pct(u,s);return`<div class="vc-bar" title="${p}%"><spa
 function renderQuota(){
   const act=db.cards.filter(c=>vqState(c)==='active');
   const S=act.reduce((a,c)=>a+vqEff(c),0),U=act.reduce((a,c)=>a+c.spent,0);
-  $('#qSum').innerHTML=`<div><span>有效卡數</span><b>${act.length} 張</b></div><div><span>目前額度合計</span><b>${vqMoney(S)}</b></div><div><span>本期已刷</span><b>${vqMoney(U)}</b></div><div><span>使用率</span><b>${pct(U,S)}%</b></div>`;
+  $('#qSum').innerHTML=`<div><span>有效卡數</span><b>${act.length} 張</b></div><div><span>目前額度合計</span><b>${vqMoney(S)}</b></div><div><span>已使用額度</span><b>${vqMoney(U)}</b></div><div><span>使用率</span><b>${pct(U,S)}%</b></div>`;
   const m=new Map();act.forEach(c=>{const d=VQ_EMP[c.user]||'—';if(!m.has(d))m.set(d,[]);m.get(d).push(c)});
   const ds=[...m].map(([k,cs])=>({k,n:cs.length,s:cs.reduce((a,c)=>a+vqEff(c),0),u:cs.reduce((a,c)=>a+c.spent,0)})).sort((a,b)=>b.s-a.s);
   $('#qRows').innerHTML=`<tr class="vc-subtotal"><td>${VQ_COMPANY}（小計）</td><td class="vc-num">${act.length}</td><td class="vc-num">${vqMoney(S)}</td><td class="vc-num">${vqMoney(U)}</td><td class="nowrap">${bar(U,S)}</td></tr>`+ds.map(d=>`<tr><td class="vc-dept">${vqEsc(d.k)}</td><td class="vc-num">${d.n}</td><td class="vc-num">${vqMoney(d.s)}</td><td class="vc-num">${vqMoney(d.u)}</td><td class="nowrap">${bar(d.u,d.s)}</td></tr>`).join('');

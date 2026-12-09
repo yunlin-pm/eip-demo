@@ -38,7 +38,7 @@ function render(){
     +`</div></div><div class="vq-info-group"><h3>額度</h3><div class="vq-info-row vq-info-amt">`
     +cell('一般額度',vqMoney(card.limit),'r')+cell('臨時額度',card.temp?`${vqMoney(card.temp.amount)}<small class="nowrap">${card.temp.start}～${card.temp.end}</small>`:'—','r')
     +cell('目前額度',on?`${vqMoney(vqEff(card))}<small>${tOn?'<em class="vq-temp-tag">臨時額度</em>':'<em class="vq-type">一般額度</em>'}</small>`:'—','r')
-    +cell('本期已刷',on||paused?vqMoney(card.spent):'—','r')+cell('剩餘可用',on?vqMoney(vqAvail(card)):'—','r strong')
+    +cell('已使用額度',on||paused?vqMoney(card.spent):'—','r')+cell('剩餘可用',on?vqMoney(vqAvail(card)):'—','r strong')
     +`</div></div>`+(paused&&card.pause?`<div class="vq-info-pause">暫停使用：${card.pause.at}　${vqEsc(card.pause.by)}：${vqEsc(card.pause.reason)}${card.pause.note?`（${vqEsc(card.pause.note)}）`:''}<br>暫停期間所有交易都會被拒絕；上方為暫停前的額度，恢復使用時可重新設定。</div>`:'')+(card.stop?`<div class="vq-info-stop">註銷：${card.stop.at}　${vqEsc(card.stop.by)}：${vqEsc(card.stop.reason)}${card.stop.note?`（${vqEsc(card.stop.note)}）`:''}</div>`:'');
   const apps=db.apps.filter(a=>a.card===card.id&&inR(a.approved)).sort((a,b)=>b.approved.localeCompare(a.approved));
   $('#appRows').innerHTML=apps.length?apps.map(a=>`<tr><td class="nowrap"><a href="exec.html?no=${a.no}">${a.no}</a></td><td class="nowrap">${a.approved}</td><td><div class="vq-req-lines">${vqReqParts(a).map(([t,x])=>`<div><span class="vq-type">${VQ_TYPE[t]}</span><span>${x}</span></div>`).join('')}</div></td><td class="wrap">${vqResultText(a)}</td><td>${vqExecBadge(a)}</td></tr>`).join(''):'<tr><td colspan="5" class="vc-dim">查詢區間內沒有申請紀錄</td></tr>';
@@ -61,12 +61,12 @@ function render(){
 }
 /* 刷卡紀錄｜申請異動紀錄｜異動紀錄 Tab（比照我的虛擬卡） */
 $$('[data-sub]').forEach(b=>b.onclick=()=>{$('#rLabel').textContent={tx:'交易日期',post:'入帳日期',apps:'核准日期',log:'異動日期'}[b.dataset.sub];$('#pfMsWrap').hidden=$('#pfStLabel').hidden=b.dataset.sub!=='post';$$('[data-sub]').forEach(x=>x.classList.toggle('active',x===b));$$('[data-pane]').forEach(p=>p.hidden=p.dataset.pane!==b.dataset.sub)});
-function openLower(){$('#lowerInfo').innerHTML=`目前一般額度 <b>${vqMoney(card.limit)}</b>，本期已刷 ${vqMoney(card.spent)}。調降後不可為 0；要停用請改用「註銷」。`;$('#lowerAmt').value='';$('#lowerReason').value='';$('#lowerErr').innerHTML='';$('#lowerModal').hidden=false}
+function openLower(){$('#lowerInfo').innerHTML=`目前一般額度 <b>${vqMoney(card.limit)}</b>，已使用額度 ${vqMoney(card.spent)}。調降後不可為 0；要停用請改用「註銷」。`;$('#lowerAmt').value='';$('#lowerReason').value='';$('#lowerErr').innerHTML='';$('#lowerModal').hidden=false}
 $('#lowerOk').onclick=()=>{const v=num($('#lowerAmt').value),r=$('#lowerReason').value.trim();
   const e=!v?'請輸入調降後額度':v>=card.limit?'調降後額度需低於目前額度':!r?'請填寫原因':'';
   if(e){$('#lowerErr').innerHTML=`<p class="vc-msg err">${e}</p>`;return}
   const from=card.limit;card.limit=v;(card.log=card.log||[]).push([vqNow(),'主動調降',ME,`一般額度 ${vqMoney(from)} → ${vqMoney(v)}（原因：${r}）`,'']);vqSave(db);$('#lowerModal').hidden=true;render();
-  flash('ok',`已送出銀行並調降為 ${vqMoney(v)}（Demo 直接完成），已通知使用人。${v<card.spent?'<br>調降後低於本期已刷，繳款前將無法刷卡。':''}`)};
+  flash('ok',`已送出銀行並調降為 ${vqMoney(v)}（Demo 直接完成），已通知使用人。${v<card.spent?'<br>調降後低於已使用額度，繳款前將無法刷卡。':''}`)};
 /* ---------- 暫停使用／恢復使用 ---------- */
 $('#pauseReason').innerHTML='<option value="">請選擇</option>'+VQ_PAUSE.map(r=>`<option>${r}</option>`).join('');
 $('#pauseReason').onchange=()=>$('#pauseNoteLabel').classList.toggle('req',$('#pauseReason').value==='其他');

@@ -29,7 +29,7 @@ function renderHead(){
   $('#title').innerHTML=`虛擬卡額度申請<span class="vc-title-id">（${app.no}）</span>`;$('#badge').innerHTML=vqExecBadge(app);
   $('#appRows').innerHTML=row('申請人',person(app.applicant))+row('申請核准日',app.approved)+row('用途說明',vqEsc(app.purpose))+row('佐證',vqProofs(app))+row('實際使用人',person(vqUser(app))).replace('class="field"','class="field vq-group-start"')+row('申請內容',reqLines(app));
   const cs=db.cards.filter(c=>c.user===vqUser(app));
-  $('#curCards').innerHTML=cs.length?`<div class="vc-table-wrap"><table class="vc-table"><thead><tr><th>卡號</th><th>狀態</th><th>一般額度</th><th>臨時額度</th><th>本期已刷</th><th>有效期限</th></tr></thead><tbody>${cs.map(c=>`<tr><td class="vc-mono"><a href="card.html?id=${c.id}" target="_blank" rel="noopener">${vqMask(c.card)}</a></td><td>${vqBadge(c)}</td><td class="vc-num">${vqMoney(c.limit)}</td><td>${vqTempOn(c)?`${vqMoney(c.temp.amount)}<small class="vc-cell-sub">至 ${c.temp.end}</small>`:'—'}</td><td class="vc-num">${vqMoney(c.spent)}</td><td>${c.validTo}</td></tr>`).join('')}</tbody></table></div>`:'<p class="vc-dim" style="padding:14px 20px;margin:0">尚無虛擬卡，執行後會開一張新卡。</p>';
+  $('#curCards').innerHTML=cs.length?`<div class="vc-table-wrap"><table class="vc-table"><thead><tr><th>卡號</th><th>狀態</th><th>一般額度</th><th>臨時額度</th><th>已使用額度</th><th>有效期限</th></tr></thead><tbody>${cs.map(c=>`<tr><td class="vc-mono"><a href="card.html?id=${c.id}" target="_blank" rel="noopener">${vqMask(c.card)}</a></td><td>${vqBadge(c)}</td><td class="vc-num">${vqMoney(c.limit)}</td><td>${vqTempOn(c)?`${vqMoney(c.temp.amount)}<small class="vc-cell-sub">至 ${c.temp.end}</small>`:'—'}</td><td class="vc-num">${vqMoney(c.spent)}</td><td>${c.validTo}</td></tr>`).join('')}</tbody></table></div>`:'<p class="vc-dim" style="padding:14px 20px;margin:0">尚無虛擬卡，執行後會開一張新卡。</p>';
 }
 
 /* ---------- 執行設定 ---------- */
@@ -37,7 +37,7 @@ const R=app.req,has=t=>app.types.includes(t);
 function renderSet(){
   /* 開新卡只適用「新卡」「調高額度」；調降、臨時調高、延長期限只能套用在既有卡 */
   const cs=userCards(),allowNew=has('new')||has('raise')||!cs.length,pick=cs.length&&!has('new')?cs[0].id:'new';
-  const cardOpts=cs.map(c=>`<label class="${pick===c.id?'on':''}"><input type="radio" name="target" value="${c.id}"${pick===c.id?' checked':''}><span><b class="vc-mono">${vqMask(c.card)}${vqState(c)==='paused'?'<em class="vq-pause-tag">暫停使用中</em>':''}</b><small>一般額度 ${vqNum(c.limit)}．本期已刷 ${vqNum(c.spent)}．有效至 ${c.validTo}</small></span></label>`).join('')
+  const cardOpts=cs.map(c=>`<label class="${pick===c.id?'on':''}"><input type="radio" name="target" value="${c.id}"${pick===c.id?' checked':''}><span><b class="vc-mono">${vqMask(c.card)}${vqState(c)==='paused'?'<em class="vq-pause-tag">暫停使用中</em>':''}</b><small>一般額度 ${vqNum(c.limit)}．已使用額度 ${vqNum(c.spent)}．有效至 ${c.validTo}</small></span></label>`).join('')
     +(allowNew?`<label class="${pick==='new'?'on':''}"><input type="radio" name="target" value="new"${pick==='new'?' checked':''}><span><b>開一張新卡</b><small>向銀行申請新的虛擬子卡</small></span></label>`:'');
   let h=row('對應卡片',`<div class="vq-cardpick" id="pick">${cardOpts}</div>`);
   const needLimit=has('new')||has('raise')||has('lower');
@@ -72,7 +72,7 @@ function check(){
     if(!v)errs.push('請輸入一般額度');else if(v>cap)errs.push('一般額度不可高於核准值');
     if(has('lower')&&c&&v>=c.limit)errs.push('調降後的額度需低於目前額度');
     const d=v&&v!==cap;$('#limitDiff').hidden=!d;if(d){$('#limitDiff').textContent=`與申請不同：申請 ${vqNum(cap)} → 設定 ${vqNum(v)}`;diff=true}
-    if(has('lower')&&c&&v&&v<c.spent)errs.push(`注意：設定後低於本期已刷 ${vqNum(c.spent)}，繳款前將無法刷卡`)}
+    if(has('lower')&&c&&v&&v<c.spent)errs.push(`注意：設定後低於已使用額度 ${vqNum(c.spent)}，繳款前將無法刷卡`)}
   if(has('temp')){const a=num($('#tAmt').value),s=$('#tStart').value.trim(),e=$('#tEnd').value.trim();
     if(!a)errs.push('請輸入臨時調高金額');else if(a>R.temp.amount)errs.push('臨時調高金額不可高於核准值');
     if(s<R.temp.start||e>R.temp.end||s>e)errs.push('臨時調高期間需在核准範圍內，且起日不晚於迄日');

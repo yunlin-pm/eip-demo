@@ -1,7 +1,7 @@
 /* 我的虛擬卡（額度版）：列表頁 my-list.html 與內容頁 my-card.html 共用
-   列表：Tab「虛擬卡管理」（系統編號、卡片暱稱、虛擬卡號、目前額度、本期已刷、剩餘可用、卡號有效期間；
+   列表：Tab「虛擬卡管理」（系統編號、卡片暱稱、虛擬卡號、目前額度、已使用額度、剩餘可用、卡號有效期間；
          查看完整卡號資訊（彈窗）、查看詳情）、「虛擬卡調整申請」（自己提出的額度申請）。
-   內容：卡面＋查看完整卡片資料、剩餘可用額度、本期已刷／目前額度、卡號有效期間、卡片暱稱（可修改）、申請異動紀錄、刷卡紀錄。
+   內容：卡面＋查看完整卡片資料、剩餘可用額度、已使用額度／目前額度、卡號有效期間、卡片暱稱（可修改）、申請異動紀錄、刷卡紀錄。
    查看完整卡號：按下時才即時向銀行查詢（EIP 不保存），取得後 60 秒自動遮蔽，切換視窗也會遮蔽。 */
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -89,7 +89,7 @@ if(isList){
         ${on?`        <div class="vq-avail-head"><span>剩餘可用額度</span></div>
         <div class="vq-avail-row"><b class="vq-big">${on?vqMoney(vqAvail(c)):'—'}</b>${on?`<span class="vq-used">已使用 ${p}%</span>`:''}</div>
         ${on?`<div class="vq-meter"><i class="${p>=80?'hi':''}" style="width:${p}%"></i></div>`:''}
-        <div class="vq-split"><span>本期已刷：${on?vqMoney(c.spent):'—'}</span><span>目前額度：${vqMoney(eff)}${on?(vqTempOn(c)?' <em class="vq-temp-tag">臨時額度</em>':' <em class="vq-type">一般額度</em>'):''}</span></div>`:''}
+        <div class="vq-split"><span>已使用額度：${on?vqMoney(c.spent):'—'}</span><span>目前額度：${vqMoney(eff)}${on?(vqTempOn(c)?' <em class="vq-temp-tag">臨時額度</em>':' <em class="vq-type">一般額度</em>'):''}</span></div>`:''}
         <div class="vq-line">${ICON.shield}<span class="vq-l">一般額度</span><span class="vq-r"><b>${vqMoney(c.limit)}</b></span></div>
         <div class="vq-line">${ICON.bolt}<span class="vq-l">臨時額度</span><span class="vq-r vq-r-stack">${c.temp?`<b>${vqMoney(c.temp.amount)}</b><small>${c.temp.start}～${c.temp.end}</small>`:'—'}</span></div>
         <div class="vq-line">${ICON.tag}<span class="vq-l">卡片暱稱</span><span class="vq-r">${nick(c)}<button class="vq-icon-btn" type="button" id="nickBtn" aria-label="修改卡片暱稱">${ICON.pen}修改</button></span></div>

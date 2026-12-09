@@ -46,7 +46,7 @@ function header(){
 }
 
 /* 申請內容 */
-function cardLine(c){if(!c)return'';return`<div class="va-cur"><span>目前額度 <b>${vqMoney(vqEff(c))}</b>${vqTempOn(c)?`<small>（臨時調高至 ${c.temp.end}，一般額度 ${vqMoney(c.limit)}）</small>`:''}</span><span>本期已刷 <b>${vqMoney(c.spent)}</b></span><span>有效至 <b>${c.validTo}</b></span></div>${vqState(c)==='paused'?'<p class="va-warn" style="margin-top:6px">此卡目前暫停使用中，仍可提出申請；核准後需待虛擬卡設定人員「恢復使用」後才會執行。</p>':''}`}
+function cardLine(c){if(!c)return'';return`<div class="va-cur"><span>目前額度 <b>${vqMoney(vqEff(c))}</b>${vqTempOn(c)?`<small>（臨時調高至 ${c.temp.end}，一般額度 ${vqMoney(c.limit)}）</small>`:''}</span><span>已使用額度 <b>${vqMoney(c.spent)}</b></span><span>有效至 <b>${c.validTo}</b></span></div>${vqState(c)==='paused'?'<p class="va-warn" style="margin-top:6px">此卡目前暫停使用中，仍可提出申請；核准後需待虛擬卡設定人員「恢復使用」後才會執行。</p>':''}`}
 const diffText=(base,v)=>v?`一般額度 ${vqNum(base)} → <b>${vqNum(v)}</b>（${v>=base?'+':''}${vqNum(v-base)}）`:`目前一般額度 ${vqNum(base)}`;
 function contentEdit(){
   const cs=myCards(),c=card(),isNew=has('new');
