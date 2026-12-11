@@ -1,8 +1,10 @@
 // 國外出差申請內容頁（HTR）
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],params=new URLSearchParams(location.search),mode=$('#mode');
-const PEOPLE={T037:{name:'陳庭瑋 (T037)',unit:'總經理室／後勤支援部／人事總務課'},T021:{name:'王曉明 (T021)',unit:'代標代購事業本部／客服部'},T038:{name:'林家筠 (T038)',unit:'總經理室／後勤支援部／人事總務課'}};
+const PEOPLE={F003:{name:'李志遠 (F003)',unit:'總經理室'},B019:{name:'羅弘奕 (B019)',unit:'總經理室／後勤支援部'},T037:{name:'陳庭瑋 (T037)',unit:'總經理室／後勤支援部／人事總務課'},T021:{name:'王曉明 (T021)',unit:'代標代購事業本部／客服部'},T038:{name:'林家筠 (T038)',unit:'總經理室／後勤支援部／人事總務課'}};
 const ME='陳庭瑋 (T037)';
-const DOC_NO={view:'CBS-HTR-2026-00012',viewOwn:'CBS-HTR-2026-00012',approve:'CBS-HTR-2026-00008',approveHR:'CBS-HTR-2026-00012',approved:'CBS-HTR-2026-00011',edit:'CBS-HTR-2026-00009',voided:'CBS-HTR-2026-00005'};
+// 申請人角色（Demo 示意：依組織判定）：一般員工、課長（課級主管）、部長（部級主管）、副總經理（F003 為 Demo 示意人員）；路線依角色決定，見 stages()
+const ROLE={T037:'一般員工',T021:'一般員工',T038:'課長',B019:'部長',F003:'副總經理'};
+const DOC_NO={view:'CBS-HTR-2026-00012',viewOwn:'CBS-HTR-2026-00012',approve:'CBS-HTR-2026-00008',approveHR:'CBS-HTR-2026-00012',approveGM:'CBS-HTR-2026-00012',editHR:'CBS-HTR-2026-00009',viewMgr:'CBS-HTR-2026-00012',viewDir:'CBS-HTR-2026-00012',viewVP:'CBS-HTR-2026-00012',approved:'CBS-HTR-2026-00011',edit:'CBS-HTR-2026-00009',voided:'CBS-HTR-2026-00005'};
 // 範例資料：新增為空白；其他情境載入範例；複製（?copy=1）帶入範例但清除單號、日期與簽核資料
 const SAMPLE={applicant:'T037',agent:'T021',reason:'拜訪日本合作倉儲，確認 2027 年度跨境集運流程與作業 SLA，並與當地物流業者洽談旺季加開班次。',place:'日本 東京、大阪',start:'2026-12-07',end:'2026-12-11',
  advance:'yes',cur:['新台幣','日幣'],curOther:'',amounts:{'新台幣':'5000','日幣':'150000'},
@@ -10,49 +12,60 @@ const SAMPLE={applicant:'T037',agent:'T021',reason:'拜訪日本合作倉儲，�
  hotel:'company',hotelNote:'東京 12/07～12/09 共 2 晚、大阪 12/09～12/11 共 2 晚，希望靠近車站。',
  itinerary:'12/07 抵達東京，下午拜訪合作倉儲\n12/08 倉儲作業流程盤點與 SLA 會議\n12/09 移動至大阪，拜訪關西物流業者\n12/10 旺季班次洽談\n12/11 返台',remark:''};
 const APPROVED_SAMPLE=Object.assign({},SAMPLE,{reason:'參加東京國際電子商務展，蒐集日本跨境電商與物流服務資訊。',place:'日本 東京',start:'2026-10-14',end:'2026-10-18',advance:'no',cur:[],amounts:{},hotelNote:'東京 10/14～10/18 共 4 晚，展館附近。',itinerary:'10/14 抵達東京\n10/15～10/17 參展與廠商拜訪\n10/18 返台'});
-const STAGE_DEF=[{lv:'直屬主管',person:'林家筠 (T038)',time:'2026/11/20 14:10',op:'同意出差，請留意預支費用幣別。'},{lv:'財務',person:'財務會計部　羅薇琳 (B207)',time:'2026/11/21 10:05',op:'已確認預支金額。'},{lv:'人事',person:'後勤支援部　朱驥瑋 (B136)',time:'2026/11/21 16:30',op:''},{lv:'總經理',person:'總經理（簽核資格群組成員）',time:'2026/11/23 09:20',op:'同意。'}];
-const RETURN_OP='預支費用請改列日幣，並補充住宿需求說明。';
+const STAGE_DEF=[{lv:'課級主管',person:'林家筠 (T038)',time:'2026/11/20 14:10',op:'同意出差，請留意預支費用幣別。'},{lv:'部級主管',person:'羅弘奕 (B019)',time:'2026/11/20 17:30',op:''},{lv:'財務單位',person:'財務單位群組　羅薇琳 (B207)',grp:'財務單位（簽核資格群組成員，任一人簽核）',time:'2026/11/21 10:05',op:'已確認預支金額。'},{lv:'人事單位',person:'人事單位群組　朱驥瑋 (B136)',grp:'人事單位（簽核資格群組成員，任一人簽核）',time:'2026/11/21 16:30',op:''},{lv:'總經理',person:'總經理（簽核資格群組成員）',grp:'總經理（簽核資格群組成員）',time:'2026/11/22 09:20',op:'同意。'}];
+const RETURN_OP='預支費用請改列日幣，並補充住宿需求說明。',RETURN_OP_HR='出差期間需調整，請修改預計出差日期（天數）後重新送出。';
+const retOp=m=>m==='editHR'?RETURN_OP_HR:RETURN_OP,retLv=m=>m==='editHR'?'人事單位':'財務單位';
 let amounts={};
-const isRead=m=>!['new','edit'].includes(m);
+const isRead=m=>!['new','edit','editHR'].includes(m);
+// 人事單位「僅本關重審」退回後的修改：只能改預計開始日、結束日（天數），其餘欄位鎖定
+const lockForm=m=>isRead(m)||m==='editHR';
 const ymdSlash=v=>v?v.replace(/-/g,'/'):'—';
 function days(){const s=$('#startDate').value,e=$('#endDate').value;if(!s||!e)return 0;const d=Math.round((new Date(e)-new Date(s))/864e5)+1;return d>0?d:-1}
-function stages(){const d=days();return STAGE_DEF.filter(s=>s.lv!=='總經理'||d>=3)}
+// 簽核路線依申請人角色：一般員工＝課級→部級→財務單位→人事單位→總經理；課長＝部級→…；部長、副總經理＝財務單位→人事單位→總經理（不再依出差天數）
+function stages(){const r=ROLE[$('#applicant').value]||'一般員工',skip=r==='課長'?['課級主管']:(r==='部長'||r==='副總經理')?['課級主管','部級主管']:[];return STAGE_DEF.filter(s=>!skip.includes(s.lv)).map(s=>Object.assign({},s))}
+const MY_LV={approve:'部級主管',approveHR:'人事單位',approveGM:'總經理'};
+function markMe(list,m){const s=list.find(x=>x.lv===MY_LV[m]);if(s){s.person=ME;s.grp=''}}
+const finIdx=list=>list.findIndex(s=>s.lv==='財務單位');
 // 各情境的關卡狀態：approved 已核准、pending 目前待簽核、waiting 待前序關卡完成、returned 已退回（比照簽呈單：後續關卡亦顯示「待簽核」）
-function stageStates(m,n){
+function stageStates(m,n,list){
   if(m==='approved')return Array(n).fill('approved');
-  if(m==='approveHR')return['approved','approved','pending','waiting'].slice(0,n);
-  if(m==='edit')return['resubmit','waiting','waiting','waiting'].slice(0,n);
-  return['approved','pending','waiting','waiting'].slice(0,n);
+  if(m==='edit')return list.map((s,i)=>i===0?'resubmit':'waiting');
+  if(m==='editHR'){const hi=list.findIndex(s=>s.lv==='人事單位');return list.map((s,i)=>i<hi?'approved':i===hi?'resubmit':'waiting')}
+  const cur=list.findIndex(s=>s.lv===(MY_LV[m]||'財務單位'));// 簽核中：停在財務單位；簽核情境停在登入者的關卡
+  return list.map((s,i)=>i<cur?'approved':i===cur?'pending':'waiting');
 }
 const LABEL={approved:'已核准',pending:'待簽核',waiting:'待簽核',returned:'已退回',voided:'已作廢'};
 const CIRCLE='①②③④⑤';
 // 簽核路線與關卡、簽核意見彙整：比照簽呈單呈現
 function stageHtml(s,i,k){
   const cls=k==='returned'?'returned':k==='approved'?'approved':'pending',stCls=k==='returned'?'rejected-stage':k==='approved'?'approved':'pending';
-  const who=k==='approved'||k==='returned'?'簽核者：'+s.person:k==='pending'?'待簽核者：'+s.person:k==='resubmit'?'重新送出後由此關開始簽核':'待前序關卡完成';
+  const who=k==='approved'||k==='returned'?'簽核者：'+s.person:k==='pending'?'待簽核者：'+(s.grp||s.person):k==='resubmit'?'重新送出後由此關開始簽核':'待前序關卡完成';
   return`<div class="approval-stage ${cls}"><div class="stage-title">${CIRCLE[i]} ${s.lv}</div><span class="stage-status ${stCls}">${LABEL[k]||'待簽核'}</span><div class="stage-person">${who}</div><time>簽核日期：${k==='approved'||k==='returned'?s.time:'—'}</time></div>`;
 }
 function renderRoute(){
-  const m=mode.value,list=stages(),st=stageStates(m,list.length);
-  const summary=m==='edit'?`<div class="round-summary"><div class="return-record"><b>第 1 次退回</b><span>時間：${STAGE_DEF[1].time}</span><span>退回者：<b>${STAGE_DEF[1].lv}</b>　${STAGE_DEF[1].person.replace(/^.*　/,'')}</span><span>退回原因：${RETURN_OP}</span></div></div>`:'';
+  const m=mode.value,list=stages();
+  // 簽核情境：登入者為目前待簽核者（簽核＝部級主管，簽核（人事單位）＝人事單位關）
+  markMe(list,m);
+  const st=stageStates(m,list.length,list),RT=list[m==='editHR'?list.findIndex(s=>s.lv==='人事單位'):finIdx(list)],ret=m==='edit'||m==='editHR';
+  const summary=ret?`<div class="round-summary"><div class="return-record"><b>第 1 次退回</b><span>時間：${RT.time}</span><span>退回者：<b>${RT.lv}</b>　${RT.person.replace(/^.*　/,'')}</span><span>退回原因：${retOp(m)}</span></div></div>`:'';
   $('#routeBody').innerHTML=summary+list.map((s,i)=>stageHtml(s,i,st[i])).join('');
   $('#routeBody').style.setProperty('--route-cols',list.length);
-  $('#routePanel .round-badge').textContent=m==='edit'?'目前送審輪次：2':'目前送審輪次：1';
+  $('#routePanel .round-badge').textContent=ret?'目前送審輪次：2':'目前送審輪次：1';
   // 簽核意見彙整：列出已簽核的關卡；未填意見顯示「無簽核意見」
   const done=list.map((s,i)=>({s,k:st[i]})).filter(x=>x.k==='approved'||x.k==='returned');
   $('#opinionList').innerHTML=done.length?done.map(x=>{const op=x.k==='returned'?RETURN_OP:x.s.op;return`<article><div><b>${x.s.lv}</b><span>${x.s.person.replace(/^.*　/,'')}</span><span class="stage-status ${x.k==='returned'?'rejected-stage':'approved'}">${LABEL[x.k]}</span></div><p class="${x.k==='returned'?'rejected-opinion':op?'':'muted-opinion'}">${op||'無簽核意見'}</p></article>`}).join(''):'<p class="opinion-empty">目前尚無簽核意見。</p>';
   const hist=[['2026/11/20 09:00','送出簽核',$('#applicant').selectedOptions[0].textContent]].concat(list.map((s,i)=>st[i]==='approved'?[s.time,`核准（${s.lv}）`,s.person.replace(/^.*　/,'')]:null).filter(Boolean));
-  if(m==='edit')hist.push([STAGE_DEF[0].time,`核准（${STAGE_DEF[0].lv}）`,STAGE_DEF[0].person],[STAGE_DEF[1].time,`退回（${STAGE_DEF[1].lv}）`,STAGE_DEF[1].person.replace(/^.*　/,'')+'：'+RETURN_OP]);
+  if(ret){if(m==='edit')list.slice(0,list.indexOf(RT)).forEach(s=>hist.push([s.time,`核准（${s.lv}）`,s.person.replace(/^.*　/,'')]));hist.push([RT.time,`退回${m==='editHR'?'（僅本關重審）':''}（${RT.lv}）`,RT.person.replace(/^.*　/,'')+'：'+retOp(m)])}
   $('#historyBody').innerHTML=hist.map(h=>`<div class="history-row"><time>${h[0]}</time><div><strong>${h[1]}</strong>　${h[2]}</div></div>`).join('');
 }
 function syncDays(){
   const d=days(),h=$('#daysHint');
-  h.classList.toggle('gm',d>=3);h.classList.toggle('error',d<0);
-  h.innerHTML=d<0?'結束日不可早於開始日':d?`共 <b>${d}</b> 日（${d>=3?'<strong>三日（含）以上需總經理核准</strong>':'二日（含）以內由主管核准'}）`:'共 — 日（三日（含）以上需總經理核准）';
+  h.classList.toggle('error',d<0);
+  h.innerHTML=d<0?'結束日不可早於開始日':d?`共 <b>${d}</b> 日`:'共 — 日';
   renderRoute();
 }
 function syncAdvance(){
-  const ro=isRead(mode.value),yes=$('input[name=advance][value=yes]').checked;
+  const ro=lockForm(mode.value),yes=$('input[name=advance][value=yes]').checked;
   $$('#currencyChoices input').forEach(x=>x.disabled=ro||!yes);
   if(!yes)$$('input[name=cur]').forEach(x=>x.checked=false);
   const otherOn=$('#curOtherChk').checked;$('#curOther').hidden=!otherOn;if(!otherOn)$('#curOther').value='';
@@ -65,7 +78,7 @@ function syncAdvance(){
   $('#advanceRow').hidden=ro&&!yes;
 }
 function syncTraffic(){
-  const ro=isRead(mode.value),on=$('input[name=traffic][value=company]').checked;
+  const ro=lockForm(mode.value),on=$('input[name=traffic][value=company]').checked;
   $$('#ticketChoices input').forEach(x=>x.disabled=ro||!on);if(!on)$$('input[name=ticket]').forEach(x=>x.checked=false);
   const o=$('#ticketOtherChk').checked;$('#ticketOther').hidden=!o;if(!o)$('#ticketOther').value='';
   $('#ticketChoices').classList.toggle('off',!on);
@@ -88,36 +101,40 @@ function syncPeople(){
 function docNo(){return params.get('no')||DOC_NO[mode.value]||DOC_NO.view}
 function applyMode(){
   const m=mode.value,read=isRead(m),copy=!!params.get('copy');
-  const box={new:'newActions',edit:'editActions',approve:'approveActions',approveHR:'approveActions'}[m]||'viewActions';
+  const box={new:'newActions',edit:'editActions',editHR:'editActions',approve:'approveActions',approveHR:'approveActions',approveGM:'approveActions'}[m]||'viewActions';
   $$('#newActions,#editActions,#approveActions,#viewActions').forEach(x=>x.hidden=x.id!==box);
   $('#currentBtn').hidden=m!=='approveHR';
   $('#toExpense').hidden=m!=='approved';$('#toExpense').href='../travel-expenses/detail.html?mode=new&htr='+encodeURIComponent(docNo());
-  $('#routePanel').hidden=m==='new';$('#returnAlert').hidden=m!=='edit';
+  $('#routePanel').hidden=m==='new';$('#returnAlert').hidden=!(m==='edit'||m==='editHR');
+  $('#returnReason').textContent=retOp(m);$('#returnResubmit').textContent=m==='editHR'?'人事單位退回（僅本關重審）：僅能修改預計開始日、結束日（天數），其餘欄位鎖定；重新送出後直接回到人事單位關，不必重跑前面關卡':'需重新簽核（從第一關開始）';
   $('#opinionSummary').hidden=!read;$('.detail-grid').classList.toggle('no-side',!read);
   document.body.classList.toggle('readonly',read);
-  $('#pageTitle').textContent=m==='new'?'新增國外出差申請（尚未產生單號）':`${m==='approve'||m==='approveHR'?'簽核':m==='edit'?'編輯':'查看'}國外出差申請（${docNo()}）`;
+  $('#pageTitle').textContent=m==='new'?'新增國外出差申請（尚未產生單號）':`${m==='approve'||m==='approveHR'||m==='approveGM'?'簽核':m==='edit'||m==='editHR'?'編輯':'查看'}國外出差申請（${docNo()}）`;
   $('#applyDate').textContent=m==='new'?'申請日期：送出簽核後由系統回寫':m==='approved'?'申請日期：2026/09/25':'申請日期：2026/11/20';
   setForm(m==='new'&&!copy?{}:m==='approved'?APPROVED_SAMPLE:SAMPLE);
+  if(m==='viewMgr'){$('#applicant').value='T038';$('#agent').value='T021';syncPeople()}
+  if(m==='viewDir'){$('#applicant').value='B019';$('#agent').value='T038';syncPeople()}
+  if(m==='viewVP'){$('#applicant').value='F003';$('#agent').value='B019';syncPeople()}
   if(m==='approve'){$('#applicant').value='T021';$('#agent').value='T038';syncPeople()}
-  $$('input,select,textarea').forEach(el=>{if(el===mode||el.closest('#decisionModal,.cv-modal'))return;el.disabled=read});
+  $$('input,select,textarea').forEach(el=>{if(el===mode||el.closest('#decisionModal,.cv-modal'))return;el.disabled=m==='editHR'?!['startDate','endDate'].includes(el.id):read});
   syncDays();syncAdvance();syncTraffic();renderRoute();
 }
 mode.value=params.get('mode')||'new';if(!mode.value)mode.value='new';
 mode.onchange=()=>{history.replaceState(null,'',`?mode=${mode.value}`);params.delete('copy');params.delete('no');applyMode()};
-$('#applicant').onchange=syncPeople;$('#agent').onchange=syncPeople;
+$('#applicant').onchange=()=>{syncPeople();renderRoute()};$('#agent').onchange=syncPeople;
 ['#startDate','#endDate'].forEach(s=>$(s).addEventListener('change',syncDays));
 $$('input[name=advance]').forEach(x=>x.onchange=syncAdvance);$('#currencyChoices').addEventListener('change',syncAdvance);$('#curOther').addEventListener('input',()=>{$$('#advanceAmounts .amount-item span')[$$('input[name=cur]:checked').map(x=>x.value).indexOf('其他')].textContent=$('#curOther').value.trim()||'其他幣別'});
 $('#advanceAmounts').addEventListener('input',e=>{const el=e.target;if(!el.dataset.cur)return;const raw=el.value.replace(/[^\d]/g,'');amounts[el.dataset.cur]=raw;el.value=raw?Number(raw).toLocaleString('en-US'):''});
 $$('input[name=traffic]').forEach(x=>x.onchange=syncTraffic);$('#ticketChoices').addEventListener('change',syncTraffic);
 $('#routeToggle').onclick=()=>{const closed=$('#routeBody').classList.toggle('route-collapsed');$('#routeToggle').textContent=closed?'查看':'收合'};
 $('#historyLink').onclick=()=>$('#historyModal').hidden=false;$$('[data-close-history]').forEach(x=>x.onclick=()=>$('#historyModal').hidden=true);
-// 簽核視窗：核准（意見選填）、退回重新簽核、退回僅本關重審（人事關才有）
-const DECISION={approve:['核准並批示','可填寫簽核意見（選填），留空可直接核准','確認核准'],reject:['退回（重新簽核）','請輸入退回原因（必填）；申請人修改後重新送出，將從第一關重新簽核','確認退回'],current:['退回補正（僅本關重審）','請輸入退回原因（必填）；申請人修改後重新送出，直接回到人事關重審','確認退回']};
+// 簽核視窗：核准（意見選填）、退回重新簽核、退回僅本關重審（人事單位關才有）
+const DECISION={approve:['核准並批示','可填寫簽核意見（選填），留空可直接核准','確認核准'],reject:['退回（重新簽核）','請輸入退回原因（必填）；申請人修改後重新送出，將從第一關重新簽核','確認退回'],current:['退回補正（僅本關重審）','請輸入退回原因（必填）；申請人修改後重新送出，直接回到人事單位關重審','確認退回']};
 function openDecision(type){const d=DECISION[type];$('#decisionTitle').textContent=d[0];$('#decisionOpinion').placeholder=d[1];$('#decisionConfirm').textContent=d[2];$('#decisionOpinion').value='';$('#decisionModal').dataset.type=type;$('#decisionModal').hidden=false}
 $('#approveBtn').onclick=()=>openDecision('approve');$('#rejectBtn').onclick=()=>openDecision('reject');$('#currentBtn').onclick=()=>openDecision('current');$$('[data-close-modal]').forEach(x=>x.onclick=()=>$('#decisionModal').hidden=true);
 $('#decisionConfirm').onclick=()=>{const t=$('#decisionModal').dataset.type;if(t!=='approve'&&!$('#decisionOpinion').value.trim()){alert('請輸入退回原因');return}
- const last=stages().length-1,curIdx=mode.value==='approveHR'?2:1;
- alert(t==='approve'?(curIdx===last?'本關已核准，國外出差申請已核准，系統將通知申請人、人事與財務。':'本關已核准，已通知下一關簽核者。'):t==='current'?'已退回（僅本關重審）：申請人修改後重新送出，將直接回到人事關。':'已退回申請：申請人修改後重新送出，將從第一關重新簽核。');$('#decisionModal').hidden=true};
+ const sl=stages(),last=sl.length-1,curIdx=sl.findIndex(x=>x.lv===(MY_LV[mode.value]||''));
+ alert(t==='approve'?(curIdx===last?'本關已核准，國外出差申請已核准，系統將通知申請人。':'本關已核准，已通知下一關簽核者。'):t==='current'?'已退回（僅本關重審）：申請人修改後重新送出，將直接回到人事單位關。':'已退回申請：申請人修改後重新送出，將從第一關重新簽核。');$('#decisionModal').hidden=true};
 // 送出簽核檢核
 function validate(){
   if(!$('#agent').value)return'請選擇代理人。';
@@ -138,7 +155,7 @@ function submit(){const err=validate();if(err){alert(err);return}
   const lead=Math.round((new Date($('#startDate').value)-new Date(new Date().toDateString()))/864e5);
   if(lead<14&&!confirm(`出差開始日距今僅 ${Math.max(lead,0)} 天，國外出差請於二周前提出。確認要送出簽核？`))return;
   $('#pageTitle').textContent='國外出差申請（CBS-HTR-2026-00013）';$('#applyDate').textContent='申請日期：'+new Date().toLocaleDateString('zh-TW',{year:'numeric',month:'2-digit',day:'2-digit'});
-  alert(`已送出簽核（出差共 ${days()} 日${days()>=3?'，需總經理核准':''}），系統已回寫申請日期與申請單號。`)}
+  alert(mode.value==='editHR'?`已重新送出（出差共 ${days()} 日），將直接回到人事單位關重審。`:`已送出簽核（出差共 ${days()} 日），系統已回寫申請日期與申請單號。`)}
 ['#submitBtn','#submitBtn2'].forEach(s=>$(s).onclick=submit);['#saveDraft','#saveDraft2'].forEach(s=>$(s).onclick=()=>alert('已儲存草稿。'));
 // 列印版：依目前畫面資料產生
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -156,7 +173,7 @@ function buildPrint(){
   $('#pAdvance').textContent=advanceText();$('#pTraffic').textContent=trafficText();$('#pTrafficNote').innerHTML=br($('#trafficNote').value);
   const h=$('input[name=hotel]:checked');$('#pHotel').textContent=h?(h.value==='self'?'自行安排':'公司協助安排住宿'):'—';$('#pHotelNote').innerHTML=br($('#hotelNote').value);
   $('#pItinerary').innerHTML=br($('#itinerary').value);$('#pRemark').innerHTML=br($('#remark').value);
-  const list=stages(),st=stageStates(m,list.length);
+  const list=stages();markMe(list,m);const st=stageStates(m,list.length,list);
   $('#pApproval').innerHTML=m==='new'?'<tr><td colspan="5">尚未送出簽核</td></tr>':list.map((s,i)=>{const k=st[i],done=k==='approved'||k==='returned';return`<tr><td>${esc(s.lv)}</td><td>${esc(s.person)}</td><td>${LABEL[k]||'待簽核'}</td><td>${done?s.time.slice(0,10):'—'}</td><td>${esc(done&&s.op?s.op:'—')}</td></tr>`}).join('');
   const items=[];const a=$('input[name=advance]:checked');if(a&&a.value==='yes')items.push('預支費用（'+advanceText().replace('需要預支費用：','')+'）');const t=$('input[name=traffic]:checked');if(t&&t.value==='company')items.push('代訂票券（'+trafficText().replace('公司協助訂票：','')+'）');const ht=$('input[name=hotel]:checked');if(ht&&ht.value==='company')items.push('代訂住宿');
   $('#pSignItems').textContent=items.join('；')||'無（不需預支費用、未請公司代訂）';
@@ -174,8 +191,8 @@ applyMode();
   const nowTxt=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return d.getFullYear()+'/'+p(d.getMonth()+1)+'/'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())};
   function sync(){
     const v=mode.value,voided=v==='voided';
-    $('#voidAlert').hidden=!voided;routeHead.textContent=v==='edit'?'目前送審輪次：2':'目前送審輪次：1';
-    btn.hidden=!(v==='viewOwn'||v==='approved');btn2.hidden=v!=='edit';
+    $('#voidAlert').hidden=!voided;routeHead.textContent=(v==='edit'||v==='editHR')?'目前送審輪次：2':'目前送審輪次：1';
+    btn.hidden=!(v==='viewOwn'||v==='approved');btn2.hidden=!(v==='edit'||v==='editHR');
     if(copyLink)copyLink.hidden=voided&&params.get('copy')==='0';
     if(!voided)return;
     const i=info||{reason:params.get('reason')||'合作夥伴改為線上會議，取消出差。',time:params.get('at')||'2026/10/28 15:40',by:ME};
@@ -184,7 +201,7 @@ applyMode();
     $$('#routeBody .approval-stage').forEach(el=>{if(!el.classList.contains('pending'))return;el.className='approval-stage voided';const s=el.querySelector('.stage-status');s.className='stage-status voided';s.textContent='已作廢';el.querySelector('.stage-person').textContent='申請人已作廢，流程終止';el.querySelector('time').textContent=i.time});
   }
   function openVoid(){
-    const s=mode.value==='edit'?'已退回':mode.value==='approved'?'已核准':'簽核中',no=docNo();
+    const s=(mode.value==='edit'||mode.value==='editHR')?'已退回':mode.value==='approved'?'已核准':'簽核中',no=docNo();
     ClaimVoid.open({no,status:s,label:'國外出差申請',blockers:ClaimVoid.blockersOf(no),
       warn:'此單已核准，作廢前請先確認已繳回預支費用，並取消公司代訂的票券與住宿。',
       onConfirm(reason){info={reason,time:nowTxt(),by:ME};params.set('no',no);mode.value='voided';history.replaceState(null,'','?mode=voided&no='+encodeURIComponent(no));applyMode();sync();ClaimVoid.toast('國外出差申請已作廢。')}});

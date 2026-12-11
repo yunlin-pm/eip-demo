@@ -1,6 +1,6 @@
 const params=new URLSearchParams(location.search),mode=document.getElementById('mode'),routePanel=document.getElementById('routePanel'),routeBody=document.getElementById('routeBody'),routeToggle=document.getElementById('routeToggle'),historyModal=document.getElementById('historyModal'),returnAlert=document.getElementById('returnAlert'),roundSummary=document.getElementById('roundSummary'),roundBadge=document.getElementById('roundBadge');
 function applyMode(){
-  const rawMode=mode.value,m=(rawMode==='view-own'||rawMode==='voided')?'view':rawMode,isRead=m==='view'||m==='approve',isCopy=m==='new'&&params.has('copy'),formNo=params.get('no'),wasReturned=m==='edit';
+  const rawMode=mode.value,m=(rawMode==='view-own'||rawMode==='voided')?'view':rawMode==='approve-none'?'approve':rawMode,isRead=m==='view'||m==='approve',isCopy=m==='new'&&params.has('copy'),formNo=params.get('no'),wasReturned=m==='edit';
   document.body.classList.toggle('readonly',isRead);
   document.body.classList.toggle('show-approval-details',m==='view'||m==='approve');
   document.getElementById('newActions').hidden=m!=='new';
@@ -22,7 +22,51 @@ function applyMode(){
   if(m!=='new'&&!editor.innerHTML)editor.innerHTML=formNo==='CBS-GSI-2026-00007'?'<p>為提升客服回覆品質與處理效率，擬調整客服作業流程並建立案件追蹤機制，請核示。</p><ul><li>統一回覆與升級處理原則</li><li>建立每月品質檢視機制</li></ul>':'<p>為提升同仁專業能力，擬辦理年度教育訓練，請核示。</p><ul><li>課程日期：2026/10/15</li><li>參加對象：全體同仁</li></ul>';
   if(m==='new')editor.innerHTML=isCopy?'<p>為提升服務品質，擬推動客服流程改善方案，請核示。</p>':'';
   document.getElementById('sampleFile').hidden=m==='new';
+  applyCs(m,isCopy,formNo,rawMode==='approve-none');
 }
+/* 會簽單位：申請人須選「需要會簽／不需要會簽」才能送出；簽核端顯示申請人的選擇（不需填原因） */
+const csBody=document.getElementById('csBody'),csRows=document.getElementById('countersignRows'),csError=document.getElementById('csError'),csState=document.getElementById('csState'),csPanel=document.getElementById('csPanel'),csStash=document.createDocumentFragment();
+const csRadios=[...document.querySelectorAll('input[name="csNeed"]')],CIRCLED='①②③④⑤⑥⑦⑧⑨⑩';
+function csValue(){const r=csRadios.find(x=>x.checked);return r?r.value:''}
+function csClear(){csError.hidden=true;csError.textContent='';csPanel.classList.remove('cs-invalid')}
+function csRefresh(){csBody.hidden=csValue()!=='need'}
+function applyCs(m,isCopy,formNo,forceNone){
+  const isRead=m==='view'||m==='approve',fresh=m==='new'&&!isCopy;
+  // 全新簽呈單：會簽單位清單為空、未選擇；其餘情境保留範例資料
+  if(fresh){while(csRows.firstChild)csStash.appendChild(csRows.firstChild)}
+  else if(csStash.firstChild){csRows.appendChild(csStash)}
+  const noneSample=forceNone||params.get('cs')==='none'||formNo==='CBS-GSI-2026-00007';
+  csRadios.forEach(r=>{r.checked=!fresh&&r.value===(isRead&&noneSample?'none':'need');r.disabled=isRead});
+  csClear();csRefresh();
+  if(isRead){
+    const none=csValue()==='none';
+    csState.hidden=false;csState.className='cs-state '+(none?'none':'need');
+    csState.textContent=none?'申請人聲明：本簽呈不需要會簽單位。如認為應會簽，請於簽核意見說明並退回。':'申請人選擇：需要會簽';
+    csBody.hidden=none;
+  }else csState.hidden=true;
+  csRoute();
+}
+function csRoute(){
+  const none=document.body.classList.contains('readonly')&&csValue()==='none';
+  let n=0;
+  routeBody.querySelectorAll('.approval-stage').forEach(el=>{
+    const t=el.querySelector('.stage-title');
+    el.hidden=none&&/會簽單位/.test(t.textContent);
+    if(!el.hidden){t.textContent=t.textContent.replace(/^[①-⑩]/,CIRCLED[n]);n++}
+  });
+  document.querySelectorAll('#opinionRows article').forEach(a=>{if(/^會簽/.test(a.querySelector('b').textContent))a.hidden=none});
+}
+function csCheck(){
+  const v=csValue();let msg='';
+  if(!v)msg='請選擇是否需要會簽單位。';
+  else if(v==='need'){const rows=[...csRows.querySelectorAll('tr')];if(!rows.length||rows.some(r=>!r.querySelector('.department-select').value))msg='已選擇「需要會簽」，請至少設定一個會簽單位；若不需要會簽，請改選「不需要會簽」。'}
+  csClear();
+  if(!msg)return true;
+  csError.textContent=msg;csError.hidden=false;csPanel.classList.add('cs-invalid');csPanel.scrollIntoView({block:'center',behavior:'smooth'});
+  return false;
+}
+csRadios.forEach(r=>r.addEventListener('change',()=>{csClear();csRefresh()}));
+document.querySelectorAll('#newActions .btn.primary,#editActions .btn.primary').forEach(b=>{if(b.textContent.trim()!=='送出簽核')return;b.addEventListener('click',()=>{if(!csCheck())return;if(window.ClaimVoid)ClaimVoid.toast('簽呈單已送出簽核（Demo 示意）。')})});
 routeToggle.onclick=()=>{const opening=routeBody.classList.contains('route-collapsed');routeBody.classList.toggle('route-collapsed');routeToggle.textContent=opening?'收合':'查看'};
 document.getElementById('historyLink').onclick=()=>{historyModal.hidden=false};
 document.querySelectorAll('[data-close-history]').forEach(x=>x.onclick=()=>{historyModal.hidden=true});
@@ -127,7 +171,7 @@ document.getElementById('rejectBtn').onclick=()=>openDecision('reject');
 document.querySelectorAll('[data-close-modal]').forEach(button=>button.onclick=closeDecision);
 decisionConfirm.onclick=()=>{
   const opinion=decisionOpinion.value.trim();
-  const approved=decisionType==='approve',countersign=isCountersignStage(),status=countersign?document.getElementById('currentUnitStatus'):document.querySelector('.approval-stage.pending .stage-status');
+  const approved=decisionType==='approve',countersign=isCountersignStage(),status=countersign?document.getElementById('currentUnitStatus'):document.querySelector('.approval-stage.pending:not([hidden]) .stage-status');
   if(!opinion&&(!approved||isCountersignStage())){decisionOpinion.setCustomValidity(approved?'請填寫簽核意見':'請填寫退回原因');decisionOpinion.reportValidity();decisionOpinion.setCustomValidity('');return}
   status.textContent=approved?'已核准':'已退回';
   status.className='stage-status '+(approved?'approved':'rejected-stage');
@@ -168,7 +212,7 @@ function unitRowsText(bodyId){
   }).join('<br>');
 }
 function buildPrintView(){
-  const m=(mode.value==='view-own'||mode.value==='voided')?'view':mode.value,formNo=params.get('no')||{new:'尚未產生單號',edit:'CBS-GSI-2026-00003',approve:'CBS-GSI-2026-00002',view:'CBS-GSI-2026-00001'}[m];
+  const m=(mode.value==='view-own'||mode.value==='voided')?'view':mode.value==='approve-none'?'approve':mode.value,formNo=params.get('no')||{new:'尚未產生單號',edit:'CBS-GSI-2026-00003',approve:'CBS-GSI-2026-00002',view:'CBS-GSI-2026-00001'}[m];
   document.getElementById('printDocNo').textContent=formNo;
   const companySelect=document.querySelector('.memo-basic-panel select.control');
   document.getElementById('printCompany').textContent=companySelect?companySelect.selectedOptions[0].text:'';
@@ -180,13 +224,14 @@ function buildPrintView(){
   document.getElementById('printDescription').innerHTML=document.getElementById('description').innerHTML||'（無）';
   const fileEl=document.getElementById('sampleFile');
   document.getElementById('printAttachment').textContent=fileEl.hidden?'未附附件':'已附 1 份';
-  document.getElementById('printCountersign').innerHTML=unitRowsText('countersignRows');
+  const csNone=document.body.classList.contains('readonly')&&csValue()==='none';
+  document.getElementById('printCountersign').innerHTML=csNone?'不需要會簽（申請人聲明）':unitRowsText('countersignRows');
   document.getElementById('printNotify').innerHTML=unitRowsText('notifyRows');
   const stages=[...document.querySelectorAll('.approval-stage')],rows=[];
   if(stages.length){
     const first=stageInfo(stages[0]);rows.push({level:first.title,signer:first.person,status:first.status,date:first.date,opinion:opinionFor(first.title,first.status)});
     const second=stageInfo(stages[1]);rows.push({level:second.title,signer:second.person,status:second.status,date:second.date,opinion:opinionFor(second.title,second.status)});
-    [...document.querySelectorAll('#countersignRows tr')].forEach(row=>{
+    if(!csNone)[...document.querySelectorAll('#countersignRows tr')].forEach(row=>{
       const select=row.querySelector('.department-select'),deptText=select&&select.selectedOptions[0]?select.selectedOptions[0].text:'',label='會簽：'+(deptText.split('／').pop()||deptText||'未指定'),mgr=row.querySelector('.manager-cell');
       const statusEl=row.querySelector('.approval-only .stage-status'),status=statusEl?statusEl.textContent:'尚未送出';
       rows.push({level:label,signer:mgr?mgr.textContent.trim():'—',status,date:'—',opinion:opinionFor(label,status)});
@@ -219,7 +264,8 @@ applyMode();
   let lastNo='';
   const docNo=()=>(info&&lastNo)||params.get('no')||(mode.value==='view-own'?'CBS-GSI-2026-00008':mode.value==='voided'?'CBS-GSI-2026-00010':mode.value==='edit'?'CBS-GSI-2026-00003':'CBS-GSI-2026-00001');
   const statusNow=()=>mode.value==='view-own'?(params.get('st')||'已核准'):mode.value==='edit'?'已退回':'';
-  function sync(){
+  function sync(){syncCore();csRoute()}
+  function syncCore(){
     const v=mode.value,voided=v==='voided',draft=v==='edit'&&params.get('st')==='草稿';
     btnView.hidden=v!=='view-own';btnEdit.hidden=!(v==='edit'&&!draft);
     copyLink.hidden=!(v==='view-own'||voided);copyLink.href='detail.html?mode=new&copy='+encodeURIComponent(docNo());

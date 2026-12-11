@@ -45,12 +45,12 @@ $('#selectAll').checked=false;
 selection()
 }
 function selectedRows(){return $$('.pick:checked').map(x=>shown[Number(x.dataset.i)])}
-function selection(){const rows=selectedRows(),n=rows.length;$('#selected').textContent=n;$('#withdraw').disabled=!rows.some(r=>mine(r)&&r.status==='申請中');$('#remove').disabled=!rows.some(r=>mine(r)&&r.status==='草稿');$('#voidRow').disabled=!(n===1&&canVoid(rows[0]))}
+function selection(){const rows=selectedRows(),n=rows.length;$('#selected').textContent=n;$('#withdraw').disabled=!rows.some(r=>mine(r)&&r.status==='申請中');$('#remove').disabled=!rows.some(r=>mine(r)&&r.status==='草稿');$('#voidRow').disabled=!(n>1||(n===1&&(canVoid(rows[0])||rows[0].status==='草稿'||rows[0].status==='已作廢')))}
 $$('.tab').forEach(b=>b.onclick=()=>{$$('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');tab=b.dataset.tab;if($('#mobileTab'))$('#mobileTab').value=tab;render()});
 if($('#mobileTab'))$('#mobileTab').onchange=e=>{tab=e.target.value;$$('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===tab));render()};
 $('#search').onclick=render;
 $('#clear').onclick=()=>{$('#subject').value='';$('#company').value='';$('#keywordType').value='all';$('#keyword').value='';$('#applyFrom').value='';$('#applyTo').value='';$('#approveFrom').value='';$('#approveTo').value='';$$('#statusFilter input').forEach(x=>x.checked=false);$('#statusSummary').textContent='全部';render()};
-$('#voidRow').onclick=()=>{const rows=selectedRows();if(rows.length!==1||!canVoid(rows[0]))return;const r=rows[0];ClaimVoid.open({no:r.no,status:r.status,label:'請款單',onConfirm(reason){const d=new Date(),p=n=>String(n).padStart(2,'0');r.voidReason=reason;r.voidAt=d.getFullYear()+'/'+p(d.getMonth()+1)+'/'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes());r.status='已作廢';r.signer='';render();ClaimVoid.toast('請款單 '+r.no+' 已作廢。')}})};
+$('#voidRow').onclick=()=>{const rows=selectedRows();if(rows.length>1){ClaimVoid.toast('作廢作業僅限單筆執行，請重新勾選。');return}if(rows.length===1&&rows[0].status==='草稿'){ClaimVoid.toast('草稿狀態的資料不適用作廢作業，請使用刪除功能。');return}if(rows.length===1&&rows[0].status==='已作廢'){ClaimVoid.toast('此筆資料已作廢，無法再次作廢。');return}if(rows.length!==1||!canVoid(rows[0]))return;const r=rows[0];ClaimVoid.open({no:r.no,status:r.status,label:'請款單',onConfirm(reason){const d=new Date(),p=n=>String(n).padStart(2,'0');r.voidReason=reason;r.voidAt=d.getFullYear()+'/'+p(d.getMonth()+1)+'/'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes());r.status='已作廢';r.signer='';render();ClaimVoid.toast('請款單 '+r.no+' 已作廢。')}})};
 $('#selectAll').onchange=e=>{$$('.pick').forEach(x=>x.checked=e.target.checked);selection()};
 $('#rows').onchange=e=>{if(e.target.classList.contains('pick'))selection()};
 $$('#statusFilter input').forEach(x=>x.onchange=()=>{const values=selectedStatuses();$('#statusSummary').textContent=values.length?values.join('、'):'全部'});

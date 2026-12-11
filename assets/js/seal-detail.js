@@ -1,8 +1,42 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],params=new URLSearchParams(location.search),mode=$('#mode');
+/* 會簽單位：申請人須選「需要會簽／不需要會簽」才能送出；簽核端顯示申請人的選擇（不需填原因）。與簽呈單同一做法 */
+const csBody=$('#csBody'),csRows=$('#countersignRows'),csError=$('#csError'),csState=$('#csState'),csPanel=$('#csPanel'),csStash=document.createDocumentFragment(),csRadios=$$('input[name="csNeed"]'),CIRCLED='①②③④⑤⑥⑦⑧⑨⑩';
+const CS_MGR={'法務部':'李東海 (B125)','財務部':'羅薇琳 (B207)'},CS_OPTS='<option value="">請選擇部門單位</option><option>法務部</option><option>財務部</option>';
+const csValue=()=>{const r=csRadios.find(x=>x.checked);return r?r.value:''};
+const csNoneNow=()=>document.body.classList.contains('readonly')&&csValue()==='none';
+function csClear(){csError.hidden=true;csError.textContent='';csPanel.classList.remove('cs-invalid')}
+function csRefresh(){csBody.hidden=csValue()!=='need'}
+function applyCs(m){
+  const read=m!=='new'&&m!=='edit',fresh=m==='new'&&!params.has('copy');
+  if(fresh){while(csRows.firstChild)csStash.appendChild(csRows.firstChild)}else if(csStash.firstChild){csRows.appendChild(csStash)}
+  const none=mode.value==='approve-none'||params.get('cs')==='none';
+  csRadios.forEach(r=>{r.checked=!fresh&&r.value===(read&&none?'none':'need');r.disabled=read});
+  csClear();csRefresh();
+  if(read){const n=csValue()==='none';csState.hidden=false;csState.className='cs-state '+(n?'none':'need');
+    csState.textContent=n?'申請人聲明：本申請不需要會簽單位。如認為應會簽，請於簽核意見說明並退回。':'申請人選擇：需要會簽';csBody.hidden=n}
+  else csState.hidden=true;
+  csRoute();
+}
+function csRoute(){
+  const none=csNoneNow();let n=0;
+  $$('#routeBody .approval-stage').forEach(el=>{const t=el.querySelector('.stage-title');el.hidden=none&&/會簽單位/.test(t.textContent);if(!el.hidden){t.textContent=t.textContent.replace(/^[①-⑩]/,CIRCLED[n]);n++}});
+  $$('#opinionSummary .opinion-list article').forEach(a=>{if(/^會簽/.test(a.querySelector('b').textContent))a.hidden=none});
+}
+function csCheck(){
+  const v=csValue();let msg='';
+  if(!v)msg='請選擇是否需要會簽單位。';
+  else if(v==='need'){const rows=[...csRows.querySelectorAll('tr')];if(!rows.length||rows.some(r=>!r.querySelector('.department-select').value))msg='已選擇「需要會簽」，請至少設定一個會簽單位；若不需要會簽，請改選「不需要會簽」。'}
+  csClear();if(!msg)return true;
+  csError.textContent=msg;csError.hidden=false;csPanel.classList.add('cs-invalid');csPanel.scrollIntoView({block:'center',behavior:'smooth'});return false;
+}
+csRadios.forEach(r=>r.addEventListener('change',()=>{csClear();csRefresh()}));
+csRows.addEventListener('click',e=>{if(e.target.classList.contains('link-btn')&&!document.body.classList.contains('readonly'))e.target.closest('tr').remove()});
+csRows.addEventListener('change',e=>{if(e.target.classList.contains('department-select')){const c=e.target.closest('tr').querySelector('.manager-cell');if(c)c.textContent=CS_MGR[e.target.value]||'—'}});
+
 function need(){return $('input[name=need]:checked').value}
 function syncNeed(){const borrow=need()==='borrow';$('#borrowFields').hidden=!borrow;$('#printNeed').textContent=borrow?'借用':'蓋用';renderHandling()}
 // 借出／歸還紀錄（保管者回壓）：借用＝待借出→已借出→已歸還；蓋用＝待用印→已用印。
-const cur=()=>{const v=mode.value;return v==='viewOwn'||v==='voided'?'view':v};
+const cur=()=>{const v=mode.value;return v==='viewOwn'||v==='voided'?'view':v==='approve-none'?'approve':v};
 let handlingStep={borrow:0,stamp:0},paramStepUsed=false;
 // 畫面情境：執行回報＝已核准、尚未回壓；執行人員—文件蓋印完成／印鑑未歸還／印鑑已歸還＝已有回壓紀錄（印鑑未歸還仍可回壓「已歸還」）。
 const DONE={'done-cancel':{need:null,step:0},'done-stamp':{need:'stamp',step:1},'done-lent':{need:'borrow',step:1},'done-return':{need:'borrow',step:2}},isDone=m=>m in DONE;
@@ -30,7 +64,7 @@ function applyMode(){const m=cur(),read=m!=='new'&&m!=='edit',no=params.get('no'
   document.body.classList.toggle('readonly',read);document.body.classList.toggle('show-approval-details',read);
   $('#pageTitle').textContent=m==='new'?'新增公司印鑑申請（尚未產生單號）':isExec(m)?`執行回報公司印鑑申請（${no}）`:m==='done-cancel'?`已取消執行公司印鑑申請（${no}）`:isDone(m)?`執行完成公司印鑑申請（${no}）`:`${m==='approve'?'簽核':m==='edit'?'編輯':'查看'}公司印鑑申請（${no}）`;
   $('#applyDate').textContent=m==='new'?'申請日期：送出簽核後由系統回寫':'申請日期：2026/09/23';
-  $$('input,select,textarea').forEach(el=>{if(el===mode||el.closest('#execModal,#decisionModal,#cancelModal,.cv-modal'))return;if(el.name==='need'){el.disabled=isDone(m)||isExec(m);return}el.disabled=read});syncSealOther();syncNeed()}
+  $$('input,select,textarea').forEach(el=>{if(el===mode||el.closest('#execModal,#decisionModal,#cancelModal,.cv-modal'))return;if(el.name==='need'){el.disabled=isDone(m)||isExec(m);return}el.disabled=read});syncSealOther();syncNeed();applyCs(m)}
 // 舊連結 mode=execute／manage 依 need 參數轉成對應的執行回報情境
 // 新增情境用印類別預設不選（其他情境保留範例資料的勾選）
 function clearSealTypes(){$$('input[name=sealType]').forEach(x=>x.checked=false);$$('#borrowFields input[type=date]').forEach(x=>x.value='');planMin()}
@@ -47,8 +81,9 @@ planInputs()[0].addEventListener('change',e=>{const b=e.target,r=planInputs()[1]
 planInputs()[1].addEventListener('change',e=>{const b=planInputs()[0],r=e.target;
   if(b.value&&r.value&&r.value<b.value){alert('預計歸還日不得早於預計借出日。');r.value=''}});
 planMin();
-$$('#newActions .btn.primary,#editActions .btn.primary').forEach(x=>x.addEventListener('click',()=>{const miss=$$('.document-row').findIndex(r=>!r.querySelector('.row-file'));if(miss>=0){alert(`第 ${miss+1} 列用印文件尚未上傳附件檔案，每一列用印文件都須上傳附件。`);return}if(need()!=='borrow')return;const[b,r]=planInputs();
-  if(!b.value||!r.value){alert('請填寫預計借出日與預計歸還日。');return}const m=planCheck();if(m)alert(m)}));
+$$('#newActions .btn.primary,#editActions .btn.primary').forEach(x=>x.addEventListener('click',()=>{const miss=$$('.document-row').findIndex(r=>!r.querySelector('.row-file'));if(miss>=0){alert(`第 ${miss+1} 列用印文件尚未上傳附件檔案，每一列用印文件都須上傳附件。`);return}if(need()==='borrow'){const[b,r]=planInputs();
+  if(!b.value||!r.value){alert('請填寫預計借出日與預計歸還日。');return}const m=planCheck();if(m){alert(m);return}}
+  if(!csCheck())return;if(window.ClaimVoid)ClaimVoid.toast('公司印鑑申請已送出簽核（Demo 示意）。')}));
 let startMode=params.get('mode')==='manage'?'execute':params.get('mode')||'new';if(startMode==='execute')startMode=params.get('need')==='borrow'?'execute-borrow':'execute-stamp';mode.value=startMode;if(mode.value!==startMode)mode.value='new';if(mode.value==='new')clearSealTypes();if(params.get('need')==='borrow')$('input[name=need][value=borrow]').checked=true;mode.onchange=()=>{if(mode.value==='new')clearSealTypes();resetHandling();history.replaceState(null,'',`?mode=${mode.value}&need=${need()}`);applyMode()};$$('input[name=need]').forEach(x=>x.onchange=()=>{if(isExec(mode.value))resetHandling();syncNeed()});$('#routeToggle').onclick=()=>{const open=$('#routeBody').classList.toggle('route-collapsed');$('#routeToggle').textContent=open?'查看':'收合'};$('#historyLink').onclick=()=>$('#historyModal').hidden=false;$$('[data-close-history]').forEach(x=>x.onclick=()=>$('#historyModal').hidden=true);
 function openDecision(type){$('#decisionTitle').textContent=type==='approve'?'核准並批示':'退回原因';$('#decisionOpinion').placeholder=type==='approve'?'可填寫簽核意見（選填），留空可直接核准':'請輸入退回原因（必填）';$('#decisionModal').dataset.type=type;$('#decisionModal').hidden=false}$('#approveBtn').onclick=()=>openDecision('approve');$('#rejectBtn').onclick=()=>openDecision('reject');$$('[data-close-modal]').forEach(x=>x.onclick=()=>$('#decisionModal').hidden=true);$('#decisionConfirm').onclick=()=>{if($('#decisionModal').dataset.type==='reject'&&!$('#decisionOpinion').value.trim()){alert('請輸入退回原因');return}alert($('#decisionModal').dataset.type==='reject'?'已退回申請':'本關已核准');$('#decisionModal').hidden=true};
 const docTable=$('.document-table');
@@ -57,7 +92,7 @@ function syncSealOther(){const on=$('#sealOther').checked,t=$('#sealOtherText');
 $('#sealOther').onchange=()=>{syncSealOther();if($('#sealOther').checked)$('#sealOtherText').focus()};
 function sealTypes(){return $$('input[name=sealType]:checked').map(x=>x.value==='其他'?'其他：'+($('#sealOtherText').value.trim()||'（未填）'):x.value)}
 const escH=v=>String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function buildPrint(){$('#printSealType').textContent=sealTypes().join('、')||'—';
+function buildPrint(){$$('.print-approval tbody tr').forEach(tr=>{tr.style.display=csNoneNow()&&/^會簽/.test(tr.cells[0].textContent)?'none':''});$('#printSealType').textContent=sealTypes().join('、')||'—';
   $('#printDocRows').innerHTML=$$('.document-row').map((r,i)=>`<tr><td>${i+1}</td><td>${escH(r.querySelector('.doc-name').value.trim()||'—')}</td><td>${escH(r.querySelector('.doc-copies').value||'—')}</td><td>${r.querySelector('.row-file b')?escH(r.querySelector('.row-file b').textContent):'—'}</td></tr>`).join('')}
 // 列印「借出／歸還記錄」：列印當下已有值才帶入，沒有值留空白（借用單＝借出記錄＋歸還記錄；蓋用單＝蓋用記錄）
 function buildPrintRecords(){const borrow=need()==='borrow',v=x=>escH(x||''),plan=(($$('#borrowFields input[type=date]')[1]||{}).value||'').replace(/-/g,'/');
@@ -73,7 +108,7 @@ docTable.addEventListener('click',e=>{const t=e.target;
   if(t.classList.contains('link-btn')){const rows=$$('.document-row');if(rows.length<=1){alert('至少需保留一列用印文件。');return}t.closest('.document-row').remove();renumberDocs();return}
   if(t.classList.contains('row-file-remove')){const row=t.closest('.document-row');row.querySelector('.row-file').remove();row.querySelector('.upload-btn').hidden=false;return}
   if(t.classList.contains('upload-btn')){const row=t.closest('.document-row'),box=row.querySelector('.row-attach');if(!row.querySelector('.row-file')){const f=document.createElement('div');f.className='row-file';f.innerHTML='<span class="file-thumb">PDF</span><b title="用印文件.pdf">用印文件.pdf</b><button class="row-file-remove" type="button" title="移除附件">×</button>';box.prepend(f);t.hidden=true}}});
-$('.add-unit').onclick=()=>alert('已新增一筆會簽單位輸入列。');
+$('.add-unit').onclick=()=>{const row=document.createElement('tr');row.innerHTML='<td><select class="control department-select">'+CS_OPTS+'</select></td><td class="manager-cell">—</td><td><button class="link-btn" type="button">刪除</button></td>';csRows.appendChild(row)};
 // 回填執行紀錄／編輯：彈窗，執行者固定帶登入帳號
 let execKind='';
 // 實際借出／歸還／蓋印時間：YYYY/MM/DD HH:MM（文字輸入，輸入數字自動補斜線、空白與冒號；「現在」帶入目前時間）
@@ -138,7 +173,8 @@ applyMode();
   const routeOrig=[...document.querySelectorAll('#routeBody .approval-stage')].map(el=>[el,el.className,el.innerHTML]);
   let info=null;
   const nowTxt=()=>nowText().slice(0,16);
-  function sync(){
+  function sync(){syncCore();csRoute()}
+  function syncCore(){
     const v=mode.value,voided=v==='voided',own=v==='viewOwn';
     routeOrig.forEach(([el,c,h])=>{el.className=c;el.innerHTML=h});routeHead.textContent='目前送審輪次：1';
     $('#voidAlert').hidden=!voided;

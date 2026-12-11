@@ -64,7 +64,7 @@
 .pay-note{margin:10px 0 0;padding:8px 12px;border-radius:6px;background:#eef6ff;color:#174f7f;font-size:13px;font-weight:700}
 .voucher-line{display:flex;align-items:center;gap:8px}
 .voucher-line .control{width:120px}
-.htr-link{display:inline-block;margin-top:4px;color:#0969c7;font-size:12px;text-decoration:none}
+.htr-link{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:7px 14px;color:#fff;background:#0969c7;border:1px solid #0969c7;border-radius:6px;font-size:14px;font-weight:700;line-height:1.3;text-decoration:none;box-shadow:0 1px 3px rgba(9,105,199,.35)}.htr-link:hover,.htr-link:focus-visible{background:#074f96;border-color:#074f96;color:#fff}.htr-link-ico{font-size:15px}
 .htr-link[hidden]{display:none}
 .htr-field .control{width:100%}
 .readonly .expense-add,.readonly .expense-table .row-act{display:none!important}

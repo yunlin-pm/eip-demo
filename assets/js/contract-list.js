@@ -52,7 +52,7 @@ function actionsCell(r,i){
 }
 $('#rows').addEventListener('click',e=>{const btn=e.target.closest('[data-print-i]');if(btn)printGuide(shown[Number(btn.dataset.printI)])});
 function selectedRows(){return $$('.pick:checked').map(x=>shown[Number(x.dataset.i)])}
-function selection(){const rows=selectedRows();$('#selected').textContent=rows.length;$('#withdraw').disabled=!rows.some(r=>mine(r)&&r.status==='申請中');$('#remove').disabled=!rows.some(r=>mine(r)&&r.status==='草稿');$('#voidRow').disabled=!(rows.length===1&&canVoid(rows[0]))}
+function selection(){const rows=selectedRows();$('#selected').textContent=rows.length;$('#withdraw').disabled=!rows.some(r=>mine(r)&&r.status==='申請中');$('#remove').disabled=!rows.some(r=>mine(r)&&r.status==='草稿');$('#voidRow').disabled=!(rows.length>1||(rows.length===1&&(canVoid(rows[0])||rows[0].status==='草稿'||rows[0].status==='已作廢')))}
 $$('.tab').forEach(b=>b.onclick=()=>{$$('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');tab=b.dataset.tab;$('#mobileTab').value=tab;page=1;render()});
 $('#mobileTab').onchange=e=>{tab=e.target.value;$$('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===tab));page=1;render()};
 $('#search').onclick=()=>{page=1;render()};
@@ -62,7 +62,7 @@ $('#selectAll').onchange=e=>{$$('.pick').forEach(x=>x.checked=e.target.checked);
 $('#prevPage').onclick=()=>{if(page>1){page--;render()}};$('#nextPage').onclick=()=>{page++;render()};
 $('#withdraw').onclick=()=>{const rows=selectedRows(),eligible=rows.filter(r=>mine(r)&&r.status==='申請中'),skipped=rows.length-eligible.length;eligible.forEach(r=>{r.status='草稿';r.signer='';r.no='尚未產生單號';r.apply='—'});alert(`撤回完成：成功 ${eligible.length} 筆，未處理 ${skipped} 筆。`);render()};
 $('#remove').onclick=()=>{const rows=selectedRows(),eligible=rows.filter(r=>mine(r)&&r.status==='草稿'),skipped=rows.length-eligible.length;if(!confirm(`確定刪除符合條件的 ${eligible.length} 筆草稿？刪除後前台將不再顯示。`))return;eligible.forEach(r=>data.splice(data.indexOf(r),1));alert(`刪除完成：成功 ${eligible.length} 筆，未處理 ${skipped} 筆。`);render()};
-$('#voidRow').onclick=()=>{const rows=selectedRows();if(rows.length!==1||!canVoid(rows[0]))return;const r=rows[0];
+$('#voidRow').onclick=()=>{const rows=selectedRows();if(rows.length>1){ClaimVoid.toast('作廢作業僅限單筆執行，請重新勾選。');return}if(rows.length===1&&rows[0].status==='草稿'){ClaimVoid.toast('草稿狀態的資料不適用作廢作業，請使用刪除功能。');return}if(rows.length===1&&rows[0].status==='已作廢'){ClaimVoid.toast('此筆資料已作廢，無法再次作廢。');return}if(rows.length!==1||!canVoid(rows[0]))return;const r=rows[0];
  ClaimVoid.open({no:r.no,status:r.status,label:'合約送審申請書',blockers:ClaimVoid.blockersOf(r.no),
   warn:'此單已核准，作廢前請先確認尚未據此提出公司印鑑申請、用印或簽約。',
   onConfirm(reason){const d=new Date(),p=n=>String(n).padStart(2,'0');r.voidedFrom=r.status;r.voidReason=reason;r.voidAt=d.getFullYear()+'/'+p(d.getMonth()+1)+'/'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes());r.status='已作廢';r.signer='';render();ClaimVoid.toast('合約送審申請書 '+r.no+' 已作廢。')}})};

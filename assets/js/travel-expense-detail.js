@@ -32,7 +32,7 @@ function htrOptions(){
 function renderHtrSummary(){
   const a=appOf($('#htrNo').value.trim());
   $('#htrLink').hidden=!a;if(a)$('#htrLink').href='../travels/detail.html?mode='+(a.applicant===ME?'approved':'view')+'&no='+encodeURIComponent(a.no);
-  $('#htrSummaryBody').innerHTML=a?`<dl class="htr-dl"><dt>出差申請單號</dt><dd>${a.no}</dd><dt>預計出差期間</dt><dd>${a.start} ～ ${a.end}</dd><dt>出差地點</dt><dd>${esc(a.place)}</dd><dt>預支費用</dt><dd>${esc(a.advance)}</dd><dt>代理人</dt><dd>${a.agent}</dd></dl>`:'<p class="help">輸入出差申請單號後，這裡會顯示原申請的出差期間與預支費用，方便核對。</p>';
+  $('#htrSummaryBody').innerHTML=a?`<dl class="htr-dl"><dt>出差申請單號</dt><dd>${a.no}</dd><dt>預計出差期間</dt><dd>${a.start} ～ ${a.end}</dd><dt>出差地點</dt><dd>${esc(a.place)}</dd><dt>預支費用</dt><dd>${esc(a.advance)}</dd><dt>代理人</dt><dd>${a.agent}</dd></dl><a class="htr-link" href="${$('#htrLink').href}" target="_blank" rel="noopener"><span class="htr-link-ico" aria-hidden="true">📄</span>查看原出差申請 <span aria-hidden="true">↗</span></a>`:'<p class="help">輸入出差申請單號後，這裡會顯示原申請的出差期間與預支費用，方便核對。</p>';
 }
 function pickHtr(fill){
   const no=$('#htrNo').value.trim();if(!no){renderHtrSummary();return}

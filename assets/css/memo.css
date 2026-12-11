@@ -167,3 +167,15 @@
 .unit-pop.is-sheet .unit-search{height:42px}
 .unit-pop.is-sheet .unit-list li{padding:12px 10px}
 @media(max-width:700px){.unit-panel th:first-child,.unit-panel td:first-child{min-width:0;max-width:none}.unit-panel .manager-cell{min-width:90px}.unit-panel td:last-child{white-space:nowrap}}
+/* 會簽單位：必選「需要／不需要會簽」提醒；簽核端顯示申請人聲明 */
+.cs-need{margin:12px 14px;padding:12px 14px;border:2px solid #d32f2f;border-radius:6px;background:#fff5f5}
+.cs-warn{margin:0 0 10px;color:#b71c1c;font-weight:700;line-height:1.5}
+.cs-choice{display:flex;flex-wrap:wrap;gap:8px 24px}
+.cs-opt{display:inline-flex;align-items:center;gap:6px;font-weight:700;cursor:pointer}
+.cs-opt input{width:18px;height:18px;margin:0}
+.cs-error{margin:8px 0 0;color:#c62828;font-weight:700}
+.cs-invalid{outline:2px solid #d32f2f;outline-offset:-2px}
+.cs-state{margin:12px 14px;padding:8px 12px;border-radius:5px;font-weight:700;line-height:1.5}
+.cs-state.none{border:1px solid #f0b34a;background:#fff4e0;color:#8a5200}
+.cs-state.need{border:1px solid #c8d8e8;background:#eef5fb;color:#164d80}
+.readonly .cs-need{display:none}

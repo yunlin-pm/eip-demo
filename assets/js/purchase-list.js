@@ -66,7 +66,7 @@ function render(){
  $('#empty').hidden=shown.length>0;$('#mobileEmpty').hidden=shown.length>0;$('#selectAll').checked=false;selection()
 }
 function selectedRows(){return $$('.pick:checked').map(x=>shown[Number(x.dataset.i)])}
-function selection(){const rows=selectedRows();$('#selected').textContent=rows.length;$('#withdraw').disabled=!rows.some(r=>mine(r)&&r.status==='申請中');$('#remove').disabled=!rows.some(r=>mine(r)&&r.status==='草稿');$('#voidRow').disabled=!(rows.length===1&&canVoid(rows[0]))}
+function selection(){const rows=selectedRows();$('#selected').textContent=rows.length;$('#withdraw').disabled=!rows.some(r=>mine(r)&&r.status==='申請中');$('#remove').disabled=!rows.some(r=>mine(r)&&r.status==='草稿');$('#voidRow').disabled=!(rows.length>1||(rows.length===1&&(canVoid(rows[0])||rows[0].status==='草稿'||rows[0].status==='已作廢')))}
 $$('.tab').forEach(b=>b.onclick=()=>{$$('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');tab=b.dataset.tab;$('#mobileTab').value=tab;page=1;$('#execFilter').value='';render()});
 $('#roleSel').onchange=e=>{role=e.target.value;page=1;render()};
 $('#mobileTab').onchange=e=>{tab=e.target.value;$('#execFilter').value='';$$('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===tab));page=1;render()};
@@ -78,7 +78,7 @@ $('#prevPage').onclick=()=>{if(page>1){page--;render()}};$('#nextPage').onclick=
 $('#withdraw').onclick=()=>{const rows=selectedRows(),eligible=rows.filter(r=>mine(r)&&r.status==='申請中'),skipped=rows.length-eligible.length;eligible.forEach(r=>{r.status='草稿';r.wait='—';r.no='尚未產生單號';r.apply='—';r.mode='edit'});alert(`撤回完成：成功 ${eligible.length} 筆，未處理 ${skipped} 筆。`);render()};
 $('#remove').onclick=()=>{const rows=selectedRows(),eligible=rows.filter(r=>mine(r)&&r.status==='草稿'),skipped=rows.length-eligible.length;if(!confirm(`確定刪除符合條件的 ${eligible.length} 筆草稿？刪除後前台將不再顯示。`))return;eligible.forEach(r=>data.splice(data.indexOf(r),1));alert(`刪除完成：成功 ${eligible.length} 筆，未處理 ${skipped} 筆。`);render()};
 $('#voidRow').onclick=()=>{
- const rows=selectedRows();if(rows.length!==1||!canVoid(rows[0]))return;const r=rows[0];
+ const rows=selectedRows();if(rows.length>1){ClaimVoid.toast('作廢作業僅限單筆執行，請重新勾選。');return}if(rows.length===1&&rows[0].status==='草稿'){ClaimVoid.toast('草稿狀態的資料不適用作廢作業，請使用刪除功能。');return}if(rows.length===1&&rows[0].status==='已作廢'){ClaimVoid.toast('此筆資料已作廢，無法再次作廢。');return}if(rows.length!==1||!canVoid(rows[0]))return;const r=rows[0];
  // 已核准：採購人員已回填「採購完成」或標示「不予採購」者不可作廢；尚未執行者可作廢（警語提醒先確認尚未下單）
  const blockMessage=r.status==='已核准'&&r.exec==='done'?'採購人員已回填「採購完成」，無法作廢。':r.status==='已核准'&&r.exec==='unable'?'採購人員已標示「不予採購」（已結案），無法作廢。':'';
  ClaimVoid.open({no:r.no,status:r.status,statusText:r.status==='已核准'?'已核准（'+execLabel(r)+'）':r.status,label:'採購請購單',blockers:ClaimVoid.blockersOf(r.no),blockMessage,
