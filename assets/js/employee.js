@@ -1,5 +1,4 @@
 const companies=['網家跨境服務股份有限公司','比比昂株式會社','空中補給股份有限公司'];
-const deptOptions=['總經理','總經理 / 代標代購事業本部 / 代購部','總經理 / 代標代購事業本部 / 代購部 / 活動企劃課'];
 // 簽核資格群組摘要：員工內容頁僅供查看，實際成員關係由「簽核資格群組管理」維護。
 const signoffGroupCatalog={
   'CBS-總經理':{id:'26SQG0001',desc:'公司層級最終決行，對應各表單的總經理／代表關卡。'},
@@ -71,8 +70,8 @@ function toggleStatus(id){
   });
 }
 
-function orgRowHtml(company,path){
-  return `<tr data-org-row data-company="${company}" data-path="${path}"><td>${company}</td><td>${path}</td><td><button class="link-button" type="button" onclick="deleteOrgRow(this)">刪除</button></td></tr>`;
+function orgRowHtml(company,path,deptId){
+  return `<tr data-org-row data-company="${company}" data-path="${path}"${deptId?` data-dept-id="${deptId}"`:''}><td>${company}</td><td>${path}</td><td><button class="link-button" type="button" onclick="deleteOrgRow(this)">刪除</button></td></tr>`;
 }
 function emptyOrgRowHtml(){return '<tr data-org-empty><td colspan="3" class="empty">尚未新增公司組織</td></tr>'}
 function renderOrgRows(rows){document.getElementById('empOrgEditRows').innerHTML=rows.length?rows.map(o=>orgRowHtml(o.company,o.path)).join(''):emptyOrgRowHtml()}
@@ -80,20 +79,86 @@ function deleteOrgRow(button){button.closest('tr').remove();const body=document.
 function openOrgAddPanel(){
   const panel=document.getElementById('empOrgAddPanel');
   document.getElementById('empOrgAddCompany').innerHTML=companies.map(c=>`<option>${c}</option>`).join('');
-  document.getElementById('empOrgAddDepartment').innerHTML=deptOptions.map(d=>`<option>${d}</option>`).join('');
+  setEmpDept('');
   panel.hidden=false;
 }
-function closeOrgAddPanel(){document.getElementById('empOrgAddPanel').hidden=true}
+function closeOrgAddPanel(){closeEmpDeptMenu();closeEmpDeptSearch();document.getElementById('empOrgAddPanel').hidden=true}
 function confirmOrgRow(){
   const company=document.getElementById('empOrgAddCompany').value;
-  const path=document.getElementById('empOrgAddDepartment').value;
+  const dept=(typeof departments==='undefined'?[]:departments).find(x=>x.id===document.getElementById('empOrgAddDepartment').value&&x.company===company);
+  if(!dept){showToast('請選擇歸屬部門');return}
+  const path=deptFullPath(dept);
   const body=document.getElementById('empOrgEditRows');
   // 同一家公司可有多個歸屬部門（2026-11-18 解除「同公司只能一個部門」）；同公司、同部門不可重複。
   const sameDept=Array.from(body.querySelectorAll('[data-org-row]')).some(row=>row.dataset.company===company&&row.dataset.path===path);
   if(sameDept){showToast(`此帳號已有「${company}」的相同歸屬部門，請勿重複新增`);return}
   body.querySelector('[data-org-empty]')?.remove();
-  body.insertAdjacentHTML('beforeend',orgRowHtml(company,path));
+  body.insertAdjacentHTML('beforeend',orgRowHtml(company,path,dept.id));
   closeOrgAddPanel();
+}
+
+// ---- 歸屬部門選擇：比照組織管理「上級部門」——輸入框式下拉（最多 5 筆＋「搜尋更多…」）與搜尋視窗（每頁 10 筆，只查部門名稱） ----
+// 候選部門依新增區塊所選公司篩選；搜尋視窗的「完整部門路徑」只含上級部門、不含該部門本身（第一層顯示「—」）；下拉與欄位內顯示含部門本身的完整路徑。
+// 選定的部門系統編號存放在隱藏欄位 #empOrgAddDepartment；更換公司時清除已選部門。
+const EMP_MENU_MAX=5,EMP_PAGE_SIZE=10;
+let empDeptSel='',empDeptActive=-1,empDeptPage=1;
+function empDeptRoster(){const c=document.getElementById('empOrgAddCompany').value;return (typeof departments==='undefined'?[]:departments).filter(d=>d.company===c).map(d=>({id:d.id,path:deptFullPath(d),upper:d.path,name:d.name,manager:d.manager}))}
+function empDeptMatch(r,key){return !key||r.name.toLowerCase().includes(key.toLowerCase())}
+function syncEmpDeptInput(){const inp=document.getElementById('empDeptInput');if(!inp)return;const d=(typeof departments==='undefined'?[]:departments).find(x=>x.id===empDeptSel);inp.value=d?deptFullPath(d):''}
+function setEmpDept(id){empDeptSel=id||'';const h=document.getElementById('empOrgAddDepartment');if(h)h.value=empDeptSel;syncEmpDeptInput()}
+function closeEmpDeptMenu(){const m=document.getElementById('empDeptMenu');if(!m)return;m.hidden=true;empDeptActive=-1;document.getElementById('empDeptInput').setAttribute('aria-expanded','false');syncEmpDeptInput()}
+function renderEmpDeptMenu(typed){
+  const menu=document.getElementById('empDeptMenu');
+  const rows=empDeptRoster().filter(r=>empDeptMatch(r,typed)),shown=rows.slice(0,EMP_MENU_MAX);
+  menu.innerHTML=(shown.length?shown.map(r=>`<button class="mgr-item" type="button" role="option" data-id="${escapeHtml(r.id)}">${escapeHtml(r.path)}</button>`).join(''):'<div class="mgr-empty">查無符合的部門，可點「搜尋更多…」改用其他關鍵字查詢</div>')+'<button class="mgr-more" type="button" id="empDeptMoreBtn">搜尋更多…</button>';
+  menu.hidden=false;empDeptActive=-1;document.getElementById('empDeptInput').setAttribute('aria-expanded','true')
+}
+function highlightEmpDeptItem(i){const items=[...document.querySelectorAll('#empDeptMenu .mgr-item')];if(!items.length)return;empDeptActive=(i+items.length)%items.length;items.forEach((el,k)=>el.classList.toggle('active',k===empDeptActive));items[empDeptActive].scrollIntoView({block:'nearest'})}
+function chooseEmpDept(id){setEmpDept(id);closeEmpDeptMenu();closeEmpDeptSearch()}
+function openEmpDeptSearch(keyword){document.getElementById('empDeptSearchKeyword').value=keyword||'';renderEmpDeptSearch();document.getElementById('empDeptSearchModal').hidden=false;document.getElementById('empDeptSearchKeyword').focus()}
+function closeEmpDeptSearch(){const m=document.getElementById('empDeptSearchModal');if(m)m.hidden=true}
+function renderEmpDeptSearch(keepPage){
+  const key=document.getElementById('empDeptSearchKeyword').value.trim();
+  const rows=empDeptRoster().filter(r=>empDeptMatch(r,key));
+  const pages=Math.max(1,Math.ceil(rows.length/EMP_PAGE_SIZE));
+  empDeptPage=keepPage===true?Math.min(Math.max(empDeptPage,1),pages):1;
+  const pageRows=rows.slice((empDeptPage-1)*EMP_PAGE_SIZE,empDeptPage*EMP_PAGE_SIZE);
+  document.getElementById('empDeptSearchCount').textContent=rows.length;
+  document.getElementById('empDeptSearchRows').innerHTML=pageRows.length?pageRows.map(r=>`<tr tabindex="0" data-id="${escapeHtml(r.id)}"><td>${escapeHtml(r.upper)}</td><td class="nowrap">${escapeHtml(r.name)}</td><td class="nowrap">${escapeHtml(r.manager)}</td></tr>`).join(''):'<tr><td colspan="3" class="empty">查無符合的部門</td></tr>';
+  const nums=[];for(let i=1;i<=pages;i++)if(pages<=7||i===1||i===pages||Math.abs(i-empDeptPage)<=1)nums.push(i);
+  let html=`<button type="button" data-page="${empDeptPage-1}" aria-label="上一頁"${empDeptPage<=1?' disabled':''}>‹</button>`,last=0;
+  nums.forEach(n=>{if(n-last>1)html+='<span class="gap">…</span>';html+=n===empDeptPage?`<button type="button" class="current" disabled>${n}</button>`:`<button type="button" data-page="${n}">${n}</button>`;last=n});
+  html+=`<button type="button" data-page="${empDeptPage+1}" aria-label="下一頁"${empDeptPage>=pages?' disabled':''}>›</button>`;
+  document.getElementById('empDeptPager').innerHTML=html
+}
+function initEmpDeptPicker(){
+  const inp=document.getElementById('empDeptInput'),menu=document.getElementById('empDeptMenu');if(!inp)return;
+  inp.addEventListener('focus',()=>{renderEmpDeptMenu('');inp.select()});
+  inp.addEventListener('click',()=>{if(menu.hidden)renderEmpDeptMenu('')});
+  inp.addEventListener('input',()=>renderEmpDeptMenu(inp.value.trim()));
+  inp.addEventListener('keydown',e=>{
+    if(e.key==='ArrowDown'){e.preventDefault();if(menu.hidden)renderEmpDeptMenu('');highlightEmpDeptItem(empDeptActive+1)}
+    else if(e.key==='ArrowUp'){e.preventDefault();highlightEmpDeptItem(empDeptActive-1)}
+    else if(e.key==='Enter'){const it=menu.querySelectorAll('.mgr-item')[empDeptActive];if(it){e.preventDefault();chooseEmpDept(it.dataset.id)}}
+    else if(e.key==='Escape'||e.key==='Tab'){closeEmpDeptMenu()}
+  });
+  menu.addEventListener('mousedown',e=>e.preventDefault());
+  menu.addEventListener('click',e=>{
+    const it=e.target.closest('.mgr-item');if(it){chooseEmpDept(it.dataset.id);return}
+    if(e.target.closest('#empDeptMoreBtn')){const typed=inp.value.trim(),cur=(typeof departments==='undefined'?[]:departments).find(x=>x.id===empDeptSel);closeEmpDeptMenu();openEmpDeptSearch(cur&&typed===deptFullPath(cur)?'':typed)}
+  });
+  document.addEventListener('mousedown',e=>{if(!menu.hidden&&!e.target.closest('#empDeptCombo'))closeEmpDeptMenu()});
+  inp.addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement!==inp&&!menu.hidden)closeEmpDeptMenu()},0));
+  document.getElementById('empOrgAddCompany').addEventListener('change',()=>setEmpDept(''));
+  document.querySelectorAll('[data-close-empdept]').forEach(el=>el.addEventListener('click',closeEmpDeptSearch));
+  const kw=document.getElementById('empDeptSearchKeyword');
+  kw.addEventListener('input',()=>renderEmpDeptSearch());
+  kw.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();renderEmpDeptSearch()}});
+  document.getElementById('empDeptSearchBtn').addEventListener('click',()=>renderEmpDeptSearch());
+  document.getElementById('empDeptPager').addEventListener('click',e=>{const b=e.target.closest('button[data-page]');if(b&&!b.disabled){empDeptPage=+b.dataset.page;renderEmpDeptSearch(true)}});
+  const body=document.getElementById('empDeptSearchRows');
+  body.addEventListener('click',e=>{const tr=e.target.closest('tr[data-id]');if(tr)chooseEmpDept(tr.dataset.id)});
+  body.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const tr=e.target.closest('tr[data-id]');if(tr){e.preventDefault();chooseEmpDept(tr.dataset.id)}}})
 }
 
 function renderGroupPreview(){
@@ -216,12 +281,13 @@ document.addEventListener('DOMContentLoaded',()=>{
   renderEmployees();
   document.querySelectorAll('[data-close-signoff]').forEach(el=>el.addEventListener('click',closeSignoff));
   document.addEventListener('click',ev=>{if(ev.target.closest&&ev.target.closest('[data-close-deactivate]'))closeDeactivate()});
-  document.addEventListener('keydown',ev=>{if(ev.key==='Escape'){if(document.getElementById('signoffModal'))closeSignoff();if(document.getElementById('deactivateModal'))closeDeactivate()}});
+  document.addEventListener('keydown',ev=>{if(ev.key==='Escape'){if(document.getElementById('signoffModal'))closeSignoff();if(document.getElementById('deactivateModal'))closeDeactivate();if(document.getElementById('empDeptSearchModal'))closeEmpDeptSearch()}});
   if(document.getElementById('detailTitle'))initDetail();
   document.querySelectorAll('input[name=permMode]').forEach(el=>el.addEventListener('change',syncPermMode));
   const addOrgBtn=document.getElementById('addOrgRow');if(addOrgBtn)addOrgBtn.addEventListener('click',openOrgAddPanel);
   const cancelOrgBtn=document.getElementById('cancelOrgRow');if(cancelOrgBtn)cancelOrgBtn.addEventListener('click',closeOrgAddPanel);
   const confirmOrgBtn=document.getElementById('confirmOrgRow');if(confirmOrgBtn)confirmOrgBtn.addEventListener('click',confirmOrgRow);
+  initEmpDeptPicker();
   const groupSel=document.getElementById('permGroupSelect');if(groupSel)groupSel.addEventListener('change',renderGroupPreview);
 });
 
