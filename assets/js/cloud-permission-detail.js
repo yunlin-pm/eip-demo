@@ -25,6 +25,8 @@ function applyMode(){
   syncAccessRows();
   const v=mode.value,readonly=['view','viewOwn','voided','approve','execute','done'].includes(v),done=v==='done',executed=['view','done'].includes(v),wasReturned=v==='edit';
   $$('.control').forEach(x=>{if(x!==mode&&!x.closest('#executionModal'))x.disabled=readonly});
+  if(mode.value!=='new'&&!ReasonEditor.filled())ReasonEditor.set('配合跨部門數據分析專案，需要新增 BigQuery 查閱權限及內部 VPN 連線權限。');
+  ReasonEditor.lock(readonly);
   $('#editActions').classList.toggle('view-only',readonly);
   copyBtn.hidden=v!=='edit';
   editPrintBtn.hidden=v!=='edit';
@@ -85,7 +87,7 @@ routeToggle.onclick=()=>{const opening=routeBody.classList.contains('route-colla
 $('#submitBtn').onclick=e=>{e.preventDefault();
 // 申請人本人是 SRE 審核、技術副部長或技術部長的簽核人時，阻擋送出（Demo 以範例路線的簽核人對應）
 const selfStage=({T038:'SRE 審核',D012:'技術副部長',D020:'技術部長'})[$('#applicant').value];if(selfStage){alert(`您是本單「${selfStage}」的簽核人，無法以自己的名義送出雲端權限申請，請由其他同仁擔任申請人送出（您可列為權限使用者）。`);return}
-if(!form.reportValidity())return;const noProject=$$('.conditional-toggle:checked').filter(x=>!document.getElementById(x.dataset.target).value.trim()).map(x=>x.closest('label').textContent.trim());if(noProject.length&&!confirm(`${noProject.join('、')}尚未填寫專案代號，確認要送出簽核？`))return;$('#docNo').textContent='CBS-ICP-2026-00007';$('#submitDate').textContent='申請日期：'+new Date().toLocaleDateString('zh-TW');alert('已送出簽核，系統已回寫申請日期與申請單號。')};
+if(!form.reportValidity())return;if(!ReasonEditor.filled()){alert('請填寫申請原因／用途。');ReasonEditor.focus();return}const noProject=$$('.conditional-toggle:checked').filter(x=>!document.getElementById(x.dataset.target).value.trim()).map(x=>x.closest('label').textContent.trim());if(noProject.length&&!confirm(`${noProject.join('、')}尚未填寫專案代號，確認要送出簽核？`))return;$('#docNo').textContent='CBS-ICP-2026-00007';$('#submitDate').textContent='申請日期：'+new Date().toLocaleDateString('zh-TW');alert('已送出簽核，系統已回寫申請日期與申請單號。')};
 if(params.get('copy')&&params.get('copy')!=='0'){mode.value='new';applyMode();$('#docNo').textContent='尚未產生單號';$('#submitDate').textContent='申請日期：送出簽核後由系統回寫'}
 
 
@@ -116,7 +118,7 @@ function buildPermissionPrintView(){
   $('#permissionPrintPlannedDate').textContent=$('#plannedDate').value?$('#plannedDate').value.replace(/-/g,'/'):'—';
   const duration=$('input[name="duration"]:checked');
   $('#permissionPrintDuration').textContent=duration?.value==='limited'?`限期（至 ${$('#expiry').value?$('#expiry').value.replace(/-/g,'/'):'未填寫'}）`:duration?'長期':'—';
-  $('#permissionPrintReason').textContent=printText($('#applicationReason').value);
+  ReasonEditor.fillPrint($('#permissionPrintReason'));
 
   const accessRows=$$('#accessRequirementRows tr').map(row=>{
     const fields=[...row.querySelectorAll('select,input')],values=fields.map(field=>field.tagName==='SELECT'?(field.value?field.selectedOptions[0]?.textContent:''):field.value);

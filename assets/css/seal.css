@@ -54,3 +54,14 @@
 .btn.danger{background:#b42318;border-color:#b42318;color:#fff}.btn.danger:hover{background:#912018}
 .exec-dialog textarea.control{height:auto!important;min-height:112px;padding:8px 10px;line-height:1.6;resize:vertical}
 .cancel-count{align-self:flex-end;color:#657384;font-size:12px}
+
+/* 事由（必填）：簡易編輯器（比照簽呈單說明、請款單補充說明） */
+.seal-page #sealReason.rich-editor.control{min-height:110px;overflow-wrap:anywhere;outline:0;font-size:14px;font-weight:400;color:#202936;background:#fff}
+.seal-page #sealReason img{display:block;max-width:100%;height:auto;margin:6px 0}
+.seal-page #sealReason p{margin:0 0 6px}.seal-page #sealReason a{color:#164d80}
+.seal-page #sealReason.drag-over{background:#f3f8fd;outline:2px dashed #164d80;outline-offset:-4px}
+.seal-page .editor-toolbar{flex-wrap:wrap;align-items:center}
+.seal-page .reason-msg{color:#b65f00}
+.readonly .editor-toolbar{display:none}.readonly .editor{border:0;background:transparent}
+.readonly .seal-page #sealReason.rich-editor.control{min-height:0;padding:0!important;background:transparent}
+.print-rich{white-space:normal!important}.print-rich img{max-width:100%;height:auto}.print-rich ul{margin:4px 0;padding-left:22px}

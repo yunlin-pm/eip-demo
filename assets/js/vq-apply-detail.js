@@ -14,6 +14,9 @@ const AMT=['raise','lower','temp'];
 
 /* 表單資料 */
 const st={applicant:VA_ME,user:VA_ME,types:new Set(),card:'',limit:'',tAmt:'',tStart:'',tEnd:'',validTo:'',purpose:'',docs:[],files:[]};
+const vqPlain=v=>String(v||'').replace(/<br\s*\/?>|<\/(p|div|li)>/gi,' ').replace(/<[^>]*>/g,'').replace(/&nbsp;/g,' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
+const vqRich=v=>/<[a-z][\s\S]*>/i.test(String(v||''))?String(v):vqEsc(v).replace(/\n/g,'<br>');
+const purposeFilled=()=>{const d=document.createElement('div');d.innerHTML=st.purpose||'';return !!(d.textContent.trim()||d.querySelector('img'))};
 const iso=s=>String(s||'').replace(/\//g,'-'),slash=s=>String(s||'').replace(/-/g,'/');
 if(src){
   st.applicant=src.applicant;st.user=src.user||src.applicant;src.types.forEach(t=>st.types.add(t));st.card=src.card||'';
@@ -60,12 +63,12 @@ function contentEdit(){
   return`<section class="panel"><h2>申請內容</h2><div class="panel-body seal-rows">${notice()}
   <div class="va-row seal-row"><div class="seal-row-label"><span class="label req">申請類型</span></div><div class="seal-row-body vertical"><div class="va-types">${typeBox}</div><small class="va-hint">「新卡」不可與其他類型同時申請；調高、調降、臨時調高三選一，可與「延長期限」一起申請。</small></div></div>
   ${cardRow}${limitRow}${tempRow}${validRow}
-  <div class="va-row seal-row"><div class="seal-row-label"><span class="label req">用途說明</span></div><div class="seal-row-body vertical"><textarea class="control va-purpose" id="fPurpose" rows="3" maxlength="200" placeholder="請說明此卡要支付的項目，例如 ChatGPT Business 團隊方案（年繳）">${vqEsc(st.purpose)}</textarea><small class="va-hint">如佐證單據沒有金額（如簽呈單、合約送審申請），請在此說明預估費用與計費週期，例如「研討會報名費約 NT$ 4,000＋訂房約 NT$ 2,000」。</small></div></div>
+  <div class="va-row seal-row"><div class="seal-row-label"><span class="label req">用途說明</span></div><div class="seal-row-body vertical"><div class="editor"><div class="editor-toolbar"><button type="button" data-command="bold" title="粗體"><b>B</b></button><button type="button" data-command="italic" title="斜體"><i>I</i></button><button type="button" data-command="insertUnorderedList">• 清單</button><label class="editor-select-label">大小<select id="fPurposeSize"><option value="3">一般</option><option value="4">大</option><option value="5">特大</option></select></label><label class="editor-color-label">顏色<input id="fPurposeColor" type="color" value="#1f2d3d" title="文字顏色"></label><button type="button" data-command="createLink">連結</button></div><div class="rich-editor control va-purpose" id="fPurpose" contenteditable="true" data-placeholder="請說明此卡要支付的項目，例如 ChatGPT Business 團隊方案（年繳）；也可直接把圖片（例如表格截圖）拖曳到此處上傳">${vqRich(st.purpose)}</div></div><small class="va-hint va-purpose-msg" id="fPurposeMsg" hidden></small><small class="va-hint">如佐證單據沒有金額（如簽呈單、合約送審申請），請在此說明預估費用與計費週期，例如「研討會報名費約 NT$ 4,000＋訂房約 NT$ 2,000」。</small></div></div>
   </div></section>`;
 }
 function contentView(){
   const a=src,c=db.cards.find(x=>x.id===a.card);
-  const rows=[['申請類型',vqTypes(a)],a.card?['對應卡片',c?`${vqEsc(c.nick||c.id)}｜${vqMask(c.card)}${a.status!=='已核准'?cardLine(c):''}`:a.card]:null,['申請內容',vqReqText(a)],['用途說明',vqEsc(a.purpose)]].filter(Boolean);
+  const rows=[['申請類型',vqTypes(a)],a.card?['對應卡片',c?`${vqEsc(c.nick||c.id)}｜${vqMask(c.card)}${a.status!=='已核准'?cardLine(c):''}`:a.card]:null,['申請內容',vqReqText(a)],['用途說明',`<div class="va-rich">${vqRich(a.purpose)}</div>`]].filter(Boolean);
   return`<section class="panel"><h2>申請內容</h2><div class="panel-body seal-rows">${rows.map(([k,v])=>`<div class="va-row seal-row"><div class="seal-row-label"><span class="label">${k}</span></div><div class="seal-row-body va-text">${v}</div></div>`).join('')}</div></section>`;
 }
 
@@ -155,7 +158,7 @@ function execPanel(){
 }
 function opinions(){
   if(editable||!src)return'';
-  const op=src.status==='已核准'?[['財務人員','示範員工G (D007)','預算內，同意。'],['部級主管','示範員工E (D005)','同意，請依用途使用。']]:[];
+  const op=src.status==='已核准'?[['財務人員','王美玲 (F012)','預算內，同意。'],['部級主管','羅弘奕 (B019)','同意，請依用途使用。']]:[];
   return`<section class="panel unit-panel opinion-summary"><h2>簽核意見彙整</h2>${op.length?`<div class="opinion-list">${op.map(o=>`<article><div><b>${o[0]}</b><span>${o[1]}</span><span class="stage-status approved">已核准</span></div><p>${o[2]}</p></article>`).join('')}</div>`:'<p class="note">目前沒有簽核意見。</p>'}</section>`;
 }
 
@@ -193,7 +196,21 @@ function bind(){
   money('#fLimit','limit');money('#fTAmt','tAmt');
   on('#fLimit','input',()=>{const d=$('#fDiff'),c=card();if(d&&c)d.innerHTML=diffText(c.limit,num(st.limit))});
   on('#fTStart','change',e=>{st.tStart=e.target.value});on('#fTEnd','change',e=>{st.tEnd=e.target.value});on('#fValid','change',e=>{st.validTo=e.target.value});
-  on('#fPurpose','input',e=>{st.purpose=e.target.value});
+  on('#fPurpose','input',e=>{st.purpose=e.target.innerHTML});
+  {const ed=$('#fPurpose'),msg=$('#fPurposeMsg');
+  if(ed){
+    $$('.va-page .editor-toolbar [data-command]').forEach(b=>b.onclick=()=>{let v=null;if(b.dataset.command==='createLink')v=prompt('請輸入連結網址');if(b.dataset.command!=='createLink'||v)document.execCommand(b.dataset.command,false,v);ed.focus();st.purpose=ed.innerHTML});
+    $('#fPurposeSize').onchange=e=>{document.execCommand('fontSize',false,e.target.value);ed.focus();st.purpose=ed.innerHTML};
+    $('#fPurposeColor').oninput=e=>{document.execCommand('foreColor',false,e.target.value);ed.focus();st.purpose=ed.innerHTML};
+    ['dragenter','dragover'].forEach(t=>ed.addEventListener(t,e=>{e.preventDefault();ed.classList.add('drag-over')}));
+    ['dragleave','drop'].forEach(t=>ed.addEventListener(t,()=>ed.classList.remove('drag-over')));
+    ed.addEventListener('drop',e=>{
+      e.preventDefault();msg.hidden=true;
+      const files=[...(e.dataTransfer?.files||[])],imgs=files.filter(f=>f.type.startsWith('image/'));
+      if(files.length>imgs.length){msg.textContent='用途說明只能拖曳圖片；其他檔案請使用「佐證」的上傳檔案。';msg.hidden=false}
+      imgs.forEach(f=>{const r=new FileReader();r.onload=()=>{ed.focus();document.execCommand('insertImage',false,r.result);st.purpose=ed.innerHTML};r.readAsDataURL(f)});
+    });
+  }}
   $$('[data-unlink]').forEach(b=>b.onclick=()=>{st.docs=st.docs.filter(n=>n!==b.dataset.unlink);render()});
   on('#addLinked','click',openPicker);
   $$('[data-fdel]').forEach(b=>b.onclick=()=>{st.files.splice(+b.dataset.fdel,1);render()});
@@ -213,7 +230,7 @@ function validate(){
     if(!st.tStart||!st.tEnd)e.push('請填寫臨時調高期間。');else{if(slash(st.tStart)<T)e.push('臨時調高開始日不可早於今天。');if(st.tEnd<=st.tStart)e.push('臨時調高結束日須晚於開始日。')}}
   if(has('new')){if(!st.validTo)e.push('請填寫期望有效期限。');else if(slash(st.validTo)<=T)e.push('期望有效期限須晚於今天。')}
   if(has('extend')&&c){if(!st.validTo)e.push('請填寫延長後的有效期限。');else if(slash(st.validTo)<=c.validTo)e.push(`延長後的有效期限須晚於目前有效期限 ${c.validTo}。`)}
-  if(!st.purpose.trim())e.push('請填寫用途說明。');
+  if(!purposeFilled())e.push('請填寫用途說明。');
   if(st.types.size&&!lowerOnly()&&!st.docs.length&&!st.files.length)e.push('請提供佐證：引用關聯單據或上傳檔案，至少一項。');
   return e;
 }

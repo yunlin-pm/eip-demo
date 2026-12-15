@@ -18,7 +18,7 @@ data.forEach(r=>{if(!r.creator)r.creator=r.applicant});
 function mine(r){return r.applicant===me||r.creator===me}
 const ymd=v=>(v||'').replace(/\D/g,'').slice(0,8),rowDate=v=>v==='—'?'':ymd(v);
 function person(v){const m=String(v||'').match(/^(.*?)\s*\(([^)]+)\)$/);return{name:m?m[1]:v,id:m?m[2]:''}}
-function reasonText(v){v=String(v||'');return v.length>20?v.slice(0,20)+'…':v}
+function plainText(v){return String(v||'').replace(/<br\s*\/?>|<\/(p|div|li)>/gi,' ').replace(/<[^>]*>/g,'').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim()}function reasonText(v){v=plainText(v);return v?(v.length>20?v.slice(0,20)+'…':v):'—'}
 function dept(v){return String(v||'').split('／').pop()}
 function cls(s){return s==='已作廢'?'voided':s==='草稿'?'draft':s==='申請中'?'applying':s==='簽核中'?'signing':s==='已核准'?'approved':s==='已退回'?'rejected':''}
 const VOIDABLE=['申請中','簽核中','已核准','已退回'];
@@ -36,7 +36,7 @@ function filtered(){
  return data.filter(r=>{
   if(tab==='mine'&&!mine(r)||tab==='todo'&&r.mode!=='approve'||tab==='signed'&&!r.signedByMe)return false;
   if(statuses.length&&!statuses.includes(r.status)||co&&r.company!==co)return false;
-  if(key){const p=person(r.applicant),values={no:r.no,product:r.product,applicantName:p.name,applicantId:p.id,purpose:r.purpose,reason:r.reason,applicantUnit:r.applicantUnit,unit:r.unit},target=type==='all'?Object.values(values).join(' '):values[type];if(!String(target||'').toLowerCase().includes(key))return false}
+  if(key){const p=person(r.applicant),values={no:r.no,product:r.product,applicantName:p.name,applicantId:p.id,purpose:r.purpose,reason:plainText(r.reason),applicantUnit:r.applicantUnit,unit:r.unit},target=type==='all'?Object.values(values).join(' '):values[type];if(!String(target||'').toLowerCase().includes(key))return false}
   const ad=rowDate(r.apply),pd=rowDate(r.approve);if(af&&(!ad||ad<af)||at&&(!ad||ad>at)||pf&&(!pd||pd<pf)||pt&&(!pd||pd>pt))return false;
   return true
  }).sort((a,b)=>rowDate(b.apply).localeCompare(rowDate(a.apply)))
@@ -44,7 +44,7 @@ function filtered(){
 function render(){
   const all=filtered(),pages=Math.max(1,Math.ceil(all.length/pageSize));page=Math.min(page,pages);shown=all.slice((page-1)*pageSize,page*pageSize);
  $('#count').textContent=all.length;$('#pageText').textContent=`${page} / ${pages}`;$('#prevPage').disabled=page===1;$('#nextPage').disabled=page===pages;
- $('#rows').innerHTML=shown.map((r,i)=>`<tr><td class="col-pick"><input class="pick" type="checkbox" data-i="${i}" aria-label="選取 ${r.no}"></td><td><span class="status ${cls(r.status)}">${r.status}</span></td><td class="col-wait">${r.wait}</td><td><a class="row-action" href="detail.html?mode=${rowMode(r)}">${act(r)}</a></td><td>${r.no}</td><td>${r.company}</td><td title="${r.reason}">${reasonText(r.reason)}</td><td>${dept(r.unit)}</td><td>${r.applicant}</td><td>${r.apply}</td><td>${r.approve}</td>${actionsCell(r)}</tr>`).join('');
+ $('#rows').innerHTML=shown.map((r,i)=>`<tr><td class="col-pick"><input class="pick" type="checkbox" data-i="${i}" aria-label="選取 ${r.no}"></td><td><span class="status ${cls(r.status)}">${r.status}</span></td><td class="col-wait">${r.wait}</td><td><a class="row-action" href="detail.html?mode=${rowMode(r)}">${act(r)}</a></td><td>${r.no}</td><td>${r.company}</td><td title="${plainText(r.reason)}">${reasonText(r.reason)}</td><td>${dept(r.unit)}</td><td>${r.applicant}</td><td>${r.apply}</td><td>${r.approve}</td>${actionsCell(r)}</tr>`).join('');
  $('#cards').innerHTML=shown.map(r=>`<a class="mobile-claim-card" href="detail.html?mode=${rowMode(r)}"><div class="mobile-claim-head"><span class="mobile-status ${cls(r.status)}">${r.status}</span>${r.wait&&r.wait!=='—'?`<span class="mobile-signer">待簽核：${r.wait}</span>`:''}</div><strong class="mobile-claim-no">${r.no}</strong><div class="mobile-claim-meta"><span>申請人：${r.applicant}</span><span class="full">採購單位：${dept(r.unit)}</span><span class="full">申請說明：${reasonText(r.reason)}</span></div><div class="mobile-claim-foot"><span>${r.company}</span><span>${act(r)} <b>›</b></span></div></a>`).join('');
  $('#empty').hidden=shown.length>0;$('#mobileEmpty').hidden=shown.length>0;$('#selectAll').checked=false;selection()
 }

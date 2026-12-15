@@ -135,3 +135,14 @@ tr[data-foreign] .lt-real{display:none}tr[data-foreign] .lt-mask{display:inline}
 .va-page .linked-table td.nowrap{white-space:nowrap}
 .va-tline{display:block;white-space:nowrap}
 .va-page .va-user-note{display:block;margin-top:2px;color:#98a2b3}
+
+/* 用途說明（必填）：簡易編輯器（比照簽呈單說明、請款單補充說明） */
+.va-page .rich-editor.va-purpose{min-height:110px;height:auto;overflow-wrap:anywhere;outline:0;font-size:14px;font-weight:400;color:#202936;background:#fff;line-height:1.65;padding:12px;border:0;border-radius:0;display:block;width:100%}
+.va-page .rich-editor.va-purpose img,.va-page .va-rich img{display:block;max-width:100%;height:auto;margin:6px 0}
+.va-page .rich-editor.va-purpose p,.va-page .va-rich p{margin:0 0 6px}.va-page .rich-editor.va-purpose a,.va-page .va-rich a{color:#164d80}
+.va-page .va-rich ul,.va-page .rich-editor.va-purpose ul{margin:4px 0;padding-left:22px}
+.va-page .rich-editor.va-purpose:empty:before{content:attr(data-placeholder);color:#98a2b3}
+.va-page .rich-editor.va-purpose.drag-over{background:#f3f8fd;outline:2px dashed #164d80;outline-offset:-4px}
+.va-page .editor-toolbar{flex-wrap:wrap;align-items:center}
+.va-page .va-purpose-msg{color:#b65f00}
+@media print{.va-page .editor-toolbar{display:none}}

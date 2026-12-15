@@ -64,7 +64,7 @@ function applyMode(){const m=cur(),read=m!=='new'&&m!=='edit',no=params.get('no'
   document.body.classList.toggle('readonly',read);document.body.classList.toggle('show-approval-details',read);
   $('#pageTitle').textContent=m==='new'?'新增公司印鑑申請（尚未產生單號）':isExec(m)?`執行回報公司印鑑申請（${no}）`:m==='done-cancel'?`已取消執行公司印鑑申請（${no}）`:isDone(m)?`執行完成公司印鑑申請（${no}）`:`${m==='approve'?'簽核':m==='edit'?'編輯':'查看'}公司印鑑申請（${no}）`;
   $('#applyDate').textContent=m==='new'?'申請日期：送出簽核後由系統回寫':'申請日期：2026/09/23';
-  $$('input,select,textarea').forEach(el=>{if(el===mode||el.closest('#execModal,#decisionModal,#cancelModal,.cv-modal'))return;if(el.name==='need'){el.disabled=isDone(m)||isExec(m);return}el.disabled=read});syncSealOther();syncNeed();applyCs(m)}
+  $$('input,select,textarea').forEach(el=>{if(el===mode||el.closest('#execModal,#decisionModal,#cancelModal,.cv-modal'))return;if(el.name==='need'){el.disabled=isDone(m)||isExec(m);return}el.disabled=read});if(window.syncSealReason)window.syncSealReason(read);syncSealOther();syncNeed();applyCs(m)}
 // 舊連結 mode=execute／manage 依 need 參數轉成對應的執行回報情境
 // 新增情境用印類別預設不選（其他情境保留範例資料的勾選）
 function clearSealTypes(){$$('input[name=sealType]').forEach(x=>x.checked=false);$$('#borrowFields input[type=date]').forEach(x=>x.value='');planMin()}
@@ -81,7 +81,7 @@ planInputs()[0].addEventListener('change',e=>{const b=e.target,r=planInputs()[1]
 planInputs()[1].addEventListener('change',e=>{const b=planInputs()[0],r=e.target;
   if(b.value&&r.value&&r.value<b.value){alert('預計歸還日不得早於預計借出日。');r.value=''}});
 planMin();
-$$('#newActions .btn.primary,#editActions .btn.primary').forEach(x=>x.addEventListener('click',()=>{const miss=$$('.document-row').findIndex(r=>!r.querySelector('.row-file'));if(miss>=0){alert(`第 ${miss+1} 列用印文件尚未上傳附件檔案，每一列用印文件都須上傳附件。`);return}if(need()==='borrow'){const[b,r]=planInputs();
+$$('#newActions .btn.primary,#editActions .btn.primary').forEach(x=>x.addEventListener('click',()=>{{const re=window.sealReasonError&&window.sealReasonError();if(re){alert(re);return}}const miss=$$('.document-row').findIndex(r=>!r.querySelector('.row-file'));if(miss>=0){alert(`第 ${miss+1} 列用印文件尚未上傳附件檔案，每一列用印文件都須上傳附件。`);return}if(need()==='borrow'){const[b,r]=planInputs();
   if(!b.value||!r.value){alert('請填寫預計借出日與預計歸還日。');return}const m=planCheck();if(m){alert(m);return}}
   if(!csCheck())return;if(window.ClaimVoid)ClaimVoid.toast('公司印鑑申請已送出簽核（Demo 示意）。')}));
 let startMode=params.get('mode')==='manage'?'execute':params.get('mode')||'new';if(startMode==='execute')startMode=params.get('need')==='borrow'?'execute-borrow':'execute-stamp';mode.value=startMode;if(mode.value!==startMode)mode.value='new';if(mode.value==='new')clearSealTypes();if(params.get('need')==='borrow')$('input[name=need][value=borrow]').checked=true;mode.onchange=()=>{if(mode.value==='new')clearSealTypes();resetHandling();history.replaceState(null,'',`?mode=${mode.value}&need=${need()}`);applyMode()};$$('input[name=need]').forEach(x=>x.onchange=()=>{if(isExec(mode.value))resetHandling();syncNeed()});$('#routeToggle').onclick=()=>{const open=$('#routeBody').classList.toggle('route-collapsed');$('#routeToggle').textContent=open?'查看':'收合'};$('#historyLink').onclick=()=>$('#historyModal').hidden=false;$$('[data-close-history]').forEach(x=>x.onclick=()=>$('#historyModal').hidden=true);
@@ -92,7 +92,7 @@ function syncSealOther(){const on=$('#sealOther').checked,t=$('#sealOtherText');
 $('#sealOther').onchange=()=>{syncSealOther();if($('#sealOther').checked)$('#sealOtherText').focus()};
 function sealTypes(){return $$('input[name=sealType]:checked').map(x=>x.value==='其他'?'其他：'+($('#sealOtherText').value.trim()||'（未填）'):x.value)}
 const escH=v=>String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function buildPrint(){$$('.print-approval tbody tr').forEach(tr=>{tr.style.display=csNoneNow()&&/^會簽/.test(tr.cells[0].textContent)?'none':''});$('#printSealType').textContent=sealTypes().join('、')||'—';
+function buildPrint(){{const ar=document.querySelector('#sealReason'),pr=document.querySelector('#printReason');pr.innerHTML=(ar.textContent.trim()||ar.querySelector('img'))?'<div class="print-rich">'+ar.innerHTML+'</div>':'—'}$$('.print-approval tbody tr').forEach(tr=>{tr.style.display=csNoneNow()&&/^會簽/.test(tr.cells[0].textContent)?'none':''});$('#printSealType').textContent=sealTypes().join('、')||'—';
   $('#printDocRows').innerHTML=$$('.document-row').map((r,i)=>`<tr><td>${i+1}</td><td>${escH(r.querySelector('.doc-name').value.trim()||'—')}</td><td>${escH(r.querySelector('.doc-copies').value||'—')}</td><td>${r.querySelector('.row-file b')?escH(r.querySelector('.row-file b').textContent):'—'}</td></tr>`).join('')}
 // 列印「借出／歸還記錄」：列印當下已有值才帶入，沒有值留空白（借用單＝借出記錄＋歸還記錄；蓋用單＝蓋用記錄）
 function buildPrintRecords(){const borrow=need()==='borrow',v=x=>escH(x||''),plan=(($$('#borrowFields input[type=date]')[1]||{}).value||'').replace(/-/g,'/');
@@ -210,3 +210,32 @@ applyMode();
   sync();
 })();
 const applicantUnits={T037:'總經理室／後勤支援部／人事總務課',T021:'代標代購事業本部／客服部'};$('#applicant').onchange=e=>{$('#applicantUnit').textContent=applicantUnits[e.target.value]||'未設定所屬部門';$('#printApplicantUnit').textContent=$('#applicantUnit').textContent;$('#printApplicant').textContent=e.target.selectedOptions[0].textContent};
+
+// 事由（必填，送出簽核時檢核）：HTML 簡易編輯器，與簽呈單說明、請款單補充說明同一做法（粗體、斜體、項目清單、顏色、大小、連結），可把圖片拖曳到輸入框上傳；
+// 查看、簽核、執行等唯讀情境不顯示工具列。
+(function(){
+  const ed=document.querySelector('#sealReason'),msg=document.querySelector('#sealReasonMsg'),box=ed&&ed.closest('.editor').parentElement;
+  if(!ed)return;
+  if(params.get('reason')==='none')ed.innerHTML='';
+  const hasContent=()=>!!(ed.textContent.trim()||ed.querySelector('img'));
+  window.syncSealReason=function(read){ed.contentEditable=read?'false':'true';msg.hidden=true};
+  window.sealReasonError=()=>hasContent()?'':'請填寫事由。';
+  box.addEventListener('click',e=>{
+    const b=e.target.closest('[data-command]');if(!b)return;
+    let v=null;if(b.dataset.command==='createLink')v=prompt('請輸入連結網址');
+    if(b.dataset.command!=='createLink'||v)document.execCommand(b.dataset.command,false,v);
+    ed.focus();
+  });
+  document.querySelector('#sealReasonSize').onchange=e=>{document.execCommand('fontSize',false,e.target.value);ed.focus()};
+  document.querySelector('#sealReasonColor').oninput=e=>{document.execCommand('foreColor',false,e.target.value);ed.focus()};
+  ['dragenter','dragover'].forEach(t=>ed.addEventListener(t,e=>{if(ed.isContentEditable){e.preventDefault();ed.classList.add('drag-over')}}));
+  ['dragleave','drop'].forEach(t=>ed.addEventListener(t,()=>ed.classList.remove('drag-over')));
+  ed.addEventListener('drop',e=>{
+    if(!ed.isContentEditable)return;
+    e.preventDefault();msg.hidden=true;
+    const files=[...(e.dataTransfer?.files||[])],imgs=files.filter(f=>f.type.startsWith('image/'));
+    if(files.length>imgs.length){msg.textContent='事由只能拖曳圖片；其他檔案請使用用印文件的「附件檔案」。';msg.hidden=false}
+    imgs.forEach(f=>{const r=new FileReader();r.onload=()=>{ed.focus();document.execCommand('insertImage',false,r.result)};r.readAsDataURL(f)});
+  });
+  window.syncSealReason(document.body.classList.contains('readonly'));
+})();

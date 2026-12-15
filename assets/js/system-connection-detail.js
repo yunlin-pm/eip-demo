@@ -2,7 +2,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],par
 const loginUser=document.body.dataset.eipUser||'—';
 // 申請人（可選公司與所屬單位）、權責人（部門、Email）範例資料
 const people={T037:{unit:'總經理室／後勤支援部／人事總務課',companies:['網家跨境服務股份有限公司','空中補給股份有限公司','比比昂株式會社']},T021:{unit:'營運本部／客戶服務部',companies:['網家跨境服務股份有限公司']},T038:{unit:'技術本部／資訊部／SRE',companies:['網家跨境服務股份有限公司','比比昂株式會社']}};
-const directory={T037:{name:'陳庭瑋',dept:'人事總務課',email:'user02@japan-import.com.tw'},T021:{name:'王曉明',dept:'客戶服務部',email:'user04@japan-import.com.tw'},T038:{name:'林家筠',dept:'資訊部／SRE',email:'user05@japan-import.com.tw'},B019:{name:'羅弘奕',dept:'代購部',email:'user03@japan-import.com.tw'},A008:{name:'陳志明',dept:'資訊部／SRE',email:'user06@japan-import.com.tw'}};
+const directory={T037:{name:'陳庭瑋',dept:'人事總務課',email:'user02@example.com'},T021:{name:'王曉明',dept:'客戶服務部',email:'user04@example.com'},T038:{name:'林家筠',dept:'資訊部／SRE',email:'user05@example.com'},B019:{name:'羅弘奕',dept:'代購部',email:'user03@example.com'},A008:{name:'陳志明',dept:'資訊部／SRE',email:'user06@example.com'}};
 let executionRecord={executor:'林家筠 (T038)',date:'2026/09/25',note:'已於防火牆新增連線規則並完成連通測試，已通知申請人與需求權責人。'};
 function fillPersonInfo(){const person=people[$('#applicant').value],company=$('#companySelect'),current=company.value;$('#applicantUnit').textContent=person?.unit||'';company.innerHTML=(person?.companies||[]).map(name=>'<option>'+name+'</option>').join('');if((person?.companies||[]).includes(current))company.value=current}
 $('#applicant').onchange=fillPersonInfo;
@@ -50,13 +50,14 @@ function loadForm(filled){
   $('#plannedDate').value=filled?'2026-10-12':'';
   $$('input[name=duration]').forEach(x=>x.checked=filled&&x.value==='limited');syncExpiry();
   if(filled)$('#expiry').value='2027-10-11';
-  $('#applicationReason').value=filled?'訂單系統上線後，應用程式需連線至正式資料庫；同時移除已搬遷辦公室的舊連線。':'';
+  ReasonEditor.set(filled?'訂單系統上線後，應用程式需連線至正式資料庫；同時移除已搬遷辦公室的舊連線。':'');
   setConnRows(filled?connSample:[null]);
 }
 function applyMode(){
   const v=mode.value,readonly=['view','viewOwn','voided','approve','execute','done'].includes(v),done=v==='done',executed=['view','done'].includes(v),wasReturned=v==='edit';
   loadForm(!(v==='new'&&!params.get('copy')));
   $$('.control').forEach(x=>{if(x!==mode&&!x.closest('#executionModal'))x.disabled=readonly});
+  ReasonEditor.lock(readonly);
   syncOtherFields();syncConditionalFields();syncExpiry();
   form.classList.toggle('is-readonly',readonly);
   $('#editActions').classList.toggle('view-only',readonly);
@@ -130,6 +131,7 @@ $('#submitBtn').onclick=e=>{e.preventDefault();
 // 申請人本人是 SRE 審核、技術副部長或技術部長的簽核人時，阻擋送出（Demo 以範例路線的簽核人對應）
 const selfStage=({T038:'SRE 審核',D012:'技術副部長',D020:'技術部長'})[$('#applicant').value];if(selfStage){alert(`您是本單「${selfStage}」的簽核人，無法以自己的名義送出系統連線申請，請由其他同仁擔任申請人送出。`);return}
 if(!form.reportValidity())return;
+if(!ReasonEditor.filled()){alert('請填寫申請原因／用途。');ReasonEditor.focus();return}
 if(!$$('#envList input[type=checkbox]:checked').length){alert('請至少勾選一項使用環境。');return}
 if(!$$('#scopeList input[type=checkbox]:checked').length){alert('請至少勾選一項連線範圍。');return}
 const noProject=$$('.conditional-toggle:checked').filter(x=>!document.getElementById(x.dataset.target).value.trim()).map(x=>x.closest('label').textContent.trim());if(noProject.length&&!confirm(`${noProject.join('、')}尚未填寫專案代號，確認要送出簽核？`))return;$('#docNo').textContent='CBS-ISC-2026-00007';$('#submitDate').textContent='申請日期：'+new Date().toLocaleDateString('zh-TW');alert('已送出簽核，系統已回寫申請日期與申請單號。')};
@@ -161,7 +163,7 @@ function buildConnectionPrintView(){
   $('#connectionPrintPlannedDate').textContent=$('#plannedDate').value?$('#plannedDate').value.replace(/-/g,'/'):'—';
   const duration=$('input[name="duration"]:checked');
   $('#connectionPrintDuration').textContent=duration?.value==='limited'?`限期（至 ${$('#expiry').value?$('#expiry').value.replace(/-/g,'/'):'未填寫'}）`:duration?'長期':'—';
-  $('#connectionPrintReason').textContent=printText($('#applicationReason').value);
+  ReasonEditor.fillPrint($('#connectionPrintReason'));
 
   const rows=$$('#connectionRows tr').map((row,i)=>{
     const v=[row.querySelector('.conn-type').value,row.querySelector('.conn-src').value,row.querySelector('.conn-dst').value,row.querySelector('.conn-port').value,row.querySelector('.conn-proto').value,row.querySelector('.conn-note').value];

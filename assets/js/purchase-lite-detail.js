@@ -1,6 +1,6 @@
 const q=new URLSearchParams(location.search),mode=q.get('mode')||'new',sel=document.querySelector('#mode');sel.value=mode;const modes={new:{title:'新增採購請購單（尚未產生單號）',status:'草稿',no:'尚未產生',date:'送出簽核後由系統回寫'},edit:{title:'編輯採購請購單（CBS-FPU-2026-00105）',status:'草稿',no:'CBS-FPU-2026-00105',date:'2026/09/18'},view:{title:'查看採購請購單（CBS-FPU-2026-00102）',status:'簽核中',no:'CBS-FPU-2026-00102',date:'2026/09/16'},approve:{title:'簽核採購請購單（CBS-FPU-2026-00102）',status:'簽核中',no:'CBS-FPU-2026-00102',date:'2026/09/16'},approveUnit:{title:'簽核採購請購單（CBS-FPU-2026-00102）',status:'簽核中',no:'CBS-FPU-2026-00102',date:'2026/09/16'},editReturned:{title:'編輯採購請購單（CBS-FPU-2026-00099）',status:'已退回',no:'CBS-FPU-2026-00099',date:'2026/09/09'},viewOwn:{title:'查看採購請購單（CBS-FPU-2026-00101）',status:'簽核中',no:'CBS-FPU-2026-00101',date:'2026/09/14'},voided:{title:'查看採購請購單（CBS-FPU-2026-00093）',status:'已作廢',no:'CBS-FPU-2026-00093',date:'2026/09/05'}};
 function updateRouteForMode(m){const s3=document.querySelector('#stage3'),s4=document.querySelector('#stage4'),s5=document.querySelector('#stage5');if(!s3||!s4||!s5)return;if(m==='allApproved'){const ap=(el,person,time)=>{el.className='approval-stage approved';el.querySelector('.stage-status').className='stage-status approved';el.querySelector('.stage-status').textContent='已核准';el.querySelector('.stage-person').textContent='簽核者：'+person;el.querySelector('time').textContent='簽核日期：'+time};ap(s3,'陳志明 (A008)','2026/09/19 09:10');ap(s4,'游明哲 (G001)','2026/09/19 14:20');ap(s5,'蔡明宏 (P015)','2026/09/20 10:05');return}if(m==='approveUnit'){s3.className='approval-stage approved';s3.querySelector('.stage-status').className='stage-status approved';s3.querySelector('.stage-status').textContent='已核准';s3.querySelector('.stage-person').textContent='簽核者：陳志明 (A008)';s3.querySelector('time').textContent='簽核日期：2026/09/19 09:10';s4.className='approval-stage approved';s4.querySelector('.stage-status').className='stage-status approved';s4.querySelector('.stage-status').textContent='已核准';s4.querySelector('.stage-person').textContent='簽核者：游明哲 (G001)';s4.querySelector('time').textContent='簽核日期：2026/09/19 14:20';s5.className='approval-stage pending';s5.querySelector('.stage-status').className='stage-status pending';s5.querySelector('.stage-status').textContent='待簽核';s5.querySelector('.stage-person').textContent='待簽核者：蔡明宏 (P015)'}else{s3.className='approval-stage pending';s3.querySelector('.stage-status').className='stage-status pending';s3.querySelector('.stage-status').textContent='待簽核';s3.querySelector('.stage-person').textContent='待簽核者：陳志明 (A008)';s3.querySelector('time').textContent='簽核日期：—';s4.className='approval-stage pending';s4.querySelector('.stage-status').className='stage-status pending';s4.querySelector('.stage-status').textContent='待前序完成';s4.querySelector('.stage-person').textContent='';s4.querySelector('time').textContent='簽核日期：—';s5.className='approval-stage pending';s5.querySelector('.stage-status').className='stage-status pending';s5.querySelector('.stage-status').textContent='待前序完成';s5.querySelector('.stage-person').textContent='依表單所選採購單位的主管'}}
-function setMode(m){const d=modes[m];document.querySelector('#pageTitle').textContent=d.title;document.querySelector('#applyDate').textContent='申請日期：'+d.date;['newActions','editActions','approveActions','viewActions'].forEach(id=>document.querySelector('#'+id).hidden=true);document.querySelector('#'+(m==='new'?'newActions':(m==='edit'||m==='editReturned')?'editActions':(m==='approve'||m==='approveUnit')?'approveActions':'viewActions')).hidden=false;const ra=document.querySelector('#returnAlert');if(ra)ra.hidden=m!=='editReturned';const returnCurrentBtn=document.querySelector('#returnCurrentBtn');if(returnCurrentBtn)returnCurrentBtn.hidden=m!=='approveUnit';document.querySelector('#routePanel').hidden=m==='new';document.querySelector('#opinionPanel').hidden=!(m==='view'||m==='viewOwn'||m==='voided'||m==='approve'||m==='approveUnit');updateRouteForMode(m);const locked=m==='view'||m==='viewOwn'||m==='voided'||m==='approve'||m==='approveUnit';document.querySelectorAll('.content-main input,.content-main select,.content-main textarea').forEach(x=>x.disabled=locked);document.querySelectorAll('.content-main .mini,.content-main .upload-btn,.content-main .link-button,.content-main .file-remove').forEach(x=>x.hidden=locked);document.body.classList.toggle('readonly',locked);}
+function setMode(m){const d=modes[m];document.querySelector('#pageTitle').textContent=d.title;document.querySelector('#applyDate').textContent='申請日期：'+d.date;['newActions','editActions','approveActions','viewActions'].forEach(id=>document.querySelector('#'+id).hidden=true);document.querySelector('#'+(m==='new'?'newActions':(m==='edit'||m==='editReturned')?'editActions':(m==='approve'||m==='approveUnit')?'approveActions':'viewActions')).hidden=false;const ra=document.querySelector('#returnAlert');if(ra)ra.hidden=m!=='editReturned';const returnCurrentBtn=document.querySelector('#returnCurrentBtn');if(returnCurrentBtn)returnCurrentBtn.hidden=m!=='approveUnit';document.querySelector('#routePanel').hidden=m==='new';document.querySelector('#opinionPanel').hidden=!(m==='view'||m==='viewOwn'||m==='voided'||m==='approve'||m==='approveUnit');updateRouteForMode(m);const locked=m==='view'||m==='viewOwn'||m==='voided'||m==='approve'||m==='approveUnit';document.querySelectorAll('.content-main input,.content-main select,.content-main textarea').forEach(x=>x.disabled=locked);document.querySelectorAll('.content-main .mini,.content-main .upload-btn,.content-main .link-button,.content-main .file-remove').forEach(x=>x.hidden=locked);document.body.classList.toggle('readonly',locked);if(window.syncApplyReason)window.syncApplyReason(locked);}
 setMode(mode);sel.onchange=e=>{location.search='?mode='+e.target.value};document.querySelector('#routeToggle').onclick=e=>{const b=document.querySelector('#routeBody');const opening=b.classList.contains('route-collapsed');b.classList.toggle('route-collapsed');e.target.textContent=opening?'收合':'查看'};document.querySelector('#otherPurpose').onchange=e=>document.querySelector('#otherPurposeText').hidden=!e.target.checked;
 const procureUnit=document.querySelector('#procureUnit'),procureUnitManager=document.querySelector('#procureUnitManager'),unitManagers={'後勤支援部／人事總務課':'羅弘奕 (B019)','代標代購事業本部／代購部':'蔡明宏 (P015)'};function updateUnitManager(){if(!procureUnit||!procureUnitManager)return;procureUnitManager.textContent='單位主管：'+(unitManagers[procureUnit.value]||'待補齊組織資料')}if(procureUnit){procureUnit.onchange=updateUnitManager;updateUnitManager()}
 const quoteTotal=document.querySelector('#quoteTotal'),quoteApprovalHint=document.querySelector('#quoteApprovalHint');function updateQuoteHint(){if(!quoteTotal||!quoteApprovalHint)return;const amount=Number(quoteTotal.value.replaceAll(',','')||0);quoteApprovalHint.classList.add('require-approval');quoteApprovalHint.textContent=amount>100000?'目前金額需依序經副總經理、總經理批示。':'目前金額需依序經副總經理批示。'}function formatQuoteTotal(value){
@@ -60,7 +60,7 @@ function buildPurchasePrintView(){
   document.getElementById('printApplyDate').textContent=current.date;
   document.getElementById('printNeedDate').textContent=document.getElementById('needDate').value||'—';
   document.getElementById('printProcureUnit').textContent=document.getElementById('procureUnit').selectedOptions[0].textContent;
-  document.getElementById('printReason').textContent=document.getElementById('applyReason').value.trim()||'—';
+  {const ar=document.getElementById('applyReason'),pr=document.getElementById('printReason');pr.innerHTML=(ar.textContent.trim()||ar.querySelector('img'))?'<div class="print-rich">'+ar.innerHTML+'</div>':'—';}
   document.getElementById('printPurpose').textContent=[...document.querySelectorAll('.purpose input[type="checkbox"]:checked')].map(x=>x.parentElement.textContent.trim()).join('、')||'—';
   document.getElementById('printProductRows').innerHTML=purchaseRows('.detail-table:not(.quote-table)',6)||'<tr><td colspan="6">無資料</td></tr>';
   const iqList=readInquiries();document.getElementById('printInquiryRows').innerHTML=iqList.length?inquiryRowsHtml(iqList):'<tr><td colspan="5">無資料</td></tr>';
@@ -172,4 +172,44 @@ window.inquiryError=()=>readInquiries().some(r=>[r.price,r.amount].some(v=>v&&!(
   const editBox=$('#editActions');
   if(editBox&&mode==='editReturned'){const b2=mkBtn('作廢',btn.innerHTML.replace(/作廢$/,''));b2.hidden=false;b2.addEventListener('click',openVoid);editBox.appendChild(b2)}
   sync();
+})();
+
+// 申請說明（必填，送出簽核時檢核）：沿用請款單「補充說明」的簡易編輯器（粗體、斜體、項目清單、顏色、大小、連結），可把圖片拖曳到輸入框上傳；
+// 查看、簽核、已作廢等唯讀情境不顯示工具列（Demo 以網址參數 reason=none 預覽未填寫的編輯畫面）。
+(function(){
+  const row=document.querySelector('#applyReasonRow'),ed=document.querySelector('#applyReason'),msg=document.querySelector('#applyReasonMsg');
+  if(!row||!ed)return;
+  if(q.get('reason')==='none')ed.innerHTML='';
+  const hasContent=()=>!!(ed.textContent.trim()||ed.querySelector('img'));
+  window.syncApplyReason=function(locked){
+    ed.contentEditable=locked?'false':'true';
+    msg.hidden=true;
+  };
+  row.addEventListener('click',e=>{
+    const b=e.target.closest('[data-command]');if(!b)return;
+    let v=null;if(b.dataset.command==='createLink')v=prompt('請輸入連結網址');
+    if(b.dataset.command!=='createLink'||v)document.execCommand(b.dataset.command,false,v);
+    ed.focus();
+  });
+  document.querySelector('#applySize').onchange=e=>{document.execCommand('fontSize',false,e.target.value);ed.focus()};
+  document.querySelector('#applyColor').oninput=e=>{document.execCommand('foreColor',false,e.target.value);ed.focus()};
+  ['dragenter','dragover'].forEach(t=>ed.addEventListener(t,e=>{if(ed.isContentEditable){e.preventDefault();ed.classList.add('drag-over')}}));
+  ['dragleave','drop'].forEach(t=>ed.addEventListener(t,()=>ed.classList.remove('drag-over')));
+  ed.addEventListener('drop',e=>{
+    if(!ed.isContentEditable)return;
+    e.preventDefault();msg.hidden=true;
+    const files=[...(e.dataTransfer?.files||[])],imgs=files.filter(f=>f.type.startsWith('image/'));
+    if(files.length>imgs.length){msg.textContent='申請說明只能拖曳圖片；其他檔案請使用「參考附件」。';msg.hidden=false}
+    imgs.forEach(f=>{const r=new FileReader();r.onload=()=>{ed.focus();document.execCommand('insertImage',false,r.result)};r.readAsDataURL(f)});
+  });
+  window.syncApplyReason(document.body.classList.contains('readonly'));
+  // 送出簽核檢核（Demo 沒有實際送出流程，兩顆「送出簽核」鈕只做檢核提示）：申請說明須有文字或圖片；草稿不檢核
+  window.applyReasonError=()=>hasContent()?'':'請填寫申請說明。';
+  document.querySelectorAll('#newActions .btn.primary,#editActions .btn.primary').forEach(b=>{
+    if(b.textContent.trim()!=='送出簽核')return;
+    b.addEventListener('click',()=>{
+      const e1=window.applyReasonError(),err=e1||(window.inquiryError&&window.inquiryError());
+      if(err){if(window.ClaimVoid&&ClaimVoid.toast)ClaimVoid.toast(err);if(e1)ed.focus();}
+    });
+  });
 })();

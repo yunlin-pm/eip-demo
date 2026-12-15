@@ -1,5 +1,5 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],params=new URLSearchParams(location.search),mode=$('#mode'),form=$('#form'),routePanel=$('#routePanel'),routeBody=$('#routeBody'),routeToggle=$('#routeToggle'),historyModal=$('#historyModal'),returnAlert=$('#returnAlert'),roundSummary=$('#roundSummary'),roundBadge=$('#roundBadge'),executionModal=$('#executionModal'),executionPanel=$('#executionPanel'),executionSummary=$('#executionSummary'),editExecutionBtn=$('#editExecutionBtn'),copyBtn=$('#copyBtn'),editPrintBtn=$('#editPrintBtn'),viewActions=$('#viewActions'),opinionSummary=$('#opinionSummary');
-const people={T037:{unit:'總經理室／後勤支援部／人事總務課',email:'t037@cbs-gss.com.tw'},T021:{unit:'營運本部／客戶服務部',email:'t021@cbs-gss.com.tw'},T038:{unit:'技術本部／資訊部／SRE',email:'t038@cbs-gss.com.tw'}};
+const people={T037:{unit:'總經理室／後勤支援部／人事總務課',email:'t037@example.com'},T021:{unit:'營運本部／客戶服務部',email:'t021@example.com'},T038:{unit:'技術本部／資訊部／SRE',email:'t038@example.com'}};
 const loginUser=document.body.dataset.eipUser||'—';
 let executionRecord={executor:'林家筠 (T038)',date:'2026/09/16',note:'已完成雲端資源建立與權限設定，並通知申請人。\n服務已部署至 asia-east1，防火牆規則已同步開通。'};
 
@@ -11,7 +11,8 @@ let specSampleLoaded=false;
 function loadSampleSpec(){
   if(specSampleLoaded||mode.value==='new')return;
   specSampleLoaded=true;
-  $('#specLink').value='https://docs.google.com/spreadsheets/d/1cbs-order-spec/edit?usp=sharing';
+  $('#specLink').value='https://example.com/demo/reference';
+  if(!ReasonEditor.filled())ReasonEditor.set('因應新產品上線，需要新增一組測試用的雲端資源，供開發與測試團隊使用。');
 }
 
 function fillPersonUnit(selectId,unitId){const person=people[$(selectId).value];$(unitId).textContent=person?.unit||''}
@@ -34,6 +35,7 @@ function applyMode(){
   loadSampleSpec();
   const v=mode.value,readonly=['view','viewOwn','voided','approve','execute','done'].includes(v),done=v==='done',executed=['view','done'].includes(v),wasReturned=v==='edit';
   $$('.control').forEach(x=>{if(x!==mode&&!x.closest('#executionModal'))x.disabled=readonly});
+  ReasonEditor.lock(readonly);
   $('#editActions').classList.toggle('view-only',readonly);
   copyBtn.hidden=v!=='edit';
   editPrintBtn.hidden=v!=='edit';
@@ -115,7 +117,7 @@ function syncCostFields(){
 }
 $$('.cost-trigger').forEach(x=>x.addEventListener('change',syncCostFields));syncCostFields();
 routeToggle.onclick=()=>{const opening=routeBody.classList.contains('route-collapsed');routeBody.classList.toggle('route-collapsed');routeToggle.textContent=opening?'收合':'查看'};
-$('#submitBtn').onclick=e=>{e.preventDefault();if(!form.reportValidity())return;$('#docNo').textContent='CBS-ICS-2026-00006';$('#submitDate').textContent='申請日期：'+new Date().toLocaleDateString('zh-TW');alert('已送出簽核，系統已回寫申請日期與申請單號。')};
+$('#submitBtn').onclick=e=>{e.preventDefault();if(!form.reportValidity())return;if(!ReasonEditor.filled()){alert('請填寫申請原因／用途。');ReasonEditor.focus();return}$('#docNo').textContent='CBS-ICS-2026-00006';$('#submitDate').textContent='申請日期：'+new Date().toLocaleDateString('zh-TW');alert('已送出簽核，系統已回寫申請日期與申請單號。')};
 if(params.get('copy')==='1'){mode.value='new';applyMode();$('#docNo').textContent='尚未產生單號';$('#submitDate').textContent='申請日期：送出簽核後由系統回寫'}
 
 function radioLabelText(name){
@@ -177,7 +179,7 @@ function buildPrintView(){
   const planned=$('#plannedDate').value;
   $('#printPlannedDate').textContent=planned?planned.replace(/-/g,'/'):'—';
   $('#printDuration').textContent=durationText();
-  $('#printReason').textContent=textOrDash(form.querySelector('.demand-reason textarea'));
+  ReasonEditor.fillPrint($('#printReason'));
   $('#printCost').textContent=costText();
   $('#printPersonalData').textContent=radioLabelText('personal');
   $('#printSensitiveData').textContent=radioLabelText('sensitive');
