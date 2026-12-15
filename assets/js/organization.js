@@ -107,18 +107,109 @@ function managerCandidates(company){
   departments.filter(d=>d.company===company&&!disabled.has(d.manager)).forEach(d=>set.add(d.manager));
   return [...set];
 }
+// ---- 部門主管選擇：輸入框式下拉（最多 5 筆＋「搜尋更多…」）與搜尋視窗 ----
+// 選定的主管存放在隱藏欄位 #manager（值同原本的「姓名 (員編)」），儲存檢核與變更確認沿用該值。
+const MGR_MENU_MAX=5;
+let managerState={label:'',stale:false};
+function parseEmployeeLabel(label){const m=String(label).match(/^(.*?)\s*\(([^)]+)\)\s*$/);return m?{name:m[1],code:m[2]}:{name:String(label),code:''}}
+// 候選人明細（供下拉與搜尋視窗）：只含員編、姓名、Email（員工可能對應多個部門，故不列所屬部門與上級主管）。
+// 員工 Email 取員工主檔；僅出現在部門資料、尚無員工主檔的主管以員編帶出示意值。
+function managerRoster(company){
+  const all=typeof employees==='undefined'?[]:employees;
+  return managerCandidates(company).map(label=>{
+    const {name,code}=parseEmployeeLabel(label);
+    const emp=all.find(e=>e.code===code);
+    return {label,name,code,email:emp?emp.email:`${code.toLowerCase()}@example.com`}
+  })
+}
+function rosterMatch(r,key){
+  if(!key)return true;const k=key.toLowerCase();
+  return [r.name,r.code,r.email].some(v=>String(v).toLowerCase().includes(k))
+}
+function syncManagerInput(){
+  const inp=document.getElementById('managerInput');if(!inp)return;
+  const company=document.getElementById('company').value;
+  inp.disabled=!company;
+  inp.placeholder=!company?'請先選擇公司':managerCandidates(company).length?'請選擇部門主管（可輸入姓名、員編或 Email 搜尋）':'此公司尚無已設定組織歸屬的員工帳號';
+  inp.value=managerState.label?managerState.label+(managerState.stale?'（已停用或非該公司成員）':''):''
+}
+function setManager(label,stale){document.getElementById('manager').value=label||'';managerState={label:label||'',stale:!!stale};syncManagerInput()}
 function renderManagerOptions(keep){
-  const company=document.getElementById('company').value;const sel=document.getElementById('manager');
+  const company=document.getElementById('company').value;
   const list=company?managerCandidates(company):[];
-  const hint=!company?'請先選擇公司':list.length?'請選擇部門主管':'此公司尚無已設定組織歸屬的員工帳號';
-  sel.innerHTML=`<option value="">${hint}</option>`+list.map(m=>`<option>${escapeHtml(m)}</option>`).join('');
-  if(keep){if(list.includes(keep))sel.value=keep;else sel.insertAdjacentHTML('beforeend',`<option value="${escapeHtml(keep)}">${escapeHtml(keep)}（已停用或非該公司成員）</option>`),sel.value=keep}
+  if(keep)setManager(keep,!list.includes(keep));else setManager('',false);
+  closeManagerMenu()
+}
+let mgrActive=-1;
+function closeManagerMenu(){const m=document.getElementById('managerMenu');if(!m)return;m.hidden=true;mgrActive=-1;const inp=document.getElementById('managerInput');if(inp){inp.setAttribute('aria-expanded','false');syncManagerInput()}}
+function renderManagerMenu(typed){
+  const menu=document.getElementById('managerMenu'),company=document.getElementById('company').value;if(!company)return;
+  const rows=managerRoster(company).filter(r=>rosterMatch(r,typed));
+  const shown=rows.slice(0,MGR_MENU_MAX);
+  menu.innerHTML=(shown.length?shown.map((r,i)=>`<button class="mgr-item" type="button" role="option" data-label="${escapeHtml(r.label)}" data-i="${i}">${escapeHtml(r.label)}</button>`).join(''):'<div class="mgr-empty">查無符合的員工，可點「搜尋更多…」改用其他關鍵字查詢</div>')+'<button class="mgr-more" type="button" id="mgrMoreBtn">搜尋更多…</button>';
+  menu.hidden=false;mgrActive=-1;document.getElementById('managerInput').setAttribute('aria-expanded','true')
+}
+function highlightManagerItem(i){const items=[...document.querySelectorAll('#managerMenu .mgr-item')];if(!items.length)return;mgrActive=(i+items.length)%items.length;items.forEach((el,k)=>el.classList.toggle('active',k===mgrActive));items[mgrActive].scrollIntoView({block:'nearest'})}
+function initManagerPicker(){
+  const inp=document.getElementById('managerInput'),menu=document.getElementById('managerMenu');if(!inp)return;
+  inp.addEventListener('focus',()=>{if(!inp.disabled){renderManagerMenu('');inp.select()}});
+  inp.addEventListener('click',()=>{if(!inp.disabled&&menu.hidden)renderManagerMenu('')});
+  inp.addEventListener('input',()=>renderManagerMenu(inp.value.trim()));
+  inp.addEventListener('keydown',e=>{
+    if(e.key==='ArrowDown'){e.preventDefault();if(menu.hidden)renderManagerMenu('');highlightManagerItem(mgrActive+1)}
+    else if(e.key==='ArrowUp'){e.preventDefault();highlightManagerItem(mgrActive-1)}
+    else if(e.key==='Enter'){const it=menu.querySelectorAll('.mgr-item')[mgrActive];if(it){e.preventDefault();chooseManager(it.dataset.label)}}
+    else if(e.key==='Escape'||e.key==='Tab'){closeManagerMenu()}
+  });
+  menu.addEventListener('mousedown',e=>e.preventDefault());
+  menu.addEventListener('click',e=>{
+    const it=e.target.closest('.mgr-item');if(it){chooseManager(it.dataset.label);return}
+    if(e.target.closest('#mgrMoreBtn')){const typed=inp.value.trim();closeManagerMenu();openManagerSearch(typed===managerState.label?'':typed)}
+  });
+  document.addEventListener('mousedown',e=>{if(!menu.hidden&&!e.target.closest('#managerCombo'))closeManagerMenu()});
+  inp.addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement!==inp&&!menu.hidden)closeManagerMenu()},0));
+  document.querySelectorAll('[data-close-mgrsearch]').forEach(el=>el.addEventListener('click',closeManagerSearch));
+  const kw=document.getElementById('mgrSearchKeyword');
+  kw.addEventListener('input',()=>renderManagerSearch());
+  kw.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();renderManagerSearch()}});
+  document.getElementById('mgrPager').addEventListener('click',e=>{const b=e.target.closest('button[data-page]');if(b&&!b.disabled){mgrPage=+b.dataset.page;renderManagerSearch(true)}});
+  document.getElementById('mgrSearchBtn').addEventListener('click',()=>renderManagerSearch());
+  const body=document.getElementById('mgrSearchRows');
+  body.addEventListener('click',e=>{const tr=e.target.closest('tr[data-label]');if(tr)chooseManager(tr.dataset.label)});
+  body.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const tr=e.target.closest('tr[data-label]');if(tr){e.preventDefault();chooseManager(tr.dataset.label)}}})
+}
+function chooseManager(label){setManager(label,false);closeManagerMenu();closeManagerSearch()}
+function openManagerSearch(keyword){
+  const company=document.getElementById('company').value;if(!company)return;
+  document.getElementById('mgrSearchKeyword').value=keyword||'';
+  renderManagerSearch();
+  document.getElementById('managerSearchModal').hidden=false;
+  document.getElementById('mgrSearchKeyword').focus()
+}
+function closeManagerSearch(){const m=document.getElementById('managerSearchModal');if(m)m.hidden=true}
+const MGR_PAGE_SIZE=10;
+let mgrPage=1;
+function renderManagerSearch(keepPage){
+  const company=document.getElementById('company').value,key=document.getElementById('mgrSearchKeyword').value.trim();
+  const rows=managerRoster(company).filter(r=>rosterMatch(r,key));
+  const pages=Math.max(1,Math.ceil(rows.length/MGR_PAGE_SIZE));
+  mgrPage=keepPage===true?Math.min(Math.max(mgrPage,1),pages):1;
+  const pageRows=rows.slice((mgrPage-1)*MGR_PAGE_SIZE,mgrPage*MGR_PAGE_SIZE);
+  document.getElementById('mgrSearchCount').textContent=rows.length;
+  document.getElementById('mgrSearchRows').innerHTML=pageRows.length?pageRows.map(r=>`<tr tabindex="0" data-label="${escapeHtml(r.label)}"><td class="nowrap">${escapeHtml(r.code)}</td><td class="nowrap">${escapeHtml(r.name)}</td><td>${escapeHtml(r.email)}</td></tr>`).join(''):'<tr><td colspan="3" class="empty">查無符合的員工</td></tr>';
+  // 分頁：每頁 10 筆；頁數多時只顯示首頁、末頁與目前頁前後各一頁，其餘以「…」帶過
+  const nums=[];for(let i=1;i<=pages;i++)if(pages<=7||i===1||i===pages||Math.abs(i-mgrPage)<=1)nums.push(i);
+  let html=`<button type="button" data-page="${mgrPage-1}" aria-label="上一頁"${mgrPage<=1?' disabled':''}>‹</button>`,last=0;
+  nums.forEach(n=>{if(n-last>1)html+='<span class="gap">…</span>';html+=n===mgrPage?`<button type="button" class="current" disabled>${n}</button>`:`<button type="button" data-page="${n}">${n}</button>`;last=n});
+  html+=`<button type="button" data-page="${mgrPage+1}" aria-label="下一頁"${mgrPage>=pages?' disabled':''}>›</button>`;
+  document.getElementById('mgrPager').innerHTML=html
 }
 let originalState=null;
 function initDetail(){
   const params=new URLSearchParams(location.search);const editing=params.has('id');
   document.getElementById('detailTitle').textContent=editing?'編輯組織':'新增組織';
   document.getElementById('company').addEventListener('change',()=>renderManagerOptions());
+  initManagerPicker();
   renderManagerOptions();
   const d=editing?departments.find(x=>x.id===params.get('id')):null;
   if(d){
@@ -164,4 +255,4 @@ function saveDepartment(){
 }
 function cancelManagerChange(){document.getElementById('managerConfirmModal').hidden=true}
 function confirmManagerChange(){document.getElementById('managerConfirmModal').hidden=true;originalState={manager:document.getElementById('manager').value,parent:document.getElementById('parent').value};showToast('Demo：組織資料已儲存')}
-document.addEventListener('DOMContentLoaded',()=>{renderDepartments();if(document.getElementById('detailTitle'))initDetail();document.querySelectorAll('[data-close-tree]').forEach(el=>el.addEventListener('click',closeTree));document.querySelectorAll('[data-cancel-manager]').forEach(el=>el.addEventListener('click',cancelManagerChange));document.querySelectorAll('[data-cancel-delete]').forEach(el=>el.addEventListener('click',cancelDelete));const dcOk=document.getElementById('deleteConfirmOk');if(dcOk)dcOk.addEventListener('click',confirmDelete);const mcOk=document.getElementById('managerConfirmOk');if(mcOk)mcOk.addEventListener('click',confirmManagerChange);document.querySelectorAll('[data-close-log]').forEach(el=>el.addEventListener('click',closeLog));['logCompany','logType'].forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener('change',renderLog)});const logKey=document.getElementById('logKeyword');if(logKey)logKey.addEventListener('input',renderLog);document.querySelectorAll('[data-close-members]').forEach(el=>el.addEventListener('click',closeMembers));document.addEventListener('keydown',e=>{if(e.key==='Escape')['memberModal','orgTreeModal','logModal','managerConfirmModal','deleteConfirmModal'].forEach(id=>{const el=document.getElementById(id);if(el)el.hidden=true})});const treeSelect=document.getElementById('treeCompanySelect');if(treeSelect)treeSelect.addEventListener('change',()=>renderOrgTreeFor(treeSelect.value))});
+document.addEventListener('DOMContentLoaded',()=>{renderDepartments();if(document.getElementById('detailTitle'))initDetail();document.querySelectorAll('[data-close-tree]').forEach(el=>el.addEventListener('click',closeTree));document.querySelectorAll('[data-cancel-manager]').forEach(el=>el.addEventListener('click',cancelManagerChange));document.querySelectorAll('[data-cancel-delete]').forEach(el=>el.addEventListener('click',cancelDelete));const dcOk=document.getElementById('deleteConfirmOk');if(dcOk)dcOk.addEventListener('click',confirmDelete);const mcOk=document.getElementById('managerConfirmOk');if(mcOk)mcOk.addEventListener('click',confirmManagerChange);document.querySelectorAll('[data-close-log]').forEach(el=>el.addEventListener('click',closeLog));['logCompany','logType'].forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener('change',renderLog)});const logKey=document.getElementById('logKeyword');if(logKey)logKey.addEventListener('input',renderLog);document.querySelectorAll('[data-close-members]').forEach(el=>el.addEventListener('click',closeMembers));document.addEventListener('keydown',e=>{if(e.key==='Escape')['memberModal','orgTreeModal','logModal','managerConfirmModal','deleteConfirmModal','managerSearchModal'].forEach(id=>{const el=document.getElementById(id);if(el)el.hidden=true})});const treeSelect=document.getElementById('treeCompanySelect');if(treeSelect)treeSelect.addEventListener('change',()=>renderOrgTreeFor(treeSelect.value))});

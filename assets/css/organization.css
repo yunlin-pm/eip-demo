@@ -5,11 +5,11 @@
    同一行呈現，比照 cloud-permission.css／cloud-resource.css 的 .cloud-demand-grid
    既有樣式（該樣式定義在對方檔案，本頁未引入，故在此複製一份必要規則）。 */
 .org-demand-grid{display:grid;grid-template-columns:1fr;gap:14px}
-.org-demand-grid>label{display:grid;grid-template-columns:140px 1fr;column-gap:24px;row-gap:6px;align-items:start;padding:0 0 14px;border-bottom:1px solid #e4e8ed}
-.org-demand-grid>label:last-child{border-bottom:0;padding-bottom:0}
-.org-demand-grid>label>.label{padding-top:6px;color:#344054;font-size:14px}
-.org-demand-grid>label>.field-note{grid-column:2}
-@media(max-width:700px){.org-demand-grid>label{grid-template-columns:1fr}.org-demand-grid>label>.field-note{grid-column:1}}
+.org-demand-grid>label,.org-demand-grid>.mgr-field{display:grid;grid-template-columns:140px 1fr;column-gap:24px;row-gap:6px;align-items:start;padding:0 0 14px;border-bottom:1px solid #e4e8ed}
+.org-demand-grid>label:last-child,.org-demand-grid>.mgr-field:last-child{border-bottom:0;padding-bottom:0}
+.org-demand-grid>label>.label,.org-demand-grid>.mgr-field>.label{padding-top:6px;color:#344054;font-size:14px}
+.org-demand-grid>label>.field-note,.org-demand-grid>.mgr-field>.field-note{grid-column:2}
+@media(max-width:700px){.org-demand-grid>label,.org-demand-grid>.mgr-field{grid-template-columns:1fr}.org-demand-grid>label>.field-note,.org-demand-grid>.mgr-field>.field-note{grid-column:1}}
 .organization-list .filters{border-top:1px solid var(--line)}
 .organization-list table{min-width:1500px}
 /* z-index 拉高到 300：組織樹彈窗曾被頂部導覽列（eip-app-header 等最高到 220）蓋住，
@@ -82,3 +82,31 @@
 .confirm-change{margin:0 0 10px;font-weight:700;color:#1f2d3d;font-size:14px}
 .confirm-text{margin:0 0 18px;color:#344054;font-size:14px;line-height:1.6}
 .confirm-actions{display:flex;justify-content:flex-end;gap:10px}
+
+/* 部門主管：輸入框式下拉（最多 5 筆＋「搜尋更多…」）與搜尋視窗 */
+.mgr-combo{position:relative;min-width:0;max-width:360px}
+.mgr-combo .control{width:100%;max-width:none}
+.mgr-menu{position:absolute;left:0;right:0;top:calc(100% + 2px);z-index:20;max-height:320px;overflow:auto;border:1px solid #c7d2de;border-radius:6px;background:#fff;box-shadow:0 8px 24px #1018282e}
+.mgr-item{display:block;width:100%;padding:9px 14px;border:0;background:transparent;text-align:left;font-size:14px;color:#1f2d3d;cursor:pointer}
+.mgr-item:hover,.mgr-item.active{background:#ebeff3}
+.mgr-item small{margin-left:8px;color:#7d8996;font-size:12px}
+.mgr-more{display:block;width:100%;padding:10px 14px;border:0;border-top:1px solid #e4e8ed;background:transparent;color:#164d80;text-align:left;font-size:14px;cursor:pointer}
+.mgr-more:hover{background:#f3f8fd}
+.mgr-empty{padding:12px 14px;color:#7d8996;font-size:14px}
+#managerSearchModal .audit-dialog{width:min(980px,100%)}
+.mgr-search-bar{display:flex;gap:8px;margin-bottom:10px}
+.mgr-search-bar .control{flex:1;min-width:0;max-width:none}
+.mgr-search-count{margin:0 0 10px;color:#657384;font-size:13px}
+.mgr-table{width:100%;border-collapse:collapse}
+.mgr-table tbody tr{cursor:pointer}
+.mgr-table tbody tr:hover,.mgr-table tbody tr:focus{background:#f3f8fd;outline:0}
+.mgr-table td{white-space:normal;min-width:90px}
+.mgr-table td.nowrap{white-space:nowrap}
+.mgr-table td.empty{padding:28px;text-align:center;color:#7d8996;cursor:default}
+.mgr-table td div+div{margin-top:4px}
+.mgr-pager{display:flex;align-items:center;justify-content:center;gap:6px;padding:14px 0 2px}
+.mgr-pager button{min-width:32px;height:32px;padding:0 8px;border:1px solid #c8d1db;border-radius:4px;background:#fff;color:#344054;cursor:pointer}
+.mgr-pager button:hover:not(:disabled){background:#f3f8fd}
+.mgr-pager button:disabled{color:#b3bcc7;cursor:default}
+.mgr-pager button.current{border-color:#164d80;background:#164d80;color:#fff;cursor:default}
+.mgr-pager .gap{color:#7d8996}

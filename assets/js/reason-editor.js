@@ -1,9 +1,10 @@
-/* 申請原因／用途 HTML 簡易編輯器：雲端服務與資源申請／雲端權限申請／系統連線申請共用。
+/* 申請原因／用途 HTML 簡易編輯器：雲端服務與資源申請／雲端權限申請／系統連線申請／AI 工具使用申請共用（欄位名稱由 .reason-box 的 data-label 指定）。
    與請款單「補充說明」同一套（粗體、斜體、項目清單、大小、顏色、連結、拖曳圖片），但本欄為必填：
    送出簽核時沒有文字也沒有圖片即擋下（儲存草稿不檢核）。 */
 (function(){
   const box=document.querySelector('.reason-box');if(!box)return;
   const ed=box.querySelector('.rich-editor'),msg=box.querySelector('.reason-msg'),size=box.querySelector('.reason-size'),color=box.querySelector('.reason-color');
+  const lab=box.dataset.label||'申請原因／用途';
   const filled=()=>!!(ed.textContent.trim()||ed.querySelector('img'));
   box.addEventListener('click',e=>{
     const b=e.target.closest('[data-command]');if(!b||!ed.isContentEditable)return;
@@ -19,7 +20,7 @@
     if(!ed.isContentEditable)return;
     e.preventDefault();msg.hidden=true;
     const files=[...(e.dataTransfer?.files||[])],imgs=files.filter(f=>f.type.startsWith('image/'));
-    if(files.length>imgs.length){msg.textContent='申請原因／用途只能拖曳圖片，不支援其他檔案類型。';msg.hidden=false}
+    if(files.length>imgs.length){msg.textContent=lab+'只能拖曳圖片，不支援其他檔案類型。';msg.hidden=false}
     imgs.forEach(f=>{const r=new FileReader();r.onload=()=>{ed.focus();document.execCommand('insertImage',false,r.result)};r.readAsDataURL(f)});
   });
   window.ReasonEditor={

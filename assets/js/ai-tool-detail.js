@@ -1,5 +1,5 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],params=new URLSearchParams(location.search),mode=$('#mode'),form=$('#form'),routePanel=$('#routePanel'),routeBody=$('#routeBody'),routeToggle=$('#routeToggle'),historyModal=$('#historyModal'),returnAlert=$('#returnAlert'),roundSummary=$('#roundSummary'),roundBadge=$('#roundBadge'),executionModal=$('#executionModal'),executionPanel=$('#executionPanel'),executionSummary=$('#executionSummary'),editExecutionBtn=$('#editExecutionBtn'),copyBtn=$('#copyBtn'),editPrintBtn=$('#editPrintBtn'),viewActions=$('#viewActions'),opinionSummary=$('#opinionSummary');
-const people={T037:{id:'T037',unit:'總經理室／後勤支援部／人事總務課',email:'t037@cbs-gss.com.tw'},T021:{id:'T021',unit:'營運本部／客戶服務部',email:'t021@cbs-gss.com.tw'},T038:{id:'T038',unit:'技術本部／資訊部／SRE',email:'t038@cbs-gss.com.tw'}};
+const people={T037:{id:'T037',unit:'總經理室／後勤支援部／人事總務課',email:'t037@example.com'},T021:{id:'T021',unit:'營運本部／客戶服務部',email:'t021@example.com'},T038:{id:'T038',unit:'技術本部／資訊部／SRE',email:'t038@example.com'}};
 function fillPersonInfo(){const p=people[$('#applicant').value];if(!p)return;$('#applicantUnit').textContent=p.unit;$('#applicantEmailNote').textContent=p.email}
 /* AI 工具帳號：預設唯讀，帶入申請人的公司 Email（切換申請人時更新）；勾選「申請多人共用帳號」後改為可自行輸入（必填），
    此時切換申請人不覆蓋已輸入的帳號；取消勾選則清除輸入並恢復申請人的公司 Email。 */
@@ -115,11 +115,12 @@ renderOpinionSummary();
 
 /* Demo 範例：非新增情境預設帶入新臺幣預估費用，避免查看／簽核畫面金額欄空白 */
 let sampleNtdLoaded=false;
-function loadSampleNtd(){if(sampleNtdLoaded||mode.value==='new')return;sampleNtdLoaded=true;if($('#estimateNtd').value==='')$('#estimateNtd').value='2350';syncEstimate()}
+function loadSampleNtd(){if(sampleNtdLoaded||mode.value==='new')return;sampleNtdLoaded=true;if(!ReasonEditor.filled())ReasonEditor.set('為提升日常文件整理、會議紀錄與資料分析的效率，申請使用此 AI 工具。');if($('#estimateNtd').value==='')$('#estimateNtd').value='2350';syncEstimate()}
 function applyMode(){
   loadSampleNtd();
   const v=mode.value,readonly=['view','viewOwn','voided','approve','execute','done'].includes(v),done=v==='done',executed=['view','done'].includes(v),wasReturned=v==='edit';
   $$('.control').forEach(x=>{if(x!==mode&&!x.closest('#executionModal'))x.disabled=readonly});
+  ReasonEditor.lock(readonly);
   $('#editActions').classList.toggle('view-only',readonly);
   copyBtn.hidden=v!=='edit';
   editPrintBtn.hidden=v!=='edit';
@@ -172,7 +173,7 @@ $('#executionConfirm').onclick=()=>{
 };
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!historyModal.hidden)historyModal.hidden=true;if(!executionModal.hidden)executionModal.hidden=true});
 routeToggle.onclick=()=>{const opening=routeBody.classList.contains('route-collapsed');routeBody.classList.toggle('route-collapsed');routeToggle.textContent=opening?'收合':'查看'};
-$('#submitBtn').onclick=e=>{e.preventDefault();validateAccount();if(!form.reportValidity())return;$('#docNo').textContent='CBS-IAI-2026-00007';$('#submitDate').textContent='申請日期：'+new Date().toLocaleDateString('zh-TW');alert('已送出簽核，系統已回寫申請日期與申請單號。')};
+$('#submitBtn').onclick=e=>{e.preventDefault();validateAccount();if(!form.reportValidity())return;if(!ReasonEditor.filled()){alert('請填寫原因／用途。');ReasonEditor.focus();return}$('#docNo').textContent='CBS-IAI-2026-00007';$('#submitDate').textContent='申請日期：'+new Date().toLocaleDateString('zh-TW');alert('已送出簽核，系統已回寫申請日期與申請單號。')};
 if(params.get('copy')&&params.get('copy')!=='0'){mode.value='new';applyMode();$('#docNo').textContent='尚未產生單號';$('#submitDate').textContent='申請日期：送出簽核後由系統回寫'}
 
 /* 內容頁列印：比照《雲端服務與資源申請》cloud-resource-detail.js 的 buildPrintView() 既有作法，
@@ -215,7 +216,7 @@ function buildPrintView(){
   $('#printRiskTable').hidden=isStop;
   $('#printDuration').textContent=isStop?'—':`${$('#duration').value} 個月`;
   $('#printCost').textContent=isStop?'—':`NT$ ${ntdText()}（${$('#estimateCost').textContent}）`;
-  $('#printReason').textContent=textOrDash($('#reason'));
+  ReasonEditor.fillPrint($('#printReason'));
   $('#printHoursSaved').textContent=hoursSavedText();
   $('#printBenefit').textContent=textOrDash($('#benefit'));
   $('#printRisk1').textContent=radioLabelText('risk1');
