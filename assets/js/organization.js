@@ -204,12 +204,77 @@ function renderManagerSearch(keepPage){
   html+=`<button type="button" data-page="${mgrPage+1}" aria-label="下一頁"${mgrPage>=pages?' disabled':''}>›</button>`;
   document.getElementById('mgrPager').innerHTML=html
 }
+// ---- 上級部門選擇：與部門主管同樣的輸入框式下拉（最多 5 筆＋「搜尋更多…」）與搜尋視窗，只查部門名稱 ----
+// 搜尋視窗的「完整部門路徑」與組織管理列表一致：只含上級部門、不含該部門本身（第一層顯示「—」）；下拉與欄位內顯示的是含部門本身的完整路徑，用來辨識同名部門。
+// 選定的上級部門 id 存放在隱藏欄位 #parent；不預先依公司篩選，仍於儲存時檢查（見儲存檢核）。上級部門可不選（第一層部門）。
+let parentSel='';
+function deptRoster(){return departments.map(d=>({id:d.id,path:orgFullPath(d),upper:d.path,name:d.name,manager:d.manager}))}
+function deptMatch(r,key){return !key||r.name.toLowerCase().includes(key.toLowerCase())}
+function syncParentInput(){const inp=document.getElementById('parentInput');if(!inp)return;const d=departments.find(x=>x.id===parentSel);inp.value=d?orgFullPath(d):''}
+function setParent(id){parentSel=id||'';document.getElementById('parent').value=parentSel;syncParentInput()}
+let parActive=-1;
+function closeParentMenu(){const m=document.getElementById('parentMenu');if(!m)return;m.hidden=true;parActive=-1;const inp=document.getElementById('parentInput');inp.setAttribute('aria-expanded','false');syncParentInput()}
+function renderParentMenu(typed){
+  const menu=document.getElementById('parentMenu');
+  const rows=deptRoster().filter(r=>deptMatch(r,typed)),shown=rows.slice(0,MGR_MENU_MAX);
+  menu.innerHTML=(shown.length?shown.map(r=>`<button class="mgr-item" type="button" role="option" data-id="${escapeHtml(r.id)}">${escapeHtml(r.path)}</button>`).join(''):'<div class="mgr-empty">查無符合的部門，可點「搜尋更多…」改用其他關鍵字查詢</div>')+(parentSel?'<button class="mgr-more mgr-clear" type="button" id="parClearBtn">清除上級部門（改為第一層部門）</button>':'')+'<button class="mgr-more" type="button" id="parMoreBtn">搜尋更多…</button>';
+  menu.hidden=false;parActive=-1;document.getElementById('parentInput').setAttribute('aria-expanded','true')
+}
+function highlightParentItem(i){const items=[...document.querySelectorAll('#parentMenu .mgr-item')];if(!items.length)return;parActive=(i+items.length)%items.length;items.forEach((el,k)=>el.classList.toggle('active',k===parActive));items[parActive].scrollIntoView({block:'nearest'})}
+function chooseParent(id){setParent(id);closeParentMenu();closeParentSearch()}
+function initParentPicker(){
+  const inp=document.getElementById('parentInput'),menu=document.getElementById('parentMenu');if(!inp)return;
+  inp.addEventListener('focus',()=>{renderParentMenu('');inp.select()});
+  inp.addEventListener('click',()=>{if(menu.hidden)renderParentMenu('')});
+  inp.addEventListener('input',()=>renderParentMenu(inp.value.trim()));
+  inp.addEventListener('keydown',e=>{
+    if(e.key==='ArrowDown'){e.preventDefault();if(menu.hidden)renderParentMenu('');highlightParentItem(parActive+1)}
+    else if(e.key==='ArrowUp'){e.preventDefault();highlightParentItem(parActive-1)}
+    else if(e.key==='Enter'){const it=menu.querySelectorAll('.mgr-item')[parActive];if(it){e.preventDefault();chooseParent(it.dataset.id)}}
+    else if(e.key==='Escape'||e.key==='Tab'){closeParentMenu()}
+  });
+  menu.addEventListener('mousedown',e=>e.preventDefault());
+  menu.addEventListener('click',e=>{
+    const it=e.target.closest('.mgr-item');if(it){chooseParent(it.dataset.id);return}
+    if(e.target.closest('#parClearBtn')){setParent('');closeParentMenu();return}
+    if(e.target.closest('#parMoreBtn')){const typed=inp.value.trim(),cur=departments.find(x=>x.id===parentSel);closeParentMenu();openParentSearch(cur&&typed===orgFullPath(cur)?'':typed)}
+  });
+  document.addEventListener('mousedown',e=>{if(!menu.hidden&&!e.target.closest('#parentCombo'))closeParentMenu()});
+  inp.addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement!==inp&&!menu.hidden)closeParentMenu()},0));
+  document.querySelectorAll('[data-close-parsearch]').forEach(el=>el.addEventListener('click',closeParentSearch));
+  const kw=document.getElementById('parSearchKeyword');
+  kw.addEventListener('input',()=>renderParentSearch());
+  kw.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();renderParentSearch()}});
+  document.getElementById('parSearchBtn').addEventListener('click',()=>renderParentSearch());
+  document.getElementById('parPager').addEventListener('click',e=>{const b=e.target.closest('button[data-page]');if(b&&!b.disabled){parPage=+b.dataset.page;renderParentSearch(true)}});
+  const body=document.getElementById('parSearchRows');
+  body.addEventListener('click',e=>{const tr=e.target.closest('tr[data-id]');if(tr)chooseParent(tr.dataset.id)});
+  body.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const tr=e.target.closest('tr[data-id]');if(tr){e.preventDefault();chooseParent(tr.dataset.id)}}})
+}
+function openParentSearch(keyword){document.getElementById('parSearchKeyword').value=keyword||'';renderParentSearch();document.getElementById('parentSearchModal').hidden=false;document.getElementById('parSearchKeyword').focus()}
+function closeParentSearch(){const m=document.getElementById('parentSearchModal');if(m)m.hidden=true}
+let parPage=1;
+function renderParentSearch(keepPage){
+  const key=document.getElementById('parSearchKeyword').value.trim();
+  const rows=deptRoster().filter(r=>deptMatch(r,key));
+  const pages=Math.max(1,Math.ceil(rows.length/MGR_PAGE_SIZE));
+  parPage=keepPage===true?Math.min(Math.max(parPage,1),pages):1;
+  const pageRows=rows.slice((parPage-1)*MGR_PAGE_SIZE,parPage*MGR_PAGE_SIZE);
+  document.getElementById('parSearchCount').textContent=rows.length;
+  document.getElementById('parSearchRows').innerHTML=pageRows.length?pageRows.map(r=>`<tr tabindex="0" data-id="${escapeHtml(r.id)}"><td>${escapeHtml(r.upper)}</td><td class="nowrap">${escapeHtml(r.name)}</td><td class="nowrap">${escapeHtml(r.manager)}</td></tr>`).join(''):'<tr><td colspan="3" class="empty">查無符合的部門</td></tr>';
+  const nums=[];for(let i=1;i<=pages;i++)if(pages<=7||i===1||i===pages||Math.abs(i-parPage)<=1)nums.push(i);
+  let html=`<button type="button" data-page="${parPage-1}" aria-label="上一頁"${parPage<=1?' disabled':''}>‹</button>`,last=0;
+  nums.forEach(n=>{if(n-last>1)html+='<span class="gap">…</span>';html+=n===parPage?`<button type="button" class="current" disabled>${n}</button>`:`<button type="button" data-page="${n}">${n}</button>`;last=n});
+  html+=`<button type="button" data-page="${parPage+1}" aria-label="下一頁"${parPage>=pages?' disabled':''}>›</button>`;
+  document.getElementById('parPager').innerHTML=html
+}
 let originalState=null;
 function initDetail(){
   const params=new URLSearchParams(location.search);const editing=params.has('id');
   document.getElementById('detailTitle').textContent=editing?'編輯組織':'新增組織';
   document.getElementById('company').addEventListener('change',()=>renderManagerOptions());
   initManagerPicker();
+  initParentPicker();
   renderManagerOptions();
   const d=editing?departments.find(x=>x.id===params.get('id')):null;
   if(d){
@@ -218,7 +283,7 @@ function initDetail(){
     document.getElementById('company').value=d.company;document.getElementById('company').disabled=true;
     renderManagerOptions(d.manager);
     const parent=departments.find(x=>x.company===d.company&&orgFullPath(x)===d.path);
-    document.getElementById('parent').value=parent?parent.id:'';
+    setParent(parent?parent.id:'');
     originalState={manager:d.manager,parent:d.path==='—'?'':(parent?parent.id:'')}
   }
 }
@@ -255,4 +320,4 @@ function saveDepartment(){
 }
 function cancelManagerChange(){document.getElementById('managerConfirmModal').hidden=true}
 function confirmManagerChange(){document.getElementById('managerConfirmModal').hidden=true;originalState={manager:document.getElementById('manager').value,parent:document.getElementById('parent').value};showToast('Demo：組織資料已儲存')}
-document.addEventListener('DOMContentLoaded',()=>{renderDepartments();if(document.getElementById('detailTitle'))initDetail();document.querySelectorAll('[data-close-tree]').forEach(el=>el.addEventListener('click',closeTree));document.querySelectorAll('[data-cancel-manager]').forEach(el=>el.addEventListener('click',cancelManagerChange));document.querySelectorAll('[data-cancel-delete]').forEach(el=>el.addEventListener('click',cancelDelete));const dcOk=document.getElementById('deleteConfirmOk');if(dcOk)dcOk.addEventListener('click',confirmDelete);const mcOk=document.getElementById('managerConfirmOk');if(mcOk)mcOk.addEventListener('click',confirmManagerChange);document.querySelectorAll('[data-close-log]').forEach(el=>el.addEventListener('click',closeLog));['logCompany','logType'].forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener('change',renderLog)});const logKey=document.getElementById('logKeyword');if(logKey)logKey.addEventListener('input',renderLog);document.querySelectorAll('[data-close-members]').forEach(el=>el.addEventListener('click',closeMembers));document.addEventListener('keydown',e=>{if(e.key==='Escape')['memberModal','orgTreeModal','logModal','managerConfirmModal','deleteConfirmModal','managerSearchModal'].forEach(id=>{const el=document.getElementById(id);if(el)el.hidden=true})});const treeSelect=document.getElementById('treeCompanySelect');if(treeSelect)treeSelect.addEventListener('change',()=>renderOrgTreeFor(treeSelect.value))});
+document.addEventListener('DOMContentLoaded',()=>{renderDepartments();if(document.getElementById('detailTitle'))initDetail();document.querySelectorAll('[data-close-tree]').forEach(el=>el.addEventListener('click',closeTree));document.querySelectorAll('[data-cancel-manager]').forEach(el=>el.addEventListener('click',cancelManagerChange));document.querySelectorAll('[data-cancel-delete]').forEach(el=>el.addEventListener('click',cancelDelete));const dcOk=document.getElementById('deleteConfirmOk');if(dcOk)dcOk.addEventListener('click',confirmDelete);const mcOk=document.getElementById('managerConfirmOk');if(mcOk)mcOk.addEventListener('click',confirmManagerChange);document.querySelectorAll('[data-close-log]').forEach(el=>el.addEventListener('click',closeLog));['logCompany','logType'].forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener('change',renderLog)});const logKey=document.getElementById('logKeyword');if(logKey)logKey.addEventListener('input',renderLog);document.querySelectorAll('[data-close-members]').forEach(el=>el.addEventListener('click',closeMembers));document.addEventListener('keydown',e=>{if(e.key==='Escape')['memberModal','orgTreeModal','logModal','managerConfirmModal','deleteConfirmModal','managerSearchModal','parentSearchModal'].forEach(id=>{const el=document.getElementById(id);if(el)el.hidden=true})});const treeSelect=document.getElementById('treeCompanySelect');if(treeSelect)treeSelect.addEventListener('change',()=>renderOrgTreeFor(treeSelect.value))});
