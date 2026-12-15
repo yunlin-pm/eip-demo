@@ -144,3 +144,23 @@ body.is-vkind-once .vc-once{display:block}
 .v2-basic-grid{grid-template-columns:minmax(0,1.3fr) minmax(0,1.35fr) minmax(0,.8fr)!important}
 @container (max-width:780px){.v2-basic-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}}
 @container (max-width:520px){.v2-basic-grid{grid-template-columns:minmax(0,1fr)!important}}
+
+/* 請款說明（選填）：簡易編輯器樣式比照簽呈單 */
+.desc-sec .opt{margin-left:6px;color:#667085;font-size:13px;font-weight:400}
+.editor{overflow:hidden;border:1px solid #b9c5d1;border-radius:4px;background:#fff}
+.editor-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:6px 8px;border-bottom:1px solid #d7dee7;background:#f3f5f7}
+.editor-toolbar button{min-width:32px;height:30px;padding:0 8px;border:1px solid #c8d1db;border-radius:4px;background:#fff;color:#344054;cursor:pointer}
+.editor-toolbar .editor-select-label,.editor-toolbar .editor-color-label{display:inline-flex;align-items:center;gap:5px;margin:0;padding:0 7px;border-left:1px solid #d8e0e8;color:#47586a;font-size:13px}
+.editor-toolbar select{height:30px;border:1px solid #c7d2de;border-radius:4px;background:#fff}
+.editor-toolbar input[type=color]{width:32px;height:28px;padding:2px;border:1px solid #c7d2de;border-radius:4px;background:#fff}
+.rich-editor{min-height:140px;padding:12px;line-height:1.65;overflow-y:auto;overflow-wrap:anywhere;outline:0;font-size:14px;color:#202936}
+.rich-editor:empty:before{content:attr(data-placeholder);color:#98a2b3}
+.rich-editor ul{margin:6px 0;padding-left:24px}.rich-editor p{margin:0 0 6px}.rich-editor a{color:#164d80}
+.rich-editor img{display:block;max-width:100%;height:auto;margin:6px 0}
+.rich-editor.drag-over{background:#f3f8fd;outline:2px dashed #164d80;outline-offset:-4px}
+.desc-msg{color:#b65f00}
+.desc-sec[hidden]{display:none}.att-sec[hidden]+.att-sec{margin-top:0;padding-top:0;border-top:0}
+.desc-ro .editor{border:0;background:transparent}.desc-ro .editor-toolbar,.desc-ro .desc-help,.desc-ro .desc-msg{display:none}
+.desc-ro .rich-editor{min-height:0;padding:0}
+@media(max-width:700px){.rich-editor{min-height:120px}}
+@media print{.editor-toolbar,.desc-help,.desc-msg{display:none}.editor{border:0}.rich-editor{min-height:0;padding:0}}

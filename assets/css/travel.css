@@ -45,13 +45,13 @@
 .readonly .sub-choices.off{display:none}
 /* ===== 國外出差請款單：出差旅費明細 ===== */
 .expense-table-wrap{overflow-x:auto;border:1px solid #d5dde6;border-radius:7px}
-.expense-table{min-width:1080px;font-size:13px}
+.expense-table{min-width:1090px;font-size:13px}
 .expense-table th{padding:9px 8px;background:#f2f5f8;font-weight:800;white-space:nowrap}
 .expense-table th.req:before{content:'* ';color:#d92d20}
 .expense-table td{padding:7px 6px;vertical-align:middle;white-space:nowrap}
 .expense-table .control{width:100%;height:34px;min-height:0;padding:5px 7px}
-.expense-table .c-type{width:120px}.expense-table .c-desc{min-width:170px}.expense-table .c-cur{width:96px}.expense-table .c-days{width:70px}.expense-table .c-unit{width:110px}.expense-table .c-fx{width:112px}.expense-table .c-rate{width:86px}.expense-table .c-twd{width:120px}.expense-table .c-act{width:92px}
-.expense-table .num{text-align:right}
+.expense-table .c-type{width:120px}.expense-table .c-desc{min-width:150px}.expense-table .c-cur{width:128px}.expense-table .c-days{width:70px}.expense-table .c-unit{width:110px}.expense-table .c-fx{width:112px}.expense-table .c-rate{width:86px}.expense-table .c-twd{width:120px}.expense-table .c-act{width:92px}
+.expense-table .f-cur,.expense-table .f-cur-other{display:block}.expense-table .num{text-align:right}
 .expense-table .calc{display:block;padding:0 4px;color:#344054;text-align:right}
 .expense-table .na{display:block;color:#98a2b3;text-align:center}
 .expense-table .row-act{display:flex;gap:4px;align-items:center;color:#98a2b3}
@@ -60,7 +60,7 @@
 .expense-table tfoot td{background:#f7f9fb;font-weight:800;border-bottom:0}
 .expense-total{font-size:17px;color:#174f7f;text-align:right}
 .expense-add{display:inline-block;margin:10px 0 0;padding:7px 14px;border:1px dashed #8aa4bf;border-radius:5px;background:#fff;color:#164d80;font-weight:700;cursor:pointer}
-.expense-notes{margin:10px 0 0;padding:0;list-style:none;color:#667085;font-size:12px;line-height:1.7}
+.expense-notes .note-red{color:#d92d20}.expense-notes{margin:10px 0 0;padding:0;list-style:none;color:#667085;font-size:12px;line-height:1.7}
 .pay-note{margin:10px 0 0;padding:8px 12px;border-radius:6px;background:#eef6ff;color:#174f7f;font-size:13px;font-weight:700}
 .voucher-line{display:flex;align-items:center;gap:8px}
 .voucher-line .control{width:120px}
@@ -83,3 +83,4 @@
 .travel-page textarea.control{height:auto;min-height:60px;line-height:1.55;resize:vertical}
 .readonly .travel-page .control:disabled::placeholder{-webkit-text-fill-color:transparent;color:transparent}
 .expense-full{margin-top:0}.expense-page .detail-grid{margin-bottom:0}
+.locked-hr .expense-add,.locked-hr .expense-table .row-act,.locked-hr #uploadBtn,.locked-hr .file-remove{display:none!important}

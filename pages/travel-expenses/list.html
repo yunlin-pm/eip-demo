@@ -20,6 +20,7 @@
   <main>
     <div class="breadcrumb"><a href="../overview.html">總覽</a>　›　表單申請／簽核　›　行政相關表單　›　國外出差請款單管理</div>
     <div class="title-row"><div><h1>國外出差請款單管理</h1></div><a class="btn primary" href="detail.html?mode=new">＋ 新增國外出差請款單</a></div>
+    <p class="list-note" id="listNote">請於核准後 2 個工作天內，列印請款單及出差申請單，並連同單據正本繳交至財務單位，以利後續付款作業。</p>
     <div class="mobile-list-category"><label for="mobileTab">表單分類</label><select id="mobileTab"><option value="mine">我的申請單</option><option value="todo">待簽核表單</option><option value="signed">已簽核表單</option><option value="all">全部表單</option></select></div>
     <div class="tabs" role="tablist"><button class="tab active" data-tab="mine">我的申請單</button><button class="tab" data-tab="todo">待簽核表單</button><button class="tab" data-tab="signed">已簽核表單</button><button class="tab" data-tab="all">全部表單</button></div>
     <section class="filters" aria-label="查詢條件">
@@ -33,9 +34,9 @@
     </section>
     <div class="resultbar"><span>查詢共 <b id="count">0</b> 筆<span id="selectedText">，已勾選 <b id="selected">0</b> 筆</span></span><div><button class="btn compact" id="withdraw" disabled>撤回</button><button class="btn compact" id="remove" disabled>刪除</button><button class="btn compact" id="voidRow" disabled title="請勾選 1 筆「申請中、簽核中、已核准、已退回」且申請人為本人的單據">作廢</button></div></div>
     <div class="mobile-claim-list" id="cards"></div><div class="mobile-empty" id="mobileEmpty" hidden>查無符合條件的國外出差請款單</div>
-    <div class="table-wrap"><table><thead><tr><th><input type="checkbox" id="selectAll" aria-label="全選"></th><th>簽核狀態</th><th>待簽核者</th><th>操作</th><th>申請單號</th><th>出差申請單號</th><th>出差地點</th><th>實際出差期間</th><th>天數</th><th>台幣合計</th><th>公司</th><th>申請單位</th><th>申請人</th><th>申請日期</th><th>核准日期</th><th>列印</th><th>複製</th></tr></thead><tbody id="rows"></tbody></table><div class="empty" id="empty" hidden>查無符合條件的國外出差請款單</div></div>
+    <div class="table-wrap"><table><thead><tr><th><input type="checkbox" id="selectAll" aria-label="全選"></th><th>簽核狀態</th><th>待簽核者</th><th>操作</th><th>申請單號</th><th>出差地點</th><th>實際出差期間</th><th>天數</th><th>台幣合計</th><th>公司</th><th>申請人</th><th>申請日期</th><th>核准日期</th><th>列印</th><th>複製</th></tr></thead><tbody id="rows"></tbody></table><div class="empty" id="empty" hidden>查無符合條件的國外出差請款單</div></div>
     <div class="pager"><button id="prevPage">‹</button><span id="pageText">1 / 1</span><button id="nextPage">›</button></div>
   </main>
-  <div id="eipAppFooter"></div><script src="../../assets/js/eip-layout.js?v=b187670"></script><script src="../../assets/js/doc-refs.js"></script><script src="../../assets/js/claim-void.js"></script><script src="../../assets/js/travel-expense-list.js"></script>
+  <div id="eipAppFooter"></div><script src="../../assets/js/eip-layout.js?v=b187670"></script><script src="../../assets/js/doc-refs.js"></script><script src="../../assets/js/claim-void.js"></script><script src="../../assets/js/travel-expense-list.js?v=221b06b"></script>
 </body>
 </html>

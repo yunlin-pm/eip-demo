@@ -5,7 +5,7 @@ const ME='陳庭瑋 (T037)';
 // 申請人角色（Demo 示意：依組織判定）：一般員工、課長（課級主管）、部長（部級主管）、副總經理（F003 為 Demo 示意人員）；路線依角色決定，見 stages()
 const ROLE={T037:'一般員工',T021:'一般員工',T038:'課長',B019:'部長',F003:'副總經理'};
 const DOC_NO={view:'CBS-HTR-2026-00012',viewOwn:'CBS-HTR-2026-00012',approve:'CBS-HTR-2026-00008',approveHR:'CBS-HTR-2026-00012',approveGM:'CBS-HTR-2026-00012',editHR:'CBS-HTR-2026-00009',viewMgr:'CBS-HTR-2026-00012',viewDir:'CBS-HTR-2026-00012',viewVP:'CBS-HTR-2026-00012',approved:'CBS-HTR-2026-00011',edit:'CBS-HTR-2026-00009',voided:'CBS-HTR-2026-00005'};
-// 範例資料：新增為空白；其他情境載入範例；複製（?copy=1）帶入範例但清除單號、日期與簽核資料
+// 範例資料：新增為空白；其他情境載入範例；複製（?copy=1）帶入範例但清除單號、申請日期、出差日期與簽核資料
 const SAMPLE={applicant:'T037',agent:'T021',reason:'拜訪日本合作倉儲，確認 2027 年度跨境集運流程與作業 SLA，並與當地物流業者洽談旺季加開班次。',place:'日本 東京、大阪',start:'2026-12-07',end:'2026-12-11',
  advance:'yes',cur:['新台幣','日幣'],curOther:'',amounts:{'新台幣':'5000','日幣':'150000'},
  traffic:'company',ticket:['飛機票'],ticketOther:'',trafficNote:'去程 12/07 桃園→成田（上午班機），回程 12/11 關西→桃園；東京往大阪新幹線自行購買。',
@@ -104,7 +104,6 @@ function applyMode(){
   const box={new:'newActions',edit:'editActions',editHR:'editActions',approve:'approveActions',approveHR:'approveActions',approveGM:'approveActions'}[m]||'viewActions';
   $$('#newActions,#editActions,#approveActions,#viewActions').forEach(x=>x.hidden=x.id!==box);
   $('#currentBtn').hidden=m!=='approveHR';
-  $('#toExpense').hidden=m!=='approved';$('#toExpense').href='../travel-expenses/detail.html?mode=new&htr='+encodeURIComponent(docNo());
   $('#routePanel').hidden=m==='new';$('#returnAlert').hidden=!(m==='edit'||m==='editHR');
   $('#returnReason').textContent=retOp(m);$('#returnResubmit').textContent=m==='editHR'?'人事單位退回（僅本關重審）：僅能修改預計開始日、結束日（天數），其餘欄位鎖定；重新送出後直接回到人事單位關，不必重跑前面關卡':'需重新簽核（從第一關開始）';
   $('#opinionSummary').hidden=!read;$('.detail-grid').classList.toggle('no-side',!read);
@@ -112,6 +111,7 @@ function applyMode(){
   $('#pageTitle').textContent=m==='new'?'新增國外出差申請（尚未產生單號）':`${m==='approve'||m==='approveHR'||m==='approveGM'?'簽核':m==='edit'||m==='editHR'?'編輯':'查看'}國外出差申請（${docNo()}）`;
   $('#applyDate').textContent=m==='new'?'申請日期：送出簽核後由系統回寫':m==='approved'?'申請日期：2026/09/25':'申請日期：2026/11/20';
   setForm(m==='new'&&!copy?{}:m==='approved'?APPROVED_SAMPLE:SAMPLE);
+  if(m==='new'&&copy){$('#startDate').value='';$('#endDate').value=''} // 複製：不帶入出差日期，須重新填寫
   if(m==='viewMgr'){$('#applicant').value='T038';$('#agent').value='T021';syncPeople()}
   if(m==='viewDir'){$('#applicant').value='B019';$('#agent').value='T038';syncPeople()}
   if(m==='viewVP'){$('#applicant').value='F003';$('#agent').value='B019';syncPeople()}
@@ -186,7 +186,7 @@ applyMode();
   const viewBox=$('#viewActions'),editBox=$('#editActions'),titleEl=$('#pageTitle'),routeHead=$('#routePanel .round-badge');
   const mk=()=>{const b=document.createElement('button');b.type='button';b.className='btn tool-action void-action';b.hidden=true;b.innerHTML='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>作廢';return b};
   const btn=mk(),btn2=mk();viewBox.appendChild(btn);editBox.appendChild(btn2);
-  const copyLink=viewBox.querySelector('a.tool-action:not(#toExpense)');
+  const copyLink=viewBox.querySelector('a.tool-action');
   let info=null;
   const nowTxt=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return d.getFullYear()+'/'+p(d.getMonth()+1)+'/'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())};
   function sync(){

@@ -1,4 +1,5 @@
 // 國外出差申請管理列表（資料見 travel-data.js）
+const advText=r=>String(r.advance||'').replace(/^需要（(.*)）$/,'$1');
 const data=window.TRAVEL_APPS;
 data.forEach(r=>{if(!r.creator)r.creator=r.applicant});
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -15,8 +16,6 @@ const canVoid=r=>r.applicant===me&&VOIDABLE.includes(r.status);
 const voidQS=r=>'&reason='+encodeURIComponent(r.voidReason||'')+'&at='+encodeURIComponent(r.voidAt||'')+'&from='+encodeURIComponent(r.voidedFrom||'');
 function mode(r){return r.status==='已作廢'?'voided':r.status==='草稿'||r.status==='已退回'?'edit':r.signer===me?'approve':r.status==='已核准'&&mine(r)?'approved':canVoid(r)?'viewOwn':'view'}
 function action(r){const m=mode(r);return m==='edit'?'修改':m==='approve'?'簽核':'查看'}
-// 已核准且為本人的單據，操作欄另提供「請款」：開新的國外出差請款單並帶入此出差申請
-function claimLink(r){return r.status==='已核准'&&mine(r)?` <span class="op-sep">｜</span><a class="row-action" href="../travel-expenses/detail.html?mode=new&htr=${encodeURIComponent(r.no)}">請款</a>`:''}
 function link(r){const m=mode(r),b=`detail.html?mode=${m}&no=${encodeURIComponent(r.no)}`;return m==='voided'?b+voidQS(r)+(mine(r)?'':'&copy=0'):m==='edit'?b+'&st='+encodeURIComponent(r.status):m==='viewOwn'?b+'&st='+encodeURIComponent(r.status):b}
 function filtered(){
  const statuses=selectedStatuses(),co=$('#company').value,tf=ymd($('#tripFrom').value),tt=ymd($('#tripTo').value),key=$('#keyword').value.trim().toLowerCase(),type=$('#keywordType').value,af=ymd($('#applyFrom').value),at=ymd($('#applyTo').value),pf=ymd($('#approveFrom').value),pt=ymd($('#approveTo').value);
@@ -32,8 +31,8 @@ function filtered(){
 function render(){
  const all=filtered(),pages=Math.max(1,Math.ceil(all.length/pageSize));page=Math.min(page,pages);shown=all.slice((page-1)*pageSize,page*pageSize);
  $('#count').textContent=all.length;$('#pageText').textContent=`${page} / ${pages}`;$('#prevPage').disabled=page===1;$('#nextPage').disabled=page===pages;
- $('#rows').innerHTML=shown.map((r,i)=>`<tr><td><input class="pick" type="checkbox" data-i="${i}" aria-label="選取 ${r.no}"></td><td><span class="status ${tone(r.status)}">${r.status}</span></td><td>${r.signer||'—'}</td><td><a class="row-action" href="${link(r)}">${action(r)}</a>${claimLink(r)}</td><td>${r.no}</td><td class="place" title="${r.place}">${r.place}</td><td class="trip">${r.start} ～ ${r.end}</td><td class="num">${tripDays(r)}</td><td>${r.advance}</td><td class="company" title="${r.company}">${r.company}</td><td>${r.unit}</td><td>${r.applicant}</td><td>${r.apply}</td><td>${r.approved}</td>${actionsCell(r,i)}</tr>`).join('');
- $('#cards').innerHTML=shown.map(r=>`<a class="mobile-claim-card" href="${link(r)}"><div class="mobile-claim-head"><span class="mobile-status ${tone(r.status)}">${r.status}</span>${r.signer?`<span class="mobile-signer">待簽核：${r.signer}</span>`:''}</div><strong class="mobile-claim-no">${r.no}</strong><div class="mobile-company">${r.place}　${r.start} ～ ${r.end}（${tripDays(r)} 日）</div><div class="mobile-claim-meta"><span>申請人：${r.applicant}</span><span>申請日期：${r.apply}</span><span class="full">預支費用：${r.advance}　申請單位：${r.unit}</span></div><div class="mobile-claim-foot"><span>${r.company}</span><span>${action(r)} <b>›</b></span></div></a>`).join('');
+ $('#rows').innerHTML=shown.map((r,i)=>`<tr><td><input class="pick" type="checkbox" data-i="${i}" aria-label="選取 ${r.no}"></td><td><span class="status ${tone(r.status)}">${r.status}</span></td><td>${r.signer||'—'}</td><td><a class="row-action" href="${link(r)}">${action(r)}</a></td><td>${r.no}</td><td class="place" title="${r.place}">${r.place}</td><td class="trip">${r.start} ～ ${r.end}</td><td class="num">${tripDays(r)}</td><td>${advText(r)}</td><td class="company" title="${r.company}">${r.company.slice(0,4)}</td><td>${r.applicant}</td><td>${r.apply}</td><td>${r.approved}</td>${actionsCell(r,i)}</tr>`).join('');
+ $('#cards').innerHTML=shown.map(r=>`<a class="mobile-claim-card" href="${link(r)}"><div class="mobile-claim-head"><span class="mobile-status ${tone(r.status)}">${r.status}</span>${r.signer?`<span class="mobile-signer">待簽核：${r.signer}</span>`:''}</div><strong class="mobile-claim-no">${r.no}</strong><div class="mobile-company">${r.place}　${r.start} ～ ${r.end}（${tripDays(r)} 日）</div><div class="mobile-claim-meta"><span>申請人：${r.applicant}</span><span>申請日期：${r.apply}</span><span class="full">預支費用：${advText(r)}</span></div><div class="mobile-claim-foot"><span title="${r.company}">${r.company.slice(0,4)}</span><span>${action(r)} <b>›</b></span></div></a>`).join('');
  $('#empty').hidden=shown.length>0;$('#mobileEmpty').hidden=shown.length>0;$('#selectAll').checked=false;selection()
 }
 function printGuide(r){
