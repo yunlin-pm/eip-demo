@@ -1,0 +1,43 @@
+/* EIP 權限申請：申請權限區塊（申請類型、系統權限、申請員工表格）。其餘樣式沿用 system-connection.css（版型相同）。 */
+.ep-perm-panel .body.cloud-demand-grid{padding-bottom:6px}
+.ep-perm-panel #permNote{width:100%;max-width:560px}
+.ep-perm-panel #permGroup{max-width:420px}
+/* 權限使用者資訊：已選員工「姓名(員編)＋完整部門路徑」，右側垃圾桶；空白列為輸入框式下拉（樣式比照組織管理的 mgr-combo） */
+.ep-user-head{padding:4px 0 8px;border-bottom:1px solid var(--line)}
+.ep-user-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:9px 0;border-bottom:1px solid var(--line)}
+.ep-user-info{min-width:0}.ep-user-info b{display:block;font-size:15px;font-weight:600;color:#1f2d3d}.ep-user-info small{display:block;margin-top:3px;color:#7d8996;font-size:13px;line-height:1.4}
+.ep-user-del{flex:none;display:inline-grid;place-items:center;width:34px;height:34px;border:0;border-radius:6px;background:transparent;color:#7d8996;cursor:pointer}
+.ep-user-del:hover{background:#fdecef;color:#d9364b}
+.ep-user-combo{flex:1;max-width:420px}
+.ep-users-panel #addUserRow{margin-top:12px}
+.is-readonly .ep-user-del,.is-readonly #addUserRow{display:none!important}
+.mgr-combo{position:relative;min-width:0;max-width:360px}
+.mgr-combo .control{width:100%;max-width:none}
+.mgr-menu{position:absolute;left:0;right:0;top:calc(100% + 2px);z-index:20;max-height:360px;overflow:auto;border:1px solid #c7d2de;border-radius:6px;background:#fff;box-shadow:0 8px 24px #1018282e}
+.mgr-menu[hidden]{display:none}
+.mgr-item{display:block;width:100%;padding:9px 14px;border:0;background:transparent;text-align:left;font-size:14px;color:#1f2d3d;cursor:pointer}
+.mgr-item:hover,.mgr-item.active{background:#ebeff3}
+.mgr-more{display:block;width:100%;padding:10px 14px;border:0;border-top:1px solid #e4e8ed;background:transparent;color:#164d80;text-align:left;font-size:14px;cursor:pointer}
+.mgr-more:hover{background:#f3f8fd}
+.mgr-empty{padding:12px 14px;color:#7d8996;font-size:14px}
+#userSearchModal .audit-dialog{width:min(860px,100%)}
+.mgr-search-bar{display:flex;gap:8px;margin-bottom:10px}
+.mgr-search-bar .control{flex:1;min-width:0;max-width:none}
+.mgr-search-count{margin:0 0 10px;color:#657384;font-size:13px}
+.member-scroll{overflow-x:auto}
+.member-table{width:100%;min-width:0;border-collapse:collapse}
+.member-table th,.member-table td{padding:9px;border-bottom:1px solid #e2e8f0;text-align:left;white-space:nowrap}
+.member-table th{background:#f5f7f9;color:#344054}
+.mgr-table tbody tr{cursor:pointer}
+.mgr-table tbody tr:hover,.mgr-table tbody tr:focus{background:#f3f8fd;outline:0}
+.mgr-table td{white-space:normal;min-width:90px}
+.mgr-table td.nowrap{white-space:nowrap}
+.mgr-table td.empty{padding:28px;text-align:center;color:#7d8996;cursor:default}
+.mgr-pager{display:flex;align-items:center;justify-content:center;gap:6px;padding:14px 0 2px}
+.mgr-pager button{min-width:32px;height:32px;padding:0 8px;border:1px solid #c8d1db;border-radius:4px;background:#fff;color:#344054;cursor:pointer}
+.mgr-pager button:hover:not(:disabled){background:#f3f8fd}
+.mgr-pager button:disabled{color:#b3bcc7;cursor:default}
+.mgr-pager button.current{border-color:#164d80;background:#164d80;color:#fff;cursor:default}
+.mgr-pager .gap{color:#7d8996}
+#permGroupRow[hidden],#permNoteRow[hidden]{display:none!important}
+#editExecutionBtn:not([hidden]){display:inline-block!important}
