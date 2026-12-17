@@ -164,3 +164,8 @@ body.is-vkind-once .vc-once{display:block}
 .desc-ro .rich-editor{min-height:0;padding:0}
 @media(max-width:700px){.rich-editor{min-height:120px}}
 @media print{.editor-toolbar,.desc-help,.desc-msg{display:none}.editor{border:0}.rich-editor{min-height:0;padding:0}}
+/* 上傳檔案必填：未上傳時標示 */
+.attachment-area.invalid .upload-btn{border-color:var(--red);color:var(--red);box-shadow:0 0 0 1px var(--red)}
+.desc-help .hint-red{color:var(--red)}
+/* 上傳檔案提示文字改與補充說明提示同色（灰） */
+.attachment-notes{color:var(--muted)!important}

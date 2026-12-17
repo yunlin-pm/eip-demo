@@ -10,7 +10,7 @@
 <section class="panel"><h2>國外出差資訊</h2><div class="panel-body demand-body">
 <div class="note-lines"><b>【注意事項】</b><br>一、國內出差請於一周前提出，國外出差請於二周前提出。<br>二、住宿費用請參照公司出差管理辦法。</div>
 <div class="demand-row"><span class="label req">出差事由</span><textarea class="control" id="reason" rows="3" placeholder="請說明出差目的與預計完成事項"></textarea></div>
-<div class="demand-row"><span class="label req">出差地點</span><input class="control" id="place" placeholder="請輸入國家與城市，例如：日本 東京、大阪"></div>
+<div class="demand-row"><span class="label req">出差地點</span><input class="control" id="place" autocomplete="off" placeholder="請輸入國家與城市，例如：日本 東京、大阪"></div>
 <div class="demand-row"><span class="label req">預計開始日</span><div class="date-line"><input class="control date-input" type="date" id="startDate"></div></div>
 <div class="demand-row"><span class="label req">預計結束日</span><div class="date-line"><input class="control date-input" type="date" id="endDate"><span class="days-hint" id="daysHint">共 — 日</span></div></div>
 <div class="demand-row"><span class="label req">預支費用</span><div class="choice-stack"><div class="demand-choices"><label><input type="radio" name="advance" value="no"> 不需要預支費用</label><label><input type="radio" name="advance" value="yes"> 需要預支費用，請選擇幣別：</label></div><div class="demand-choices sub-choices" id="currencyChoices"><label><input type="checkbox" name="cur" value="新台幣"> 新台幣</label><label><input type="checkbox" name="cur" value="日幣"> 日幣</label><label><input type="checkbox" name="cur" value="美金"> 美金</label><label><input type="checkbox" name="cur" value="人民幣"> 人民幣</label><label><input type="checkbox" name="cur" value="其他" id="curOtherChk"> 其他：<input class="control inline-input" id="curOther" placeholder="請輸入幣別"></label></div></div></div>
