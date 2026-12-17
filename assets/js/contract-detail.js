@@ -5,7 +5,8 @@ const DOC_NO='CBS-GCN-2026-00005';
 // 範例資料：新增為空白；修改／查看／簽核載入範例；複製（?copy=1）帶入範例但清除單號與簽核資料
 const SAMPLE={item:'審閱',partner:'雲端物流股份有限公司',biz:['物流','系統'],bizOther:'',
  summary:'與雲端物流公司簽訂 2027 年度跨境物流服務合約，約定服務範圍、計價方式與服務水準（SLA）。',
- clauses:{'付款條件':'第 5 條：每月結算，次月 25 日前以匯款支付，月結 30 天。','合約期限':'第 3 條：2027/01/01～2027/12/31，共 1 年。','解約條件':'第 11 條：任一方得於 30 日前書面通知終止；重大違約得立即終止。','續約條件':'第 12 條：期滿前 60 日未提出異議者，自動續約 1 年。','特殊條款':'第 9 條：服務水準未達 98% 時，按月費 5% 計罰；違約金上限為年度費用 20%。','其他':''},
+ clauses:{'付款條件':'第 5 條：每月結算，次月 25 日前以匯款支付，月結 30 天。','合約期限':'第 3 條：2027/01/01～2027/12/31，共 1 年。','解約條件':'第 11 條：任一方得於 30 日前書面通知終止；重大違約得立即終止。','賠償條件':'第 10 條：因可歸責於乙方之事由致甲方受損害者，乙方應負賠償責任，賠償上限為該年度已收費用總額。','特殊條款':'第 9 條：服務水準未達 98% 時，按月費 5% 計罰；違約金上限為年度費用 20%。','其他':''},
+ clauseNone:['續約條件'],
  docs:{'合約送審申請表':'1','合約':'12','報價單':'2','協議書':'','其他':''},docOther:'',
  units:['法務部','財務部']};
 function setForm(d){
@@ -13,12 +14,18 @@ function setForm(d){
   $('#partner').value=d.partner;$('#summary').value=d.summary;
   $$('input[name=biz]').forEach(x=>x.checked=d.biz.includes(x.value));$('#bizOther').value=d.bizOther;
   $$('[data-clause]').forEach(x=>x.value=d.clauses[x.dataset.clause]||'');
+  $$('[data-clause-radio]').forEach(x=>{const n=x.dataset.clauseRadio,m=(d.clauseNone||[]).includes(n)?'none':(d.clauses[n]?'has':'');x.checked=x.value===m});
+  syncClauses();
   $$('#docCount .doc-count-row').forEach(r=>{const box=r.querySelector('[data-doc]'),name=box.dataset.doc,n=r.querySelector('input[type=number]'),v=d.docs[name]||'';box.checked=!!v;n.value=v});
   $('#docOtherName').value=d.docOther;
   $('#countersignRows').innerHTML='';d.units.forEach(u=>addUnit(u));
-  syncBiz();syncDocs();
+  syncBiz();syncDocs();syncOur();
 }
-function blankForm(){return{item:'',partner:'',biz:[],bizOther:'',summary:'',clauses:{},docs:{'合約送審申請表':'1'},docOther:'',units:[]}}
+function blankForm(){return{item:'',partner:'',biz:[],bizOther:'',summary:'',clauses:{},clauseNone:[],docs:{'合約送審申請表':'1'},docOther:'',units:[]}}
+function syncClauses(){$$('[data-clause-row]').forEach(r=>{const has=!!r.querySelector('[data-clause-radio][value=has]:checked'),t=r.querySelector('textarea');t.hidden=!has;if(!has)t.value=''})}
+document.addEventListener('change',e=>{if(e.target.matches&&e.target.matches('[data-clause-radio]'))syncClauses()});
+function syncOur(){$('#ourCompany').textContent=$('#company').value}
+$('#company').addEventListener('change',syncOur);
 function syncBiz(){const on=$('#bizOtherChk').checked,ro=mode.value!=='new'&&mode.value!=='edit';$('#bizOther').hidden=!on;$('#bizOther').disabled=!on||ro;if(!on)$('#bizOther').value=''}
 function syncDocs(){
   const ro=mode.value!=='new'&&mode.value!=='edit';let total=0,any=false;
@@ -155,11 +162,11 @@ $('#decisionConfirm').onclick=()=>{const t=$('#decisionModal').dataset.type;if(t
 // 送出簽核驗證
 function validate(){
   if(!$('input[name=item]:checked'))return'請選擇申請項目。';
-  if(!$('#partner').value.trim())return'請填寫簽約公司名稱。';
+  if(!$('#partner').value.trim())return'請填寫對方簽約公司。';
   if(!$$('input[name=biz]:checked').length)return'請至少勾選一項業務類型。';
   if($('#bizOtherChk').checked&&!$('#bizOther').value.trim())return'請填寫其他業務類型說明。';
   if(!$('#summary').value.trim())return'請填寫合約說明（簡述）。';
-  for(const el of $$('[data-clause][data-req]'))if(!el.value.trim())return`請填寫「${el.dataset.clause}」的條文位置說明。`;
+  for(const row of $$('[data-clause-row]')){const n=row.dataset.clauseRow,pick=row.querySelector('[data-clause-radio]:checked');if(!pick)return`請選擇「${n}」是否有約定。`;if(pick.value==='has'&&!row.querySelector('textarea').value.trim())return`請填寫「${n}」的條文位置說明。`}
   const checked=$$('#docCount [data-doc]:checked');if(!checked.length)return'請至少勾選一項文件並填寫張數。';
   for(const box of checked){const n=box.closest('.doc-count-row').querySelector('input[type=number]');if(box.dataset.doc==='其他'&&!$('#docOtherName').value.trim())return'請填寫其他文件項目名稱。';if(!(Number(n.value)>=1))return`請填寫「${box.dataset.doc}」的張數。`}
   return'';
@@ -178,11 +185,11 @@ function buildPrint(){
   $('#pApplicant').textContent=$('#applicant').selectedOptions[0].textContent;$('#pUnit').textContent=dash($('#applicantUnit').textContent);
   $('#pDate').textContent=m==='new'||/回寫/.test($('#applyDate').textContent)?'—':$('#applyDate').textContent.replace('申請日期：','');
   $('#pItem').textContent=dash($('input[name=item]:checked')?.value?'合約'+$('input[name=item]:checked').value:'');
-  $('#pPartner').textContent=dash($('#partner').value);
+  $('#pOur').textContent=dash($('#company').value);$('#pPartner').textContent=dash($('#partner').value);
   $('#pBiz').textContent=dash($$('input[name=biz]:checked').map(x=>x.value==='其他'?'其他：'+($('#bizOther').value||'—'):x.value).join('、'));
   $('#pSummary').textContent=dash($('#summary').value);
   $('#pAttach').textContent=$('#sampleFile').hidden?'未附附件':'已附 1 份：'+$('#sampleFile .file-name').textContent;
-  $('#pClause').innerHTML=$$('[data-clause]').map(el=>`<tr><th>${esc(el.dataset.clause)}</th><td>${esc(dash(el.value)).replace(/\n/g,'<br>')}</td></tr>`).join('');
+  $('#pClause').innerHTML=$$('[data-clause]').map(el=>{const row=el.closest('[data-clause-row]'),pick=row&&row.querySelector('[data-clause-radio]:checked'),v=!row?dash(el.value):!pick?'—':pick.value==='none'?'未約定':dash(el.value);return`<tr><th>${esc(el.dataset.clause)}</th><td>${esc(v).replace(/\n/g,'<br>')}</td></tr>`}).join('');
   let total=0;const rows=$$('#docCount .doc-count-row').filter(r=>r.querySelector('[data-doc]').checked).map(r=>{const name=r.querySelector('[data-doc]').dataset.doc,n=Number(r.querySelector('input[type=number]').value)||0;total+=n;return`<tr><td>${esc(name==='其他'?'其他：'+dash($('#docOtherName').value):name)}</td><td>${n||'—'}</td></tr>`});
   $('#pDocs').innerHTML=(rows.join('')||'<tr><td colspan="2">—</td></tr>')+`<tr><th>合計</th><th>${rows.length?total+' 張':'—'}</th></tr>`;
   const ops={'部級主管':'同意送審，請法務確認解約條款。','會簽單位':'建議補充違約金上限，已於合約中確認。'};
@@ -215,7 +222,7 @@ applyMode();
     $('#voidReasonText').textContent=i.reason;$('#voidWhoText').textContent=i.by+'　'+i.time;
     routeHead.textContent='狀態：已作廢';
     const stages=[...document.querySelectorAll('#routeBody .approval-stage')];
-    // 作廢前已核准：④法務單位、⑤總經理亦為已核准；其餘待簽核關卡標示已作廢
+    // 作廢前已核准：④法務單位、⑤財務單位、⑥總經理亦為已核准；其餘待簽核關卡標示已作廢
     if(i.from==='已核准')stages.slice(3).forEach((el,k)=>{el.className='approval-stage approved';const s=el.querySelector('.stage-status');s.className='stage-status approved';s.textContent='已核准';el.querySelector('time').textContent=k?'2026/09/25 10:00':'2026/09/24 16:30'});
     stages.forEach(el=>{if(!el.classList.contains('pending'))return;el.className='approval-stage voided';
       const s=el.querySelector('.stage-status');s.className='stage-status voided';s.textContent='已作廢';

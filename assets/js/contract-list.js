@@ -1,15 +1,15 @@
 const data=[
-{status:'申請中',signer:'陳庭瑋 (T037)',no:'CBS-GCN-2026-00006',partner:'大和物流股份有限公司',item:'合約審閱',company:'網家跨境服務股份有限公司',unit:'人事總務課',applicant:'林家筠 (T038)',apply:'2026/09/22',approved:'—',signedByMe:false},
-{status:'簽核中',signer:'陳庭瑋 (T037)',no:'CBS-GCN-2026-00005',partner:'雲端物流股份有限公司',item:'合約審閱',company:'網家跨境服務股份有限公司',unit:'人事總務課',applicant:'陳庭瑋 (T037)',apply:'2026/09/24',approved:'—',signedByMe:false},
-{status:'草稿',signer:'',no:'尚未產生單號',partner:'新創廣告股份有限公司',item:'合約擬定',company:'網家跨境服務股份有限公司',unit:'人事總務課',applicant:'陳庭瑋 (T037)',apply:'—',approved:'—',signedByMe:false},
-{status:'簽核中',signer:'羅弘奕 (B019)',no:'CBS-GCN-2026-00004',partner:'宏達資訊股份有限公司',item:'合約審閱',company:'網家跨境服務股份有限公司',unit:'客服部',applicant:'王曉明 (T021)',apply:'2026/09/20',approved:'—',signedByMe:false},
-{status:'簽核中',signer:'黃少佑 (B136)',no:'CBS-GCN-2026-00003',partner:'日本通運株式會社',item:'合約擬定',company:'網家跨境服務股份有限公司',unit:'訂單服務課',applicant:'王曉明 (T021)',apply:'2026/09/18',approved:'—',signedByMe:true},
-{status:'已核准',signer:'',no:'CBS-GCN-2026-00002',partner:'遠東倉儲股份有限公司',item:'合約審閱',company:'網家跨境服務股份有限公司',unit:'人事總務課',applicant:'陳庭瑋 (T037)',apply:'2026/09/10',approved:'2026/09/16',signedByMe:true},
-{status:'已核准',signer:'',no:'CBS-GCN-2026-00001',partner:'永信會計師事務所',item:'合約擬定',company:'網家跨境服務股份有限公司',unit:'客服部',applicant:'王曉明 (T021)',apply:'2026/09/05',approved:'2026/09/12',signedByMe:false},
-{status:'已作廢',signer:'',no:'CBS-GCN-2026-00008',partner:'東亞供應鏈股份有限公司',item:'合約審閱',company:'網家跨境服務股份有限公司',unit:'人事總務課',applicant:'陳庭瑋 (T037)',apply:'2026/09/23',approved:'—',signedByMe:false,voidedFrom:'簽核中',voidReason:'簽約對象改為其他廠商，原合約不再送審。',voidAt:'2026/09/25 11:20'},
-{status:'已核准',signer:'',no:'CBS-GCN-2026-00009',partner:'聯合報關股份有限公司',item:'合約擬定',company:'網家跨境服務股份有限公司',unit:'人事總務課',applicant:'陳庭瑋 (T037)',apply:'2026/09/12',approved:'2026/09/18',signedByMe:false},
-{status:'已作廢',signer:'',no:'CBS-GCN-2026-00010',partner:'台灣包裝股份有限公司',item:'合約審閱',company:'網家跨境服務股份有限公司',unit:'客服部',applicant:'王曉明 (T021)',apply:'2026/09/08',approved:'2026/09/15',signedByMe:true,voidedFrom:'已核准',voidReason:'雙方終止合作洽談，合約不再簽訂。',voidAt:'2026/09/22 14:05'},
-{status:'已退回',signer:'',no:'CBS-GCN-2026-00007',partner:'優選行銷股份有限公司',item:'合約審閱',company:'網家跨境服務股份有限公司',unit:'人事總務課',applicant:'陳庭瑋 (T037)',apply:'2026/09/21',approved:'—',signedByMe:false}
+{status:'申請中',signer:'陳庭瑋 (T037)',no:'CBS-GCN-2026-00006',partner:'大和物流股份有限公司',item:'合約審閱',summary:'與大和物流簽訂倉儲與配送服務合約，約定服務範圍與計價方式。',company:'網家跨境服務股份有限公司',unit:'人事總務課',applicant:'林家筠 (T038)',apply:'2026/09/22',approved:'—',signedByMe:false},
+{status:'簽核中',signer:'陳庭瑋 (T037)',no:'CBS-GCN-2026-00005',partner:'雲端物流股份有限公司',item:'合約審閱',summary:'與雲端物流公司簽訂 2027 年度跨境物流服務合約，約定服務範圍、計價方式與服務水準（SLA）。',company:'網家跨境服務股份有限公司',unit:'人事總務課',applicant:'陳庭瑋 (T037)',apply:'2026/09/24',approved:'—',signedByMe:false},
+{status:'草稿',signer:'',no:'尚未產生單號',partner:'新創廣告股份有限公司',item:'合約擬定',summary:'新創廣告公司年度廣告刊登合約，擬定合約條款。',company:'網家跨境服務股份有限公司',unit:'人事總務課',applicant:'陳庭瑋 (T037)',apply:'—',approved:'—',signedByMe:false},
+{status:'簽核中',signer:'羅弘奕 (B019)',no:'CBS-GCN-2026-00004',partner:'宏達資訊股份有限公司',item:'合約審閱',summary:'宏達資訊系統維運服務合約，約定維運範圍與回應時間。',company:'網家跨境服務股份有限公司',unit:'客服部',applicant:'王曉明 (T021)',apply:'2026/09/20',approved:'—',signedByMe:false},
+{status:'簽核中',signer:'黃少佑 (B136)',no:'CBS-GCN-2026-00003',partner:'日本通運株式會社',item:'合約擬定',summary:'與日本通運株式會社擬定日本線運輸合作合約。',company:'網家跨境服務股份有限公司',unit:'訂單服務課',applicant:'王曉明 (T021)',apply:'2026/09/18',approved:'—',signedByMe:true},
+{status:'已核准',signer:'',no:'CBS-GCN-2026-00002',partner:'遠東倉儲股份有限公司',item:'合約審閱',summary:'遠東倉儲倉租合約續約審閱，確認租金調整與保證金條款。',company:'網家跨境服務股份有限公司',unit:'人事總務課',applicant:'陳庭瑋 (T037)',apply:'2026/09/10',approved:'2026/09/16',signedByMe:true},
+{status:'已核准',signer:'',no:'CBS-GCN-2026-00001',partner:'永信會計師事務所',item:'合約擬定',summary:'永信會計師事務所財務簽證服務合約擬定。',company:'網家跨境服務股份有限公司',unit:'客服部',applicant:'王曉明 (T021)',apply:'2026/09/05',approved:'2026/09/12',signedByMe:false},
+{status:'已作廢',signer:'',no:'CBS-GCN-2026-00008',partner:'東亞供應鏈股份有限公司',item:'合約審閱',summary:'東亞供應鏈採購合作合約審閱（簽約對象異動，已作廢）。',company:'網家跨境服務股份有限公司',unit:'人事總務課',applicant:'陳庭瑋 (T037)',apply:'2026/09/23',approved:'—',signedByMe:false,voidedFrom:'簽核中',voidReason:'簽約對象改為其他廠商，原合約不再送審。',voidAt:'2026/09/25 11:20'},
+{status:'已核准',signer:'',no:'CBS-GCN-2026-00009',partner:'聯合報關股份有限公司',item:'合約擬定',summary:'聯合報關報關服務合約擬定，約定報關費率與時效。',company:'網家跨境服務股份有限公司',unit:'人事總務課',applicant:'陳庭瑋 (T037)',apply:'2026/09/12',approved:'2026/09/18',signedByMe:false},
+{status:'已作廢',signer:'',no:'CBS-GCN-2026-00010',partner:'台灣包裝股份有限公司',item:'合約審閱',summary:'台灣包裝包材供應合約審閱（雙方終止洽談，已作廢）。',company:'網家跨境服務股份有限公司',unit:'客服部',applicant:'王曉明 (T021)',apply:'2026/09/08',approved:'2026/09/15',signedByMe:true,voidedFrom:'已核准',voidReason:'雙方終止合作洽談，合約不再簽訂。',voidAt:'2026/09/22 14:05'},
+{status:'已退回',signer:'',no:'CBS-GCN-2026-00007',partner:'優選行銷股份有限公司',item:'合約審閱',summary:'優選行銷聯名活動合作合約審閱，已退回補充條文。',company:'網家跨境服務股份有限公司',unit:'人事總務課',applicant:'陳庭瑋 (T037)',apply:'2026/09/21',approved:'—',signedByMe:false}
 ];
 data.forEach(r=>{if(!r.creator)r.creator=r.applicant});
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -36,11 +36,12 @@ function filtered(){
   return true
  }).sort((a,b)=>rowDate(b.apply).localeCompare(rowDate(a.apply)))
 }
+const CO_SHORT={'網家跨境服務股份有限公司':'網家跨境'},coShort=c=>CO_SHORT[c]||c;
 function render(){
  const all=filtered(),pages=Math.max(1,Math.ceil(all.length/pageSize));page=Math.min(page,pages);shown=all.slice((page-1)*pageSize,page*pageSize);
  $('#count').textContent=all.length;$('#pageText').textContent=`${page} / ${pages}`;$('#prevPage').disabled=page===1;$('#nextPage').disabled=page===pages;
- $('#rows').innerHTML=shown.map((r,i)=>`<tr><td><input class="pick" type="checkbox" data-i="${i}" aria-label="選取 ${r.no}"></td><td><span class="status ${tone(r.status)}">${r.status}</span></td><td>${r.signer||'—'}</td><td><a class="row-action" href="${link(r)}">${action(r)}</a></td><td>${r.no}</td><td>${r.partner}</td><td>${r.item}</td><td class="company" title="${r.company}">${r.company}</td><td>${r.unit}</td><td>${r.applicant}</td><td>${r.apply}</td><td>${r.approved}</td>${actionsCell(r,i)}</tr>`).join('');
- $('#cards').innerHTML=shown.map(r=>`<a class="mobile-claim-card" href="${link(r)}"><div class="mobile-claim-head"><span class="mobile-status ${tone(r.status)}">${r.status}</span>${r.signer?`<span class="mobile-signer">待簽核：${r.signer}</span>`:''}</div><strong class="mobile-claim-no">${r.no}</strong><div class="mobile-company">${r.partner}</div><div class="mobile-claim-meta"><span>申請人：${r.applicant}</span><span>申請日期：${r.apply}</span><span class="full">申請項目：${r.item}　申請單位：${r.unit}</span></div><div class="mobile-claim-foot"><span>${r.company}</span><span>${action(r)} <b>›</b></span></div></a>`).join('');
+ $('#rows').innerHTML=shown.map((r,i)=>`<tr><td><input class="pick" type="checkbox" data-i="${i}" aria-label="選取 ${r.no}"></td><td><span class="status ${tone(r.status)}">${r.status}</span></td><td>${r.signer||'—'}</td><td><a class="row-action" href="${link(r)}">${action(r)}</a></td><td>${r.no}</td><td>${r.partner}</td><td>${r.item}</td><td class="summary-cell" title="${r.summary}">${r.summary}</td><td class="company" title="${r.company}">${coShort(r.company)}</td><td>${r.unit}</td><td>${r.applicant}</td><td>${r.apply}</td><td>${r.approved}</td>${actionsCell(r,i)}</tr>`).join('');
+ $('#cards').innerHTML=shown.map(r=>`<a class="mobile-claim-card" href="${link(r)}"><div class="mobile-claim-head"><span class="mobile-status ${tone(r.status)}">${r.status}</span>${r.signer?`<span class="mobile-signer">待簽核：${r.signer}</span>`:''}</div><strong class="mobile-claim-no">${r.no}</strong><div class="mobile-company">${r.partner}</div><div class="mobile-claim-meta"><span>申請人：${r.applicant}</span><span>申請日期：${r.apply}</span><span class="full">申請項目：${r.item}　申請單位：${r.unit}</span><span class="full">合約說明：${r.summary}</span></div><div class="mobile-claim-foot"><span>${coShort(r.company)}</span><span>${action(r)} <b>›</b></span></div></a>`).join('');
  $('#empty').hidden=shown.length>0;$('#mobileEmpty').hidden=shown.length>0;$('#selectAll').checked=false;selection()
 }
 function printGuide(r){

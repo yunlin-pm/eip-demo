@@ -5,20 +5,20 @@ const PEOPLE={F003:{name:'李志遠 (F003)',unit:'總經理室'},B019:{name:'羅
 const ROLE={T037:'一般員工',T021:'一般員工',T038:'課長',B019:'部長',F003:'副總經理'};
 const ME='陳庭瑋 (T037)';
 const DOC_NO={view:'CBS-HTE-2026-00006',viewOwn:'CBS-HTE-2026-00006',viewMgr:'CBS-HTE-2026-00006',viewDir:'CBS-HTE-2026-00006',viewVP:'CBS-HTE-2026-00006',approveHR:'CBS-HTE-2026-00006',approveFin:'CBS-HTE-2026-00006',approveGM:'CBS-HTE-2026-00006',approve:'CBS-HTE-2026-00004',approved:'CBS-HTE-2026-00003',edit:'CBS-HTE-2026-00005',editHR:'CBS-HTE-2026-00005',voided:'CBS-HTE-2026-00001'};
-const TYPES=['住宿費','膳雜費','交通費','機票費用','其他費用'],DAY_TYPES=['住宿費','膳雜費','交通費'];
+const TYPES=['住宿費','膳雜費','交通費','機票費用','其他費用'];
 const DESC_PH={'住宿費':'住宿費項目說明 (如：住宿地點)','膳雜費':'膳雜費項目說明 (如：用餐地點)','交通費':'交通費項目說明 (如：交通形式、起訖地點)','機票費用':'機票費項目說明 (如：起訖地點)','其他費用':'請輸入支出項目說明'};// 費用說明提示文字依費用類別顯示
 // Demo 範例資料用示意匯率；新增列、更換消費幣別時一律不預設帶入匯率，由申請人自行填寫（出差日前一日臺灣銀行即期賣出匯率）
-const CURRENCIES=['新台幣','日幣','美金','人民幣','其他'];// 消費幣別選項與國外出差申請預支費用幣別一致；選「其他」須自行填寫幣別名稱
+const CURRENCIES=['新台幣','日幣','美金','人民幣','其他'];// 消費幣別選項；選「其他」須自行填寫幣別名稱（預支費用已改僅新台幣，與此選項無關）
 const RATES={'新台幣':1,'日幣':0.2085,'美金':32.45,'人民幣':4.52};
 const TOKYO={htr:'CBS-HTR-2026-00002',applicant:'T037',reason:'拜訪日本合作倉儲，盤點跨境集運作業流程。',place:'日本 東京',start:'2026-08-17',end:'2026-08-21',voucher:'9',remark:'',
- rows:[['住宿費','東京','日幣',4,18000],['膳雜費','東京','日幣',5,6000],['交通費','東京','日幣',5,1500],['機票費用','台北－東京（來回）','新台幣',1,18600],['其他費用','eSIM 漫遊','新台幣',1,450],['其他費用','伴手禮（合作倉儲）','日幣',1,3240]],
+ rows:[['住宿費','東京','日幣',72000],['膳雜費','東京','日幣',30000],['交通費','東京','日幣',7500],['機票費用','台北－東京（來回）','新台幣',18600],['其他費用','eSIM 漫遊','新台幣',450],['其他費用','伴手禮（合作倉儲）','日幣',3240]],
  summary:'1. 盤點合作倉儲入庫、檢貨、包裝與出庫流程，確認每日處理量與尖峰時段。\n2. 與倉儲主管討論 2027 年度 SLA：出庫時效 24 小時內、異常件回報 4 小時內。\n3. 實地查看退貨處理區，確認退貨件的拍照與標記流程。',
  advice:'建議 Q1 導入出庫異常即時通報機制，並與客服部共用異常件清單，縮短客訴回覆時間。',attach:true};
 const SEOUL={htr:'CBS-HTR-2026-00010',applicant:'T037',reason:'與韓國合作夥伴洽談代購服務合作方案。',place:'韓國 首爾',start:'2026-11-03',end:'2026-11-04',voucher:'5',remark:'',
- rows:[['住宿費','首爾','其他',1,150000,0.0235,'韓元'],['膳雜費','首爾','其他',2,60000,0.0235,'韓元'],['交通費','首爾','其他',2,20000,0.0235,'韓元'],['機票費用','台北－首爾（來回）','新台幣',1,12800],['其他費用','eSIM 漫遊','新台幣',1,300]],
+ rows:[['住宿費','首爾','其他',150000,0.0235,'韓元'],['膳雜費','首爾','其他',120000,0.0235,'韓元'],['交通費','首爾','其他',40000,0.0235,'韓元'],['機票費用','台北－首爾（來回）','新台幣',12800],['其他費用','eSIM 漫遊','新台幣',300]],
  summary:'與韓國合作夥伴確認代購服務合作範圍、報價方式與上線時程。',advice:'建議先以美妝類商品試行 3 個月，再評估擴大品類。',attach:false};
 const STAGE_DEF=[{lv:'課級主管',person:'林家筠 (T038)',time:'2026/08/25 10:20',op:''},{lv:'部級主管',person:'羅弘奕 (B019)',time:'2026/08/25 15:40',op:''},{lv:'人事單位',person:'人事單位群組　朱驥瑋 (B136)',grp:'人事單位（簽核資格群組成員，任一人簽核）',time:'2026/08/26 14:05',op:'出差報告已確認。'},{lv:'財務單位',person:'財務單位群組　羅薇琳 (B207)',grp:'財務單位（簽核資格群組成員，任一人簽核）',time:'2026/08/27 11:30',op:'憑證已核對。'},{lv:'總經理',person:'總經理（簽核資格群組成員）',grp:'總經理（簽核資格群組成員）',time:'2026/08/28 09:40',op:'同意，依最近付款日匯款。'}];
-const RETURN_OP='住宿費天數與實際出差天數不符，請修正並補附住宿收據。',RETURN_OP_HR='實際出差日期與出差申請不符，請修正實際開始日、結束日後重新送出。';
+const RETURN_OP='住宿費金額與收據不符，請修正並補附住宿收據。',RETURN_OP_HR='實際出差日期與出差申請不符，請修正實際開始日、結束日後重新送出。';
 const retOp=m=>m==='editHR'?RETURN_OP_HR:RETURN_OP;
 const LABEL={approved:'已核准',pending:'待簽核',waiting:'待簽核',returned:'已退回',voided:'已作廢'};
 const isRead=m=>!['new','edit','editHR'].includes(m);
@@ -48,8 +48,9 @@ function htrOptions(){
   const who=(PEOPLE[$('#applicant').value]||{}).name;
   $('#htrOptions').innerHTML=(window.TRAVEL_APPS||[]).filter(a=>a.status==='已核准'&&a.applicant===who).map(a=>`<option value="${a.no}">${a.place}　${a.start}～${a.end}</option>`).join('');
 }
+function advanceOf(a){if(!a)return'—';const m=/NT\$\s*([\d,]+)/.exec(a.advance||'');return m?'NT$ '+m[1]:'NT$ 0'}// 出差前預支費用取自原出差申請（僅新台幣）；不需要預支顯示 NT$ 0，尚未選出差申請顯示「—」
 function renderHtrSummary(){
-  const a=appOf($('#htrNo').value.trim());
+  const a=appOf($('#htrNo').value.trim());$('#advancePaid').textContent=advanceOf(a);
   const htrHref=a?'../travels/detail.html?mode='+(a.applicant===ME?'approved':'view')+'&no='+encodeURIComponent(a.no):'';
   $('#htrSummaryBody').innerHTML=a?`<dl class="htr-dl"><dt>出差申請單號</dt><dd>${a.no}</dd><dt>預計出差期間</dt><dd>${a.start} ～ ${a.end}</dd><dt>出差地點</dt><dd>${esc(a.place)}</dd><dt>預支費用</dt><dd>${esc(a.advance)}</dd><dt>代理人</dt><dd>${a.agent}</dd></dl><a class="htr-link" href="${htrHref}" target="_blank" rel="noopener"><span class="htr-link-ico" aria-hidden="true">📄</span>查看原出差申請 <span aria-hidden="true">↗</span></a>`:'<p class="help">輸入出差申請單號後，這裡會顯示原申請的出差期間與預支費用，方便核對。</p>';
 }
@@ -65,24 +66,24 @@ function pickHtr(fill){
 }
 // ===== 出差旅費明細 =====
 function rowHtml(r){
-  const [type,desc,cur,dd,unit,rate,curOther]=r||['','','新台幣','','','',''];
-  return `<tr><td><select class="control f-type"><option value="">請選擇</option>${TYPES.map(t=>`<option${t===type?' selected':''}>${t}</option>`).join('')}</select></td><td><input class="control f-desc" value="${esc(desc)}" placeholder="請先選擇費用類別"></td><td><select class="control f-cur">${CURRENCIES.map(c=>`<option${c===cur?' selected':''}>${c}</option>`).join('')}</select><input class="control f-cur-other" maxlength="20" placeholder="請填寫幣別名稱" value="${esc(curOther||'')}" style="margin-top:4px" hidden></td><td><input class="control f-days num" type="number" min="1" value="${dd}"></td><td><input class="control f-unit num" inputmode="decimal" value="${unit?fmt(unit):''}" placeholder="金額"></td><td class="f-fx"></td><td><input class="control f-rate num" inputmode="decimal" value="${rate||''}"></td><td><input class="control f-twd num" inputmode="numeric" placeholder="台幣金額"></td><td><span class="row-act"><button type="button" class="copy">複製</button>|<button type="button" class="del">刪除</button></span></td></tr>`;
+  const [type,desc,cur,total,rate,curOther]=r||['','','新台幣','','',''];
+  return `<tr><td><select class="control f-type"><option value="">請選擇</option>${TYPES.map(t=>`<option${t===type?' selected':''}>${t}</option>`).join('')}</select></td><td><input class="control f-desc" value="${esc(desc)}" placeholder="請先選擇費用類別"></td><td><select class="control f-cur">${CURRENCIES.map(c=>`<option${c===cur?' selected':''}>${c}</option>`).join('')}</select><input class="control f-cur-other" maxlength="20" placeholder="請填寫幣別名稱" value="${esc(curOther||'')}" style="margin-top:4px" hidden></td><td><input class="control f-total num" inputmode="decimal" value="${total?fmt(total):''}" placeholder="金額"></td><td><input class="control f-rate num" inputmode="decimal" value="${rate||''}"></td><td><input class="control f-twd num" inputmode="numeric" placeholder="台幣金額"></td><td><span class="row-act"><button type="button" class="copy">複製</button>|<button type="button" class="del">刪除</button></span></td></tr>`;
 }
 const num=v=>Number(String(v||'').replace(/,/g,''))||0;
 function calcRow(tr,resetRate){
-  const ro=lockForm(mode.value),type=tr.querySelector('.f-type').value,cur=tr.querySelector('.f-cur').value,dEl=tr.querySelector('.f-days'),rEl=tr.querySelector('.f-rate'),tEl=tr.querySelector('.f-twd');
-  tr.querySelector('.f-desc').placeholder=DESC_PH[type]||'請先選擇費用類別';dEl.disabled=ro;dEl.placeholder='數量';
+  const ro=lockForm(mode.value),type=tr.querySelector('.f-type').value,cur=tr.querySelector('.f-cur').value,rEl=tr.querySelector('.f-rate'),tEl=tr.querySelector('.f-twd');
+  tr.querySelector('.f-desc').placeholder=DESC_PH[type]||'請先選擇費用類別';
   const twd=cur==='新台幣';if(twd)rEl.value='';const cOt=tr.querySelector('.f-cur-other');cOt.hidden=cur!=='其他';if(cur!=='其他')cOt.value='';rEl.disabled=ro||twd;rEl.placeholder=twd?'—':'匯率';
-  const unit=num(tr.querySelector('.f-unit').value),fx=num(dEl.value)*unit;
-  tr.querySelector('.f-fx').innerHTML=twd?'<span class="na">—</span>':`<span class="calc">${unit?fmt(fx):'—'}</span>`;
-  if(!tEl.dataset.manual)tEl.value=unit&&(twd||num(rEl.value)>0)?fmt(Math.round(twd?fx:fx*num(rEl.value))):'';
+  // 消費幣別合計由申請人直接填寫；請款金額（台幣）= 合計 × 匯率（新台幣 = 合計），可手動修改
+  const total=num(tr.querySelector('.f-total').value);
+  if(!tEl.dataset.manual)tEl.value=total&&(twd||num(rEl.value)>0)?fmt(Math.round(twd?total:total*num(rEl.value))):'';
 }
 function calcTotal(){let t=0;$$('#expenseRows tr').forEach(tr=>t+=num(tr.querySelector('.f-twd').value));$('#expenseTotal').textContent='NT$ '+fmt(t);return t}
 function addRow(r,after){const tb=$('#expenseRows'),tmp=document.createElement('tbody');tmp.innerHTML=rowHtml(r);const tr=tmp.firstElementChild;after?after.after(tr):tb.appendChild(tr);calcRow(tr,false);return tr}
-$('#expenseRows').addEventListener('input',e=>{const tr=e.target.closest('tr');if(!tr)return;if(e.target.matches('.f-twd'))e.target.dataset.manual='1';if(e.target.matches('.f-unit,.f-twd')){const raw=e.target.value.replace(/[^\d.]/g,'');e.target.value=raw?fmt(raw):''}calcRow(tr,false);calcTotal()});
+$('#expenseRows').addEventListener('input',e=>{const tr=e.target.closest('tr');if(!tr)return;if(e.target.matches('.f-twd'))e.target.dataset.manual='1';if(e.target.matches('.f-total,.f-twd')){const raw=e.target.value.replace(/[^\d.]/g,'');e.target.value=raw?fmt(raw):''}calcRow(tr,false);calcTotal()});
 $('#expenseRows').addEventListener('change',e=>{const tr=e.target.closest('tr');if(!tr)return;if(e.target.matches('.f-cur')){delete tr.querySelector('.f-twd').dataset.manual;tr.querySelector('.f-rate').value='';tr.querySelector('.f-cur-other').value='';calcRow(tr,false)}else calcRow(tr,false);calcTotal()});
 $('#expenseRows').addEventListener('click',e=>{const tr=e.target.closest('tr');if(!tr)return;
-  if(e.target.matches('.copy')){const v=[tr.querySelector('.f-type').value,tr.querySelector('.f-desc').value,tr.querySelector('.f-cur').value,tr.querySelector('.f-days').value,num(tr.querySelector('.f-unit').value),tr.querySelector('.f-rate').value,tr.querySelector('.f-cur-other').value];const nt=addRow(v,tr),st=tr.querySelector('.f-twd');if(st.dataset.manual){const nw=nt.querySelector('.f-twd');nw.value=st.value;nw.dataset.manual='1';calcRow(nt,false)}calcTotal()}
+  if(e.target.matches('.copy')){const v=[tr.querySelector('.f-type').value,tr.querySelector('.f-desc').value,tr.querySelector('.f-cur').value,num(tr.querySelector('.f-total').value),tr.querySelector('.f-rate').value,tr.querySelector('.f-cur-other').value];const nt=addRow(v,tr),st=tr.querySelector('.f-twd');if(st.dataset.manual){const nw=nt.querySelector('.f-twd');nw.value=st.value;nw.dataset.manual='1';calcRow(nt,false)}calcTotal()}
   if(e.target.matches('.del')){if($$('#expenseRows tr').length<=1){tr.querySelectorAll('input').forEach(i=>{i.value='';delete i.dataset.manual});tr.querySelector('.f-type').value='';tr.querySelector('.f-cur').value='新台幣';calcRow(tr,true)}else tr.remove();calcTotal()}});
 $('#addRow').onclick=()=>{addRow();calcTotal()};
 // ===== 表單資料 =====
@@ -90,7 +91,7 @@ function setForm(d){
   $('#applicant').value=d.applicant||'T037';syncPeople();
   $('#htrNo').value=d.htr||'';loadedHtr=d.htr||'';$('#reason').value=d.reason||'';$('#place').value=d.place||'';$('#startDate').value=d.start||'';$('#endDate').value=d.end||'';
   $('#voucher').value=d.voucher||'';$('#remark').value=d.remark||'';$('#summary').value=d.summary||'';$('#advice').value=d.advice||'';
-  $('#expenseRows').innerHTML='';(d.rows&&d.rows.length?d.rows:[null]).forEach(r=>addRow(r&&r.length<6?r.concat(r[2]==='新台幣'?'':(RATES[r[2]]||'')):r));
+  $('#expenseRows').innerHTML='';(d.rows&&d.rows.length?d.rows:[null]).forEach(r=>addRow(r&&r.length<5?r.concat(r[2]==='新台幣'?'':(RATES[r[2]]||'')):r));
   $('#sampleFile').hidden=!d.attach;
   renderHtrSummary();
 }
@@ -114,6 +115,11 @@ function renderRoute(){
   if(ret){if(m==='edit')list.slice(0,list.indexOf(RT)).forEach(s=>hist.push([s.time,`核准（${s.lv}）`,s.person.replace(/^.*　/,'')]));hist.push([RT.time,`退回${m==='editHR'?'（僅本關重審）':''}（${RT.lv}）`,RT.person.replace(/^.*　/,'')+'：'+retOp(m)])}
   $('#historyBody').innerHTML=hist.map(h=>`<div class="history-row"><time>${h[0]}</time><div><strong>${h[1]}</strong>　${h[2]}</div></div>`).join('');
 }
+// 檢附資料「上傳檔案」（選填）：新增情境預設無檔案，其他情境帶一份範例；複製不帶入
+const claimCard=n=>`<div class="file-card"><button class="file-preview" type="button" title="預覽附件"><span class="file-thumb">${/\.pdf$/i.test(n)?'PDF':'JPG'}</span><span class="file-meta"><b class="file-name">${esc(n)}</b><small class="file-status">✓ 已上傳・點擊預覽</small></span></button><button class="file-action file-download" type="button" title="下載附件">⇩</button><button class="file-action file-remove" type="button" title="移除附件">×</button></div>`;
+function resetClaimAttach(m){const area=$('#claimAttach');area.querySelectorAll('.file-card').forEach(c=>c.remove());if(m!=='new')$('#claimUploadBtn').insertAdjacentHTML('beforebegin',claimCard('機票電子收據.pdf'))}
+$('#claimUploadBtn').addEventListener('click',()=>{if(lockForm(mode.value))return;const n=$('#claimAttach').querySelectorAll('.file-card').length;$('#claimUploadBtn').insertAdjacentHTML('beforebegin',claimCard(n?`附件_${n+1}.jpg`:'住宿收據.jpg'))});
+$('#claimAttach').addEventListener('click',e=>{const x=e.target.closest('.file-remove');if(x&&!lockForm(mode.value))x.closest('.file-card').remove()});
 function docNo(){return params.get('no')||DOC_NO[mode.value]||DOC_NO.view}
 function applyMode(){
   const m=mode.value,read=isRead(m),copy=!!params.get('copy');
@@ -133,8 +139,8 @@ function applyMode(){
   // 申請人角色情境（比照國外出差申請）：課長、部長、副總經理的簽核路線不同
   {const as={viewMgr:'T038',viewDir:'B019',viewVP:'F003'}[m];if(as){$('#applicant').value=as;syncPeople()}}
   $$('input,select,textarea').forEach(el=>{if(el===mode||el.closest('#decisionModal,.cv-modal'))return;el.disabled=m==='editHR'?!['startDate','endDate'].includes(el.id):read});
+  resetClaimAttach(m);
   $$('#expenseRows tr').forEach(tr=>calcRow(tr,false));calcTotal();
-  $('#htrNote').hidden=lockForm(m);
   syncDays();renderRoute();
   if(m==='new'&&params.get('htr')){$('#htrNo').value=params.get('htr');pickHtr(true)}
 }
@@ -165,11 +171,11 @@ function validate(){
   for(const [i,tr] of rows.entries()){const n=`第 ${i+1} 筆明細`,type=tr.querySelector('.f-type').value;
     if(!type)return n+'：請選擇費用類別。';
     if(!tr.querySelector('.f-desc').value.trim())return n+'：請填寫費用說明。';
-    {const dd=num(tr.querySelector('.f-days').value),dayType=DAY_TYPES.includes(type);if(!(dd>=1))return n+(dayType?`：${type}須填寫數量（實際天數）。`:`：${type}須填寫數量（無須區分數量者請填寫 1）。`);if(dayType&&dd>d)return n+(mode.value==='editHR'?`：${type}數量（${dd}）超過實際出差天數（${d} 天）；本次僅能修改實際開始日、結束日，請調整日期，或請人事單位改以「退回（重新簽核）」處理。`:`：${type}數量（${dd}）不可超過實際出差天數（${d} 天）。`)}
+    if(!(num(tr.querySelector('.f-total').value)>0))return n+'：請填寫消費幣別合計（須大於 0）。';
     if(tr.querySelector('.f-cur').value==='其他'&&!tr.querySelector('.f-cur-other').value.trim())return n+'：請填寫其他消費幣別名稱。';
     if(tr.querySelector('.f-cur').value!=='新台幣'&&!(num(tr.querySelector('.f-rate').value)>0))return n+'：請填寫匯率。';
     if(!(num(tr.querySelector('.f-twd').value)>0))return n+'：請款金額（台幣）須大於 0。';}
-  if(!(Number($('#voucher').value)>=1))return'請填寫憑證單數。';
+  if($('#voucher').value!==''&&!(Number($('#voucher').value)>=1))return'憑證單數須為大於等於 1 的整數，或留空。';// 憑證單數為選填
   if(!$('#summary').value.trim())return'請填寫出差摘要。';
   if(!$('#advice').value.trim())return'請填寫心得建議。';
   return'';
@@ -188,7 +194,8 @@ function buildPrint(){
   $('#pHtr').textContent=dash($('#htrNo').value);$('#pDate').textContent=/回寫/.test($('#applyDate').textContent)?'—':$('#applyDate').textContent.replace('申請日期：','');
   $('#pReason').innerHTML=br($('#reason').value);$('#pPlace').textContent=dash($('#place').value);
   $('#pPeriod').textContent=$('#startDate').value&&$('#endDate').value?`${ymdSlash($('#startDate').value)} ～ ${ymdSlash($('#endDate').value)}（共 ${days()} 天）`:'—';
-  $('#pRows').innerHTML=$$('#expenseRows tr').map(tr=>{const g=s=>tr.querySelector(s),cur=g('.f-cur').value;return`<tr><td>${esc(dash(g('.f-type').value))}</td><td>${esc(dash(g('.f-desc').value))}</td><td>${esc(cur==='其他'?'其他：'+dash(g('.f-cur-other').value):cur)}</td><td class="num">${dash(g('.f-days').value)}</td><td class="num">${dash(g('.f-unit').value)}</td><td class="num">${esc(g('.f-fx').textContent.trim()||'—')}</td><td class="num">${cur==='新台幣'?'—':dash(g('.f-rate').value)}</td><td class="num">${dash(g('.f-twd').value)}</td></tr>`}).join('')+`<tr><th colspan="7" style="text-align:right">台幣合計</th><th class="num">${$('#expenseTotal').textContent}</th></tr>`;
+  $('#pRows').innerHTML=$$('#expenseRows tr').map(tr=>{const g=s=>tr.querySelector(s),cur=g('.f-cur').value;return`<tr><td>${esc(dash(g('.f-type').value))}</td><td>${esc(dash(g('.f-desc').value))}</td><td>${esc(cur==='其他'?'其他：'+dash(g('.f-cur-other').value):cur)}</td><td class="num">${dash(g('.f-total').value)}</td><td class="num">${cur==='新台幣'?'—':dash(g('.f-rate').value)}</td><td class="num">${dash(g('.f-twd').value)}</td></tr>`}).join('')+`<tr><th colspan="5" style="text-align:right">請款金額合計</th><th class="num">${$('#expenseTotal').textContent}</th></tr><tr><th colspan="5" style="text-align:right">出差前預支費用</th><th class="num">${esc($('#advancePaid').textContent)}</th></tr>`;
+  {const names=[...$('#claimAttach').querySelectorAll('.file-name')].map(x=>x.textContent);$('#pClaimAttach').textContent=names.length?`已附 ${names.length} 份：${names.join('、')}`:'未附資料'}
   $('#pVoucher').textContent=$('#voucher').value?$('#voucher').value+' 張':'—';$('#pRemark').innerHTML=br($('#remark').value);
   $('#pSummary').innerHTML=br($('#summary').value);$('#pAdvice').innerHTML=br($('#advice').value);$('#pAttach').textContent=$('#sampleFile').hidden?'未附資料':'已附 1 份：'+$('#sampleFile .file-name').textContent;
   const plist=stages();markMe(plist,m);const st=stageStates(m,plist);

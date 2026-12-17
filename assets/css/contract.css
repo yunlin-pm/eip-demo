@@ -15,7 +15,7 @@
 .clause-head{background:#f2f5f8;font-weight:800}
 .clause-row{border-top:1px solid #e1e7ed}
 .clause-row>span:first-child{padding-top:9px;font-weight:700;color:#17324d}
-.clause-row textarea.control{width:100%;min-height:58px;resize:vertical}
+.clause-row textarea.control{width:100%;min-height:58px;resize:vertical}.clause-body{min-width:0}.clause-choices{display:flex;flex-wrap:wrap;gap:6px 22px;padding-top:8px}.clause-choices label{display:inline-flex;align-items:center;gap:6px;font-weight:400;cursor:pointer}.clause-body textarea.control{margin-top:8px}.clause-body textarea[hidden]{display:none}
 .doc-inline{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-height:38px}
 .doc-count-row{display:inline-flex;align-items:center;gap:6px;min-width:0}
 .doc-count-row .doc-pick{display:inline-flex;align-items:center;gap:6px;width:150px;margin:0;font-weight:400;white-space:nowrap}
@@ -51,13 +51,13 @@
 .demand-row{display:grid;grid-template-columns:190px minmax(0,1fr);gap:12px 16px;align-items:start;padding:14px 0;border-bottom:1px solid #e1e7ed}
 .demand-row:last-child{border-bottom:0}
 .demand-row>.label{padding-top:9px}
-.demand-row>.control{width:100%}
+.demand-row>.control{width:100%}.demand-static{padding-top:9px;color:#1f2933;font-weight:600}
 .demand-choices{display:flex;align-items:center;flex-wrap:wrap;gap:8px 20px;min-height:38px}
 .demand-choices label{display:inline-flex;flex-direction:row;align-items:center;gap:6px;margin:0;font-weight:400;white-space:nowrap}
 .demand-choices input[type=radio],.demand-choices input[type=checkbox]{flex:0 0 auto;margin:0}
 .demand-choices .inline-input{width:180px;min-height:32px;height:32px;margin-left:4px}
 .readonly .demand-choices .inline-input::placeholder{color:transparent}
-@media(max-width:700px){.demand-row{grid-template-columns:1fr;gap:6px}.demand-row>.label{padding-top:0}.demand-choices label{white-space:normal}}
+@media(max-width:700px){.demand-row{grid-template-columns:1fr;gap:6px}.demand-row>.label{padding-top:0}.demand-static{padding-top:0}.demand-choices label{white-space:normal}}
 @media(max-width:700px){.doc-count-row{flex-wrap:wrap}.doc-count-row .doc-pick{width:100%}.doc-count-row #docOtherName{width:100%;margin-left:0}}
 .doc-count-row [hidden]{display:none!important}
 .note-alert{display:inline-block;margin-top:2px;color:#d9364b;font-size:14px;font-weight:700}

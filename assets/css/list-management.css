@@ -58,3 +58,4 @@
 .eip-list-page .table-wrap.is-exec .col-req-std{display:none}
 .eip-list-page .table-wrap:not(.is-exec) .col-req-exec{display:none}
 .eip-list-page .table-wrap.is-exec table.req-table{min-width:100%}
+.summary-cell{max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

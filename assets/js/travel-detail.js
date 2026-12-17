@@ -7,15 +7,14 @@ const ROLE={T037:'一般員工',T021:'一般員工',T038:'課長',B019:'部長',
 const DOC_NO={view:'CBS-HTR-2026-00012',viewOwn:'CBS-HTR-2026-00012',approve:'CBS-HTR-2026-00008',approveHR:'CBS-HTR-2026-00012',approveGM:'CBS-HTR-2026-00012',editHR:'CBS-HTR-2026-00009',viewMgr:'CBS-HTR-2026-00012',viewDir:'CBS-HTR-2026-00012',viewVP:'CBS-HTR-2026-00012',approved:'CBS-HTR-2026-00011',edit:'CBS-HTR-2026-00009',voided:'CBS-HTR-2026-00005'};
 // 範例資料：新增為空白；其他情境載入範例；複製（?copy=1）帶入範例但清除單號、申請日期、出差日期與簽核資料
 const SAMPLE={applicant:'T037',agent:'T021',reason:'拜訪日本合作倉儲，確認 2027 年度跨境集運流程與作業 SLA，並與當地物流業者洽談旺季加開班次。',place:'日本 東京、大阪',start:'2026-12-07',end:'2026-12-11',
- advance:'yes',cur:['新台幣','日幣'],curOther:'',amounts:{'新台幣':'5000','日幣':'150000'},
+ advance:'yes',amount:'40000',
  traffic:'company',ticket:['飛機票'],ticketOther:'',trafficNote:'去程 12/07 桃園→成田（上午班機），回程 12/11 關西→桃園；東京往大阪新幹線自行購買。',
  hotel:'company',hotelNote:'東京 12/07～12/09 共 2 晚、大阪 12/09～12/11 共 2 晚，希望靠近車站。',
  itinerary:'12/07 抵達東京，下午拜訪合作倉儲\n12/08 倉儲作業流程盤點與 SLA 會議\n12/09 移動至大阪，拜訪關西物流業者\n12/10 旺季班次洽談\n12/11 返台',remark:''};
-const APPROVED_SAMPLE=Object.assign({},SAMPLE,{reason:'參加東京國際電子商務展，蒐集日本跨境電商與物流服務資訊。',place:'日本 東京',start:'2026-10-14',end:'2026-10-18',advance:'no',cur:[],amounts:{},hotelNote:'東京 10/14～10/18 共 4 晚，展館附近。',itinerary:'10/14 抵達東京\n10/15～10/17 參展與廠商拜訪\n10/18 返台'});
-const STAGE_DEF=[{lv:'課級主管',person:'林家筠 (T038)',time:'2026/11/20 14:10',op:'同意出差，請留意預支費用幣別。'},{lv:'部級主管',person:'羅弘奕 (B019)',time:'2026/11/20 17:30',op:''},{lv:'財務單位',person:'財務單位群組　羅薇琳 (B207)',grp:'財務單位（簽核資格群組成員，任一人簽核）',time:'2026/11/21 10:05',op:'已確認預支金額。'},{lv:'人事單位',person:'人事單位群組　朱驥瑋 (B136)',grp:'人事單位（簽核資格群組成員，任一人簽核）',time:'2026/11/21 16:30',op:''},{lv:'總經理',person:'總經理（簽核資格群組成員）',grp:'總經理（簽核資格群組成員）',time:'2026/11/22 09:20',op:'同意。'}];
-const RETURN_OP='預支費用請改列日幣，並補充住宿需求說明。',RETURN_OP_HR='出差期間需調整，請修改預計出差日期（天數）後重新送出。';
+const APPROVED_SAMPLE=Object.assign({},SAMPLE,{reason:'參加東京國際電子商務展，蒐集日本跨境電商與物流服務資訊。',place:'日本 東京',start:'2026-10-14',end:'2026-10-18',advance:'no',amount:'',hotelNote:'東京 10/14～10/18 共 4 晚，展館附近。',itinerary:'10/14 抵達東京\n10/15～10/17 參展與廠商拜訪\n10/18 返台'});
+const STAGE_DEF=[{lv:'課級主管',person:'林家筠 (T038)',time:'2026/11/20 14:10',op:'同意出差，請留意預支費用金額。'},{lv:'部級主管',person:'羅弘奕 (B019)',time:'2026/11/20 17:30',op:''},{lv:'財務單位',person:'財務單位群組　羅薇琳 (B207)',grp:'財務單位（簽核資格群組成員，任一人簽核）',time:'2026/11/21 10:05',op:'已確認預支金額。'},{lv:'人事單位',person:'人事單位群組　朱驥瑋 (B136)',grp:'人事單位（簽核資格群組成員，任一人簽核）',time:'2026/11/21 16:30',op:''},{lv:'總經理',person:'總經理（簽核資格群組成員）',grp:'總經理（簽核資格群組成員）',time:'2026/11/22 09:20',op:'同意。'}];
+const RETURN_OP='預支費用金額請重新評估，並補充住宿需求說明。',RETURN_OP_HR='出差期間需調整，請修改預計出差日期（天數）後重新送出。';
 const retOp=m=>m==='editHR'?RETURN_OP_HR:RETURN_OP,retLv=m=>m==='editHR'?'人事單位':'財務單位';
-let amounts={};
 const isRead=m=>!['new','edit','editHR'].includes(m);
 // 人事單位「僅本關重審」退回後的修改：只能改預計開始日、結束日（天數），其餘欄位鎖定
 const lockForm=m=>isRead(m)||m==='editHR';
@@ -64,18 +63,10 @@ function syncDays(){
   h.innerHTML=d<0?'結束日不可早於開始日':d?`共 <b>${d}</b> 日`:'共 — 日';
   renderRoute();
 }
+function advAmt(){return Number(($('#advanceAmount').value||'').replace(/[^\d]/g,''))||0}
 function syncAdvance(){
-  const ro=lockForm(mode.value),yes=$('input[name=advance][value=yes]').checked;
-  $$('#currencyChoices input').forEach(x=>x.disabled=ro||!yes);
-  if(!yes)$$('input[name=cur]').forEach(x=>x.checked=false);
-  const otherOn=$('#curOtherChk').checked;$('#curOther').hidden=!otherOn;if(!otherOn)$('#curOther').value='';
-  $('#currencyChoices').classList.toggle('off',!yes);
-  const cur=$$('input[name=cur]:checked').map(x=>x.value);
-  $('#advanceAmounts').innerHTML=cur.map(c=>{const name=c==='其他'?($('#curOther').value.trim()||'其他幣別'):c;return`<label class="amount-item"><span>${name}</span><input class="control money" type="text" inputmode="numeric" data-cur="${c}" value="${amounts[c]?Number(amounts[c]).toLocaleString('en-US'):''}" placeholder="金額"${ro?' disabled':''}><em>元</em></label>`}).join('');
-  $('#advanceAmounts').hidden=!cur.length;
-  $('#advanceLabel').classList.toggle('req',yes);
-  $('#advanceHelp').hidden=ro||!!cur.length;$('#advanceHelp').textContent=yes?'請勾選幣別，並依幣別填寫預支金額（必填）。':'選擇「需要預支費用」並勾選幣別後，依幣別填寫預支金額（必填）。';
-  $('#advanceRow').hidden=ro&&!yes;
+  const ro=lockForm(mode.value),yes=$('input[name=advance][value=yes]').checked,box=$('#advanceAmount');
+  box.disabled=ro||!yes;if(!yes)box.value='';
 }
 function syncTraffic(){
   const ro=lockForm(mode.value),on=$('input[name=traffic][value=company]').checked;
@@ -87,7 +78,7 @@ function setForm(d){
   $('#applicant').value=d.applicant||'T037';$('#agent').value=d.agent||'';
   $('#reason').value=d.reason||'';$('#place').value=d.place||'';$('#startDate').value=d.start||'';$('#endDate').value=d.end||'';
   $$('input[name=advance]').forEach(x=>x.checked=x.value===d.advance);
-  $$('input[name=cur]').forEach(x=>x.checked=(d.cur||[]).includes(x.value));$('#curOther').value=d.curOther||'';amounts=Object.assign({},d.amounts||{});
+  $('#advanceAmount').value=d.amount?Number(d.amount).toLocaleString('en-US'):'';
   $$('input[name=traffic]').forEach(x=>x.checked=x.value===d.traffic);
   $$('input[name=ticket]').forEach(x=>x.checked=(d.ticket||[]).includes(x.value));$('#ticketOther').value=d.ticketOther||'';
   $('#trafficNote').value=d.trafficNote||'';$$('input[name=hotel]').forEach(x=>x.checked=x.value===d.hotel);$('#hotelNote').value=d.hotelNote||'';
@@ -123,8 +114,8 @@ mode.value=params.get('mode')||'new';if(!mode.value)mode.value='new';
 mode.onchange=()=>{history.replaceState(null,'',`?mode=${mode.value}`);params.delete('copy');params.delete('no');applyMode()};
 $('#applicant').onchange=()=>{syncPeople();renderRoute()};$('#agent').onchange=syncPeople;
 ['#startDate','#endDate'].forEach(s=>$(s).addEventListener('change',syncDays));
-$$('input[name=advance]').forEach(x=>x.onchange=syncAdvance);$('#currencyChoices').addEventListener('change',syncAdvance);$('#curOther').addEventListener('input',()=>{$$('#advanceAmounts .amount-item span')[$$('input[name=cur]:checked').map(x=>x.value).indexOf('其他')].textContent=$('#curOther').value.trim()||'其他幣別'});
-$('#advanceAmounts').addEventListener('input',e=>{const el=e.target;if(!el.dataset.cur)return;const raw=el.value.replace(/[^\d]/g,'');amounts[el.dataset.cur]=raw;el.value=raw?Number(raw).toLocaleString('en-US'):''});
+$$('input[name=advance]').forEach(x=>x.onchange=syncAdvance);
+$('#advanceAmount').addEventListener('input',e=>{const raw=e.target.value.replace(/[^\d]/g,'').slice(0,9);e.target.value=raw?Number(raw).toLocaleString('en-US'):''});
 $$('input[name=traffic]').forEach(x=>x.onchange=syncTraffic);$('#ticketChoices').addEventListener('change',syncTraffic);
 $('#routeToggle').onclick=()=>{const closed=$('#routeBody').classList.toggle('route-collapsed');$('#routeToggle').textContent=closed?'查看':'收合'};
 $('#historyLink').onclick=()=>$('#historyModal').hidden=false;$$('[data-close-history]').forEach(x=>x.onclick=()=>$('#historyModal').hidden=true);
@@ -145,7 +136,7 @@ function validate(){
   if(!$('#endDate').value)return'請選擇預計結束日。';
   if(days()<0)return'預計結束日不可早於預計開始日。';
   const adv=$('input[name=advance]:checked');if(!adv)return'請選擇是否需要預支費用。';
-  if(adv.value==='yes'){const cur=$$('input[name=cur]:checked').map(x=>x.value);if(!cur.length)return'需要預支費用時，請至少勾選一種幣別。';if(cur.includes('其他')&&!$('#curOther').value.trim())return'請輸入其他幣別名稱。';for(const c of cur)if(!(Number(amounts[c])>0))return`請填寫「${c==='其他'?$('#curOther').value.trim():c}」的預支金額。`}
+  if(adv.value==='yes'&&!(advAmt()>0))return'請填寫預支費用金額。';
   const tr=$('input[name=traffic]:checked');if(!tr)return'請選擇交通需求。';
   if(tr.value==='company'){const t=$$('input[name=ticket]:checked').map(x=>x.value);if(!t.length)return'公司協助訂票時，請至少勾選一種票券。';if(t.includes('其他')&&!$('#ticketOther').value.trim())return'請輸入其他票券種類。'}
   if(!$('input[name=hotel]:checked'))return'請選擇住宿需求。';
@@ -160,7 +151,7 @@ function submit(){const err=validate();if(err){alert(err);return}
 // 列印版：依目前畫面資料產生
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dash=v=>String(v||'').trim()||'—',br=v=>esc(dash(v)).replace(/\n/g,'<br>');
-function advanceText(){const a=$('input[name=advance]:checked');if(!a)return'—';if(a.value==='no')return'不需要預支費用';return'需要預支費用：'+($$('input[name=cur]:checked').map(x=>{const n=x.value==='其他'?($('#curOther').value||'其他'):x.value;return n+' '+(amounts[x.value]?Number(amounts[x.value]).toLocaleString('en-US'):'—')+' 元'}).join('；')||'—')}
+function advanceText(){const a=$('input[name=advance]:checked');if(!a)return'—';if(a.value==='no')return'不需要預支費用';return'需要預支費用：NT$ '+(advAmt()?advAmt().toLocaleString('en-US'):'—')}
 function trafficText(){const a=$('input[name=traffic]:checked');if(!a)return'—';if(a.value==='self')return'自行安排';return'公司協助訂票：'+($$('input[name=ticket]:checked').map(x=>x.value==='其他'?'其他：'+($('#ticketOther').value||'—'):x.value).join('、')||'—')}
 function buildPrint(){
   const m=mode.value,mm=$('#pageTitle').textContent.match(/（(CBS-[^）]+)）/);
