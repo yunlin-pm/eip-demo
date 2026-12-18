@@ -30,22 +30,22 @@ function renderGroups(){
   body.innerHTML=rows.length?rows.map(g=>`<tr><td>${g.id}</td><td>${g.company}</td><td>${g.name}</td><td>${g.members.length}</td><td>${g.mode==='all'?'全員簽核':'任一人簽核'}</td><td${g.desc.length>15?` title="${g.desc}"`:''}>${descShort(g.desc)}</td><td><a href="detail.html?id=${g.id}${sgQ('&')}">${sgMemberOnly?'維護成員':'編輯'}</a></td><td>${g.editor}</td><td>${g.edited}</td><td>${g.creator}</td><td>${g.created}</td></tr>`).join(''):`<tr><td colspan="11" class="empty">查無符合條件的群組</td></tr>`
 }
 function clearFilters(){document.getElementById('keywordField').value='all';document.getElementById('keyword').value='';document.getElementById('companyFilter').value='';renderGroups()}
-// 成員以「輸入姓名或員編」搜尋後加入；成員列顯示帳號姓名、帳號暱稱、員工編號、部門（該群組適用公司下的完整部門路徑）。
+// 成員以「輸入姓名或員編」搜尋後加入；成員列顯示帳號姓名、員工編號（不顯示暱稱與部門）。
 // 已停用帳號不占用員工編號，同編號可能有停用與啟用兩筆，優先取啟用中的帳號。
 function sgEmpByCode(code,company){const list=employees.filter(e=>e.code===code).sort((a,b)=>(a.status==='啟用'?0:1)-(b.status==='啟用'?0:1));return list.find(e=>!company||e.orgs.some(o=>o.company===company))||list[0]}
 function sgDeptOf(e,company){const o=e.orgs.find(x=>x.company===company);return o?o.path:'—'}
 function sgLabelCode(label){const m=/\(([^)]+)\)\s*$/.exec(label);return m?m[1]:label}
 function sgMemberCodes(){return Array.from(document.querySelectorAll('#sgMemberRows tr')).map(tr=>tr.dataset.code)}
 function memberRowHtml(e,company){
-  return `<tr data-code="${escapeHtml(e.code)}"><td>${escapeHtml(e.name)}</td><td>${escapeHtml(e.nickname||'—')}</td><td>${escapeHtml(e.code)}</td><td>${escapeHtml(sgDeptOf(e,company))}</td><td><button class="link-button" type="button" onclick="this.closest('tr').remove()">移除</button></td></tr>`
+  return `<tr data-code="${escapeHtml(e.code)}"><td>${escapeHtml(e.name)}</td><td>${escapeHtml(e.code)}</td><td><button class="link-button" type="button" onclick="this.closest('tr').remove()">移除</button></td></tr>`
 }
 function escapeHtml(v){return String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')}
-// 候選人：啟用中、帳號對應公司組織包含群組適用公司、尚未在群組內，且姓名／暱稱／員編符合輸入。
+// 候選人：啟用中、帳號對應公司組織包含群組適用公司、尚未在群組內，且姓名／員編／Email 符合輸入。
 function sgCandidates(company,q){
   const key=q.trim().toLowerCase();
   const used=sgMemberCodes();
   return employees.filter(e=>e.status==='啟用'&&e.orgs.some(o=>o.company===company)&&!used.includes(e.code)
-    &&(!key||[e.name,e.nickname||'',e.code].some(v=>v.toLowerCase().includes(key))))
+    &&(!key||[e.name,e.code,e.email||''].some(v=>v.toLowerCase().includes(key))))
 }
 // 選單點選只是「選定」（填入輸入框），按「新增」才真正加入成員列（比照員工管理「帳號對應公司組織」先選再確認新增）。
 let sgPicked=null;
@@ -67,16 +67,20 @@ function sgAddPicked(){
   document.getElementById('sgMemberRows').insertAdjacentHTML('beforeend',memberRowHtml(e,company));
   sgPicked=null;input.value='';sgCloseSuggest()
 }
+const SG_MENU_MAX=5,SG_PAGE_SIZE=10;
 function sgCloseSuggest(){const ul=document.getElementById('sgSuggest');ul.hidden=true;ul.innerHTML=''}
 function sgShowSuggest(){
   const input=document.getElementById('sgMemberSearch'),ul=document.getElementById('sgSuggest');
   const company=document.getElementById('sgCompany').value;
   if(!company){sgCloseSuggest();showToast('請先選擇適用公司');return}
-  const list=sgCandidates(company,input.value);
+  // 比照組織管理「部門主管」：下拉最多顯示 5 筆，其餘點「搜尋更多…」開窗查詢。
+  const list=sgCandidates(company,input.value).slice(0,SG_MENU_MAX);
   window.__sgSuggest=list;
-  ul.innerHTML=list.length?list.map((e,i)=>`<li data-i="${i}">${escapeHtml(e.name)} (${escapeHtml(e.code)})<small>${escapeHtml(e.nickname||'—')}　${escapeHtml(sgDeptOf(e,company))}</small></li>`).join(''):'<li class="none">查無可加入的員工</li>';
+  ul.innerHTML=(list.length?list.map((e,i)=>`<li data-i="${i}">${escapeHtml(e.name)} (${escapeHtml(e.code)})</li>`).join(''):'<li class="none">查無可加入的員工，可點「搜尋更多…」改用其他關鍵字查詢</li>')+'<li class="more" id="sgMoreLi">搜尋更多…</li>';
   const r=input.getBoundingClientRect();ul.style.left=r.left+'px';ul.style.top=r.bottom+'px';ul.style.width=r.width+'px';
-  ul.hidden=false
+  ul.hidden=false;
+  // 輸入框靠近視窗下緣、下方放不下選單時，改往上展開，確保「搜尋更多…」看得到。
+  const h=ul.offsetHeight;if(r.bottom+h>innerHeight&&r.top>h)ul.style.top=(r.top-h-4)+'px'
 }
 function initMemberSearch(){
   const input=document.getElementById('sgMemberSearch'),ul=document.getElementById('sgSuggest');if(!input)return;
@@ -88,11 +92,52 @@ function initMemberSearch(){
     if(ev.key==='Escape'){sgCloseSuggest();return}
     if(ev.key==='Enter'){ev.preventDefault();const list=window.__sgSuggest||[];if(!ul.hidden&&list.length)sgPick(list[0]);else if(sgPicked)sgAddPicked()}
   });
-  ul.addEventListener('mousedown',ev=>{const li=ev.target.closest('li[data-i]');if(!li)return;ev.preventDefault();sgPick(window.__sgSuggest[+li.dataset.i])});
+  ul.addEventListener('mousedown',ev=>{
+    if(ev.target.closest('#sgMoreLi')){ev.preventDefault();const typed=input.value.trim();sgCloseSuggest();sgOpenSearch(sgPicked&&typed===`${sgPicked.name} (${sgPicked.code})`?'':typed);return}
+    const li=ev.target.closest('li[data-i]');if(!li)return;ev.preventDefault();sgPick(window.__sgSuggest[+li.dataset.i])
+  });
+  document.querySelectorAll('[data-close-sgsearch]').forEach(el=>el.addEventListener('click',sgCloseSearch));
+  const kw=document.getElementById('sgSearchKeyword');
+  kw.addEventListener('input',()=>sgRenderSearch());
+  kw.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();sgRenderSearch()}});
+  document.getElementById('sgSearchBtn').addEventListener('click',()=>sgRenderSearch());
+  document.getElementById('sgPager').addEventListener('click',ev=>{const b=ev.target.closest('button[data-page]');if(b&&!b.disabled){sgSearchPage=+b.dataset.page;sgRenderSearch(true)}});
+  document.getElementById('sgSearchRows').addEventListener('click',ev=>{const tr=ev.target.closest('tr[data-code]');if(tr)sgChooseFromSearch(tr.dataset.code)});
+  document.getElementById('sgSearchRows').addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){const tr=ev.target.closest('tr[data-code]');if(tr){ev.preventDefault();sgChooseFromSearch(tr.dataset.code)}}});
+  document.addEventListener('keydown',ev=>{if(ev.key==='Escape')sgCloseSearch()});
   document.addEventListener('click',ev=>{if(!ev.target.closest('.sg-search'))sgCloseSuggest()});
   window.addEventListener('scroll',ev=>{if(ev.target!==ul)sgCloseSuggest()},true);window.addEventListener('resize',sgCloseSuggest)
 }
-// 變更適用公司：已選成員中，不屬於新公司（帳號對應公司組織不含該公司）的成員自動移除並提示；其餘成員的部門改顯示新公司下的部門。
+// ---- 搜尋視窗（比照組織管理「搜尋部門主管」）：員工員編／姓名／Email 查詢、每頁 10 筆，點選一列即選定，再按「新增」加入成員 ----
+let sgSearchPage=1;
+function sgOpenSearch(keyword){
+  const company=document.getElementById('sgCompany').value;if(!company){showToast('請先選擇適用公司');return}
+  document.getElementById('sgSearchKeyword').value=keyword||'';
+  sgRenderSearch();
+  document.getElementById('sgSearchModal').hidden=false;
+  document.getElementById('sgSearchKeyword').focus()
+}
+function sgCloseSearch(){const m=document.getElementById('sgSearchModal');if(m)m.hidden=true}
+function sgChooseFromSearch(code){
+  const company=document.getElementById('sgCompany').value;
+  const e=sgCandidates(company,'').find(x=>x.code===code);if(!e)return;
+  sgPick(e);sgCloseSearch()
+}
+function sgRenderSearch(keepPage){
+  const company=document.getElementById('sgCompany').value,key=document.getElementById('sgSearchKeyword').value;
+  const rows=sgCandidates(company,key);
+  const pages=Math.max(1,Math.ceil(rows.length/SG_PAGE_SIZE));
+  sgSearchPage=keepPage===true?Math.min(Math.max(sgSearchPage,1),pages):1;
+  const pageRows=rows.slice((sgSearchPage-1)*SG_PAGE_SIZE,sgSearchPage*SG_PAGE_SIZE);
+  document.getElementById('sgSearchCount').textContent=rows.length;
+  document.getElementById('sgSearchRows').innerHTML=pageRows.length?pageRows.map(e=>`<tr tabindex="0" data-code="${escapeHtml(e.code)}"><td class="nowrap">${escapeHtml(e.code)}</td><td class="nowrap">${escapeHtml(e.name)}</td><td>${escapeHtml(e.email||'')}</td></tr>`).join(''):'<tr><td colspan="3" class="empty">查無符合的員工</td></tr>';
+  const nums=[];for(let i=1;i<=pages;i++)if(pages<=7||i===1||i===pages||Math.abs(i-sgSearchPage)<=1)nums.push(i);
+  let html=`<button type="button" data-page="${sgSearchPage-1}" aria-label="上一頁"${sgSearchPage<=1?' disabled':''}>‹</button>`,last=0;
+  nums.forEach(n=>{if(n-last>1)html+='<span class="gap">…</span>';html+=n===sgSearchPage?`<button type="button" class="current" disabled>${n}</button>`:`<button type="button" data-page="${n}">${n}</button>`;last=n});
+  html+=`<button type="button" data-page="${sgSearchPage+1}" aria-label="下一頁"${sgSearchPage>=pages?' disabled':''}>›</button>`;
+  document.getElementById('sgPager').innerHTML=html
+}
+// 變更適用公司：已選成員中，不屬於新公司（帳號對應公司組織不含該公司）的成員自動移除並提示。
 function onCompanyChange(){
   const company=document.getElementById('sgCompany').value;
   let removed=0;

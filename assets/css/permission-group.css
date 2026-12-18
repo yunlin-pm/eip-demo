@@ -29,3 +29,7 @@
 
 .pg-toast{position:fixed;right:24px;bottom:24px;display:none;padding:12px 18px;border-radius:4px;background:#223548;color:#fff;box-shadow:0 8px 25px rgba(0,0,0,.22);z-index:60}
 .pg-toast.show{display:block}
+/* 成員表：欄位寬度固定、內容自動換行，不出現橫向捲軸。 */
+.pg-member-table{table-layout:fixed}
+.pg-member-table th,.pg-member-table td{word-break:break-word;overflow-wrap:anywhere}
+.pg-member-table td:last-child{white-space:normal}
