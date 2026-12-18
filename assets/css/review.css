@@ -49,3 +49,6 @@
 .rv-page .rv-parts .rv-sidehead{border-bottom:0}.rv-page .rv-parts td small{display:block}
 .audit-modal .audit-dialog>header{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid #e1e7ed}.audit-modal .audit-dialog>header h2{margin:0;font-size:18px}
 .rv-page .panel{margin-bottom:16px}
+.rv-stances{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}.rv-chip{display:inline-flex;padding:1px 9px;border-radius:999px;font-size:12px;font-weight:700;background:#eef1f4;color:#667487}.rv-chip.agree{background:#e1f4ea;color:#17703f}.rv-chip.opinion{background:#fdeede;color:#b35a00}
+.rv-badges{display:inline-flex;gap:6px;flex-wrap:wrap}.rv-cstate.s-lock{background:#17703f;color:#fff}.rv-clause.locked{border-color:#9ccfb2}.rv-clause.locked>header{background:#eaf7ef}
+.rv-lockmsg{margin:6px 0;color:#17703f;font-size:13px;font-weight:700}.rv-agreebar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}

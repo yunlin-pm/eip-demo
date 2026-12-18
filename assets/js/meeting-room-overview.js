@@ -10,12 +10,13 @@
   });
   let bookings;
   try {bookings=JSON.parse(localStorage.getItem('eipMeetingRoomDemo1')) ?? demo;} catch {bookings=demo;}
+  MeetingDemoMembership.addSample(bookings,['6F-1','6F-2','9F-1','9F-2','9F-3']);
   const scenario = document.getElementById('nsDemoPerm');
   function render() {
-    const own=(scenario?.value === '1' ? [] : bookings).filter(b=>b.owner==='示範使用者'&&new Date(b.date+'T'+b.end)>now)
+    const own=(scenario?.value === '1' ? [] : bookings).filter(b=>!b.cancelledAt&&MeetingDemoMembership.includes(b)&&new Date(b.date+'T'+b.end)>now)
       .sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start)).slice(0,3);
     list.replaceChildren();
-    if(!own.length){const empty=document.createElement('div');empty.className='ov-meeting-empty';empty.textContent='近期無會議預約';list.append(empty);return;}
+    if(!own.length){const empty=document.createElement('div');empty.className='ov-meeting-empty';empty.textContent='近期無會議';list.append(empty);return;}
     own.forEach(b=>{
       const row=document.createElement('a');row.className='ov-meeting-row';row.href='meeting-rooms/index.html?tab=mine';
       const date=document.createElement('span');date.className='ov-meeting-date';date.textContent=b.date===ymd(now)?'今日':b.date.slice(5).replace('-','/');
