@@ -40,6 +40,7 @@
       {id:'my-virtual-card',label:'我的虛擬卡（單據版）',href:'pages/virtual-cards/my-list.html'},
       {id:'my-virtual-quota',label:'我的虛擬卡（額度版）',href:'pages/virtual-quota/my-list.html'},
       {id:'my-submissions',label:'我的投稿',href:'pages/my-submissions/list.html'},
+      {id:'meeting-room',label:'會議室預約',href:'pages/meeting-rooms/index.html'},
       {id:'profile',label:'個人資料維護',href:'pages/settings/profile.html'}
     ]}
   };
