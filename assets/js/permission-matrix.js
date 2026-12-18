@@ -3,6 +3,7 @@
    版面：L1 功能分類為藍色標題列，其下每個功能一列（左側只顯示名稱，不放勾選框），
    右側依功能提供可勾選的操作權限（查看編輯、可代他人申請）。
    「所有內部帳號預設具有」的權限（locked）畫面上一律打勾並鎖定、不可取消，對應 RD 的內部使用者基本群組。 */
+const PERM_ROOM_ACTIONS=[{key:'room-manage',label:'會議室管理'},{key:'booking-others',label:'取消他人預約',hint:'預約人預設僅可異動自己的預約；授予此權限可取消他人預約。'}];
 const PERM_ACTIONS=[{key:'view',label:'查看編輯'},{key:'proxy',label:'可代他人申請'}];
 // 執行管理權限：核准後負責執行的人（資訊表單：開通、設定、回報完成）。
 // 「SRE 執行管理」「AI 工具執行管理」只有「資訊相關表單－所有表單」提供；固定排在「可代他人申請」之後的第三、四欄。
@@ -68,6 +69,7 @@ const PERM_CATALOG=[
     {id:'personal-card-doc',label:'我的虛擬卡（單據版）',actions:['view'],locked:['view']},
     {id:'personal-card-quota',label:'我的虛擬卡（額度版）',actions:['view'],locked:['view']},
     {id:'personal-submissions',label:'我的投稿',actions:['view'],locked:['view']},
+    {id:'meeting-room',label:'會議室預約',actions:['view','room-manage','booking-others'],locked:['view']},
     {id:'personal-profile',label:'個人資料維護',actions:['view'],locked:['view']}
   ]},
   // 暫存區：尚未歸入正式模組的功能，僅列幾項示意（不在選單上）；RD 若有未列在矩陣的功能，可先歸在此 L1 下，日後模組完成再移到對應 L1。
@@ -86,7 +88,7 @@ const PERM_GROUP_GRANTS={
   '高階主管':['recent-ops|direct-publish','industry-news|direct-publish','employee-activity|direct-publish'],
   '系統管理員':['forms-all-records|query','delegate-admin|view','organization|query','organization|edit','employees|query','employees|edit','permission-groups|query','permission-groups|edit','signoff-groups|query','signoff-groups|edit','signoff-groups|member']
 };
-function permActionLabel(key){return ([...PERM_ACTIONS,PERM_QUERY_ACTION,PERM_EDIT_ACTION,PERM_MEMBER_ACTION,PERM_DIRECT_ACTION,...PERM_EXEC_ACTIONS].find(a=>a.key===key)||{}).label||key}
+function permActionLabel(key){return ([...PERM_ACTIONS,PERM_QUERY_ACTION,PERM_EDIT_ACTION,PERM_MEMBER_ACTION,PERM_DIRECT_ACTION,...PERM_EXEC_ACTIONS,...PERM_ROOM_ACTIONS].find(a=>a.key===key)||{}).label||key}
 function permEscape(v){return String(v).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;')}
 function permIsLocked(f,key){return (f.locked||[]).includes(key)}
 /* 繪製權限矩陣。
@@ -106,7 +108,7 @@ function renderPermMatrix(container,grants,options){
       const name=`<span>${permEscape(f.sub?f.label+'－'+f.sub:f.label)}</span>`;
       html+=`<div class="pm-row${f.soon?' pm-soon':''}" data-fn="${f.id}"><div class="pm-fn">${name}</div><div class="pm-acts">${f.soon?'<span class="pm-soon-note">尚未開放（選單上為預留項目，規則待補）</span>':''}`;
       // 依序排列：查看編輯｜可代他人申請（或僅可異動成員、投稿直接發佈）｜SRE 執行管理｜AI 工具執行管理；功能沒有提供的操作直接略過，不留空欄。
-      [f.actions.includes('query')?PERM_QUERY_ACTION:PERM_ACTIONS[0],PERM_EDIT_ACTION,f.actions.includes('member')?PERM_MEMBER_ACTION:f.actions.includes('direct-publish')?PERM_DIRECT_ACTION:PERM_ACTIONS[1],...PERM_EXEC_ACTIONS].forEach(a=>{
+      [f.id==='meeting-room'?{key:'view',label:'查詢編輯'}:f.actions.includes('query')?PERM_QUERY_ACTION:PERM_ACTIONS[0],PERM_EDIT_ACTION,f.actions.includes('member')?PERM_MEMBER_ACTION:f.actions.includes('direct-publish')?PERM_DIRECT_ACTION:PERM_ACTIONS[1],...PERM_EXEC_ACTIONS,...PERM_ROOM_ACTIONS].forEach(a=>{
         if(!f.actions.includes(a.key))return;
         const locked=permIsLocked(f,a.key);
         const box=`<label class="pm-act${locked?' pm-locked':''}"${locked?' title="所有內部帳號預設具有，不可取消"':''}><input type="checkbox" data-pm-act="${f.id}|${a.key}"${locked?' data-pm-locked':''}${isOn(f,a.key)?' checked':''}${readonly||locked?' disabled':''}> <span>${a.label}</span></label>`;

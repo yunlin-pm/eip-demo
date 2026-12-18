@@ -2,7 +2,7 @@ function goToOverviewFiltered(kind){window.location.href='overview/list.html?sta
 function goToPage(page){var routes={overview:'overview.html','admin-form-list':'approvals/list.html','remit-vendor-list':'remittance/vendor-list.html','remit-payroll-list':'remittance/payroll-list.html','my-delegate':'delegates/my-delegate.html','delegate-settings':'delegates/settings.html',profile:'settings/profile.html'};if(routes[page])window.location.href=routes[page]}
 function showLoginScreen(){window.location.href='login.html'}
 function toggleDropdown(id){var el=document.getElementById(id);if(el)el.classList.toggle('open')}
-/* 公司公告：資料與排序規則見 announcement-data.js；總覽最多顯示 5 則，點公告開公告內容頁，「更多公告」開公告列表頁。 */
+/* 公司公告：資料與排序規則見 announcement-data.js；總覽最多顯示 5 則，點公告開公告內容頁，「更多 ›」開公告列表頁。 */
 (function(){
   var list=document.getElementById('annList');if(!list||typeof ANNOUNCEMENTS==='undefined')return;
   var rows=annSorted().slice(0,5);
@@ -65,4 +65,29 @@ document.querySelectorAll('.task-action').forEach(function(c){var n=parseInt(c.q
     axis.innerHTML=rows.map(function(m,i){var latest=i===rows.length-1,c=MILESTONE_CATS[m.cat];
       return '<a class="ms-node'+(latest?' is-latest':'')+'" href="milestones/list.html#y'+m.year+'"><i class="ms-dot '+c+'"></i><span class="ms-when">'+m.date.slice(0,7)+(latest?'・最新':'')+'</span><span class="ms-card"><strong>'+newsEsc(m.title)+'</strong><small>'+newsEsc(m.cat)+'</small></span></a>'}).join('');
   }
+})();
+
+/* Demo 身分切換：高階主管展示無待辦；一般同仁還原示範清單。 */
+(function(){
+  document.addEventListener('DOMContentLoaded',function(){
+    const scenario=document.getElementById('nsDemoPerm');
+    const list=document.querySelector('.ov-action-list');
+    const counts=Array.from(document.querySelectorAll('.ov-action-summary b'));
+    if(!scenario||!list)return;
+    const rows=Array.from(list.children);
+    const initialCounts=counts.map(count=>count.textContent);
+    const empty=document.createElement('div');
+    empty.className='ann-empty';
+    empty.textContent='目前沒有待辦';
+    function render(){
+      const executive=scenario.value==='1';
+      counts.forEach((count,index)=>{
+        count.textContent=executive?'0':initialCounts[index];
+        count.parentElement.classList.toggle('is-zero',count.textContent==='0');
+      });
+      list.replaceChildren(...(executive?[empty]:rows));
+    }
+    scenario.addEventListener('change',render);
+    render();
+  });
 })();

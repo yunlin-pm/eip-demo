@@ -2,7 +2,7 @@
   const modules={
     overview:{label:'總覽',href:'pages/overview.html'},
     forms:{label:'表單申請／簽核',href:'pages/approvals/list.html',sections:[
-      {id:'admin',label:'行政相關表單',items:[{id:'claims',label:'請款單管理',href:'pages/approvals/list.html'},{id:'purchases',label:'採購請購單管理 (執行管理)',href:'pages/purchases/list.html'},{id:'purchases-lite',label:'採購請購單管理',href:'pages/purchases-lite/list.html'},{id:'travels',label:'國外出差申請管理',href:'pages/travels/list.html'},{id:'travel-expenses',label:'國外出差請款單管理',href:'pages/travel-expenses/list.html'},{id:'memos',label:'簽呈單管理',href:'pages/memos/list.html'},{id:'seals',label:'公司印鑑申請管理',href:'pages/seals/list.html'},{id:'contracts',label:'合約送審申請管理',href:'pages/contracts/list.html'},{id:'vq-apply',label:'虛擬卡額度申請管理',href:'pages/virtual-quota-apply/list.html'}]},
+      {id:'admin',label:'行政相關表單',items:[{id:'claims',label:'請款單管理',href:'pages/approvals/list.html'},{id:'purchases',label:'採購請購單管理 (執行管理)',href:'pages/purchases/list.html'},{id:'purchases-lite',label:'採購請購單管理',href:'pages/purchases-lite/list.html'},{id:'travels',label:'國外出差申請管理',href:'pages/travels/list.html'},{id:'travel-expenses',label:'國外出差請款單管理',href:'pages/travel-expenses/list.html'},{id:'memos',label:'簽呈單管理',href:'pages/memos/list.html'},{id:'seals',label:'公司印鑑申請管理',href:'pages/seals/list.html'},{id:'contract-reviews',label:'合約審閱管理',href:'pages/contract-reviews/list.html'},{id:'contracts',label:'合約送審申請管理',href:'pages/contracts/list.html'},{id:'vq-apply',label:'虛擬卡額度申請管理',href:'pages/virtual-quota-apply/list.html'}]},
       {id:'info',label:'資訊相關表單',items:[{id:'cloud',label:'雲端服務與資源申請管理',href:'pages/cloud-resources/list.html'},{id:'cloud-permission',label:'雲端權限申請管理',href:'pages/cloud-permissions/list.html'},{id:'system-connection',label:'系統連線申請管理',href:'pages/system-connections/list.html'},{id:'eip-permission',label:'EIP 權限申請管理',href:'pages/eip-permissions/list.html'},{id:'ai-tool',label:'AI 工具使用申請管理',href:'pages/ai-tools/list.html'},{id:'requirement',label:'系統需求單管理',href:'pages/requirements/list.html'}]},
       {id:'all-records',label:'全部表單紀錄',href:'pages/all-records/list.html',always:true},
       {id:'delegate',label:'代理人設定',items:[{id:'delegate-settings',label:'人員代理設定',href:'pages/delegates/settings.html'},{id:'my-delegate',label:'我的代理人',href:'pages/delegates/my-delegate.html'}]}
@@ -50,7 +50,7 @@
   const activeL2=document.body.dataset.eipL2||'';
   const activeL3=document.body.dataset.eipL3||'';
   const allowed=(document.body.dataset.eipSections||'').split(',').map(x=>x.trim()).filter(Boolean);
-  const user=document.body.dataset.eipUser||'示範員工A (D001)';
+  const user=document.body.dataset.eipUser||'陳庭瑋 (T037)';
   const current=modules[moduleId]||modules.overview;
   const header=document.getElementById('eipAppHeader');
   const store={get(k){try{return window.localStorage.getItem(k)}catch(e){return null}},set(k,v){try{window.localStorage.setItem(k,v)}catch(e){}}};
@@ -79,7 +79,7 @@
   }
   if(header){
     header.className='eip-app-header';
-    header.innerHTML='<div class="eip-app-topbar"><button class="eip-app-navbtn" type="button" aria-label="開啟選單" aria-controls="eipSideNav">'+ICON_MENU+'</button><div class="eip-app-module">'+current.label+'</div><div class="eip-app-profile"><button class="eip-app-profile-trigger" type="button">Hi '+user+' <span class="eip-app-caret">▼</span></button><div class="eip-app-dropdown align-right"><a href="'+href('pages/settings/profile.html')+'">個人資料</a><a href="'+href('pages/login.html')+'">登出</a></div></div></div><div class="eip-app-brandbar"><img class="eip-app-brand-logo" src="'+href('assets/img/bibian-logo.svg')+'" alt="Bibian"><strong class="eip-app-brand-name">Bibian EIP 比比昂企業資訊入口平台</strong></div>';
+    header.innerHTML='<div class="eip-app-topbar"><button class="eip-app-navbtn" type="button" aria-label="開啟選單" aria-controls="eipSideNav">'+ICON_MENU+'</button><div class="eip-app-module">'+current.label+'</div><div class="eip-app-profile"><button class="eip-app-profile-trigger" type="button">Hi '+user+' <span class="eip-app-caret">▼</span></button><div class="eip-app-dropdown align-right"><a href="'+href('pages/meeting-rooms/index.html')+'">會議室預約</a><a href="'+href('pages/settings/profile.html')+'">個人資料維護</a><a href="'+href('pages/login.html')+'">登出</a></div></div></div><div class="eip-app-brandbar"><img class="eip-app-brand-logo" src="'+href('assets/img/bibian-logo.svg')+'" alt="Bibian"><strong class="eip-app-brand-name">Bibian EIP 比比昂企業資訊入口平台</strong></div>';
     const nav=document.createElement('aside');
     nav.id='eipSideNav';nav.className='eip-side-nav';nav.setAttribute('aria-label','功能選單');
     nav.innerHTML='<div class="eip-side-head"><strong>選單</strong><span class="eip-side-tools"><button class="eip-side-pin" type="button" aria-label="釘選選單" aria-pressed="false" title="釘選選單">'+ICON_PIN+'</button><button class="eip-side-close" type="button" aria-label="關閉選單" title="關閉選單">'+ICON_CLOSE+'</button></span></div><nav class="eip-side-tree">'+treeHtml()+'</nav>';

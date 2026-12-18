@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>總覽｜Bibian EIP 比比昂企業資訊入口平台</title><link rel="stylesheet" href="../assets/css/bpm-theme.css"><link rel="stylesheet" href="../assets/css/overview.css"><link rel="stylesheet" href="../assets/css/bibian-news.css"><link rel="stylesheet" href="../assets/css/milestone.css"><link rel="stylesheet" href="../assets/css/shell.css"><link rel="stylesheet" href="../assets/css/eip-layout.css"></head><body class="eip-shared-layout" data-eip-root="../" data-eip-module="overview" data-eip-sections="" data-eip-l2="" data-eip-l3="" data-eip-user="示範員工A (D001)"><header class="eip-shell-bar demo-preview-bar"><a class="eip-shell-brand demo-preview-brand" href="../index.html" aria-label="返回系統功能目錄"><span class="demo-back" aria-hidden="true">‹</span><b class="demo-badge">Demo</b><strong>Bibian EIP</strong></a></header><div id="eipAppHeader"></div><div id="appShell"><div class="topbar">
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>總覽｜Bibian EIP 比比昂企業資訊入口平台</title><link rel="stylesheet" href="../assets/css/bpm-theme.css"><link rel="stylesheet" href="../assets/css/overview.css"><link rel="stylesheet" href="../assets/css/bibian-news.css"><link rel="stylesheet" href="../assets/css/milestone.css"><link rel="stylesheet" href="../assets/css/shell.css"><link rel="stylesheet" href="../assets/css/eip-layout.css"></head><body class="eip-shared-layout" data-eip-root="../" data-eip-module="overview" data-eip-sections="" data-eip-l2="" data-eip-l3="" data-eip-user="陳庭瑋 (T037)"><header class="eip-shell-bar demo-preview-bar"><a class="eip-shell-brand demo-preview-brand" href="../index.html" aria-label="返回系統功能目錄"><span class="demo-back" aria-hidden="true">‹</span><b class="demo-badge">Demo</b><strong>Bibian EIP</strong></a></header><div id="eipAppHeader"></div><div id="appShell"><div class="topbar">
     <div class="topbar-left">
       <div class="menu-wrap">
         <button class="grid-toggle" id="gridToggle" onclick="toggleDropdown('pageDropdown')">
@@ -62,7 +62,7 @@
     <div class="topbar-right">
       <div class="menu-wrap">
         <button class="profile-btn" id="profileToggle" onclick="toggleDropdown('profileDropdown')">
-          Hi 示範員工J (D010) <span class="caret">▼</span>
+          Hi 王曉明 (A123) <span class="caret">▼</span>
         </button>
         <div class="dropdown align-right profile-dropdown" id="profileDropdown">
           <button class="dropdown-item" onclick="goToPage('profile')">個人資料維護</button>
@@ -79,50 +79,23 @@
       <div class="ov-grid">
       <section class="task-panel" aria-labelledby="taskTitle">
         <div class="task-head"><p class="ann-eyebrow">MY TASKS</p><h2 class="ann-title" id="taskTitle">我的待辦</h2></div>
-        <div class="task-group">
-          <h3 class="task-group-title">行政表單－簽核作業</h3>
-          <div class="cards">
-            <div class="card clickable pending task-action" onclick="goToOverviewFiltered('toSign')">
-              <div class="card-icon">&#128276;</div>
-              <div class="card-text">
-                <div class="card-number" id="ovToSignCount">0</div>
-                <div class="card-label">待我簽核</div>
-                <div class="task-hint"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="task-group">
-          <h3 class="task-group-title">行政表單－我的申請</h3>
-          <div class="cards">
-            <div class="card clickable pending task-info" onclick="goToOverviewFiltered('pending')">
-              <div class="card-icon">&#128276;</div>
-              <div class="card-text">
-                <div class="card-number" id="ovMyPendingCount">2</div>
-                <div class="card-label">簽核申請中</div>
-              </div>
-            </div>
-            <div class="card clickable rejected task-action" onclick="goToOverviewFiltered('rejected')">
-              <div class="card-icon">&#9888;</div>
-              <div class="card-text">
-                <div class="card-number" id="ovMyRejectedCount">1</div>
-                <div class="card-label">退回待處理</div>
-                <div class="task-hint"></div>
-              </div>
-            </div>
-            <div class="card clickable approved task-info" onclick="goToOverviewFiltered('approved14')">
-              <div class="card-icon">&#10003;</div>
-              <div class="card-text">
-                <div class="card-number" id="ovMyApproved14Count">5</div>
-                <div class="card-label">近14天已核准</div>
-              </div>
-            </div>
-          </div>
-        </div>
+        <div class="ov-action-summary" aria-label="待辦狀態統計">
+  <a href="overview/list.html?status=toSign"><span>待簽核</span><b>3</b></a>
+  <a href="overview/list.html?status=rejected"><span>被退回</span><b>1</b></a>
+  <div class="ov-action-disabled"><span>待執行</span><b>1</b></div>
+</div>
+<div class="ov-action-list">
+  <a href="forms/claim-detail.html?mode=approve"><span class="ov-action-tag approval">待簽核</span><div><strong>請款單 CBS-PAY-2026-00124</strong><small>辦公室日常用品採購及相關支出</small></div><time>12/18</time></a>
+  <a href="purchases-lite/detail.html?mode=approve"><span class="ov-action-tag approval">待簽核</span><div><strong>採購請購單 CBS-PUR-2026-00018</strong><small>辦公設備採購及汰換</small></div><time>12/18</time></a>
+  <a href="memos/detail.html?mode=approve"><span class="ov-action-tag approval">待簽核</span><div><strong>簽呈單 CBS-GSI-2026-00002</strong><small>年度教育訓練計畫</small></div><time>12/18</time></a>
+  <a href="forms/claim-detail.html?mode=returned"><span class="ov-action-tag rejected">被退回</span><div><strong>請款單 CBS-PAY-2026-00120</strong><small>部門教育訓練費用報支</small></div><time>12/18</time></a>
+  <div class="ov-action-item"><span class="ov-action-tag execute">待執行</span><div><strong>雲端資源申請已核准</strong><small>雲端資源建置及服務開通</small></div><time>12/17</time></div>
+</div>
+<div class="task-group ov-meeting"><div class="ov-meeting-head"><h3 class="task-group-title">我的預約</h3><a class="ann-more" href="meeting-rooms/index.html?tab=mine">更多 ›</a></div><div id="overviewMeetingRows"></div></div>
       </section>
 
       <section class="overview-section ann-panel" aria-labelledby="annTitle">
-        <div class="ann-head"><div><p class="ann-eyebrow">COMPANY NEWS</p><h2 class="ann-title" id="annTitle">公司公告</h2></div><a class="ann-more" href="announcements/list.html" id="annMore">更多公告 ›</a></div>
+        <div class="ann-head"><div><p class="ann-eyebrow">COMPANY NEWS</p><h2 class="ann-title" id="annTitle">公司公告</h2></div><a class="ann-more" href="announcements/list.html" id="annMore">更多 ›</a></div>
         <div class="ann-list" id="annList"></div>
         <div class="ann-empty" id="annEmpty" hidden>目前沒有公告</div>
       </section>
@@ -156,6 +129,6 @@
       <div class="help-links">
         <a class="doc-help-link" href="../user-manual/index.html" target="_blank" rel="noopener">Bibian EIP —操作手冊</a>
         <span class="help-sep" aria-hidden="true">|</span>
-
+        <a class="doc-help-link" id="issueReportLink" href="https://docs.google.com/spreadsheets/d/1evC0HgAeXCnfLLfH18ORQsLBKJE9oqYGZf-_WELhRCk/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Bibian EIP —問題回報</a>
       </div>
-    </div></main><div class="site-footer">Copyright &copy; PChome Bibian Inc. All Rights Reserved.</div></div><script src="../assets/js/announcement-data.js"></script><script src="../assets/js/bibian-news-data.js"></script><script src="../assets/js/overview.js"></script><script src="../assets/js/news-submit.js"></script><div id="eipAppFooter"></div><script src="../assets/js/eip-layout.js?v=370b4f9"></script></body></html>
+    </div></main><div class="site-footer">Copyright &copy; PChome Bibian Inc. All Rights Reserved.</div></div><script src="../assets/js/announcement-data.js"></script><script src="../assets/js/bibian-news-data.js"></script><script src="../assets/js/overview.js"></script><script src="../assets/js/news-submit.js"></script><div id="eipAppFooter"></div><script src="../assets/js/eip-layout.js"></script><script src="../assets/js/meeting-room-overview.js"></script></body></html>

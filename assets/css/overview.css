@@ -177,3 +177,40 @@ td.summary{white-space:nowrap}
 .act-row strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:4px;color:#25364a;font-size:14px;font-weight:800;line-height:1.45}
 @media(max-width:1100px){.ov-news3{grid-template-columns:1fr;gap:8px}.ov-news3>.ann-panel+.ann-panel{margin-top:8px}}
 @media(max-width:700px){.ov-news3{margin-top:16px}.ov-news3~.ms-panel{margin-top:16px}.ov-news3 .ann-head{padding:18px 16px 14px}.nw-item{padding:13px 16px}.act-feature{padding:14px 16px 12px}.act-row{padding:10px 16px}.news-actions{gap:10px}.news-actions .nw-submit{padding:3px 9px}}
+
+.ov-meeting{padding-top:14px!important;padding-bottom:16px!important}.ov-meeting-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.ov-meeting-head .task-group-title{margin:0}.ov-meeting-row{display:grid;grid-template-columns:38px 90px minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid #edf1f5;color:#344f68;text-decoration:none;font-size:13px}.ov-meeting-row:hover{background:#f6f9fc}.ov-meeting-row strong{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:13px}.ov-meeting-date,.ov-meeting-time,.ov-meeting-room{color:#6f8498;font-size:12px;white-space:nowrap}.ov-meeting-empty{font-size:13px;color:#788596;padding:10px 0}@media(max-width:600px){.ov-meeting-row{grid-template-columns:32px 82px minmax(0,1fr) auto;gap:5px}}
+.task-panel .ov-task-compact{padding:16px 20px}.task-panel .ov-task-compact .cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.task-panel .ov-task-compact .card{padding:10px 8px;gap:5px;display:flex;flex-direction:column;align-items:flex-start}.task-panel .ov-task-compact .card-icon{display:none}.task-panel .ov-task-compact .card-number{font-size:24px}.task-panel .ov-task-compact .card-label{font-size:12px;white-space:nowrap}.task-panel .ov-task-compact .task-hint:empty{display:none}@media(max-width:700px){.task-panel .ov-task-compact .cards{grid-template-columns:repeat(2,minmax(0,1fr))}.task-panel .ov-task-compact{padding:12px 16px}}
+.ov-action-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#f4f7fa;border-bottom:1px solid #dfe5ec}.ov-action-summary a{display:flex;gap:9px;align-items:center;justify-content:center;min-height:54px;text-decoration:none;color:#405b73;font-size:13px;font-weight:700;border-right:1px solid #dfe5ec}.ov-action-summary a:last-child{border-right:0}.ov-action-summary a:hover{background:#eaf1f7}.ov-action-summary b{font-size:24px;color:#cf3548}.ov-action-summary .is-zero b{color:#8fa1b2}.ov-action-list>a{display:grid;grid-template-columns:65px minmax(0,1fr) 46px;gap:9px;align-items:center;padding:13px 20px;border-bottom:1px solid #e6ebf0;text-decoration:none;color:#244762;min-height:54px}.ov-action-list>a:hover{background:#f6f9fc}.ov-action-tag{display:inline-flex;justify-content:center;align-items:center;font-size:12px;font-weight:700;padding:6px 8px;border-radius:20px;white-space:nowrap}.ov-action-tag.approval{background:#e6f2fb;color:#19689d}.ov-action-tag.rejected{background:#fbe8e8;color:#b74647}.ov-action-tag.execute{background:#e3f3e9;color:#237b50}.ov-action-list strong,.ov-action-list small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ov-action-list strong{font-size:14px}.ov-action-list small,.ov-action-list time{font-size:12px;color:#7790a5;margin-top:4px}.ov-action-list time{text-align:right;white-space:nowrap}@media(max-width:700px){.ov-action-list>a{padding:12px;grid-template-columns:61px minmax(0,1fr) 38px;gap:7px}}
+.news-actions{gap:9px}.news-actions .nw-submit{display:inline-flex;gap:3px;padding:0!important;border:0;border-radius:0;background:transparent;color:#175b91;font-size:14px;font-weight:800;line-height:1.4}.news-actions .nw-submit:hover{background:transparent;text-decoration:underline}.news-actions .nw-submit::before{font-size:13px}.news-actions .ann-more{padding-left:9px;border-left:1px solid #d8e1eb;line-height:1.4;font-size:14px;font-weight:800}
+/* Overview: consistent section hierarchy and quieter surfaces. */
+.ov-grid,.ov-news3{gap:16px}
+.ov-news3,.ov-news3~.ms-panel{margin-top:16px}
+.task-panel,.overview-section.ann-panel{border:1px solid #dce4ec;border-radius:8px;box-shadow:none;background:#fff}
+.task-head,.ov-grid .ann-head,.ov-news3 .ann-head,.ms-panel .ann-head{padding:16px 18px 12px;border-bottom:1px solid #e8edf2;min-height:54px;box-sizing:border-box;align-items:center}
+.task-head .ann-eyebrow,.overview-section .ann-eyebrow{display:none}
+.task-head .ann-title,.overview-section .ann-title{font-size:18px;line-height:1.4;color:#233d55;font-weight:700;margin:0}
+.overview-section .ann-more,.ov-meeting .ann-more,.news-actions .nw-submit{font-size:13px;font-weight:600}
+.ov-grid .ann-item{padding:12px 18px;gap:10px}
+.ov-action-summary{background:#f6f8fa}
+.ov-action-summary a{min-height:46px;font-size:13px}
+.ov-action-summary b{font-size:22px}
+.ov-action-list>a{padding:10px 18px;min-height:50px;border-bottom-color:#edf1f4}
+.ov-action-list strong{font-size:13px;font-weight:600}
+.ov-action-list small,.ov-action-list time{color:#7c8c9c;font-size:12px}
+.ov-action-tag{padding:4px 7px;font-size:11px;font-weight:600}
+.ov-meeting{padding:13px 18px!important}
+.ov-meeting-head{margin-bottom:3px}
+.ov-meeting .task-group-title{font-size:15px;font-weight:700}
+.ov-meeting-row{padding:7px 0;border-top-color:#edf1f4}
+.ov-meeting-row strong{font-weight:600}
+.ov-news3 .nw-item{border-bottom-color:#edf1f4}
+.news-actions{gap:8px}
+.news-actions .ann-more{padding-left:8px}
+@media(max-width:1100px){.ov-grid,.ov-news3{gap:12px}.ov-news3>.ann-panel+.ann-panel,.ov-grid>.ann-panel{margin-top:0}}
+@media(max-width:700px){.task-head,.ov-grid .ann-head,.ov-news3 .ann-head,.ms-panel .ann-head{padding:14px 14px 10px}.ov-action-list>a,.ov-grid .ann-item{padding:10px 14px}.ov-meeting{padding:12px 14px!important}}
+.ov-action-summary .ov-action-disabled{display:flex;gap:9px;align-items:center;justify-content:center;min-height:46px;color:#405b73;font-size:13px;font-weight:700}.ov-action-list .ov-action-item{display:grid;grid-template-columns:65px minmax(0,1fr) 46px;gap:9px;align-items:center;padding:10px 18px;border-bottom:1px solid #edf1f4;color:#244762;min-height:50px}.ov-action-list>a>div,.ov-action-list .ov-action-item>div{min-width:0}.ov-action-list small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* 待辦與預約的空白狀態 */
+.ov-action-list .ann-empty,.ov-meeting-empty{display:flex;align-items:center;justify-content:center;min-height:52px;padding:12px 16px;border-radius:6px;background:#f4f7fa;color:#788596;font-size:13px;text-align:center}
+.ov-action-list .ann-empty{margin:12px 18px}
+.ov-meeting-empty{margin-top:8px}
+@media(max-width:700px){.ov-action-list .ann-empty{margin:12px 14px}}
