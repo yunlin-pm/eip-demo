@@ -61,3 +61,4 @@
 @media(max-width:700px){.doc-count-row{flex-wrap:wrap}.doc-count-row .doc-pick{width:100%}.doc-count-row #docOtherName{width:100%;margin-left:0}}
 .doc-count-row [hidden]{display:none!important}
 .note-alert{display:inline-block;margin-top:2px;color:#d9364b;font-size:14px;font-weight:700}
+.attach-note{margin:0 0 10px;color:#d92d20;font-size:13px;font-weight:700;line-height:1.7}.readonly .attach-note{display:none}
