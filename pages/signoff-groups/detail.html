@@ -4,10 +4,10 @@
 <main><div class="crumb"><a href="../overview.html">總覽</a>　›　組織員工管理　›　<a href="list.html">簽核資格群組管理</a>　›　簽核資格群組管理內容</div><div class="toolbar"><button class="btn" type="button" onclick="location.href='list.html'+sgQ('?')">← 返回列表</button><button class="btn primary" type="button" onclick="saveGroup()">儲存</button></div>
 <div class="main">
 <section class="panel"><h2><span id="detailTitle">新增群組</span>（<b id="sgIdView">新增後由系統產生</b>）</h2><div class="body sg-demand-grid">
-<label><span class="label req">群組名稱</span><input class="control" id="sgName" placeholder="請輸入群組名稱，格式：公司代碼-群組名稱，例如：CBS-總經理"></label>
+<label><span class="label req">群組名稱</span><input class="control" id="sgName" placeholder="請輸入群組名稱"><small class="field-note">建議格式：公司代碼-群組名稱，例如：CBS-財務部會簽</small></label>
 <label><span class="label req">適用公司</span><select class="control" id="sgCompany"><option value="">請選擇適用公司</option><option>網家跨境服務股份有限公司</option><option>比比昂株式會社</option><option>空中補給股份有限公司</option></select><small class="field-note">每個群組屬於單一公司，成員僅能選擇帳號對應公司組織包含此公司的員工；各公司請分別建立群組</small></label>
 <div class="sg-mode-field"><span class="label req">多人簽核方式</span><div class="sg-mode-options"><label class="sg-mode-opt"><input type="radio" name="sgMode" value="any" checked><span>任一人簽核即通過</span></label><label class="sg-mode-opt"><input type="radio" name="sgMode" value="all"><span>全員簽核才通過</span></label></div><small class="field-note">群組有多位成員時才有差別：「任一人」只要其中一位核准該關就通過；「全員」須所有成員都核准才通過（任一人退回則整張單退回）。群組只有一位成員時不受影響</small></div>
-<label><span class="label">說明</span><input class="control" id="sgDesc" maxlength="30" placeholder="請輸入群組用途說明（最多 30 字）"></label>
+<label><span class="label">說明</span><textarea class="control" id="sgDesc" rows="3" placeholder="請輸入群組用途說明"></textarea></label>
 </div></section>
 
 <section class="panel"><h2>成員</h2><div class="body"><p class="field-note">此群組的成員，即為表單簽核設定中可指定此簽核資格的候選人；同一人可同時屬於多個簽核資格群組。</p><div class="table-scroll"><table class="detail-table sg-member-table"><thead><tr><th>帳號姓名</th><th>員工編號</th><th>移除</th></tr></thead><tbody><tr class="sg-add-row"><td colspan="3"><div class="sg-add-inline"><div class="sg-search"><input class="control" id="sgMemberSearch" type="text" autocomplete="off" placeholder="輸入姓名、員編或 Email"><ul class="sg-suggest" id="sgSuggest" hidden></ul></div><button class="btn primary" type="button" id="sgAddMemberBtn">新增</button></div></td></tr></tbody><tbody id="sgMemberRows"></tbody></table></div></div></section>

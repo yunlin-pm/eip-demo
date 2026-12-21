@@ -14,7 +14,8 @@ function initPermSelect(){
   })
 }
 function showToast(message){const el=document.getElementById('sgToast');if(!el)return;el.textContent=message;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2200)}
-function descShort(v){return v.length>15?v.slice(0,15)+'...':v}
+function descFlat(v){return String(v||'').replace(/\s*[\r\n]+\s*/g,' ').trim()}
+function descShort(v){v=descFlat(v);return v.length>15?v.slice(0,15)+'...':v}
 function renderGroups(){
   const body=document.getElementById('sgRows');if(!body)return;
   const key=document.getElementById('keyword').value.trim().toLowerCase();
@@ -27,7 +28,7 @@ function renderGroups(){
     return companyOk&&target.toLowerCase().includes(key)
   });
   document.getElementById('resultCount').textContent=rows.length;
-  body.innerHTML=rows.length?rows.map(g=>`<tr><td>${g.id}</td><td>${g.company}</td><td>${g.name}</td><td>${g.members.length}</td><td>${g.mode==='all'?'全員簽核':'任一人簽核'}</td><td${g.desc.length>15?` title="${g.desc}"`:''}>${descShort(g.desc)}</td><td><a href="detail.html?id=${g.id}${sgQ('&')}">${sgMemberOnly?'維護成員':'編輯'}</a></td><td>${g.editor}</td><td>${g.edited}</td><td>${g.creator}</td><td>${g.created}</td></tr>`).join(''):`<tr><td colspan="11" class="empty">查無符合條件的群組</td></tr>`
+  body.innerHTML=rows.length?rows.map(g=>`<tr><td>${g.id}</td><td>${g.company}</td><td>${g.name}</td><td>${g.members.length}</td><td>${g.mode==='all'?'全員簽核':'任一人簽核'}</td><td${descFlat(g.desc).length>15||/[\r\n]/.test(g.desc)?` title="${g.desc}"`:''}>${descShort(g.desc)}</td><td><a href="detail.html?id=${g.id}${sgQ('&')}">${sgMemberOnly?'維護成員':'編輯'}</a></td><td>${g.editor}</td><td>${g.edited}</td><td>${g.creator}</td><td>${g.created}</td></tr>`).join(''):`<tr><td colspan="11" class="empty">查無符合條件的群組</td></tr>`
 }
 function clearFilters(){document.getElementById('keywordField').value='all';document.getElementById('keyword').value='';document.getElementById('companyFilter').value='';renderGroups()}
 // 成員以「輸入姓名或員編」搜尋後加入；成員列顯示帳號姓名、員工編號（不顯示暱稱與部門）。
