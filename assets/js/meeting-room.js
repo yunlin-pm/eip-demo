@@ -99,7 +99,7 @@
       bookings.filter(b=>!b.cancelledAt&&b.date===date&&b.room===room).forEach(b=>{
         const el=document.createElement('button');el.className='mr-event'+(b.owner===ME?' own':'')+(isPast(b)?' mr-event-past':'');
         const row=(minutes(b.start)-540)/30+offset,span=(minutes(b.end)-minutes(b.start))/30;
-        el.style.gridArea=row+'/'+col+'/span '+span;if(span===1)el.classList.add('mr-event-short');el.innerHTML='<strong>'+escape(b.title)+'</strong><small>'+escape(b.start+'–'+b.end+' · '+b.owner)+'</small>';
+        el.style.gridArea=row+'/'+col+'/span '+span;if(span===1)el.classList.add('mr-event-short');else el.classList.add('mr-event-wrap');el.innerHTML='<strong>'+escape(b.title)+'</strong><small>'+escape(b.start+'–'+b.end+' · '+b.owner)+'</small>';
         el.title=b.title+' '+b.start+'–'+b.end+(isPast(b)?'（已結束）':'');el.onclick=()=>viewBooking(b);grid.append(el);
       });
     });
@@ -113,7 +113,7 @@
       const list=document.createElement('div');list.className='mr-agenda-events';
       mine.filter(b=>b.date===date).forEach(b=>{
         const row=document.createElement('div');row.className='mr-agenda-event'+(isPast(b)?' is-past':'')+(b.cancelledAt?' is-cancelled':'');
-        row.innerHTML='<span class="mr-agenda-dot"></span><span class="mr-agenda-time">'+escape(b.start+' – '+b.end)+'</span><span class="mr-agenda-room">'+escape(b.room)+'</span><button type="button" class="mr-agenda-title">'+'<span class="mr-membership-tag '+(b.owner===ME?'is-owner':'is-participant')+'">'+(b.owner===ME?'預約人':'參與者')+'</span><span class="mr-agenda-name">'+escape(b.title)+'</span></button>';
+        row.innerHTML='<span class="mr-agenda-dot"></span><span class="mr-agenda-time">'+escape(b.start+' – '+b.end)+'</span><span class="mr-agenda-room">'+escape(b.room)+'</span><button type="button" class="mr-agenda-title">'+'<span class="mr-membership-tag '+(b.owner===ME?'is-owner':'is-participant')+'">'+(b.owner===ME?'預約人':'參與者')+'</span><span class="mr-agenda-name" title="'+escape(b.title)+'">'+escape(b.title)+'</span></button>';
         if(b.cancelledAt){const note=document.createElement('div');note.className='mr-cancel-note';note.textContent=cancelLabel(b)+'｜取消原因：'+(b.cancelReason||'—');row.append(note);}
         row.querySelector('button').onclick=()=>viewBooking(b);list.append(row);
       });group.append(day,list);return group;
@@ -162,7 +162,7 @@
   function viewBooking(b){
     viewed=b;
     const repeat=({none:'不重複',daily:'每日',weekly:'每週',monthly:'每月',custom:'自訂'})[b.repeat]||'不重複';
-    const rows=[['日期',b.date],['時段',b.start+'–'+b.end],['會議室',b.room],['預約人',b.owner===ME?loginName:b.owner],['重複週期',repeat],...(b.owner===ME?[['會議參與者',b.attendees||'—']]:[]),['會議說明',b.description||'—'],...(b.cancelledAt?[['取消資訊',cancelLabel(b)],['取消原因',b.cancelReason||'—']]:[])];
+    const rows=[['日期',b.date],['時段',b.start+'–'+b.end],['會議室',b.room],['預約人',b.owner===ME?loginName:b.owner],['重複週期',repeat],...(MeetingDemoMembership.includes(b)?[['會議參與者',b.attendees||'—']]:[]),['會議說明',b.description||'—'],...(b.cancelledAt?[['取消資訊',cancelLabel(b)],['取消原因',b.cancelReason||'—']]:[])];
     $('bookingSummary').innerHTML='<div class="mr-summary-title">'+escape(b.title)+(b.cancelledAt?'<span class="mr-past-tag">已取消</span>':isPast(b)?'<span class="mr-past-tag">已結束</span>':'')+'</div><dl class="mr-summary">'+rows.map(([k,v])=>'<dt>'+escape(k)+'</dt><dd>'+escape(v)+(k==='會議參與者'&&b.attendees?'<button type="button" id="copyViewAttendees" class="mr-copy-link">複製名單</button>':'')+'</dd>').join('')+'</dl>';
     if($('copyViewAttendees'))$('copyViewAttendees').onclick=()=>copyAttendees(b.attendees);$('viewEdit').hidden=!canEdit(b);$('viewDelete').hidden=!canCancel(b);$('bookingView').showModal();
   }
@@ -180,6 +180,7 @@
     $('cancelBookingDialog').showModal();
   }
   $('cancelDialogClose').onclick=$('cancelDialogBack').onclick=()=>$('cancelBookingDialog').close();
+  $('title').oninput=()=>{$('titleCount').textContent=$('title').value.length+' / 30 字'};
   $('cancelBookingReason').oninput=()=>$('cancelReasonCount').textContent=$('cancelBookingReason').value.length+' / 30 字';
   $('cancelBookingForm').onsubmit=e=>{
     e.preventDefault();
@@ -246,7 +247,7 @@
     editing=b;const own=canEdit(b);$('editSyncHint').hidden=!b||!own;$('save').textContent=b?'儲存異動':'確認預約';
 
     $('bookingForm').reset();$('bookingOwner').value=b&&b.owner!==ME?b.owner:loginName;$('modalTitle').textContent=b?(own?'編輯預約':'查看預約'):'新增預約';
-    $('title').value=b?.title||'';$('room').innerHTML=selectedCompanyRooms().filter(r=>roomEnabled(r)||r===b?.room).map(r=>'<option>'+escape(r)+'</option>').join('');$('room').value=b?.room||(selectedCompanyRooms().includes(room)&&roomEnabled(room)?room:selectedCompanyRooms().find(roomEnabled)||'');$('bookingDate').value=b?.date||date;
+    $('title').value=b?.title||'';$('titleCount').textContent=$('title').value.length+' / 30 字';$('room').innerHTML=selectedCompanyRooms().filter(r=>roomEnabled(r)||r===b?.room).map(r=>'<option>'+escape(r)+'</option>').join('');$('room').value=b?.room||(selectedCompanyRooms().includes(room)&&roomEnabled(room)?room:selectedCompanyRooms().find(roomEnabled)||'');$('bookingDate').value=b?.date||date;
     $('start').value=b?.start||start;$('end').value=b?.end||time(Math.min(minutes(start)+60,1140));
     $('repeat').value=b?.repeat||'none';$('interval').value=b?.interval||2;
     $('until').value=b?.until||shift(date,30);
@@ -280,6 +281,7 @@
   $('bookingForm').onsubmit=e=>{
     e.preventDefault();$('errors').hidden=true;
     const title=$('title').value.trim(),date=$('bookingDate').value,start=$('start').value,end=$('end').value,room=$('room').value;
+    if(title.length>30){error('會議名稱最多 30 字。');return;}
     if(!title||minutes(start)<540||minutes(end)>1140||minutes(end)<=minutes(start)||minutes(start)%30||minutes(end)%30){error('請輸入會議名稱，並選擇 09:00～19:00 內有效的 30 分鐘時段。');return;}
     if(!selectedCompanyRooms().includes(room)){error('請選擇目前公司可使用的會議室。');return;}
     const repeat=$('repeat').value,ids=selectedIds(),scope=$('scope').value;if(!roomEnabled(room)&&(!editing||room!==editing.room||date!==editing.date||start!==editing.start||end!==editing.end||scope!=='one')){error('此會議室已關閉預約，請改選其他會議室。');return;}
