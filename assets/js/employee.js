@@ -8,7 +8,7 @@ const signoffGroupCatalog={
 function showToast(message){const el=document.getElementById('empToast');if(!el)return;el.textContent=message;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2200)}
 // 帳號狀態以標籤（Tag）呈現：啟用＝綠色、停用＝灰色，沿用列表共用的 .status 標籤樣式。
 function statusTag(status){return `<span class="status ${status==='啟用'?'approved':'draft'}">${status}</span>`}
-function permLabel(e){return e.permMode==='group'?`群組：${e.permGroup||'未命名群組'}`:e.permMode==='custom'?'自訂':'尚未設定'}
+function permLabel(e){const m=e.sysPerms||{};const list=Object.keys(m).map(c=>m[c]).filter(Boolean);return list.length?list.map(escapeHtml).join('、'):'尚未設定'}
 function signoffLabel(e){return (e.signoffGroups&&e.signoffGroups.length)?e.signoffGroups.join('、'):'—'}
 function signoffCell(e){return (e.signoffGroups&&e.signoffGroups.length)?`<a href="#" onclick="openSignoff('${e.id}');return false">查看簽核資格</a>`:'—'}
 function renderEmployees(){
@@ -74,8 +74,8 @@ function orgRowHtml(company,path,deptId){
   return `<tr data-org-row data-company="${company}" data-path="${path}"${deptId?` data-dept-id="${deptId}"`:''}><td>${company}</td><td>${path}</td><td><button class="link-button" type="button" onclick="deleteOrgRow(this)">刪除</button></td></tr>`;
 }
 function emptyOrgRowHtml(){return '<tr data-org-empty><td colspan="3" class="empty">尚未新增公司組織</td></tr>'}
-function renderOrgRows(rows){document.getElementById('empOrgEditRows').innerHTML=rows.length?rows.map(o=>orgRowHtml(o.company,o.path)).join(''):emptyOrgRowHtml()}
-function deleteOrgRow(button){button.closest('tr').remove();const body=document.getElementById('empOrgEditRows');if(!body.querySelector('[data-org-row]'))body.innerHTML=emptyOrgRowHtml()}
+function renderOrgRows(rows){document.getElementById('empOrgEditRows').innerHTML=rows.length?rows.map(o=>orgRowHtml(o.company,o.path)).join(''):emptyOrgRowHtml();renderSysPerms()}
+function deleteOrgRow(button){button.closest('tr').remove();const body=document.getElementById('empOrgEditRows');if(!body.querySelector('[data-org-row]'))body.innerHTML=emptyOrgRowHtml();renderSysPerms()}
 function openOrgAddPanel(){
   const panel=document.getElementById('empOrgAddPanel');
   document.getElementById('empOrgAddCompany').innerHTML=companies.map(c=>`<option>${c}</option>`).join('');
@@ -95,6 +95,7 @@ function confirmOrgRow(){
   body.querySelector('[data-org-empty]')?.remove();
   body.insertAdjacentHTML('beforeend',orgRowHtml(company,path,dept.id));
   closeOrgAddPanel();
+  renderSysPerms();
 }
 
 // ---- 歸屬部門選擇：比照組織管理「上級部門」——輸入框式下拉（最多 5 筆＋「搜尋更多…」）與搜尋視窗（每頁 10 筆，只查部門名稱） ----
@@ -161,18 +162,48 @@ function initEmpDeptPicker(){
   body.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const tr=e.target.closest('tr[data-id]');if(tr){e.preventDefault();chooseEmpDept(tr.dataset.id)}}})
 }
 
-function renderGroupPreview(){
-  const box=document.getElementById('permGroupPreview');if(!box)return;
-  const name=document.getElementById('permGroupSelect').value;
-  if(!name){box.className='';box.innerHTML='<p class="field-note">請先選擇系統權限群組。</p>';return}
-  renderPermMatrix(box,PERM_GROUP_GRANTS[name]||[],{readonly:true,onlyGranted:true});
+// ---- 系統權限：員工對應幾家公司（帳號對應公司組織），就列幾列；每家公司必選一個該公司的系統權限群組（不提供自訂） ----
+// sysPermSel：公司名稱 → 群組名稱。公司第一次出現時預設帶入該公司的「預設群組」（例如 CBS-EIP初始權限），可改選同公司的其他群組。
+let sysPermSel={};
+function orgCompaniesNow(){return [...new Set(Array.from(document.querySelectorAll('#empOrgEditRows [data-org-row]')).map(r=>r.dataset.company))]}
+function renderSysPerms(){
+  const body=document.getElementById('empSysPermRows');if(!body)return;
+  // 先把畫面上目前的選擇存起來，再依公司組織重建
+  body.querySelectorAll('select[data-company]').forEach(sel=>{sysPermSel[sel.dataset.company]=sel.value});
+  const open=new Set([...body.querySelectorAll('tr[data-prev-open]')].map(r=>r.dataset.prevOpen));
+  const comps=orgCompaniesNow();
+  if(!comps.length){body.innerHTML='<tr><td colspan="3" class="empty">請先新增「帳號對應公司組織」，再為每家公司選擇系統權限群組</td></tr>';return}
+  body.innerHTML=comps.map(c=>{
+    const groups=permGroupsOfCompany(c).slice().sort((x,y)=>(y.preset?1:0)-(x.preset?1:0));
+    if(!(c in sysPermSel)||(sysPermSel[c]&&!groups.some(g=>g.name===sysPermSel[c]))){const p=presetGroupOfCompany(c);sysPermSel[c]=p?p.name:''}
+    const cur=sysPermSel[c];
+    const opts=groups.length?`<option value="">請選擇群組</option>`+groups.map(g=>`<option value="${escapeHtml(g.name)}"${g.name===cur?' selected':''}>${escapeHtml(g.name)}${g.preset?'（預設）':''}</option>`).join(''):'<option value="">此公司尚無可選群組</option>';
+    return `<tr data-company-row="${escapeHtml(c)}"><td>${escapeHtml(c)}</td><td><select class="control" data-company="${escapeHtml(c)}"${groups.length?'':' disabled'}>${opts}</select>${groups.length?'':'<div class="field-note">此公司尚無可選的系統權限群組（預設群組由 RD 在公司上線時建立）。</div>'}</td><td><button class="link-button" type="button" data-toggle-preview="${escapeHtml(c)}">${open.has(c)?'收合權限':'查看權限'}</button></td></tr><tr data-preview-row="${escapeHtml(c)}"${open.has(c)?` data-prev-open="${escapeHtml(c)}"`:' hidden'}><td colspan="3"><div class="sysperm-preview" data-preview-box="${escapeHtml(c)}"></div></td></tr>`
+  }).join('');
+  comps.forEach(c=>{if(open.has(c))renderSysPermPreview(c)});
 }
-function syncPermMode(){
-  const mode=document.querySelector('input[name=permMode]:checked')?.value;
-  document.querySelectorAll('.perm-block').forEach(el=>{el.hidden=el.dataset.permBlock!==mode});
-  const groupSelect=document.getElementById('permGroupSelect');
-  if(groupSelect)groupSelect.disabled=mode!=='group';
-  renderGroupPreview()
+function renderSysPermPreview(c){
+  const box=document.querySelector(`[data-preview-box="${CSS.escape(c)}"]`);if(!box)return;
+  const g=permGroupByName(sysPermSel[c]);
+  if(!g){box.innerHTML='<p class="field-note">請先選擇系統權限群組。</p>';return}
+  box.innerHTML='';
+  const inner=document.createElement('div');box.appendChild(inner);
+  renderPermMatrix(inner,g.perms,{readonly:true,onlyGranted:true,company:g.company,unlock:true});
+  const note=document.createElement('p');note.className='field-note';note.innerHTML=`群組內容由「<a href="../permission-groups/list.html">系統權限群組管理</a>」統一維護，此處僅預覽「${escapeHtml(g.name)}」已授予的權限。`;box.appendChild(note)
+}
+function onSysPermClick(ev){
+  const btn=ev.target.closest&&ev.target.closest('[data-toggle-preview]');if(!btn)return;
+  const c=btn.dataset.togglePreview;
+  const row=document.querySelector(`tr[data-preview-row="${CSS.escape(c)}"]`);
+  const show=row.hidden;row.hidden=!show;
+  if(show){row.dataset.prevOpen=c;renderSysPermPreview(c)}else{delete row.dataset.prevOpen}
+  btn.textContent=show?'收合權限':'查看權限';
+}
+function onSysPermChange(ev){
+  const sel=ev.target.closest&&ev.target.closest('select[data-company]');if(!sel)return;
+  sysPermSel[sel.dataset.company]=sel.value;
+  const row=document.querySelector(`tr[data-preview-row="${CSS.escape(sel.dataset.company)}"]`);
+  if(row&&!row.hidden)renderSysPermPreview(sel.dataset.company)
 }
 // 頭像：僅接受 JPG、PNG，檔案上限 2 MB，其他不限。Demo 只做檢核，不實際上傳。
 function uploadAvatar(){
@@ -217,16 +248,12 @@ function initDetail(){
     document.getElementById('empNickname').value=e.nickname;
     document.getElementById('empLocale').value=e.locale;
     document.getElementById('empTimezone').value=e.timezone;
+    sysPermSel=Object.assign({},e.sysPerms||{});
     renderOrgRows(e.orgs);
-    if(e.permMode==='custom'){document.getElementById('permCustom').checked=true}
-    else{document.getElementById('permGroup').checked=true;if(e.permGroup)document.getElementById('permGroupSelect').value=e.permGroup}
-    renderPermMatrix(document.getElementById('permCustomMatrix'),e.customGrants||[]);
   }else{
-    document.getElementById('permCustom').checked=true;
-    renderPermMatrix(document.getElementById('permCustomMatrix'),[]);
+    sysPermSel={};
     renderOrgRows([]);
   }
-  syncPermMode();
   const loginInput=document.getElementById('empLogin');
   loginInput.addEventListener('input',()=>{const emailInput=document.getElementById('empEmail');if(!emailInput.dataset.touched)emailInput.value=loginInput.value});
   document.getElementById('empEmail').addEventListener('input',e=>{e.target.dataset.touched='1'})
@@ -240,9 +267,10 @@ function saveEmployee(){
   if(dupOrg){showToast(`此帳號有重複的歸屬部門（${dupOrg.replace('|','／')}），請刪除重複的資料`);return}
   const mailRe=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   if(!mailRe.test(document.getElementById('empLogin').value.trim())||!mailRe.test(document.getElementById('empEmail').value.trim())){showToast('請輸入正確的 Email 格式');return}
-  const permMode=document.querySelector('input[name=permMode]:checked')?.value;
-  if(permMode==='group'&&!document.getElementById('permGroupSelect').value){showToast('請先選擇系統權限群組');return}
-  if(permMode==='custom'&&!document.querySelector('#permCustomMatrix input[data-pm-act]:checked')){showToast('請至少勾選一個權限項目');return}
+  // 系統權限：帳號對應的每家公司都必須選一個該公司的系統權限群組（不可自訂）
+  renderSysPerms();
+  const noGroup=orgCompaniesNow().find(c=>!sysPermSel[c]);
+  if(noGroup){showToast(`請為「${noGroup}」選擇系統權限群組`);return}
   // 部門主管檢核：帳號若是某公司任一部門的部門主管，儲存時該公司至少要保留一筆歸屬（否則違反「主管須歸屬該公司」）。
   const selfIdForMgr=new URLSearchParams(location.search).get('id');
   const selfEmp=employees.find(x=>x.id===selfIdForMgr);
@@ -283,12 +311,11 @@ document.addEventListener('DOMContentLoaded',()=>{
   document.addEventListener('click',ev=>{if(ev.target.closest&&ev.target.closest('[data-close-deactivate]'))closeDeactivate()});
   document.addEventListener('keydown',ev=>{if(ev.key==='Escape'){if(document.getElementById('signoffModal'))closeSignoff();if(document.getElementById('deactivateModal'))closeDeactivate();if(document.getElementById('empDeptSearchModal'))closeEmpDeptSearch()}});
   if(document.getElementById('detailTitle'))initDetail();
-  document.querySelectorAll('input[name=permMode]').forEach(el=>el.addEventListener('change',syncPermMode));
+  const spBody=document.getElementById('empSysPermRows');if(spBody){spBody.addEventListener('click',onSysPermClick);spBody.addEventListener('change',onSysPermChange)}
   const addOrgBtn=document.getElementById('addOrgRow');if(addOrgBtn)addOrgBtn.addEventListener('click',openOrgAddPanel);
   const cancelOrgBtn=document.getElementById('cancelOrgRow');if(cancelOrgBtn)cancelOrgBtn.addEventListener('click',closeOrgAddPanel);
   const confirmOrgBtn=document.getElementById('confirmOrgRow');if(confirmOrgBtn)confirmOrgBtn.addEventListener('click',confirmOrgRow);
   initEmpDeptPicker();
-  const groupSel=document.getElementById('permGroupSelect');if(groupSel)groupSel.addEventListener('change',renderGroupPreview);
 });
 
 

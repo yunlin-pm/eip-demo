@@ -31,5 +31,9 @@ const departments=[
  {id:'26DEP0030',company:'網家跨境服務股份有限公司',path:'總經理 / 財務會計部',name:'BBN財會課',manager:'吳偉忠 (B217)',editor:'洪榆瑄',edited:'2026/09/28 10:29:00',creator:'陳庭瑋',created:'2026/09/01 09:29:00'},
  {id:'26DEP0031',company:'網家跨境服務股份有限公司',path:'總經理 / 財務會計部',name:'台灣財會課',manager:'呂金蓮 (B218)',editor:'陳庭瑋',edited:'2026/09/26 10:30:00',creator:'陳庭瑋',created:'2026/09/01 09:30:00'},
  {id:'26DEP0032',company:'網家跨境服務股份有限公司',path:'總經理',name:'後勤支援部',manager:'朱驥瑋 (B136)',editor:'洪榆瑄',edited:'2026/09/27 10:31:00',creator:'陳庭瑋',created:'2026/09/01 09:31:00'},
- {id:'26DEP0033',company:'網家跨境服務股份有限公司',path:'總經理 / 後勤支援部',name:'人事總務課',manager:'朱驥瑋 (B136)',editor:'陳庭瑋',edited:'2026/09/28 10:32:00',creator:'陳庭瑋',created:'2026/09/01 09:32:00'}
+ {id:'26DEP0033',company:'網家跨境服務股份有限公司',path:'總經理 / 後勤支援部',name:'人事總務課',manager:'朱驥瑋 (B136)',editor:'陳庭瑋',edited:'2026/09/28 10:32:00',creator:'陳庭瑋',created:'2026/09/01 09:32:00'},
+ {id:'26DEP0034',company:'比比昂株式會社',path:'—',name:'管理部',manager:'朱驥瑋 (B136)',editor:'陳庭瑋',edited:'2026/11/02 10:10:00',creator:'陳庭瑋',created:'2026/11/02 10:10:00'},
+ {id:'26DEP0035',company:'比比昂株式會社',path:'管理部',name:'行政課',manager:'朱驥瑋 (B136)',editor:'陳庭瑋',edited:'2026/11/02 10:11:00',creator:'陳庭瑋',created:'2026/11/02 10:11:00'},
+ {id:'26DEP0036',company:'比比昂株式會社',path:'—',name:'業務部',manager:'朱驥瑋 (B136)',editor:'陳庭瑋',edited:'2026/11/02 10:12:00',creator:'陳庭瑋',created:'2026/11/02 10:12:00'},
+ {id:'26DEP0037',company:'比比昂株式會社',path:'業務部',name:'客服課',manager:'朱驥瑋 (B136)',editor:'陳庭瑋',edited:'2026/11/02 10:13:00',creator:'陳庭瑋',created:'2026/11/02 10:13:00'}
 ];

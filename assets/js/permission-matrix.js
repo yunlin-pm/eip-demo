@@ -2,7 +2,8 @@
    功能目錄、群組權限範例資料與畫面，避免兩頁各自維護導致內容不一致。
    版面：L1 功能分類為藍色標題列，其下每個功能一列（左側只顯示名稱，不放勾選框），
    右側依功能提供可勾選的操作權限（查看編輯、可代他人申請）。
-   「所有內部帳號預設具有」的權限（locked）畫面上一律打勾並鎖定、不可取消，對應 RD 的內部使用者基本群組。 */
+   catalog 內標示 locked 的操作＝「基本權限」：每家公司的「預設群組」（例如 CBS-EIP初始權限）建立時自動勾選這些操作（公司有開放該功能才有），之後可由權限管理者調整。
+   系統權限一律由群組授予（員工管理每家公司必選一個群組，不再提供自訂），矩陣只列出該公司已開放的功能（資料見 company-feature-data.js）。 */
 const PERM_ROOM_ACTIONS=[{key:'room-manage',label:'會議室管理'},{key:'booking-others',label:'取消他人預約',hint:'預約人預設僅可異動自己的預約；授予此權限可取消他人預約。'}];
 const PERM_ACTIONS=[{key:'view',label:'查看編輯'},{key:'proxy',label:'可代他人申請'}];
 // 執行管理權限：核准後負責執行的人（資訊表單：開通、設定、回報完成）。
@@ -65,7 +66,8 @@ const PERM_CATALOG=[
     {id:'organization',label:'組織管理',actions:['query','edit'],locked:[]},
     {id:'employees',label:'員工管理',actions:['query','edit'],locked:[]},
     {id:'permission-groups',label:'系統權限群組管理',actions:['query','edit'],locked:[]},
-    {id:'signoff-groups',label:'簽核資格群組管理',actions:['query','edit','member'],locked:[]}
+    {id:'signoff-groups',label:'簽核資格群組管理',actions:['query','edit','member'],locked:[]},
+    {id:'company-features',label:'公司功能開放管理',actions:['query','edit'],locked:[],hints:{'edit':'決定各公司開放哪些功能；公司沒開放的功能，該公司的系統權限群組矩陣不會出現。建議只授權給系統管理員。'}}
   ]},
   {id:'personal',label:'個人專區',funcs:[
     {id:'personal-delegate',label:'我的簽核代理人',actions:['view'],locked:['view']},
@@ -84,27 +86,25 @@ const PERM_CATALOG=[
     {id:'temp-audit-trail',label:'留痕檢視',actions:['view'],locked:[]}
   ]}
 ];
-// 權限以「功能代碼|操作代碼」字串表示，例如 forms-admin|proxy。鎖定（所有人預設）的操作不需列在這裡。
-const PERM_GROUP_GRANTS={
-  '行政人員':['forms-admin|proxy'],
-  '部門主管':['forms-admin|proxy','forms-info|proxy'],
-  '高階主管':['recent-ops|direct-publish','industry-news|direct-publish','employee-activity|direct-publish'],
-  '系統管理員':['forms-all-records|query','delegate-admin|view','organization|query','organization|edit','employees|query','employees|edit','permission-groups|query','permission-groups|edit','signoff-groups|query','signoff-groups|edit','signoff-groups|member']
-};
+// 權限以「功能代碼|操作代碼」字串表示，例如 forms-admin|proxy。系統權限群組的實際內容見 permission-group-data.js。
+// 某公司的「基本權限」＝該公司已開放功能中，標示 locked 的操作（原「所有內部帳號預設具有」的項目）；用於建立預設群組與新增群組的初始勾選。
+function permBasicGrants(code){const out=[];PERM_CATALOG.forEach(l1=>l1.funcs.forEach(f=>{if(typeof companyFuncOpen==='function'&&companyFuncOpen(code,f.id))(f.locked||[]).forEach(a=>out.push(f.id+'|'+a))}));return out}
 function permActionLabel(key){return ([...PERM_ACTIONS,PERM_QUERY_ACTION,PERM_EDIT_ACTION,PERM_MEMBER_ACTION,PERM_DIRECT_ACTION,PERM_VIEWALL_ACTION,...PERM_EXEC_ACTIONS,...PERM_ROOM_ACTIONS].find(a=>a.key===key)||{}).label||key}
 function permEscape(v){return String(v).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;')}
 function permIsLocked(f,key){return (f.locked||[]).includes(key)}
 /* 繪製權限矩陣。
    container：放置矩陣的元素；grants：已授予的權限字串陣列；
-   options.readonly：唯讀（勾選框停用）；options.onlyGranted：唯讀預覽時只列出已有授權的功能。 */
+   options.readonly：唯讀（勾選框停用）；options.onlyGranted：唯讀預覽時只列出已有授權的功能；
+   options.company：公司代碼，只列出該公司已開放的功能；options.unlock：基本權限也可勾選／取消（群組內容頁、預覽用）。 */
 function renderPermMatrix(container,grants,options){
   options=options||{};
   const granted=new Set(grants||[]);
   const readonly=!!options.readonly;
-  const isOn=(f,a)=>permIsLocked(f,a)||granted.has(f.id+'|'+a);
+  const lockedOf=(f,a)=>!options.unlock&&permIsLocked(f,a);
+  const isOn=(f,a)=>lockedOf(f,a)||granted.has(f.id+'|'+a);
   let html='';
   PERM_CATALOG.forEach(l1=>{
-    const funcs=l1.funcs.filter(f=>!options.onlyGranted||f.actions.some(a=>isOn(f,a)));
+    const funcs=l1.funcs.filter(f=>(!options.company||companyFuncOpen(options.company,f.id))&&(!options.onlyGranted||f.actions.some(a=>isOn(f,a))));
     if(!funcs.length)return;
     html+=`<div class="pm-group" data-l1="${l1.id}"><div class="pm-band"><span>${permEscape(l1.label)}</span>${l1.note?`<small class="pm-bandnote">${permEscape(l1.note)}</small>`:''}</div>`;
     funcs.forEach(f=>{
@@ -113,7 +113,7 @@ function renderPermMatrix(container,grants,options){
       // 依序排列：查看編輯｜可代他人申請（或僅可異動成員、投稿直接發佈）｜SRE 執行管理｜AI 工具執行管理；功能沒有提供的操作直接略過，不留空欄。
       [f.id==='meeting-room'?{key:'view',label:'查詢編輯'}:f.actions.includes('query')?PERM_QUERY_ACTION:PERM_ACTIONS[0],PERM_EDIT_ACTION,f.actions.includes('view-all')?PERM_VIEWALL_ACTION:f.actions.includes('member')?PERM_MEMBER_ACTION:f.actions.includes('direct-publish')?PERM_DIRECT_ACTION:PERM_ACTIONS[1],...PERM_EXEC_ACTIONS,...PERM_ROOM_ACTIONS].forEach(a=>{
         if(!f.actions.includes(a.key))return;
-        const locked=permIsLocked(f,a.key);
+        const locked=lockedOf(f,a.key);
         const box=`<label class="pm-act${locked?' pm-locked':''}"${locked?' title="所有內部帳號預設具有，不可取消"':''}><input type="checkbox" data-pm-act="${f.id}|${a.key}"${locked?' data-pm-locked':''}${isOn(f,a.key)?' checked':''}${readonly||locked?' disabled':''}> <span>${a.label}</span></label>`;
         const hint=(f.hints&&f.hints[a.key])||a.hint;
         if(!hint){html+=box;return}

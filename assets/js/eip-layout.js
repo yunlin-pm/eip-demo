@@ -33,7 +33,8 @@
       {id:'organization',label:'組織管理',href:'pages/organization/list.html'},
       {id:'employees',label:'員工管理',href:'pages/employees/list.html'},
       {id:'permission-groups',label:'系統權限群組管理',href:'pages/permission-groups/list.html'},
-      {id:'signoff-groups',label:'簽核資格群組管理',href:'pages/signoff-groups/list.html'}
+      {id:'signoff-groups',label:'簽核資格群組管理',href:'pages/signoff-groups/list.html'},
+      {id:'company-features',label:'公司功能開放管理',href:'pages/company-features/list.html'}
     ]},
     personal:{label:'個人專區',href:'pages/virtual-cards/my-list.html',sections:[
       {id:'my-delegate',label:'我的簽核代理人',href:'pages/delegates/my-delegate.html'},

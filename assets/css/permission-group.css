@@ -33,3 +33,10 @@
 .pg-member-table{table-layout:fixed}
 .pg-member-table th,.pg-member-table td{word-break:break-word;overflow-wrap:anywhere}
 .pg-member-table td:last-child{white-space:normal}
+
+.pg-tag{display:inline-block;margin-left:4px;padding:1px 7px;border-radius:10px;background:#e8f1fb;color:#0969c7;font-size:12px;font-weight:700;vertical-align:1px}
+.pg-na{color:#98a2b3}
+.permission-group-list table{min-width:1500px}
+
+.cf-intro{margin:0 0 14px;color:#475467;font-size:14px;line-height:1.6}
+.company-feature-list table{min-width:1000px}

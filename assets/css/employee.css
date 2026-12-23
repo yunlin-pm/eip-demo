@@ -121,3 +121,9 @@
 .mgr-pager button:disabled{color:#b3bcc7;cursor:default}
 .mgr-pager button.current{border-color:#164d80;background:#164d80;color:#fff;cursor:default}
 .mgr-pager .gap{color:#7d8996}
+
+/* 系統權限：每家公司一列，可展開唯讀預覽該群組權限。 */
+.sysperm-preview{padding:4px 0 8px}
+.sysperm-preview>div{margin:0}
+.req-mark{color:#d92d20}
+.detail-table select.control{max-width:340px;width:100%}

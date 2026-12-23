@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>公司功能開放內容頁｜Bibian EIP Demo</title><link rel="stylesheet" href="../../assets/css/tokens.css"><link rel="stylesheet" href="../../assets/css/base.css"><link rel="stylesheet" href="../../assets/css/shell.css"><link rel="stylesheet" href="../../assets/css/eip-layout.css"><link rel="stylesheet" href="../../assets/css/claim-detail.css"><link rel="stylesheet" href="../../assets/css/permission-matrix.css"><link rel="stylesheet" href="../../assets/css/permission-group.css"></head><body class="eip-shared-layout" data-eip-root="../../" data-eip-module="organization" data-eip-sections="organization,employees,permission-groups,signoff-groups,company-features" data-eip-l2="company-features" data-eip-l3="" data-eip-user="陳庭瑋 (T037)">
+<header class="eip-shell-bar demo-preview-bar"><a class="eip-shell-brand demo-preview-brand" href="../../index.html" aria-label="返回系統功能目錄"><span class="demo-back" aria-hidden="true">‹</span><b class="demo-badge">Demo</b><strong>Bibian EIP</strong></a></header><div id="eipAppHeader"></div>
+<header class="top"><b>▦　組織員工管理</b><span class="user">網家跨境服務股份有限公司　陳庭瑋 (T037)</span></header>
+<main><div class="crumb"><a href="../overview.html">總覽</a>　›　組織員工管理　›　<a href="list.html">公司功能開放管理</a>　›　公司功能開放內容頁</div><div class="toolbar"><button class="btn" type="button" onclick="location.href='list.html'">← 返回列表</button><button class="btn primary" type="button" onclick="saveFeatures()">儲存</button></div>
+<div class="main">
+<section class="panel"><h2>公司資料</h2><div class="body pg-demand-grid">
+<label><span class="label">公司代碼</span><b id="cfCode"></b></label>
+<label><span class="label">公司名稱</span><b id="cfName"></b></label>
+</div></section>
+<section class="panel"><h2>開放功能</h2><div class="body"><p class="field-note" id="cfFirstNote" hidden>此公司尚未建立預設群組（由 RD 在公司上線時建立），目前無法開放功能。</p><p class="field-note cf-rules">勾選＝該公司開放此功能。<br>「總覽」為基礎功能，開通公司即開放、不可取消。<br>關閉某功能後，各群組已授予的該功能權限會保留但暫不生效，重新開放即恢復；新開放的功能在既有群組內預設不勾選，需由權限管理者至「<a href="../permission-groups/list.html">系統權限群組管理</a>」授權。</p><div id="cfMatrix"></div></div></section>
+</div>
+</main>
+<div class="pg-toast" id="pgToast"></div>
+<script src="../../assets/js/company-feature-data.js"></script><script src="../../assets/js/permission-matrix.js"></script><script src="../../assets/js/permission-group-data.js"></script><script src="../../assets/js/company-feature.js"></script><div id="eipAppFooter"></div><script src="../../assets/js/eip-layout.js"></script></body></html>

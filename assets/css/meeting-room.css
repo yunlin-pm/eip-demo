@@ -65,3 +65,23 @@
 .mr-panel .mr-tabs{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between}.mr-calendar-company{margin-left:auto;padding:7px 0}.mr-calendar-company select{min-width:180px;max-width:100%}@media(max-width:650px){.mr-calendar-company{margin-left:0;max-width:100%}}
 
 .mr-page .mr-slot.mr-slot-past{background:#f2f4f6!important;cursor:not-allowed}.mr-agenda-event.is-cancelled{color:#7d8b98}.mr-agenda-event.is-cancelled .mr-agenda-dot{background:#9ba9b5}.mr-agenda-event.is-cancelled .mr-agenda-name{text-decoration:line-through;color:#7d8b98}.mr-agenda-event.is-cancelled{grid-template-columns:16px 125px 120px minmax(140px,1fr) minmax(0,auto);row-gap:0}.mr-cancel-note{grid-column:5;color:#718092;font-size:12px;overflow-wrap:anywhere;padding:4px 8px;text-align:right;justify-self:end}@media(max-width:750px){.mr-agenda-event.is-cancelled{grid-template-columns:10px 105px 78px minmax(100px,1fr) minmax(0,auto);gap:5px}.mr-cancel-note{padding:2px 4px;font-size:11px}}.mr-cancel-field{display:grid;gap:6px}.mr-cancel-field textarea{width:100%;resize:vertical}.mr-cancel-field small{text-align:right;color:#718092}.mr-danger{background:#b74647!important;border-color:#b74647!important;color:white!important}#cancelBookingDialog{width:min(500px,94vw)}
+
+@media(max-width:650px){
+.mr-agenda-date{position:sticky;top:0;z-index:2;background:#fff;padding:8px 4px;border-bottom:1px solid #eef2f6}
+.mr-agenda-day{padding:0 4px 6px}
+.mr-agenda-event,.mr-agenda-event.is-cancelled{grid-template-columns:14px auto minmax(0,1fr);grid-template-areas:"dot time room" ". title title" ". note note";column-gap:8px;row-gap:0;align-items:center;min-height:0;padding:9px 4px;border-bottom:1px solid #f0f3f7;font-size:13px;cursor:pointer}
+.mr-agenda-event:last-child{border-bottom:0}
+.mr-agenda-dot{grid-area:dot}
+.mr-agenda-time{grid-area:time;font-weight:700;font-size:14px}
+.mr-agenda-room{grid-area:room;color:#6a7d90}
+.mr-agenda-title{grid-area:title;align-items:flex-start;gap:8px;padding:2px 0 0!important;font-size:14px}
+.mr-membership-tag{margin-top:1px}
+.mr-agenda-name{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;text-decoration:none}
+.mr-agenda-event .mr-cancel-note{grid-area:note;justify-self:start;text-align:left;padding:3px 0 0;font-size:12px}
+}
+#roomDeleteDialog{border:0;border-radius:9px;padding:0;width:min(520px,94vw);max-height:92vh;box-shadow:0 10px 50px #142c4640;color:#24364a}#roomDeleteDialog::backdrop{background:#1b304d77}
+.mr-room-del-btn{color:#b74647!important;border-color:#e3b9b9!important}
+.mr-room-del-list{margin:10px 0 0;padding:0;list-style:none;border:1px solid #dce5ef;border-radius:6px}
+.mr-room-del-list li{display:grid;gap:2px;padding:9px 12px;border-bottom:1px solid #eef2f6;font-size:14px}.mr-room-del-list li:last-child{border-bottom:0}
+.mr-room-del-list li span{color:#50677d}.mr-room-del-list li strong{overflow-wrap:anywhere}.mr-room-del-list li em{font-style:normal;color:#718092;font-size:13px}
+.mr-room-del-more{margin:8px 0 0;color:#b74647;font-weight:700}.mr-room-del-hint{margin:10px 0 0;color:#718092;font-size:13px}
