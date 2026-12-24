@@ -162,7 +162,7 @@
 /* 預估費用改為純顯示文字（USD 金額），不是輸入框，用紅字粗體強調，跟 .req 必填星號
    共用同一個紅色 token（claim-detail.css 定義的 --red），維持配色一致。 */
 .ai-cost-value{color:var(--red);font-size:16px;font-weight:800}
-.ai-estimate-hint{color:#164d80;font-size:12.5px}
+.ai-estimate-hint{color:var(--bbn-primary);font-size:12.5px}
 /* 「預計節省工時」改版：原本「每週／每月／依專案」是獨立一列的選項按鈕（.ai-choices），
    「目前工時...，預期導入後工時...」擠在同一句、逗號分隔。先改成頻率下拉選單併入「目前
    工時」那一行、「預期導入後工時」獨立一行（見六十四），使用者這次要求改回單行、逗號分隔

@@ -1,11 +1,12 @@
+@import url("../../design-system/tokens.css");
 /* Shared EIP application frame. Keep feature-page styles outside this file. */
-:root{--eip-nav-w:260px}
+:root{--eip-nav-w:var(--sidemenu-width)}
 .eip-app-header{position:relative;z-index:80}
-.eip-app-topbar{position:relative;display:flex;align-items:center;gap:16px;min-height:42px;padding:10px 20px;background:#1c3f66;color:#fff;font-family:"Microsoft JhengHei","Noto Sans TC",sans-serif;font-size:15px}
+.eip-app-topbar{position:relative;display:flex;align-items:center;gap:16px;box-sizing:border-box;min-height:var(--navbar-height);padding:0 20px;background:var(--bbn-primary);color:#fff;font-family:var(--font-base);font-size:15px}
 .eip-app-navbtn{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0;border:1px solid rgba(255,255,255,.35);border-radius:4px;background:transparent;color:#fff;cursor:pointer}
 .eip-app-navbtn:hover{background:rgba(255,255,255,.12)}
 .eip-app-navbtn[hidden]{display:none}
-.eip-app-module{font-size:17px;font-weight:700;white-space:nowrap}
+.eip-app-module{font-size:16px;font-weight:600;white-space:nowrap}
 .eip-app-profile{position:relative;align-self:stretch;display:flex;align-items:center;margin-left:auto}
 .eip-app-profile-trigger{height:100%;padding:4px 2px;border:0;background:transparent;color:#fff;font:inherit;font-size:13px;cursor:pointer}
 .eip-app-caret{color:rgba(255,255,255,.7);font-size:9px}
@@ -16,15 +17,15 @@
 .eip-app-profile:hover>.eip-app-dropdown,.eip-app-profile.open>.eip-app-dropdown{display:block}
 .eip-app-brandbar{display:flex;align-items:center;gap:14px;min-height:70px;padding:14px 28px;border-bottom:3px solid #f5a623;background:#fff}
 .eip-app-brand-logo{display:block;width:auto;height:40px;object-fit:contain}
-.eip-app-brand-name{color:#1e4976;font-size:20px;font-weight:700;white-space:nowrap}
+.eip-app-brand-name{color:var(--bbn-primary);font-size:20px;font-weight:700;white-space:nowrap}
 .eip-app-footer{padding:14px 20px;border-top:1px solid #dfe3e8;background:#f8f9fa;color:#808793;text-align:center;font-size:12px}
 /* During migration, keep the original page DOM for its feature scripts but let the shared frame own the visible header/footer. */
 .eip-shared-layout>.topbar,.eip-shared-layout>.header,.eip-shared-layout>.system-topbar,.eip-shared-layout>.brandbar,.eip-shared-layout>.top,.eip-shared-layout>#appShell>.topbar,.eip-shared-layout>#appShell>.header,.eip-shared-layout>#appShell>.site-footer,.eip-shared-layout>.footer{display:none!important}
 /* 左側樹狀選單：釘選時固定佔左側；取消釘選時收成按鈕（☰）呼叫的抽屜 */
-.eip-side-nav{position:fixed;z-index:150;top:0;bottom:0;left:0;display:none;flex-direction:column;width:var(--eip-nav-w);max-width:86vw;background:#fff;border-right:1px solid #dfe3e8;color:#2b3440;font-family:"Microsoft JhengHei","Noto Sans TC",sans-serif}
+.eip-side-nav{position:fixed;z-index:150;top:0;bottom:0;left:0;display:none;flex-direction:column;width:var(--eip-nav-w);max-width:86vw;background:#fff;border-right:1px solid #dfe3e8;color:#2b3440;font-family:var(--font-base)}
 .eip-side-nav.is-visible{display:flex}
 body.eip-nav-open .eip-side-nav{box-shadow:6px 0 18px rgba(17,24,39,.22)}
-.eip-side-head{display:flex;align-items:center;justify-content:space-between;flex:0 0 auto;min-height:48px;padding:0 14px 0 16px;background:#1c3f66;color:#fff}
+.eip-side-head{display:flex;align-items:center;justify-content:space-between;flex:0 0 auto;box-sizing:border-box;min-height:var(--navbar-height);padding:0 14px 0 16px;background:var(--sidemenu-head);color:#fff}
 .eip-side-head strong{font-size:16px}
 .eip-side-tools{display:flex;gap:4px}
 .eip-side-tools button{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;border:0;border-radius:4px;background:transparent;color:#fff;cursor:pointer;opacity:.85}
@@ -34,19 +35,18 @@ body.eip-nav-open .eip-side-nav{box-shadow:6px 0 18px rgba(17,24,39,.22)}
 .eip-side-pin.is-on{opacity:1}
 .eip-side-pin.is-on svg{transform:none}
 .eip-side-tree{flex:1 1 auto;overflow-y:auto;padding:10px 8px 24px}
-.eip-nav-row{display:flex;align-items:center;gap:6px;box-sizing:border-box;width:100%;min-height:38px;margin:1px 0;padding:8px 10px;border:0;border-radius:6px;background:transparent;color:#2b3440;font:inherit;font-size:14px;text-align:left;text-decoration:none;cursor:pointer}
-.eip-nav-row:hover{background:#f1f4f8}
-.eip-nav-l1-row{font-size:15px;font-weight:700;color:#1d2939}
-.eip-nav-l1-row.is-current-module{color:#1c3f66}
-.eip-nav-l2-row{padding-left:30px;color:#344054}
-.eip-nav-l2-row.eip-nav-toggle{font-weight:600;color:#1e4976}
-a.eip-nav-l2-row{font-weight:400}
-.eip-nav-l3-row{padding-left:52px;font-size:14px;color:#475467}
+.eip-nav-row{display:flex;align-items:center;gap:6px;box-sizing:border-box;width:100%;min-height:37px;margin:0;padding:8px 12px;border:0;border-radius:var(--radius-panel);background:transparent;color:#374151;font:inherit;font-size:14px;text-align:left;text-decoration:none;cursor:pointer}
+.eip-nav-row:hover{background:#f3f4f6}
+.eip-nav-l1-row{font-weight:500;color:#111827}
+.eip-nav-l1-row.is-current-module{color:var(--bbn-primary)}
+.eip-nav-l2-row{padding-left:24px}
+a.eip-nav-l2-row,.eip-nav-l2-row.is-soon{padding-left:41px}
+.eip-nav-l3-row{padding-left:57px}
 .eip-nav-row.is-soon{color:#98a2b3;cursor:default}.eip-nav-row.is-soon:hover{background:transparent}
-.eip-nav-row.is-current{background:#eaf2fd;color:#1c4f9c;font-weight:700}
+.eip-nav-row.is-current{background:var(--sidemenu-active-bg);color:var(--bbn-primary);font-weight:700}
 .eip-nav-chev{flex:0 0 auto;width:7px;height:7px;margin-right:4px;border-right:2px solid #667085;border-bottom:2px solid #667085;transform:rotate(-45deg);transition:transform .15s}
 .eip-nav-group.is-open>.eip-nav-toggle>.eip-nav-chev{transform:rotate(45deg)}
-.eip-nav-l1>.eip-nav-l1-row:not(.eip-nav-toggle){padding-left:25px}
+.eip-nav-l1>.eip-nav-l1-row:not(.eip-nav-toggle){padding-left:29px}
 .eip-nav-children{display:none}
 .eip-nav-group.is-open>.eip-nav-children{display:block}
 .eip-nav-backdrop{position:fixed;z-index:140;inset:0;display:none;background:rgba(17,24,39,.32)}

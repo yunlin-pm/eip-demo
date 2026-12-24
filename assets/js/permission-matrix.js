@@ -27,7 +27,7 @@ const PERM_VIEWALL_ACTION={key:'view-all',label:'查看全部案件'};
 // L1＝系統一級功能分類；funcs＝其下的功能列。層級、名稱、順序與左側選單一致（2026-12-07）：
 // L1＝選單 L1，label＝選單 L2（單一 L2 且沒有 L3 的功能，直接就是該列名稱），sub＝選單 L3，顯示時以「－」連接，例如「行政相關表單－所有表單」。
 // 表單類（行政／資訊相關表單）的操作權限（查看編輯、可代他人申請、執行管理）是以整類表單為單位授權，因此 L3 合併成一列「所有表單」。
-// actions＝該功能提供的操作；locked＝所有內部帳號預設具有、不可取消的操作；soon＝選單上尚未開放的項目，只列名稱、不提供勾選。
+// actions＝該功能提供的操作；locked＝所有內部帳號預設具有、不可取消的操作；soon＝選單上尚未開放的項目，只列名稱、不提供勾選；only＝只有該公司可開放、可授權的功能（集團共用設定，例如知識庫設定只在 CBS）；labels＝該功能的操作改用其他顯示名稱（代碼與連動不變）。
 const PERM_CATALOG=[
   {id:'overview',label:'總覽',funcs:[
     {id:'overview',label:'總覽',actions:['view'],locked:['view']}
@@ -39,6 +39,10 @@ const PERM_CATALOG=[
     {id:'contract-review',label:'合約審閱管理',actions:['view','view-all'],locked:['view'],hints:{'view-all':'可查詢所有人的合約審閱案件（唯讀）。未勾選者僅能新增、編輯自己負責或被指定審閱的案件。'}},
     {id:'delegate-admin',label:'代理人設定',sub:'人員代理設定',actions:['view'],locked:[]},
     {id:'delegate-mine',label:'代理人設定',sub:'我的代理人',actions:['view'],locked:['view']}
+  ]},
+  // 知識庫：勾選只代表能進入；看得到、能編輯哪些內容由各分類的設定決定（見《EIP_知識庫.md》3）。協作討論尚未開放，開放後再加。
+  {id:'collab',label:'知識與協作',funcs:[
+    {id:'knowledge',label:'知識庫',actions:['view'],locked:['view'],hints:{'view':'可進入知識庫。看得到、可編輯哪些內容，由各分類的閱覽範圍與內容維護者決定。'}}
   ]},
   {id:'specialist',label:'專員作業',funcs:[
     {id:'yahoo-api',label:'Yahoo API 帳號管理',actions:['query','edit'],locked:[]}
@@ -60,7 +64,8 @@ const PERM_CATALOG=[
     {id:'company-timeline',label:'公司大事紀',actions:['query','edit'],locked:[]},
     {id:'recent-ops',label:'近期營運動態',actions:['query','edit','direct-publish'],locked:[],hints:{'direct-publish':'從總覽投稿近期營運動態時直接發佈，不需管理者處理；適用老闆或特定高階主管'}},
     {id:'industry-news',label:'產業動態管理',actions:['query','edit','direct-publish'],locked:[],hints:{'direct-publish':'從總覽投稿產業動態時直接發佈，不需管理者處理；適用老闆或特定高階主管'}},
-    {id:'employee-activity',label:'員工活動紀錄',actions:['query','edit','direct-publish'],locked:[],hints:{'direct-publish':'從總覽投稿 Bibian 生活誌時直接發佈，不需管理者處理；適用老闆或特定高階主管'}}
+    {id:'employee-activity',label:'員工活動紀錄',actions:['query','edit','direct-publish'],locked:[],hints:{'direct-publish':'從總覽投稿 Bibian 生活誌時直接發佈，不需管理者處理；適用老闆或特定高階主管'}},
+    {id:'knowledge-admin',label:'知識庫設定',only:'CBS',actions:['query','edit'],locked:[],labels:{'edit':'管理第一層分類'},hints:{'edit':'可維護三家公司共用的第一層分類並指派分類管理者；不包含知識內容的閱覽與編輯。分類管理者不用在這裡勾選，請到「知識庫設定」指派。'}}
   ]},
   {id:'organization',label:'組織員工管理',funcs:[
     {id:'organization',label:'組織管理',actions:['query','edit'],locked:[]},
@@ -114,7 +119,7 @@ function renderPermMatrix(container,grants,options){
       [f.id==='meeting-room'?{key:'view',label:'查詢編輯'}:f.actions.includes('query')?PERM_QUERY_ACTION:PERM_ACTIONS[0],PERM_EDIT_ACTION,f.actions.includes('view-all')?PERM_VIEWALL_ACTION:f.actions.includes('member')?PERM_MEMBER_ACTION:f.actions.includes('direct-publish')?PERM_DIRECT_ACTION:PERM_ACTIONS[1],...PERM_EXEC_ACTIONS,...PERM_ROOM_ACTIONS].forEach(a=>{
         if(!f.actions.includes(a.key))return;
         const locked=lockedOf(f,a.key);
-        const box=`<label class="pm-act${locked?' pm-locked':''}"${locked?' title="所有內部帳號預設具有，不可取消"':''}><input type="checkbox" data-pm-act="${f.id}|${a.key}"${locked?' data-pm-locked':''}${isOn(f,a.key)?' checked':''}${readonly||locked?' disabled':''}> <span>${a.label}</span></label>`;
+        const box=`<label class="pm-act${locked?' pm-locked':''}"${locked?' title="所有內部帳號預設具有，不可取消"':''}><input type="checkbox" data-pm-act="${f.id}|${a.key}"${locked?' data-pm-locked':''}${isOn(f,a.key)?' checked':''}${readonly||locked?' disabled':''}> <span>${(f.labels&&f.labels[a.key])||a.label}</span></label>`;
         const hint=(f.hints&&f.hints[a.key])||a.hint;
         if(!hint){html+=box;return}
         // 有說明的操作：名稱後加「i」圖示（在 label 外，點圖示不會誤勾選）。

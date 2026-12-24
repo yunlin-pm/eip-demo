@@ -6,7 +6,7 @@
 <title>比比昂企業內部管理系統 - Demo</title>
 <style>
   :root {
-    --topbar-navy: #1c3f66;
+    --topbar-navy: var(--bbn-primary);
     --accent-orange: #f5a623;
     --card-blue: #2f6fed;
     --card-yellow: #f2b90c;
@@ -17,7 +17,7 @@
   * { box-sizing: border-box; }
   body {
     margin: 0;
-    font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: var(--font-base);
     background: #f5f6f8;
     color: var(--text-dark);
   }
@@ -274,7 +274,7 @@
   .header-logo .brand-text {
     font-size: 20px;
     font-weight: 700;
-    color: #1e4976;
+    color: var(--bbn-primary);
     white-space: nowrap;
     line-height: 1;
   }
@@ -1682,7 +1682,7 @@
   .login-logo-text {
     font-size: 16px;
     font-weight: 700;
-    color: #1e4976;
+    color: var(--bbn-primary);
   }
   .login-google-btn {
     width: 100%;
@@ -1745,7 +1745,7 @@
   }
   .login-submit-btn {
     width: 100%;
-    background: #1e4976;
+    background: var(--bbn-primary);
     color: #fff;
     border: none;
     border-radius: 4px;

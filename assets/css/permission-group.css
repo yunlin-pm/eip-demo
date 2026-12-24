@@ -18,7 +18,7 @@
 .detail-table th,.detail-table td{padding:9px;border-bottom:1px solid #e2e8f0;text-align:left;vertical-align:top}
 .detail-table th{background:#f5f7f9;color:#344054}
 .detail-table td:last-child{white-space:nowrap}
-.mini,.link-button{border:0;background:transparent;color:#0969c7;font-weight:700;cursor:pointer;font:inherit}
+.mini,.link-button{border:0;background:transparent;color:var(--bbn-link);font-weight:700;cursor:pointer;font:inherit}
 .mini{padding:6px;margin-top:10px}
 .link-button{padding:4px}
 .table-scroll{overflow-x:auto}
@@ -34,7 +34,7 @@
 .pg-member-table th,.pg-member-table td{word-break:break-word;overflow-wrap:anywhere}
 .pg-member-table td:last-child{white-space:normal}
 
-.pg-tag{display:inline-block;margin-left:4px;padding:1px 7px;border-radius:10px;background:#e8f1fb;color:#0969c7;font-size:12px;font-weight:700;vertical-align:1px}
+.pg-tag{display:inline-block;margin-left:4px;padding:1px 7px;border-radius:10px;background:#e8f1fb;color:var(--bbn-link);font-size:12px;font-weight:700;vertical-align:1px}
 .pg-na{color:#98a2b3}
 .permission-group-list table{min-width:1500px}
 

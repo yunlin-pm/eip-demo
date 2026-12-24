@@ -10,7 +10,7 @@ function renderCompanies(){
   }).join('')
 }
 let cfCode='',cfInitial=[];
-function cfOpenable(f){return f.id!=='company-features'&&!f.soon}
+function cfOpenable(f){return f.id!=='company-features'&&!f.soon&&(!f.only||f.only===cfCode)}
 function renderCfMatrix(open){
   const box=document.getElementById('cfMatrix');
   box.innerHTML=PERM_CATALOG.map(l1=>{

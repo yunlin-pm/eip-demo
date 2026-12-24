@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>知識庫設定｜Bibian EIP Demo</title>
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/shell.css">
+  <link rel="stylesheet" href="../../assets/css/eip-layout.css">
+  <link rel="stylesheet" href="../../assets/css/memo.css">
+  <link rel="stylesheet" href="../../assets/css/claim-list.css">
+  <link rel="stylesheet" href="../../assets/css/list-management.css">
+  <link rel="stylesheet" href="../../assets/css/announcement.css">
+  <link rel="stylesheet" href="../../assets/css/knowledge.css">
+</head>
+<body class="eip-shared-layout eip-list-page kb-page kb-admin" data-eip-root="../../" data-eip-module="announcement" data-eip-sections="" data-eip-l2="knowledge-admin" data-eip-l3="" data-kb-role="admin">
+  <header class="eip-shell-bar demo-preview-bar"><a class="eip-shell-brand demo-preview-brand" href="../../index.html" aria-label="返回系統功能目錄"><span class="demo-back" aria-hidden="true">‹</span><b class="demo-badge">Demo</b><strong>Bibian EIP</strong></a><span class="kb-sample">內容皆為提案示意</span><button class="kb-reset kb-push" id="kbReset" type="button">還原範例資料</button></header>
+  <div id="eipAppHeader"></div>
+  <main>
+    <div class="breadcrumb"><a href="../overview.html">總覽</a>　›　企業資訊管理　›　知識庫設定</div>
+    <div class="title-row"><div><h1>知識庫設定</h1><p>建立第一層分類並指派分類管理者。第二、三層分類與內容，由分類管理者在知識庫內維護。</p></div><a class="btn primary" href="detail.html?mode=new">＋ 新增第一層分類</a></div>
+    <div class="list-note">知識庫管理者看得到各分類由誰管理、裡面有誰，但不會因此取得內容的閱覽或編輯權限。</div>
+    <form class="filters kb-afilters" id="search" aria-label="查詢條件">
+      <div class="field"><label for="sName">分類名稱</label><input id="sName" placeholder="請輸入分類名稱"></div>
+      <div class="field"><label for="sMgr">分類管理者</label><input id="sMgr" placeholder="請輸入姓名／員編"></div>
+      <div class="field"><label for="sScope">閱覽範圍</label><select id="sScope"><option value="">全部</option><option value="company">指定公司</option><option value="dept">指定部門</option><option value="people">指定人員</option></select></div>
+      <div class="field"><label for="sOn">啟用狀態</label><select id="sOn"><option value="">全部</option><option value="1">啟用</option><option value="0">停用</option></select></div>
+      <div class="filter-actions"><button class="btn" id="clear" type="button">清除</button><button class="btn primary" type="submit">查詢</button></div>
+    </form>
+    <div class="resultbar"><span id="count" aria-live="polite"></span><button class="btn compact" id="openLog" type="button">查看異動紀錄</button></div>
+    <div class="table-wrap"><table class="kb-admin-table"><thead><tr><th>順序</th><th>操作</th><th>狀態</th><th>分類名稱</th><th>分類管理者</th><th>內容維護者</th><th>閱覽範圍</th><th>知識數</th><th>最後更新</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <div class="mobile-claim-list" id="cards"></div>
+  </main>
+  <div id="eipAppFooter"></div><script src="../../assets/js/employee-data.js"></script><script src="../../assets/js/department-data.js"></script><script src="../../assets/js/knowledge-data.js"></script><script src="../../assets/js/eip-layout.js"></script><script src="../../assets/js/knowledge-admin.js"></script>
+</body>
+</html>

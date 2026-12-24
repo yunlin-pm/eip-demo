@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>第一層分類｜Bibian EIP Demo</title>
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/shell.css">
+  <link rel="stylesheet" href="../../assets/css/eip-layout.css">
+  <link rel="stylesheet" href="../../assets/css/memo.css">
+  <link rel="stylesheet" href="../../assets/css/claim-list.css">
+  <link rel="stylesheet" href="../../assets/css/list-management.css">
+  <link rel="stylesheet" href="../../assets/css/announcement.css">
+  <link rel="stylesheet" href="../../assets/css/knowledge.css">
+</head>
+<body class="eip-shared-layout kb-page kb-edit kb-catform" data-eip-root="../../" data-eip-module="announcement" data-eip-sections="" data-eip-l2="knowledge-admin" data-eip-l3="" data-kb-role="admin">
+  <header class="eip-shell-bar demo-preview-bar"><a class="eip-shell-brand demo-preview-brand" href="../../index.html" aria-label="返回系統功能目錄"><span class="demo-back" aria-hidden="true">‹</span><b class="demo-badge">Demo</b><strong>Bibian EIP</strong></a><span class="kb-sample">內容皆為提案示意</span><button class="kb-reset kb-push" id="kbReset" type="button">還原範例資料</button></header>
+  <div id="eipAppHeader"></div>
+  <main class="kb-doc">
+    <div class="breadcrumb"><a href="../overview.html">總覽</a>　›　企業資訊管理　›　<a href="list.html">知識庫設定</a>　›　<span id="crumbNow"></span></div>
+    <div id="denied"></div>
+    <div id="form" hidden>
+    <div class="kb-toolbar"><a class="btn" id="back" href="list.html">← 返回</a><button class="btn primary" id="save" type="button">儲存</button><span class="kb-grow"></span><button class="btn danger" id="del" type="button" hidden>刪除分類</button></div>
+    <section class="panel"><h2><span id="pageTitle"></span></h2><div class="panel-body ann-rows">
+      <div class="ann-row"><span class="label req">分類名稱</span><div class="ann-field"><input class="control" id="name" maxlength="20" aria-label="分類名稱" placeholder="以長期的業務或知識領域命名"><small class="field-note" id="nameNote">最多 20 字，不可與其他第一層分類重複</small></div></div>
+      <div class="ann-row"><span class="label">說明</span><div class="ann-field"><input class="control" id="desc" maxlength="50" aria-label="說明" placeholder="選填，顯示於知識庫的分類標題下方"></div></div>
+      <div class="ann-row"><span class="label req">分類管理者</span><div class="ann-field"><div id="managers"></div><small class="field-note">可多位，至少一位啟用中的人員。負責此分類的子分類、內容與授權。下拉最多顯示 5 筆，可輸入姓名、員編或 Email 縮小範圍，或點「搜尋更多…」開窗查詢。</small></div></div>
+      <div class="ann-row"><span class="label req">閱覽範圍</span><div class="ann-field"><div id="scope"></div></div></div>
+      <div class="ann-row"><span class="label req">啟用狀態</span><div class="ann-field"><div class="kb-choices"><label><input type="radio" name="on" value="1" checked> 啟用</label><label><input type="radio" name="on" value="0"> 停用</label></div><small class="field-note">停用後，整個分類與內容都不會出現在知識庫；資料保留，可再啟用。</small></div></div>
+    </div></section>
+    </div>
+  </main>
+  <div id="eipAppFooter"></div><script src="../../assets/js/employee-data.js"></script><script src="../../assets/js/department-data.js"></script><script src="../../assets/js/knowledge-data.js"></script><script src="../../assets/js/eip-layout.js"></script><script src="../../assets/js/knowledge-category.js"></script>
+</body>
+</html>

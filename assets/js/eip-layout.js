@@ -7,6 +7,10 @@
       {id:'all-records',label:'全部表單紀錄',href:'pages/all-records/list.html',always:true},
       {id:'delegate',label:'代理人設定',items:[{id:'delegate-settings',label:'人員代理設定',href:'pages/delegates/settings.html'},{id:'my-delegate',label:'我的代理人',href:'pages/delegates/my-delegate.html'}]}
     ]},
+    collab:{label:'知識與協作',href:'pages/knowledge/list.html',sections:[
+      {id:'discussion',label:'協作討論',soon:true},
+      {id:'knowledge',label:'知識庫',href:'pages/knowledge/list.html',always:true}
+    ]},
     specialist:{label:'專員作業',href:'pages/yahoo-accounts/list.html',sections:[
       {id:'yahoo-account',label:'Yahoo API 帳號管理',href:'pages/yahoo-accounts/list.html'}
     ]},
@@ -27,7 +31,8 @@
       {id:'company-timeline',label:'公司大事紀',href:'pages/milestone-admin/list.html'},
       {id:'ops-news',label:'近期營運動態',href:'pages/ops-news-admin/list.html'},
       {id:'industry-news',label:'產業動態管理',href:'pages/industry-news-admin/list.html'},
-      {id:'activity-log',label:'員工活動紀錄',href:'pages/activity-admin/list.html'}
+      {id:'activity-log',label:'員工活動紀錄',href:'pages/activity-admin/list.html'},
+      {id:'knowledge-admin',label:'知識庫設定',href:'pages/knowledge-admin/list.html',always:true}
     ]},
     organization:{label:'組織員工管理',href:'pages/organization/list.html',sections:[
       {id:'organization',label:'組織管理',href:'pages/organization/list.html'},
@@ -53,6 +58,8 @@
   const allowed=(document.body.dataset.eipSections||'').split(',').map(x=>x.trim()).filter(Boolean);
   const user=document.body.dataset.eipUser||'陳庭瑋 (T037)';
   const current=modules[moduleId]||modules.overview;
+  /* Logo 與平台名稱列只在總覽首頁（pages/overview.html 及 overview-*.html 各版本）顯示，其他頁面不顯示 */
+  const isHome=/\/overview(-[\w-]+)?(\.html)?$/.test(location.pathname);
   const header=document.getElementById('eipAppHeader');
   const store={get(k){try{return window.localStorage.getItem(k)}catch(e){return null}},set(k,v){try{window.localStorage.setItem(k,v)}catch(e){}}};
   const ICON_PIN='<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M9.6 1.2l5.2 5.2-1.1 1.1-.9-.3-2.6 2.6.2 2.6-1 1L6.5 10.6 2.3 14.8 1.2 13.7l4.2-4.2L2.7 6.8l1-1 2.6.2 2.6-2.6-.3-.9z"/></svg>';
@@ -80,7 +87,7 @@
   }
   if(header){
     header.className='eip-app-header';
-    header.innerHTML='<div class="eip-app-topbar"><button class="eip-app-navbtn" type="button" aria-label="開啟選單" aria-controls="eipSideNav">'+ICON_MENU+'</button><div class="eip-app-module">'+current.label+'</div><div class="eip-app-profile"><button class="eip-app-profile-trigger" type="button">Hi '+user+' <span class="eip-app-caret">▼</span></button><div class="eip-app-dropdown align-right"><a href="'+href('pages/meeting-rooms/index.html')+'">會議室預約</a><a href="'+href('pages/settings/profile.html')+'">個人資料維護</a><a href="'+href('pages/login.html')+'">登出</a></div></div></div><div class="eip-app-brandbar"><img class="eip-app-brand-logo" src="'+href('assets/img/bibian-logo.svg')+'" alt="Bibian"><strong class="eip-app-brand-name">Bibian EIP 比比昂企業資訊入口平台</strong></div>';
+    header.innerHTML='<div class="eip-app-topbar"><button class="eip-app-navbtn" type="button" aria-label="開啟選單" aria-controls="eipSideNav">'+ICON_MENU+'</button><div class="eip-app-module">'+current.label+'</div><div class="eip-app-profile"><button class="eip-app-profile-trigger" type="button">Hi '+user+' <span class="eip-app-caret">▼</span></button><div class="eip-app-dropdown align-right"><a href="'+href('pages/meeting-rooms/index.html')+'">會議室預約</a><a href="'+href('pages/settings/profile.html')+'">個人資料維護</a><a href="'+href('pages/login.html')+'">登出</a></div></div></div>'+(isHome?'<div class="eip-app-brandbar"><img class="eip-app-brand-logo" src="'+href('assets/img/bibian-logo.svg')+'" alt="Bibian"><strong class="eip-app-brand-name">Bibian EIP 比比昂企業資訊入口平台</strong></div>':'');
     const nav=document.createElement('aside');
     nav.id='eipSideNav';nav.className='eip-side-nav';nav.setAttribute('aria-label','功能選單');
     nav.innerHTML='<div class="eip-side-head"><strong>選單</strong><span class="eip-side-tools"><button class="eip-side-pin" type="button" aria-label="釘選選單" aria-pressed="false" title="釘選選單">'+ICON_PIN+'</button><button class="eip-side-close" type="button" aria-label="關閉選單" title="關閉選單">'+ICON_CLOSE+'</button></span></div><nav class="eip-side-tree">'+treeHtml()+'</nav>';

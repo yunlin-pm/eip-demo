@@ -13,7 +13,7 @@
 
 /* 工單項目與工時 */
 .work-order-page .panel h2 .hours-total{margin-left:auto;font-size:13px;font-weight:400;color:#475467}
-.hours-total b{font-size:16px;color:#174f7f}
+.hours-total b{font-size:16px;color:var(--bbn-primary)}
 .wo-table{border:1px solid #d5dde6;border-radius:7px}
 .wo-head,.wo-row{display:grid;grid-template-columns:40px minmax(150px,1fr) minmax(200px,1.5fr) 104px minmax(200px,1.2fr) 48px;gap:10px;align-items:start;padding:10px 12px}
 .wo-head{background:#f2f5f8;font-weight:800;border-radius:7px 7px 0 0}
@@ -36,7 +36,7 @@
 .row-file .file-thumb{flex:0 0 auto;width:30px;height:22px;font-size:9px}
 .row-file-remove{border:0;background:none;color:#d9364b;cursor:pointer;font-size:16px;line-height:1;padding:0 2px}
 .row-attach .upload-btn{padding:6px 8px;font-size:12px;white-space:nowrap}
-.doc-link{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#164d80;padding-top:9px}
+.doc-link{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--bbn-link);padding-top:9px}
 .doc-link[hidden]{display:none}
 .attach-empty{padding-top:9px;color:#98a2b3}
 .add-item{margin:10px 12px}

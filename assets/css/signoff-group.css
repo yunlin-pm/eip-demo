@@ -25,7 +25,7 @@
 .detail-table th,.detail-table td{padding:9px;border-bottom:1px solid #e2e8f0;text-align:left;vertical-align:top}
 .detail-table th{background:#f5f7f9;color:#344054}
 .detail-table td:last-child{white-space:nowrap}
-.mini,.link-button{border:0;background:transparent;color:#0969c7;font-weight:700;cursor:pointer;font:inherit}
+.mini,.link-button{border:0;background:transparent;color:var(--bbn-link);font-weight:700;cursor:pointer;font:inherit}
 .mini{padding:6px;margin-top:10px}
 .link-button{padding:4px}
 .table-scroll{overflow-x:auto}
@@ -40,7 +40,7 @@
 .sg-suggest li:hover,.sg-suggest li.active{background:#eef5fb}
 .sg-suggest li.none{color:#617286;cursor:default}
 .sg-suggest li.none:hover{background:transparent}
-.sg-suggest li.more{border-top:1px solid #e4e8ed;color:#164d80;margin-top:4px;padding-top:9px}
+.sg-suggest li.more{border-top:1px solid #e4e8ed;color:var(--bbn-link);margin-top:4px;padding-top:9px}
 .sg-suggest li.more:hover{background:#f3f8fd}
 
 /* 搜尋視窗：比照 organization.css 的部門主管搜尋視窗（同上，複製必要規則） */
@@ -58,7 +58,7 @@
 .sg-pager button{min-width:32px;height:32px;padding:0 8px;border:1px solid #c8d1db;border-radius:4px;background:#fff;color:#344054;cursor:pointer}
 .sg-pager button:hover:not(:disabled){background:#f3f8fd}
 .sg-pager button:disabled{color:#b3bcc7;cursor:default}
-.sg-pager button.current{border-color:#164d80;background:#164d80;color:#fff;cursor:default}
+.sg-pager button.current{border-color:var(--bbn-primary);background:var(--bbn-primary);color:#fff;cursor:default}
 .sg-pager .gap{color:#7d8996}
 
 .signoff-group-list .filters{border-top:1px solid var(--line)}

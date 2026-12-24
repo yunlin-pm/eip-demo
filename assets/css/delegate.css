@@ -18,11 +18,11 @@
 .delegate-actions{display:flex;gap:8px;flex-wrap:wrap}
 .status-badge{display:inline-flex;padding:3px 9px;border-radius:12px;font-size:12px;font-weight:800}
 .status-badge.active{background:#e4f4e8;color:#146c35}
-.status-badge.scheduled{background:#e7f1fb;color:#164d80}
+.status-badge.scheduled{background:#e7f1fb;color:var(--bbn-primary)}
 .status-badge.cancelled{background:#eef1f4;color:#667085}
 .delegate-period-dialog{width:min(760px,100%)}
 .delegate-period-dialog footer{display:flex;justify-content:flex-end;gap:8px;padding:14px 18px;border-top:1px solid #d8e0e8}
-.period-company{margin:0 0 14px;color:#164d80;font-weight:800}
+.period-company{margin:0 0 14px;color:var(--bbn-primary);font-weight:800}
 .period-grid{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:14px}
 .period-grid label{display:grid;gap:5px}
 .field-error{margin:10px 0 0;color:#c6283d;font-size:13px}

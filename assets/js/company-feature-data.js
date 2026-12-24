@@ -8,8 +8,8 @@ const COMPANY_DEFS=[
 ];
 // 各公司已開放的功能（功能代碼同權限矩陣目錄）。CBS 為基礎上線版本，全部開放；BBN 部分開放；ASL 尚未開通（尚無任何功能）。
 const COMPANY_FEATURES={
-  CBS:['overview','forms-admin','forms-info','forms-all-records','contract-review','delegate-admin','delegate-mine','yahoo-api','ai-accounts','vendor','payroll','vq-ledger','vc-company-doc','vc-company-quota','announcements','company-timeline','recent-ops','industry-news','employee-activity','organization','employees','permission-groups','signoff-groups','company-features','personal-delegate','personal-card-doc','personal-card-quota','personal-submissions','meeting-room','personal-profile','temp-approval-overview','temp-approval-log','temp-fixed-assets','temp-recurring-claims','temp-audit-trail'],
-  BBN:['overview','forms-admin','forms-info','forms-all-records','delegate-admin','delegate-mine','vendor','payroll','announcements','recent-ops','industry-news','employee-activity','organization','employees','permission-groups','signoff-groups','personal-delegate','personal-submissions','personal-profile'],
+  CBS:['overview','forms-admin','forms-info','forms-all-records','contract-review','delegate-admin','delegate-mine','knowledge','yahoo-api','ai-accounts','vendor','payroll','vq-ledger','vc-company-doc','vc-company-quota','announcements','company-timeline','recent-ops','industry-news','employee-activity','knowledge-admin','organization','employees','permission-groups','signoff-groups','company-features','personal-delegate','personal-card-doc','personal-card-quota','personal-submissions','meeting-room','personal-profile','temp-approval-overview','temp-approval-log','temp-fixed-assets','temp-recurring-claims','temp-audit-trail'],
+  BBN:['overview','forms-admin','forms-info','forms-all-records','delegate-admin','delegate-mine','knowledge','vendor','payroll','announcements','recent-ops','industry-news','employee-activity','organization','employees','permission-groups','signoff-groups','personal-delegate','personal-submissions','personal-profile'],
   ASL:[]
 };
 const COMPANY_META={

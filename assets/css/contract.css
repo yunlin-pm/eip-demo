@@ -24,7 +24,7 @@
 .doc-count-row #docOtherName{width:380px;max-width:100%;margin-left:8px}
 .doc-count-row em{font-style:normal;color:#475467}
 .doc-count-total{margin-top:2px;font-weight:700;white-space:nowrap}
-.doc-count-total b{font-size:16px;color:#174f7f}
+.doc-count-total b{font-size:16px;color:var(--bbn-primary)}
 /* 會簽單位：部門下拉與主管對齊，唯讀時以純文字呈現 */
 .contract-page .unit-panel td:last-child{white-space:nowrap;width:1%}
 .contract-page .unit-panel .department-select{min-width:0}

@@ -1,6 +1,8 @@
+@import url("../../design-system/tokens.css");
+/* 顏色與字型以 design-system/tokens.css 為準；下方舊名稱指到規範的名稱 */
 :root {
-  --eip-navy: #173f6d;
-  --eip-blue: #0969c7;
+  --eip-navy: var(--bbn-primary);
+  --eip-blue: var(--bbn-link);
   --eip-blue-soft: #eaf3fb;
   --eip-ink: #202936;
   --eip-muted: #667085;
@@ -12,5 +14,5 @@
   --eip-danger: #d9364b;
   --eip-radius: 8px;
   --eip-shadow: 0 8px 24px rgba(31, 42, 55, .08);
-  --eip-font: "Noto Sans TC", "Microsoft JhengHei", Arial, sans-serif;
+  --eip-font: var(--font-base);
 }

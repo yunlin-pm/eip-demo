@@ -1,6 +1,7 @@
+@import url("../../design-system/tokens.css");
 
   :root {
-    --topbar-navy: #1c3f66;
+    --topbar-navy: var(--bbn-primary);
     --accent-orange: #f5a623;
     --card-blue: #2f6fed;
     --card-yellow: #f2b90c;
@@ -11,7 +12,7 @@
   * { box-sizing: border-box; }
   body {
     margin: 0;
-    font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family:var(--font-base);
     background: #f5f6f8;
     color: var(--text-dark);
   }

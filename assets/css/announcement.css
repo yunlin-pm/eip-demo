@@ -19,14 +19,14 @@
 .ann-table .col-title{width:30%}
 .ann-table td.col-summary,.ann-table th:last-child{padding-right:16px}
 .ann-table td{overflow:hidden;text-overflow:ellipsis}
-.ann-table td.col-title a{color:#164d80;font-weight:700;text-decoration:none}
+.ann-table td.col-title a{color:var(--bbn-link);font-weight:700;text-decoration:none}
 .ann-table td.col-title a:hover{text-decoration:underline}
 .ann-table td.col-summary{color:#5b6b7c}
 .ann-table tr.is-pinned td{background:#fffafa}
 .ann-pager{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:6px;padding:20px 0 4px}
 .ann-pager button{min-width:34px;height:34px;padding:0 8px;border:1px solid #d0d8e2;border-radius:4px;background:#fff;color:#26384b;font:inherit;cursor:pointer}
-.ann-pager button:hover:not(:disabled){border-color:#176aa6;color:#176aa6}
-.ann-pager button.current{border-color:#176aa6;background:#176aa6;color:#fff;font-weight:800}
+.ann-pager button:hover:not(:disabled){border-color:var(--bbn-primary);color:var(--bbn-primary)}
+.ann-pager button.current{border-color:var(--bbn-primary);background:var(--bbn-primary);color:#fff;font-weight:800}
 .ann-pager button:disabled{color:#b8c1cc;cursor:default}
 .ann-pager-info{margin-left:8px;color:#697586;font-size:13px}
 .ann-card{padding-bottom:12px!important}
@@ -51,12 +51,12 @@
 .ann-content p{margin:0 0 10px}.ann-content ul,.ann-content ol{margin:0 0 10px;padding-left:24px}
 .ann-files{display:flex;flex-wrap:wrap;gap:10px}
 .ann-file{display:flex;align-items:center;gap:10px;min-width:300px;max-width:100%;padding:7px 12px 7px 8px;border:1px solid #d6dce3;border-radius:6px;background:#f7f9fb;color:inherit;font:inherit;text-align:left;cursor:pointer}
-.ann-file:hover{border-color:#176aa6;background:#f1f7fc}
+.ann-file:hover{border-color:var(--bbn-primary);background:#f1f7fc}
 .ann-file .file-thumb{flex:0 0 auto}
 .ann-file-meta{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
 .ann-file-meta b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#17324d;font-size:14px}
 .ann-file-meta small{color:#697586;font-size:12px}
-.ann-file-dl{color:#176aa6;font-size:18px}
+.ann-file-dl{color:var(--bbn-link);font-size:18px}
 .ann-none{margin:0;color:#98a2b3}
 .ann-missing{padding:40px 28px;text-align:center}
 .ann-missing h1{margin:0 0 8px;font-size:20px}.ann-missing p{color:#697586}
@@ -73,7 +73,7 @@
 .ann-admin-table .col-status{width:88px}
 .ann-admin-table .col-company{width:170px}
 .ann-admin-table .col-title{width:auto}
-.ann-edit{color:#164d80;font-weight:700;text-decoration:none}
+.ann-edit{color:var(--bbn-link);font-weight:700;text-decoration:none}
 .ann-edit:hover{text-decoration:underline}
 .ann-status{display:inline-flex;padding:2px 9px;border-radius:11px;font-size:12px;font-weight:800;white-space:nowrap}
 .ann-status.live{background:#e6f6ec;color:#17773d}
@@ -114,7 +114,7 @@
 .ann-admin-table .col-time{width:168px}
 /* 發送通知信：列表欄位按鈕、已發送連結、發送視窗（2026-11-18） */
 .ann-mail-btn,.ann-mail-sent{display:inline-flex;align-items:center;min-height:28px;padding:0 10px;border-radius:5px;font:inherit;font-size:13px;font-weight:800;white-space:nowrap;cursor:pointer}
-.ann-mail-btn{border:1px solid #176aa6;background:#fff;color:#176aa6}
+.ann-mail-btn{border:1px solid var(--bbn-primary);background:#fff;color:var(--bbn-primary)}
 .ann-mail-btn:hover:not(:disabled){background:#eaf3fb}
 .ann-mail-btn:disabled{border-color:#d0d8e2;background:#f3f5f8;color:#a3aebb;cursor:not-allowed}
 .ann-mail-sent{border:1px solid transparent;background:#e8f6ee;color:#1b7a43}
@@ -138,7 +138,7 @@
 .ann-mail-companies{margin:0 0 14px;padding:0;list-style:none;border:1px solid #d7dee7;border-radius:7px}
 .ann-mail-companies li{display:flex;flex-direction:column;gap:2px;padding:10px 14px}
 .ann-mail-companies li+li{border-top:1px solid #e4e9ef}
-.ann-mail-companies span{color:#176aa6;font-size:14px;overflow-wrap:anywhere}
+.ann-mail-companies span{color:var(--bbn-primary);font-size:14px;overflow-wrap:anywhere}
 .ann-mail-companies .ann-mail-none{color:#a3aebb}
 .ann-mail-warn{color:#b42318;font-size:16px}
 .ann-mail-note{margin:0;color:#667085;font-size:13px;line-height:1.6}

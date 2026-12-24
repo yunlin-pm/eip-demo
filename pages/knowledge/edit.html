@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>編輯知識｜Bibian EIP Demo</title>
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/shell.css">
+  <link rel="stylesheet" href="../../assets/css/eip-layout.css">
+  <link rel="stylesheet" href="../../assets/css/memo.css">
+  <link rel="stylesheet" href="../../assets/css/claim-list.css">
+  <link rel="stylesheet" href="../../assets/css/list-management.css">
+  <link rel="stylesheet" href="../../assets/css/announcement.css">
+  <link rel="stylesheet" href="../../assets/css/knowledge.css">
+</head>
+<body class="eip-shared-layout kb-page kb-edit" data-eip-root="../../" data-eip-module="collab" data-eip-sections="" data-eip-l2="knowledge" data-eip-l3="">
+  <header class="eip-shell-bar demo-preview-bar"><a class="eip-shell-brand demo-preview-brand" href="../../index.html" aria-label="返回系統功能目錄"><span class="demo-back" aria-hidden="true">‹</span><b class="demo-badge">Demo</b><strong>Bibian EIP</strong></a><span class="kb-sample">內容皆為提案示意</span><label class="demo-scenario">畫面身分<select id="kbRole"></select></label><button class="kb-reset" id="kbReset" type="button">還原範例資料</button></header>
+  <div id="eipAppHeader"></div>
+  <main class="kb-doc">
+    <div class="breadcrumb"><a href="../overview.html">總覽</a>　›　知識與協作　›　<a href="list.html">知識庫</a>　›　<span id="crumbNow"></span></div>
+    <div id="denied"></div>
+    <div id="form" hidden>
+    <div class="kb-toolbar"><a class="btn" id="back" href="list.html">← 返回</a><span class="kb-grow"></span><button class="btn" id="saveDraft" type="button">儲存草稿</button><button class="btn danger" id="delete" type="button" hidden>刪除</button><button class="btn" id="disable" type="button" hidden>停用</button><button class="btn primary" id="publish" type="button">發布</button></div>
+    <section class="panel"><h2><span id="pageTitle"></span><small id="meta"></small></h2><div class="panel-body ann-rows">
+      <div class="ann-row"><label class="label req" for="name">名稱</label><div class="ann-field"><input class="control" id="name" maxlength="50" placeholder="例如：請款單功能規格"></div></div>
+      <div class="ann-row"><label class="label req" for="cat">分類</label><div class="ann-field"><select class="control" id="cat"></select><small class="field-note" id="catNote"></small></div></div>
+      <div class="ann-row"><label class="label req" for="desc">內容說明</label><div class="ann-field"><textarea class="control" id="desc" rows="2" maxlength="100" placeholder="用 1～2 句說明這筆知識可以解決什麼問題"></textarea></div></div>
+      <div class="ann-row"><label class="label" for="tagInput">Tag</label><div class="ann-field"><div class="kb-tagedit" id="tags"></div><div class="kb-tagadd"><div class="mgr-combo"><input class="control" id="tagInput" maxlength="15" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="tagMenu" placeholder="輸入文字，從建議清單選擇或新增"><div class="mgr-menu" id="tagMenu" role="listbox" hidden></div></div><button class="btn" id="tagAdd" type="button">加入</button></div><small class="field-note">選填，可多個。請優先選用已有的 Tag，避免同樣意思有好幾種寫法。</small></div></div>
+      <div class="ann-row"><span class="label">封面圖片</span><div class="ann-field"><div class="kb-coverbox"><div id="coverView"></div><div class="kb-coveracts"><input type="file" id="coverFile" accept="image/jpeg,image/png" hidden><button class="btn" type="button" id="coverPick"></button><button class="btn" type="button" id="coverDel">移除</button></div></div><p class="kb-err" id="coverErr" role="alert" hidden></p><small class="field-note">選填，顯示於卡片檢視；未上傳時使用預設圖示。建議尺寸 800 × 560 px（橫式 10:7），其他比例會從中央裁切；JPG 或 PNG，2 MB 以內。</small></div></div>
+      <div class="ann-row"><span class="label req">內容聯絡人</span><div class="ann-field"><div id="owner"></div><small class="field-note">同仁對這篇內容有疑問時的聯絡窗口，會顯示在內容頁。預設為您本人，可改選實際負責內容的人；此欄位不影響編輯權限。</small></div></div>
+    </div></section>
+    <section class="panel"><h2><span class="req">內容</span><small>可同時放文章、檔案與連結，依此順序顯示</small></h2><div class="panel-body"><div id="blocks"></div><div class="kb-addrow"><button class="btn" type="button" data-add="article">＋ 文章</button><button class="btn" type="button" data-add="file">＋ 檔案</button><button class="btn" type="button" data-add="link">＋ 連結</button></div><small class="field-note">單一檔案最大 20 MB</small></div></section>
+    </div>
+  </main>
+  <div id="eipAppFooter"></div><script src="../../assets/js/employee-data.js"></script><script src="../../assets/js/department-data.js"></script><script src="../../assets/js/knowledge-data.js"></script><script src="../../assets/js/eip-layout.js"></script><script src="../../assets/js/knowledge-edit.js"></script>
+</body>
+</html>

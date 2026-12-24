@@ -14,7 +14,7 @@
 .cv-label{display:block;margin:14px 0 6px;font-size:14px;font-weight:700}
 .cv-label:before{content:"* ";color:#d9364b}
 .cv-body textarea{display:block;width:100%;min-height:104px;padding:10px 12px;border:1px solid #b9c4d0;border-radius:6px;outline:0;resize:vertical;color:#202936;font:inherit;font-size:15px}
-.cv-body textarea:focus{border-color:#164d80;box-shadow:0 0 0 2px rgba(22,77,128,.15)}
+.cv-body textarea:focus{border-color:var(--bbn-primary);box-shadow:0 0 0 2px rgba(22,77,128,.15)}
 .cv-count{margin-top:4px;text-align:right;color:#667085;font-size:12px}
 .cv-error{margin-top:4px;color:#d9364b;font-size:13px;font-weight:700}
 .cv-error[hidden]{display:none}

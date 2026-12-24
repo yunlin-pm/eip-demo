@@ -4,7 +4,7 @@
 .reason-box .editor{max-width:none;width:100%}
 .reason-box .rich-editor.reason-input{display:block;width:100%;max-width:none;min-height:110px;height:auto;padding:12px;border:0;border-radius:0;background:#fff;color:#202936;font-size:14px;font-weight:400;line-height:1.65;overflow-wrap:anywhere}
 .reason-box .rich-editor img{display:block;max-width:100%;height:auto;margin:6px 0}
-.reason-box .rich-editor a{color:#164d80}
+.reason-box .rich-editor a{color:var(--bbn-link)}
 .reason-box .reason-msg{display:block;margin-top:6px;color:#b65f00;font-size:13px}
 .reason-box .reason-msg[hidden]{display:none}
 .reason-box.desc-ro .rich-editor.reason-input{min-height:0;padding:6px 0;background:transparent}

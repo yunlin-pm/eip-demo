@@ -23,7 +23,7 @@
 .date-line{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px}
 .date-input{width:180px}
 .days-hint{color:#475467}
-.days-hint b{font-size:16px;color:#174f7f}
+.days-hint b{font-size:16px;color:var(--bbn-primary)}
 .days-hint.gm strong{color:#c4320a}
 .days-hint.error{color:#d92d20;font-weight:700}
 .amount-list{display:flex;flex-wrap:wrap;gap:8px 18px}
@@ -55,16 +55,16 @@
 .expense-table .calc{display:block;padding:0 4px;color:#344054;text-align:right}
 .expense-table .na{display:block;color:#98a2b3;text-align:center}
 .expense-table .row-act{display:flex;gap:4px;align-items:center;color:#98a2b3}
-.expense-table .row-act button{border:0;background:none;color:#164d80;cursor:pointer;padding:2px 4px;font-size:13px}
+.expense-table .row-act button{border:0;background:none;color:var(--bbn-link);cursor:pointer;padding:2px 4px;font-size:13px}
 .expense-table .row-act button.del{color:#b42318}
 .expense-table tfoot td{background:#f7f9fb;font-weight:800;border-bottom:0}
-.expense-total{font-size:17px;color:#174f7f;text-align:right}
-.expense-add{display:inline-block;margin:10px 0 0;padding:7px 14px;border:1px dashed #8aa4bf;border-radius:5px;background:#fff;color:#164d80;font-weight:700;cursor:pointer}
+.expense-total{font-size:17px;color:var(--bbn-primary);text-align:right}
+.expense-add{display:inline-block;margin:10px 0 0;padding:7px 14px;border:1px dashed #8aa4bf;border-radius:5px;background:#fff;color:var(--bbn-link);font-weight:700;cursor:pointer}
 .expense-notes .note-red{color:#d92d20}.expense-notes{margin:10px 0 0;padding:0;list-style:none;color:#667085;font-size:12px;line-height:1.7}
 .expense-full .panel>h2{justify-content:flex-start;flex-wrap:wrap}.expense-full .panel>h2 small{margin-left:10px}
 .voucher-line{display:flex;align-items:center;gap:8px}
 .voucher-line .control{width:120px}
-.htr-link{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:7px 14px;color:#fff;background:#0969c7;border:1px solid #0969c7;border-radius:6px;font-size:14px;font-weight:700;line-height:1.3;text-decoration:none;box-shadow:0 1px 3px rgba(9,105,199,.35)}.htr-link:hover,.htr-link:focus-visible{background:#074f96;border-color:#074f96;color:#fff}.htr-link-ico{font-size:15px}
+.htr-link{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:7px 14px;color:#fff;background:var(--bbn-primary);border:1px solid var(--bbn-link);border-radius:6px;font-size:14px;font-weight:700;line-height:1.3;text-decoration:none;box-shadow:0 1px 3px rgba(9,105,199,.35)}.htr-link:hover,.htr-link:focus-visible{background:#074f96;border-color:#074f96;color:#fff}.htr-link-ico{font-size:15px}
 .htr-link[hidden]{display:none}
 .htr-field .control{width:100%}
 .readonly .expense-add,.readonly .expense-table .row-act{display:none!important}
