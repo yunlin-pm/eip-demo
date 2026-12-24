@@ -114,3 +114,15 @@ body .crumb-now{color:var(--text-title);font-weight:600}
   .v2-form-actions.mobile-actions.is-empty{display:none!important}
 }
 @media print{.eip-table-head,.eip-action-bar{display:none!important}}
+
+/* 內容頁：卡片標題、明細表頭、日期欄寬（依設計規範） */
+@media screen{
+  body main .panel>h2,body main .panel>header h2,body main .panel h2,body main .v2-route-wide>h2{font-size:15px!important}
+  body main .panel th:not(.rv-page *,.rv-paper *){background:var(--surface-form-head)}
+  body main input[type=date].control:not(table *,.filters *){width:220px!important;max-width:100%!important}
+}
+@media screen and (max-width:700px){body main input[type=date].control:not(table *,.filters *){width:100%!important}
+  body main .upload-btn{width:100%!important}
+}
+/* 查看時不能上傳或移除附件 */
+body.eip-viewing main .file-card .file-remove,body.eip-viewing main .upload-btn{display:none!important}

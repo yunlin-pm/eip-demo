@@ -1,9 +1,9 @@
-/* Bibian EIP 設計規範 v0.6（2026-12-24）：數值清單。說明見 index.html */
+/* Bibian EIP 設計規範 v0.7（2026-12-24）：數值清單。說明見 index.html */
 :root{
   --bbn-primary: #1e4976;
   --bbn-primary-dark: #163759;
   --bbn-primary-light: #dbeafe;
-  --bbn-link: #1574d5;
+  --bbn-link: #0969c7;
   --sidemenu-head: #1a3a5c;
   --sidemenu-active-bg: #eff6ff;
   --text-main: #231815;
@@ -24,7 +24,7 @@
   --surface-panel: #f8f9fa;
   --surface-canvas: #f3f5f7;
   --surface-stripe: #f9fafb;
-  --surface-form-head: #f7f9fb;
+  --surface-form-head: #f2f5f8;
   --status-draft: #7d8792;
   --status-applying: #17a2b8;
   --status-approved: #28a745;
@@ -49,6 +49,14 @@
   --route-rejected-text: #a61b2b;
   --brand-orange: #f5a623;
   --notice-bg: #e8f1fb;
+  --note-bg: #fff9e8;
+  --note-text: #6b4e00;
+  --note-border: #e0a000;
+  --info-bg: #e7f1fb;
+  --danger-bg: #fde7e9;
+  --danger-text: #a61b2b;
+  --add-row-border: #77aadd;
+  --add-row-bg: #f3f8fd;
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;

@@ -145,7 +145,7 @@ body{background:#eef1f5}.cloud-title{display:flex;justify-content:space-between;
 .demand-cost .cost-amount.hidden{display:none!important}
 
 /* 預計啟用／異動日、使用期限的日期欄位寬度統一，不要撐滿整個內容欄。 */
-.cloud-demand-grid #plannedDate,.cloud-demand-grid #expiry{width:160px!important;flex:0 0 auto}
+.cloud-demand-grid #plannedDate,.cloud-demand-grid #expiry{width:220px!important;flex:0 0 auto}
 
 /* 申請原因／用途、預估費用，以及風險區塊同樣式的「需求說明」：維持約三行高度，但不要被
    claim-detail.css 裡舊的 .control{max-width:360px} 限制住寬度。 */

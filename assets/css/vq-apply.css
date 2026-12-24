@@ -105,7 +105,7 @@ tr[data-foreign] .lt-real{display:none}tr[data-foreign] .lt-mask{display:inline}
 .va-page .file-action{width:30px;height:30px;border:0;border-radius:5px;background:transparent;cursor:pointer;font-size:18px;align-self:auto}
 .va-page .file-download{color:#0969c7}.va-page .file-download:hover{background:#dfeefd}
 .va-page .file-remove{position:absolute;right:-8px;top:-8px;display:none;background:#d9364b;color:#fff;border-radius:50%;width:22px;height:22px;line-height:18px;font-size:16px}
-.va-page .file-card:hover .file-remove,.va-page .file-remove:focus{display:block}
+.va-page .file-card .file-remove{display:block}
 .va-page .upload-btn{height:36px;border:1px solid #c8d1db;border-radius:6px;background:#eef1f4;padding:0 12px;font-weight:700;color:#344054;cursor:pointer}
 .va-page .linked-table{width:100%;border-collapse:collapse}
 .va-page .linked-table th,.va-page .linked-table td{padding:12px;border-bottom:1px solid var(--line,#e4ebf2);text-align:left}

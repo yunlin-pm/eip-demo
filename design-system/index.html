@@ -29,9 +29,13 @@ code{padding:2px 6px;border-radius:4px;background:var(--surface-canvas);font:13p
 @media(max-width:900px){#menu{display:block}.bar-top span{display:none}.wrap{display:block}.toc{display:none;position:fixed;z-index:4;inset:var(--navbar-height) 0 0;height:auto;background:#fff}.toc.open{display:block}main{padding:20px 16px 60px}.scroll td{min-width:64px}.scroll td:last-child{min-width:200px}}
 @media print{.bar-top,.toc{display:none}.wrap{display:block}.page{display:block;break-after:page}}
 </style></head><body>
-<header class="bar-top"><button id="menu" type="button" aria-expanded="false">目錄</button><b>Bibian EIP 設計規範</b><span>v0.6，2026-12-24 更新</span><a href="../index.html">系統功能目錄</a></header>
-<div class="wrap"><nav class="toc" aria-label="目錄"><h2>開始</h2><a href="#intro">說明</a><a href="#changelog">變更紀錄</a><h2>基礎</h2><a href="#color">顏色</a><a href="#type">字級</a><a href="#size">尺寸與間距</a><a href="#radius">圓角與陰影</a><h2>基本</h2><a href="#button">按鈕 <small>Button</small></a><h2>版面</h2><a href="#card">卡片 <small>Card</small></a><a href="#stickyarea">捲動時固定 <small>StickyArea</small></a><h2>表單</h2><a href="#searchpanel">查詢區 <small>SearchPanel</small></a><a href="#formfield">表單欄位 <small>FormField</small></a><h2>資料</h2><a href="#datatable">資料表格 <small>DataTable</small></a><a href="#statusbadge">狀態標籤 <small>StatusBadge</small></a><a href="#pagination">分頁 <small>Pagination</small></a><h2>導覽</h2><a href="#appheader">頂部列 <small>AppHeader</small></a><a href="#sidemenu">左側選單 <small>SideMenu</small></a><a href="#breadcrumb">麵包屑 <small>Breadcrumb</small></a><a href="#tabs">頁籤 <small>Tabs</small></a><h2>簽核</h2><a href="#approvalroute">簽核路線 <small>ApprovalRoute</small></a><h2>回饋</h2><a href="#notice">提示列 <small>Notice</small></a><a href="#dialog">彈窗 <small>Dialog</small></a></nav><main><section id="intro" class="page"><h1>Bibian EIP 設計規範</h1><p>這是 Bibian EIP 的畫面風格說明書，給 PM、設計與 RD 共用。畫面上的顏色、字級、間距、圓角與元件外觀，都以這份為準。</p>
-<p>目前是 <strong>v0.6</strong>，主色、連結色、輸入框高度與維護方式已由 PM 確認。</p>
+<header class="bar-top"><button id="menu" type="button" aria-expanded="false">目錄</button><b>Bibian EIP 設計規範</b><span>v0.7，2026-12-24 更新</span><a href="../index.html">系統功能目錄</a></header>
+<div class="wrap"><nav class="toc" aria-label="目錄"><h2>開始</h2><a href="#intro">說明</a><a href="#changelog">變更紀錄</a><h2>基礎</h2><a href="#color">顏色</a><a href="#type">字級</a><a href="#size">尺寸與間距</a><a href="#radius">圓角與陰影</a><h2>基本</h2><a href="#button">按鈕 <small>Button</small></a><h2>版面</h2><a href="#card">卡片 <small>Card</small></a><a href="#stickyarea">捲動時固定 <small>StickyArea</small></a><a href="#breakpoint">畫面寬度分界 <small>Breakpoint</small></a><h2>表單</h2><a href="#searchpanel">查詢區 <small>SearchPanel</small></a><a href="#formfield">表單欄位 <small>FormField</small></a><a href="#picker">下拉與日期 <small>Picker</small></a><a href="#attachment">附件 <small>Attachment</small></a><h2>資料</h2><a href="#datatable">資料表格 <small>DataTable</small></a><a href="#lineitems">明細列 <small>LineItems</small></a><a href="#mobilecard">手機清單卡片 <small>MobileCard</small></a><a href="#statusbadge">狀態標籤 <small>StatusBadge</small></a><a href="#pagination">分頁 <small>Pagination</small></a><h2>導覽</h2><a href="#appheader">頂部列 <small>AppHeader</small></a><a href="#sidemenu">左側選單 <small>SideMenu</small></a><a href="#breadcrumb">麵包屑 <small>Breadcrumb</small></a><a href="#tabs">頁籤 <small>Tabs</small></a><h2>簽核</h2><a href="#approvalroute">簽核路線 <small>ApprovalRoute</small></a><h2>回饋</h2><a href="#notice">提示列 <small>Notice</small></a><a href="#pagenote">內容頁提示 <small>PageNote</small></a><a href="#dialog">彈窗 <small>Dialog</small></a><h2>其他</h2><a href="#printsheet">列印版 <small>PrintSheet</small></a></nav><main><section id="intro" class="page"><h1>Bibian EIP 設計規範</h1><p>這是 Bibian EIP 的畫面風格說明書，給 PM、設計與 RD 共用。畫面上的顏色、字級、間距、圓角與元件外觀，都以這份為準。</p>
+<p>目前是 <strong>v0.7</strong>。RD 已確認採用，之後顏色、尺寸、按鈕位置都以這份為準。</p>
+<h2>適用範圍</h2>
+<p>以新版表單為準，目前 11 張：請款單、簽呈單、雲端服務與資源申請、雲端權限申請、系統連線申請、公司印鑑申請、採購請購單、AI 工具使用申請、合約送審申請、國外出差申請、國外出差請款單。之後新做的表單也適用。</p>
+<p>還沒轉換的舊表單不納入，也不要拿來量數值；轉換時再照規範做。</p>
+<p><strong>已上線的表單</strong>：不影響操作的外觀差異不單獨上版，等該表單下次修改時一起調整。按鈕順序和按鈕名稱會影響操作，不適用這條。新表單直接照規範做。</p>
 <h2>怎麼用</h2>
 <ul>
 <li><strong>PM</strong>：畫新畫面時從「元件」挑現成的。需要新樣式時，先改這份規範，再改 Demo。</li>
@@ -84,7 +88,11 @@ code{padding:2px 6px;border-radius:4px;background:var(--surface-canvas);font:13p
 </tr>
 <tr>
 <td>連結色</td>
-<td>統一成 <code class="tk" title="#1574d5"><i style="background:#1574d5"></i>bbn-link</code> 一個，表單內也用它</td>
+<td>統一成 <code class="tk" title="#0969c7"><i style="background:#0969c7"></i>bbn-link</code> #0969c7 一個，表單內也用它</td>
+</tr>
+<tr>
+<td>卡片標題</td>
+<td>15px</td>
 </tr>
 <tr>
 <td>表單輸入框高度</td>
@@ -110,7 +118,8 @@ code{padding:2px 6px;border-radius:4px;background:var(--surface-canvas);font:13p
 <li>列表頁新增按鈕：桌機寫「＋ 新增」，手機寫完整名稱，例如「＋ 新增請款單」。</li>
 <li>狀態名稱固定：草稿、申請中、簽核中、已核准、已退回、已作廢。</li>
 <li>沒有資料顯示「—」。</li>
-<li>金額寫成「NT$ 1,200」，日期寫成「2026/12/24」。</li>
+<li>金額的幣別依公司：網家寫「NT$ 1,200」；比比昂株式會社顯示日圓，寫法待 RD 確認。</li>
+<li>日期寫成「2026/12/24」。</li>
 </ul>
 <h2>圖示</h2>
 <p>DEV 沿用 Odoo 內建的 Font Awesome，例如列印、複製、作廢。圖示旁要有文字；只放圖示時，要有滑過說明。Demo 不另外畫一套。</p>
@@ -130,6 +139,11 @@ code{padding:2px 6px;border-radius:4px;background:var(--surface-canvas);font:13p
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>v0.7</td>
+<td>2026-12-24</td>
+<td>RD 回覆後更新：連結色改 #0969c7、卡片標題改 15px、明細表頭改 #f2f5f8；加上適用範圍與已上線表單的原則；Odoo 內建確認視窗列為例外。新增畫面寬度分界、手機清單卡片、明細列、附件、下拉與日期、內容頁提示、列印版。更新 RD 待調整清單狀態，新增 RD-15、RD-16</td>
+</tr>
 <tr>
 <td>v0.6</td>
 <td>2026-12-24</td>
@@ -170,7 +184,7 @@ code{padding:2px 6px;border-radius:4px;background:var(--surface-canvas);font:13p
 <li>Odoo 原生彈窗</li>
 <li>附件上傳</li>
 <li>手機版列表卡片</li>
-</ul></section><section id="color" class="page"><h1>顏色</h1><h2>主色與連結</h2><div class="scroll"><table class="col"><thead><tr><th>顏色</th><th>名稱</th><th>色碼</th><th>用途與來源</th></tr></thead><tbody><tr><td><span class="sw" style="background:#1e4976"></span></td><td><code>bbn-primary</code></td><td>#1e4976</td><td>全站主色：主按鈕、作用中頁籤、頂部列。RD 變數 $o-brand-primary。DEV 實測。全系統只用這一個主色，送出簽核也用它。</td></tr><tr><td><span class="sw" style="background:#163759"></span></td><td><code>bbn-primary-dark</code></td><td>#163759</td><td>主按鈕滑過與按下。RD 變數 $bbn-primary-dark。</td></tr><tr><td><span class="sw" style="background:#dbeafe"></span></td><td><code>bbn-primary-light</code></td><td>#dbeafe</td><td>表格列滑過、選取列、下拉選單滑過的底色。RD 變數 $bbn-primary-light。</td></tr><tr><td><span class="sw" style="background:#1574d5"></span></td><td><code>bbn-link</code></td><td>#1574d5</td><td>全站連結、列印／複製等文字按鈕。RD 變數 $bbn-link。DEV 實測。全系統只用這一個連結色，表單內也一樣。</td></tr><tr><td><span class="sw" style="background:#1a3a5c"></span></td><td><code>sidemenu-head</code></td><td>#1a3a5c</td><td>左側選單標題列底色。DEV 實測。</td></tr><tr><td><span class="sw" style="background:#eff6ff"></span></td><td><code>sidemenu-active-bg</code></td><td>#eff6ff</td><td>左側選單目前所在項目的底色，文字用 bbn-primary。DEV 實測。</td></tr><tr><td><span class="sw" style="background:#f5a623"></span></td><td><code>brand-orange</code></td><td>#f5a623</td><td>總覽頁品牌列底線。取自 Demo，尚未在 DEV 量測。</td></tr></tbody></table></div><h2>文字</h2><div class="scroll"><table class="col"><thead><tr><th>顏色</th><th>名稱</th><th>色碼</th><th>用途與來源</th></tr></thead><tbody><tr><td><span class="sw" style="background:#231815"></span></td><td><code>text-main</code></td><td>#231815</td><td>一般文字、表格內容。RD 變數 $o-main-text-color。DEV 實測。</td></tr><tr><td><span class="sw" style="background:#2b2b2b"></span></td><td><code>text-title</code></td><td>#2b2b2b</td><td>列表頁標題、麵包屑目前頁。DEV 實測。</td></tr><tr><td><span class="sw" style="background:#202936"></span></td><td><code>text-card-title</code></td><td>#202936</td><td>卡片標題。DEV 實測，與 Demo 相同。</td></tr><tr><td><span class="sw" style="background:#475467"></span></td><td><code>text-label</code></td><td>#475467</td><td>表單欄位標籤。DEV 實測，與 Demo 相同。</td></tr><tr><td><span class="sw" style="background:#344054"></span></td><td><code>text-readonly</code></td><td>#344054</td><td>唯讀欄位的值、次要按鈕文字。DEV 實測。</td></tr><tr><td><span class="sw" style="background:#667085"></span></td><td><code>text-secondary</code></td><td>#667085</td><td>表單內的次要說明，例如申請日期、申請單位。取自 RD 程式。</td></tr><tr><td><span class="sw" style="background:#6b7280"></span></td><td><code>text-muted</code></td><td>#6b7280</td><td>查詢區標籤、未選取的頁籤。DEV 實測。</td></tr><tr><td><span class="sw" style="background:#8a8f98"></span></td><td><code>text-crumb</code></td><td>#8a8f98</td><td>麵包屑上層。DEV 實測。白底對比 3.25:1，低於一般文字建議的 4.5:1，不要用在必讀內容。</td></tr></tbody></table></div><h2>框線</h2><div class="scroll"><table class="col"><thead><tr><th>顏色</th><th>名稱</th><th>色碼</th><th>用途與來源</th></tr></thead><tbody><tr><td><span class="sw" style="background:#dee2e6"></span></td><td><code>border-base</code></td><td>#dee2e6</td><td>表格線、頁籤底線。Odoo $o-gray-300。DEV 實測。</td></tr><tr><td><span class="sw" style="background:#e5e7eb"></span></td><td><code>border-panel</code></td><td>#e5e7eb</td><td>查詢區外框。DEV 實測。</td></tr><tr><td><span class="sw" style="background:#d8e0e8"></span></td><td><code>border-card</code></td><td>#d8e0e8</td><td>表單卡片外框與卡片標題底線。DEV 實測，與 Demo 相同。</td></tr><tr><td><span class="sw" style="background:#ced4da"></span></td><td><code>border-input</code></td><td>#ced4da</td><td>查詢區輸入框框線。Odoo $o-gray-400。DEV 實測。</td></tr><tr><td><span class="sw" style="background:#cbd5e1"></span></td><td><code>border-form-input</code></td><td>#cbd5e1</td><td>表單輸入框框線。取自 RD 程式，與 Demo 相同。</td></tr><tr><td><span class="sw" style="background:#c8d1db"></span></td><td><code>border-button</code></td><td>#c8d1db</td><td>返回列表、儲存草稿等次要按鈕框線。DEV 實測。</td></tr></tbody></table></div><h2>底色</h2><div class="scroll"><table class="col"><thead><tr><th>顏色</th><th>名稱</th><th>色碼</th><th>用途與來源</th></tr></thead><tbody><tr><td><span class="sw" style="background:#ffffff"></span></td><td><code>surface</code></td><td>#ffffff</td><td>卡片、表格、輸入框底色。</td></tr><tr><td><span class="sw" style="background:#f8f9fa"></span></td><td><code>surface-panel</code></td><td>#f8f9fa</td><td>查詢區、簽核路線外框底色。Odoo $o-gray-100。DEV 實測。</td></tr><tr><td><span class="sw" style="background:#f3f5f7"></span></td><td><code>surface-canvas</code></td><td>#f3f5f7</td><td>表單內容頁灰底。取自 RD 程式，與 Demo 相同。</td></tr><tr><td><span class="sw" style="background:#f9fafb"></span></td><td><code>surface-stripe</code></td><td>#f9fafb</td><td>列表偶數列底色。DEV 實測。</td></tr><tr><td><span class="sw" style="background:#f7f9fb"></span></td><td><code>surface-form-head</code></td><td>#f7f9fb</td><td>表單內明細表的表頭。DEV 實測，與 Demo 相同。</td></tr><tr><td><span class="sw" style="background:#e8f1fb"></span></td><td><code>notice-bg</code></td><td>#e8f1fb</td><td>列表頁提示列底色。取自 Demo，尚未在 DEV 量測。</td></tr></tbody></table></div><h2>單據狀態</h2><div class="scroll"><table class="col"><thead><tr><th>顏色</th><th>名稱</th><th>色碼</th><th>用途與來源</th></tr></thead><tbody><tr><td><span class="sw" style="background:#7d8792"></span></td><td><code>status-draft</code></td><td>#7d8792</td><td>狀態「草稿」，白字。DEV 實測，與 Demo 相同。</td></tr><tr><td><span class="sw" style="background:#17a2b8"></span></td><td><code>status-applying</code></td><td>#17a2b8</td><td>狀態「申請中」「簽核中」，白字。DEV 實測。</td></tr><tr><td><span class="sw" style="background:#28a745"></span></td><td><code>status-approved</code></td><td>#28a745</td><td>狀態「已核准」，白字。DEV 實測。</td></tr><tr><td><span class="sw" style="background:#dc3545"></span></td><td><code>status-rejected</code></td><td>#dc3545</td><td>狀態「已退回」，白字。由 Odoo danger 推得，尚未在 DEV 看到實例。</td></tr><tr><td><span class="sw" style="background:#475467"></span></td><td><code>status-voided</code></td><td>#475467</td><td>狀態「已作廢」，白字。DEV 實測，與 Demo 相同。</td></tr><tr><td><span class="sw" style="background:#f59a23"></span></td><td><code>status-exec-pending</code></td><td>#f59a23</td><td>執行狀態「尚未執行」，白字。RD 註記已依 Demo 定案；對比約 2.2:1 偏低，不要用在其他地方。</td></tr></tbody></table></div><h2>動作與提醒</h2><div class="scroll"><table class="col"><thead><tr><th>顏色</th><th>名稱</th><th>色碼</th><th>用途與來源</th></tr></thead><tbody><tr><td><span class="sw" style="background:#168a45"></span></td><td><code>action-approve</code></td><td>#168a45</td><td>核准按鈕，白字。取自 RD 程式。</td></tr><tr><td><span class="sw" style="background:#d9364b"></span></td><td><code>action-reject</code></td><td>#d9364b</td><td>退回按鈕，白字；簽核路線退回色條。取自 RD 程式。</td></tr><tr><td><span class="sw" style="background:#f6a800"></span></td><td><code>action-partial</code></td><td>#f6a800</td><td>「退回（僅本關重審）」按鈕，深色字。取自 RD 程式。</td></tr><tr><td><span class="sw" style="background:#c0263b"></span></td><td><code>action-void</code></td><td>#c0263b</td><td>「作廢」文字按鈕。DEV 實測。</td></tr><tr><td><span class="sw" style="background:#dc3545"></span></td><td><code>required</code></td><td>#dc3545</td><td>必填星號，放在標籤前面。取自 RD 程式。</td></tr><tr><td><span class="sw" style="background:#c6283d"></span></td><td><code>amount</code></td><td>#c6283d</td><td>請款金額合計。取自 RD 程式。</td></tr></tbody></table></div><h2>簽核路線</h2><div class="scroll"><table class="col"><thead><tr><th>顏色</th><th>名稱</th><th>色碼</th><th>用途與來源</th></tr></thead><tbody><tr><td><span class="sw" style="background:#1f9d55"></span></td><td><code>route-approved</code></td><td>#1f9d55</td><td>簽核路線「已核准」左側色條。取自 RD 程式。</td></tr><tr><td><span class="sw" style="background:#e4f4e8"></span></td><td><code>route-approved-bg</code></td><td>#e4f4e8</td><td>簽核路線「已核准」標籤底色。</td></tr><tr><td><span class="sw" style="background:#146c35"></span></td><td><code>route-approved-text</code></td><td>#146c35</td><td>簽核路線「已核准」標籤文字。</td></tr><tr><td><span class="sw" style="background:#d98a00"></span></td><td><code>route-pending</code></td><td>#d98a00</td><td>簽核路線「待簽核」左側色條，代表目前輪到的關卡。</td></tr><tr><td><span class="sw" style="background:#fff4e5"></span></td><td><code>route-pending-bg</code></td><td>#fff4e5</td><td>簽核路線「待簽核」標籤底色。</td></tr><tr><td><span class="sw" style="background:#b25e00"></span></td><td><code>route-pending-text</code></td><td>#b25e00</td><td>簽核路線「待簽核」標籤文字。</td></tr><tr><td><span class="sw" style="background:#cbd5e1"></span></td><td><code>route-waiting</code></td><td>#cbd5e1</td><td>簽核路線「等待中」「不需簽核」左側色條。</td></tr><tr><td><span class="sw" style="background:#eef1f4"></span></td><td><code>route-waiting-bg</code></td><td>#eef1f4</td><td>簽核路線「等待中」標籤底色。</td></tr><tr><td><span class="sw" style="background:#fde7e9"></span></td><td><code>route-rejected-bg</code></td><td>#fde7e9</td><td>簽核路線「已退回」標籤底色。</td></tr><tr><td><span class="sw" style="background:#a61b2b"></span></td><td><code>route-rejected-text</code></td><td>#a61b2b</td><td>簽核路線「已退回」標籤文字。</td></tr></tbody></table></div></section><section id="type" class="page"><h1>字級</h1><p>字型：-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, &quot;Helvetica Neue&quot;, Ubuntu, &quot;Noto Sans&quot;, Arial, sans-serif</p><h2>列表頁</h2><div class="scroll"><table><thead><tr><th>範例</th><th>名稱</th><th>字級</th><th>粗細</th><th>行高</th><th>用途</th></tr></thead><tbody><tr><td style="font-size:24px;font-weight:700;line-height:1.2;white-space:nowrap">請款單管理</td><td><code>list-title</code></td><td>24px</td><td>700</td><td>1.2</td><td>列表頁標題</td></tr><tr><td style="font-size:14px;font-weight:400;line-height:1.5;white-space:nowrap">我的申請單</td><td><code>list-tab</code></td><td>14px</td><td>400</td><td>1.5</td><td>頁籤；選取時 600</td></tr><tr><td style="font-size:12px;font-weight:600;line-height:1.5;white-space:nowrap">簽核狀態</td><td><code>list-label</code></td><td>12px</td><td>600</td><td>1.5</td><td>查詢區欄位標籤</td></tr><tr><td style="font-size:13px;font-weight:400;line-height:1.5;white-space:nowrap">申請人姓名／請款單號</td><td><code>list-control</code></td><td>13px</td><td>400</td><td>1.5</td><td>查詢區輸入框、小按鈕</td></tr><tr><td style="font-size:14px;font-weight:500;line-height:1.5;white-space:nowrap">請款金額</td><td><code>list-head</code></td><td>14px</td><td>500</td><td>1.5</td><td>表格表頭</td></tr><tr><td style="font-size:14px;font-weight:400;line-height:1.5;white-space:nowrap">CBS-FRE-2026-00100</td><td><code>list-cell</code></td><td>14px</td><td>400</td><td>1.5</td><td>表格內容</td></tr><tr><td style="font-size:12px;font-weight:500;line-height:1;white-space:nowrap">申請中</td><td><code>status</code></td><td>12px</td><td>500</td><td>1</td><td>狀態標籤</td></tr></tbody></table></div><h2>表單內容頁</h2><div class="scroll"><table><thead><tr><th>範例</th><th>名稱</th><th>字級</th><th>粗細</th><th>行高</th><th>用途</th></tr></thead><tbody><tr><td style="font-size:17px;font-weight:700;line-height:1.5;white-space:nowrap">請款明細</td><td><code>card-title</code></td><td>17px</td><td>700</td><td>1.5</td><td>卡片標題</td></tr><tr><td style="font-size:13px;font-weight:700;line-height:1.5;white-space:nowrap">付款方式</td><td><code>form-label</code></td><td>13px</td><td>700</td><td>1.5</td><td>欄位標籤</td></tr><tr><td style="font-size:14px;font-weight:400;line-height:1.5;white-space:nowrap">現金</td><td><code>form-control</code></td><td>14px</td><td>400</td><td>1.5</td><td>輸入框的字；手機為 16px，避免 iPhone 自動放大</td></tr><tr><td style="font-size:14px;font-weight:600;line-height:1.5;white-space:nowrap">網家跨境服務股份有限公司</td><td><code>form-readonly</code></td><td>14px</td><td>600</td><td>1.5</td><td>唯讀欄位的值</td></tr><tr><td style="font-size:18px;font-weight:800;line-height:1.5;white-space:nowrap">NT$ 100,000</td><td><code>form-total</code></td><td>18px</td><td>800</td><td>1.5</td><td>金額合計</td></tr></tbody></table></div><h2>共用</h2><div class="scroll"><table><thead><tr><th>範例</th><th>名稱</th><th>字級</th><th>粗細</th><th>行高</th><th>用途</th></tr></thead><tbody><tr><td style="font-size:14px;font-weight:500;line-height:1.5;white-space:nowrap">查詢</td><td><code>button</code></td><td>14px</td><td>500</td><td>1.5</td><td>一般按鈕</td></tr><tr><td style="font-size:13px;font-weight:400;line-height:1.3;white-space:nowrap">總覽</td><td><code>crumb</code></td><td>13px</td><td>400</td><td>1.3</td><td>麵包屑；目前頁 600</td></tr><tr><td style="font-size:14px;font-weight:400;line-height:1.5;white-space:nowrap">行政相關表單</td><td><code>menu</code></td><td>14px</td><td>400</td><td>1.5</td><td>左側選單</td></tr><tr><td style="font-size:12px;font-weight:400;line-height:1.4;white-space:nowrap">All Rights Reserved</td><td><code>footer</code></td><td>12px</td><td>400</td><td>1.4</td><td>頁尾版權列</td></tr></tbody></table></div></section><section id="size" class="page"><h1>尺寸與間距</h1><h2>元件尺寸</h2><div class="scroll"><table><thead><tr><th>範例</th><th>名稱</th><th>數值</th><th>用途</th></tr></thead><tbody><tr><td><span class="bar" style="height:28px;width:14px"></span></td><td><code>control-list</code></td><td>28px</td><td>查詢區輸入框、下拉、查詢與清除按鈕、表格內操作按鈕</td></tr><tr><td><span class="bar" style="height:33px;width:14px"></span></td><td><code>control-button</code></td><td>33px</td><td>列表頁「＋ 新增」等一般按鈕</td></tr><tr><td><span class="bar" style="height:40px;width:14px"></span></td><td><code>control-header</code></td><td>40px</td><td>內容頁上方按鈕：返回、送出、核准、退回</td></tr><tr><td><span class="bar" style="height:40px;width:14px"></span></td><td><code>control-form</code></td><td>40px</td><td>表單單行輸入框、下拉、日期。DEV 實測。手機用 control-touch 44px</td></tr><tr><td><span class="bar" style="height:44px;width:14px"></span></td><td><code>control-touch</code></td><td>44px</td><td>手機可點擊的最小高度</td></tr><tr><td><span class="bar" style="height:52px;width:14px"></span></td><td><code>control-mobile-action</code></td><td>52px</td><td>手機底部固定的簽核按鈕</td></tr><tr><td><span class="bar" style="height:45px;width:14px"></span></td><td><code>row-list</code></td><td>45px</td><td>列表每列高度</td></tr><tr><td><span class="bar" style="height:46px;width:14px"></span></td><td><code>navbar-height</code></td><td>46px</td><td>頂部列</td></tr><tr><td><span class="bar" style="width:110px;height:14px"></span></td><td><code>sidemenu-width</code></td><td>264px</td><td>左側選單</td></tr></tbody></table></div><h2>間距</h2><div class="scroll"><table><thead><tr><th>範例</th><th>名稱</th><th>數值</th><th>用途</th></tr></thead><tbody><tr><td><span class="bar" style="width:4px;height:14px"></span></td><td><code>space-1</code></td><td>4px</td><td>圖示與文字之間</td></tr><tr><td><span class="bar" style="width:8px;height:14px"></span></td><td><code>space-2</code></td><td>8px</td><td>按鈕之間、標籤與欄位之間</td></tr><tr><td><span class="bar" style="width:12px;height:14px"></span></td><td><code>space-3</code></td><td>12px</td><td>表單明細表的儲存格內距</td></tr><tr><td><span class="bar" style="width:16px;height:14px"></span></td><td><code>space-4</code></td><td>16px</td><td>查詢區內距、卡片之間</td></tr><tr><td><span class="bar" style="width:20px;height:14px"></span></td><td><code>space-5</code></td><td>20px</td><td>卡片左右內距</td></tr><tr><td><span class="bar" style="width:28px;height:14px"></span></td><td><code>space-7</code></td><td>28px</td><td>頁面左右留白</td></tr></tbody></table></div></section><section id="radius" class="page"><h1>圓角與陰影</h1><h2>圓角</h2><div class="scroll"><table><thead><tr><th>範例</th><th>名稱</th><th>數值</th><th>用途</th></tr></thead><tbody><tr><td><span class="box" style="border-radius:3px"></span></td><td><code>radius-sm</code></td><td>3px</td><td>查詢區輸入框、小按鈕。Odoo $o-border-radius-sm</td></tr><tr><td><span class="box" style="border-radius:4px"></span></td><td><code>radius-base</code></td><td>4px</td><td>一般按鈕。Odoo $o-border-radius</td></tr><tr><td><span class="box" style="border-radius:6px"></span></td><td><code>radius-panel</code></td><td>6px</td><td>查詢區外框、選單項目</td></tr><tr><td><span class="box" style="border-radius:7px"></span></td><td><code>radius-form</code></td><td>7px</td><td>表單輸入框、返回與簽核按鈕、簽核關卡卡片</td></tr><tr><td><span class="box" style="border-radius:10px"></span></td><td><code>radius-card</code></td><td>10px</td><td>表單卡片、總覽區塊、彈窗</td></tr><tr><td><span class="box" style="border-radius:999px"></span></td><td><code>radius-pill</code></td><td>999px</td><td>狀態標籤</td></tr></tbody></table></div><h2>陰影</h2><div class="scroll"><table><thead><tr><th>範例</th><th>名稱</th><th>數值</th><th>用途</th></tr></thead><tbody><tr><td><span class="box" style="border:0;box-shadow:0 4px 6px rgba(0,0,0,0.07), 0 2px 4px rgba(0,0,0,0.05)"></span></td><td><code>shadow-menu</code></td><td>0 4px 6px rgba(0,0,0,0.07), 0 2px 4px rgba(0,0,0,0.05)</td><td>左側選單</td></tr><tr><td><span class="box" style="border:0;box-shadow:0 1px 4px rgba(18,45,71,0.05)"></span></td><td><code>shadow-panel</code></td><td>0 1px 4px rgba(18,45,71,0.05)</td><td>總覽區塊；表單卡片不加陰影</td></tr><tr><td><span class="box" style="border:0;box-shadow:0 24px 64px rgba(16,24,40,0.33)"></span></td><td><code>shadow-dialog</code></td><td>0 24px 64px rgba(16,24,40,0.33)</td><td>彈窗</td></tr></tbody></table></div></section><section id="button" class="page"><h1>按鈕 <small>Button</small></h1><p>按鈕：觸發一個動作，分成列表頁、內容頁上方、簽核三種尺寸。</p><div class="demo"><div class="eip">
+</ul></section><section id="color" class="page"><h1>顏色</h1><h2>主色與連結</h2><div class="scroll"><table class="col"><thead><tr><th>顏色</th><th>名稱</th><th>色碼</th><th>用途與來源</th></tr></thead><tbody><tr><td><span class="sw" style="background:#1e4976"></span></td><td><code>bbn-primary</code></td><td>#1e4976</td><td>全站主色：主按鈕、作用中頁籤、頂部列。RD 變數 $o-brand-primary。DEV 實測。全系統只用這一個主色，送出簽核也用它。</td></tr><tr><td><span class="sw" style="background:#163759"></span></td><td><code>bbn-primary-dark</code></td><td>#163759</td><td>主按鈕滑過與按下。RD 變數 $bbn-primary-dark。</td></tr><tr><td><span class="sw" style="background:#dbeafe"></span></td><td><code>bbn-primary-light</code></td><td>#dbeafe</td><td>表格列滑過、選取列、下拉選單滑過的底色。RD 變數 $bbn-primary-light。</td></tr><tr><td><span class="sw" style="background:#0969c7"></span></td><td><code>bbn-link</code></td><td>#0969c7</td><td>全站連結、列印／複製等文字按鈕。RD 變數 $bbn-link。全系統只用這一個連結色，表單內也一樣。原本的 #1574d5 在淺色底上對比不足，2026-12-24 改用此色。</td></tr><tr><td><span class="sw" style="background:#1a3a5c"></span></td><td><code>sidemenu-head</code></td><td>#1a3a5c</td><td>左側選單標題列底色。DEV 實測。</td></tr><tr><td><span class="sw" style="background:#eff6ff"></span></td><td><code>sidemenu-active-bg</code></td><td>#eff6ff</td><td>左側選單目前所在項目的底色，文字用 bbn-primary。DEV 實測。</td></tr><tr><td><span class="sw" style="background:#f5a623"></span></td><td><code>brand-orange</code></td><td>#f5a623</td><td>總覽頁品牌列底線。取自 Demo，尚未在 DEV 量測。</td></tr></tbody></table></div><h2>文字</h2><div class="scroll"><table class="col"><thead><tr><th>顏色</th><th>名稱</th><th>色碼</th><th>用途與來源</th></tr></thead><tbody><tr><td><span class="sw" style="background:#231815"></span></td><td><code>text-main</code></td><td>#231815</td><td>一般文字、表格內容。RD 變數 $o-main-text-color。DEV 實測。</td></tr><tr><td><span class="sw" style="background:#2b2b2b"></span></td><td><code>text-title</code></td><td>#2b2b2b</td><td>列表頁標題、麵包屑目前頁。DEV 實測。</td></tr><tr><td><span class="sw" style="background:#202936"></span></td><td><code>text-card-title</code></td><td>#202936</td><td>卡片標題。DEV 實測，與 Demo 相同。</td></tr><tr><td><span class="sw" style="background:#475467"></span></td><td><code>text-label</code></td><td>#475467</td><td>表單欄位標籤。DEV 實測，與 Demo 相同。</td></tr><tr><td><span class="sw" style="background:#344054"></span></td><td><code>text-readonly</code></td><td>#344054</td><td>唯讀欄位的值、次要按鈕文字。DEV 實測。</td></tr><tr><td><span class="sw" style="background:#667085"></span></td><td><code>text-secondary</code></td><td>#667085</td><td>表單內的次要說明，例如申請日期、申請單位。取自 RD 程式。</td></tr><tr><td><span class="sw" style="background:#6b7280"></span></td><td><code>text-muted</code></td><td>#6b7280</td><td>查詢區標籤、未選取的頁籤。DEV 實測。</td></tr><tr><td><span class="sw" style="background:#8a8f98"></span></td><td><code>text-crumb</code></td><td>#8a8f98</td><td>麵包屑上層。DEV 實測。白底對比 3.25:1，低於一般文字建議的 4.5:1，不要用在必讀內容。</td></tr></tbody></table></div><h2>框線</h2><div class="scroll"><table class="col"><thead><tr><th>顏色</th><th>名稱</th><th>色碼</th><th>用途與來源</th></tr></thead><tbody><tr><td><span class="sw" style="background:#dee2e6"></span></td><td><code>border-base</code></td><td>#dee2e6</td><td>表格線、頁籤底線。Odoo $o-gray-300。DEV 實測。</td></tr><tr><td><span class="sw" style="background:#e5e7eb"></span></td><td><code>border-panel</code></td><td>#e5e7eb</td><td>查詢區外框。DEV 實測。</td></tr><tr><td><span class="sw" style="background:#d8e0e8"></span></td><td><code>border-card</code></td><td>#d8e0e8</td><td>表單卡片外框與卡片標題底線。DEV 實測，與 Demo 相同。</td></tr><tr><td><span class="sw" style="background:#ced4da"></span></td><td><code>border-input</code></td><td>#ced4da</td><td>查詢區輸入框框線。Odoo $o-gray-400。DEV 實測。</td></tr><tr><td><span class="sw" style="background:#cbd5e1"></span></td><td><code>border-form-input</code></td><td>#cbd5e1</td><td>表單輸入框框線。取自 RD 程式，與 Demo 相同。</td></tr><tr><td><span class="sw" style="background:#c8d1db"></span></td><td><code>border-button</code></td><td>#c8d1db</td><td>返回列表、儲存草稿等次要按鈕框線。DEV 實測。</td></tr></tbody></table></div><h2>底色</h2><div class="scroll"><table class="col"><thead><tr><th>顏色</th><th>名稱</th><th>色碼</th><th>用途與來源</th></tr></thead><tbody><tr><td><span class="sw" style="background:#ffffff"></span></td><td><code>surface</code></td><td>#ffffff</td><td>卡片、表格、輸入框底色。</td></tr><tr><td><span class="sw" style="background:#f8f9fa"></span></td><td><code>surface-panel</code></td><td>#f8f9fa</td><td>查詢區、簽核路線外框底色。Odoo $o-gray-100。DEV 實測。</td></tr><tr><td><span class="sw" style="background:#f3f5f7"></span></td><td><code>surface-canvas</code></td><td>#f3f5f7</td><td>表單內容頁灰底。取自 RD 程式，與 Demo 相同。</td></tr><tr><td><span class="sw" style="background:#f9fafb"></span></td><td><code>surface-stripe</code></td><td>#f9fafb</td><td>列表偶數列底色。DEV 實測。</td></tr><tr><td><span class="sw" style="background:#f2f5f8"></span></td><td><code>surface-form-head</code></td><td>#f2f5f8</td><td>表單內明細表的表頭。公司印鑑、合約等表單已使用。</td></tr><tr><td><span class="sw" style="background:#e8f1fb"></span></td><td><code>notice-bg</code></td><td>#e8f1fb</td><td>列表頁提示列底色。取自 RD 程式。</td></tr><tr><td><span class="sw" style="background:#fff9e8"></span></td><td><code>note-bg</code></td><td>#fff9e8</td><td>內容頁「注意事項」底色。取自 RD 程式。</td></tr><tr><td><span class="sw" style="background:#e7f1fb"></span></td><td><code>info-bg</code></td><td>#e7f1fb</td><td>內容頁「一般說明」底色，文字用 bbn-primary。取自 RD 程式。</td></tr><tr><td><span class="sw" style="background:#fde7e9"></span></td><td><code>danger-bg</code></td><td>#fde7e9</td><td>不能復原的動作提示底色。取自 RD 程式。</td></tr><tr><td><span class="sw" style="background:#f3f8fd"></span></td><td><code>add-row-bg</code></td><td>#f3f8fd</td><td>「＋ 加入資料列」底色。取自 RD 程式。</td></tr></tbody></table></div><h2>單據狀態</h2><div class="scroll"><table class="col"><thead><tr><th>顏色</th><th>名稱</th><th>色碼</th><th>用途與來源</th></tr></thead><tbody><tr><td><span class="sw" style="background:#7d8792"></span></td><td><code>status-draft</code></td><td>#7d8792</td><td>狀態「草稿」，白字。DEV 實測，與 Demo 相同。</td></tr><tr><td><span class="sw" style="background:#17a2b8"></span></td><td><code>status-applying</code></td><td>#17a2b8</td><td>狀態「申請中」「簽核中」，白字。DEV 實測。</td></tr><tr><td><span class="sw" style="background:#28a745"></span></td><td><code>status-approved</code></td><td>#28a745</td><td>狀態「已核准」，白字。DEV 實測。</td></tr><tr><td><span class="sw" style="background:#dc3545"></span></td><td><code>status-rejected</code></td><td>#dc3545</td><td>狀態「已退回」，白字。由 Odoo danger 推得，尚未在 DEV 看到實例。</td></tr><tr><td><span class="sw" style="background:#475467"></span></td><td><code>status-voided</code></td><td>#475467</td><td>狀態「已作廢」，白字。DEV 實測，與 Demo 相同。</td></tr><tr><td><span class="sw" style="background:#f59a23"></span></td><td><code>status-exec-pending</code></td><td>#f59a23</td><td>執行狀態「尚未執行」，白字。RD 註記已依 Demo 定案；對比約 2.2:1 偏低，不要用在其他地方。</td></tr></tbody></table></div><h2>動作與提醒</h2><div class="scroll"><table class="col"><thead><tr><th>顏色</th><th>名稱</th><th>色碼</th><th>用途與來源</th></tr></thead><tbody><tr><td><span class="sw" style="background:#168a45"></span></td><td><code>action-approve</code></td><td>#168a45</td><td>核准按鈕，白字。取自 RD 程式。</td></tr><tr><td><span class="sw" style="background:#d9364b"></span></td><td><code>action-reject</code></td><td>#d9364b</td><td>退回按鈕，白字；簽核路線退回色條。取自 RD 程式。</td></tr><tr><td><span class="sw" style="background:#f6a800"></span></td><td><code>action-partial</code></td><td>#f6a800</td><td>「退回（僅本關重審）」按鈕，深色字。取自 RD 程式。</td></tr><tr><td><span class="sw" style="background:#c0263b"></span></td><td><code>action-void</code></td><td>#c0263b</td><td>「作廢」文字按鈕。DEV 實測。</td></tr><tr><td><span class="sw" style="background:#dc3545"></span></td><td><code>required</code></td><td>#dc3545</td><td>必填星號，放在標籤前面。取自 RD 程式。</td></tr><tr><td><span class="sw" style="background:#c6283d"></span></td><td><code>amount</code></td><td>#c6283d</td><td>請款金額合計。取自 RD 程式。</td></tr><tr><td><span class="sw" style="background:#6b4e00"></span></td><td><code>note-text</code></td><td>#6b4e00</td><td>內容頁「注意事項」文字。取自 RD 程式。</td></tr><tr><td><span class="sw" style="background:#e0a000"></span></td><td><code>note-border</code></td><td>#e0a000</td><td>內容頁「注意事項」左側色條。取自 RD 程式。</td></tr><tr><td><span class="sw" style="background:#a61b2b"></span></td><td><code>danger-text</code></td><td>#a61b2b</td><td>不能復原的動作提示文字。取自 RD 程式。</td></tr><tr><td><span class="sw" style="background:#77aadd"></span></td><td><code>add-row-border</code></td><td>#77aadd</td><td>「＋ 加入資料列」虛線框。取自 RD 程式。</td></tr></tbody></table></div><h2>簽核路線</h2><div class="scroll"><table class="col"><thead><tr><th>顏色</th><th>名稱</th><th>色碼</th><th>用途與來源</th></tr></thead><tbody><tr><td><span class="sw" style="background:#1f9d55"></span></td><td><code>route-approved</code></td><td>#1f9d55</td><td>簽核路線「已核准」左側色條。取自 RD 程式。</td></tr><tr><td><span class="sw" style="background:#e4f4e8"></span></td><td><code>route-approved-bg</code></td><td>#e4f4e8</td><td>簽核路線「已核准」標籤底色。</td></tr><tr><td><span class="sw" style="background:#146c35"></span></td><td><code>route-approved-text</code></td><td>#146c35</td><td>簽核路線「已核准」標籤文字。</td></tr><tr><td><span class="sw" style="background:#d98a00"></span></td><td><code>route-pending</code></td><td>#d98a00</td><td>簽核路線「待簽核」左側色條，代表目前輪到的關卡。</td></tr><tr><td><span class="sw" style="background:#fff4e5"></span></td><td><code>route-pending-bg</code></td><td>#fff4e5</td><td>簽核路線「待簽核」標籤底色。</td></tr><tr><td><span class="sw" style="background:#b25e00"></span></td><td><code>route-pending-text</code></td><td>#b25e00</td><td>簽核路線「待簽核」標籤文字。</td></tr><tr><td><span class="sw" style="background:#cbd5e1"></span></td><td><code>route-waiting</code></td><td>#cbd5e1</td><td>簽核路線「等待中」「不需簽核」左側色條。</td></tr><tr><td><span class="sw" style="background:#eef1f4"></span></td><td><code>route-waiting-bg</code></td><td>#eef1f4</td><td>簽核路線「等待中」標籤底色。</td></tr><tr><td><span class="sw" style="background:#fde7e9"></span></td><td><code>route-rejected-bg</code></td><td>#fde7e9</td><td>簽核路線「已退回」標籤底色。</td></tr><tr><td><span class="sw" style="background:#a61b2b"></span></td><td><code>route-rejected-text</code></td><td>#a61b2b</td><td>簽核路線「已退回」標籤文字。</td></tr></tbody></table></div></section><section id="type" class="page"><h1>字級</h1><p>字型：-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, &quot;Helvetica Neue&quot;, Ubuntu, &quot;Noto Sans&quot;, Arial, sans-serif</p><h2>列表頁</h2><div class="scroll"><table><thead><tr><th>範例</th><th>名稱</th><th>字級</th><th>粗細</th><th>行高</th><th>用途</th></tr></thead><tbody><tr><td style="font-size:24px;font-weight:700;line-height:1.2;white-space:nowrap">請款單管理</td><td><code>list-title</code></td><td>24px</td><td>700</td><td>1.2</td><td>列表頁標題</td></tr><tr><td style="font-size:14px;font-weight:400;line-height:1.5;white-space:nowrap">我的申請單</td><td><code>list-tab</code></td><td>14px</td><td>400</td><td>1.5</td><td>頁籤；選取時 600</td></tr><tr><td style="font-size:12px;font-weight:600;line-height:1.5;white-space:nowrap">簽核狀態</td><td><code>list-label</code></td><td>12px</td><td>600</td><td>1.5</td><td>查詢區欄位標籤</td></tr><tr><td style="font-size:13px;font-weight:400;line-height:1.5;white-space:nowrap">申請人姓名／請款單號</td><td><code>list-control</code></td><td>13px</td><td>400</td><td>1.5</td><td>查詢區輸入框、小按鈕</td></tr><tr><td style="font-size:14px;font-weight:500;line-height:1.5;white-space:nowrap">請款金額</td><td><code>list-head</code></td><td>14px</td><td>500</td><td>1.5</td><td>表格表頭</td></tr><tr><td style="font-size:14px;font-weight:400;line-height:1.5;white-space:nowrap">CBS-FRE-2026-00100</td><td><code>list-cell</code></td><td>14px</td><td>400</td><td>1.5</td><td>表格內容</td></tr><tr><td style="font-size:12px;font-weight:500;line-height:1;white-space:nowrap">申請中</td><td><code>status</code></td><td>12px</td><td>500</td><td>1</td><td>狀態標籤</td></tr></tbody></table></div><h2>表單內容頁</h2><div class="scroll"><table><thead><tr><th>範例</th><th>名稱</th><th>字級</th><th>粗細</th><th>行高</th><th>用途</th></tr></thead><tbody><tr><td style="font-size:15px;font-weight:700;line-height:1.5;white-space:nowrap">請款明細</td><td><code>card-title</code></td><td>15px</td><td>700</td><td>1.5</td><td>卡片標題</td></tr><tr><td style="font-size:13px;font-weight:700;line-height:1.5;white-space:nowrap">付款方式</td><td><code>form-label</code></td><td>13px</td><td>700</td><td>1.5</td><td>欄位標籤</td></tr><tr><td style="font-size:14px;font-weight:400;line-height:1.5;white-space:nowrap">現金</td><td><code>form-control</code></td><td>14px</td><td>400</td><td>1.5</td><td>輸入框的字；手機為 16px，避免 iPhone 自動放大</td></tr><tr><td style="font-size:14px;font-weight:600;line-height:1.5;white-space:nowrap">網家跨境服務股份有限公司</td><td><code>form-readonly</code></td><td>14px</td><td>600</td><td>1.5</td><td>唯讀欄位的值</td></tr><tr><td style="font-size:18px;font-weight:800;line-height:1.5;white-space:nowrap">NT$ 100,000</td><td><code>form-total</code></td><td>18px</td><td>800</td><td>1.5</td><td>金額合計</td></tr></tbody></table></div><h2>共用</h2><div class="scroll"><table><thead><tr><th>範例</th><th>名稱</th><th>字級</th><th>粗細</th><th>行高</th><th>用途</th></tr></thead><tbody><tr><td style="font-size:14px;font-weight:500;line-height:1.5;white-space:nowrap">查詢</td><td><code>button</code></td><td>14px</td><td>500</td><td>1.5</td><td>一般按鈕</td></tr><tr><td style="font-size:13px;font-weight:400;line-height:1.3;white-space:nowrap">總覽</td><td><code>crumb</code></td><td>13px</td><td>400</td><td>1.3</td><td>麵包屑；目前頁 600</td></tr><tr><td style="font-size:14px;font-weight:400;line-height:1.5;white-space:nowrap">行政相關表單</td><td><code>menu</code></td><td>14px</td><td>400</td><td>1.5</td><td>左側選單</td></tr><tr><td style="font-size:12px;font-weight:400;line-height:1.4;white-space:nowrap">All Rights Reserved</td><td><code>footer</code></td><td>12px</td><td>400</td><td>1.4</td><td>頁尾版權列</td></tr></tbody></table></div></section><section id="size" class="page"><h1>尺寸與間距</h1><h2>元件尺寸</h2><div class="scroll"><table><thead><tr><th>範例</th><th>名稱</th><th>數值</th><th>用途</th></tr></thead><tbody><tr><td><span class="bar" style="height:28px;width:14px"></span></td><td><code>control-list</code></td><td>28px</td><td>查詢區輸入框、下拉、查詢與清除按鈕、表格內操作按鈕</td></tr><tr><td><span class="bar" style="height:33px;width:14px"></span></td><td><code>control-button</code></td><td>33px</td><td>列表頁「＋ 新增」等一般按鈕</td></tr><tr><td><span class="bar" style="height:40px;width:14px"></span></td><td><code>control-header</code></td><td>40px</td><td>內容頁上方按鈕：返回、送出、核准、退回</td></tr><tr><td><span class="bar" style="height:40px;width:14px"></span></td><td><code>control-form</code></td><td>40px</td><td>表單單行輸入框、下拉、日期。DEV 實測。手機用 control-touch 44px</td></tr><tr><td><span class="bar" style="height:44px;width:14px"></span></td><td><code>control-touch</code></td><td>44px</td><td>手機可點擊的最小高度</td></tr><tr><td><span class="bar" style="height:52px;width:14px"></span></td><td><code>control-mobile-action</code></td><td>52px</td><td>手機底部固定的簽核按鈕</td></tr><tr><td><span class="bar" style="height:45px;width:14px"></span></td><td><code>row-list</code></td><td>45px</td><td>列表每列高度</td></tr><tr><td><span class="bar" style="height:46px;width:14px"></span></td><td><code>navbar-height</code></td><td>46px</td><td>頂部列</td></tr><tr><td><span class="bar" style="width:110px;height:14px"></span></td><td><code>sidemenu-width</code></td><td>264px</td><td>左側選單</td></tr></tbody></table></div><h2>間距</h2><div class="scroll"><table><thead><tr><th>範例</th><th>名稱</th><th>數值</th><th>用途</th></tr></thead><tbody><tr><td><span class="bar" style="width:4px;height:14px"></span></td><td><code>space-1</code></td><td>4px</td><td>圖示與文字之間</td></tr><tr><td><span class="bar" style="width:8px;height:14px"></span></td><td><code>space-2</code></td><td>8px</td><td>按鈕之間、標籤與欄位之間</td></tr><tr><td><span class="bar" style="width:12px;height:14px"></span></td><td><code>space-3</code></td><td>12px</td><td>表單明細表的儲存格內距</td></tr><tr><td><span class="bar" style="width:16px;height:14px"></span></td><td><code>space-4</code></td><td>16px</td><td>查詢區內距、卡片之間</td></tr><tr><td><span class="bar" style="width:20px;height:14px"></span></td><td><code>space-5</code></td><td>20px</td><td>卡片左右內距</td></tr><tr><td><span class="bar" style="width:28px;height:14px"></span></td><td><code>space-7</code></td><td>28px</td><td>頁面左右留白</td></tr></tbody></table></div></section><section id="radius" class="page"><h1>圓角與陰影</h1><h2>圓角</h2><div class="scroll"><table><thead><tr><th>範例</th><th>名稱</th><th>數值</th><th>用途</th></tr></thead><tbody><tr><td><span class="box" style="border-radius:3px"></span></td><td><code>radius-sm</code></td><td>3px</td><td>查詢區輸入框、小按鈕。Odoo $o-border-radius-sm</td></tr><tr><td><span class="box" style="border-radius:4px"></span></td><td><code>radius-base</code></td><td>4px</td><td>一般按鈕。Odoo $o-border-radius</td></tr><tr><td><span class="box" style="border-radius:6px"></span></td><td><code>radius-panel</code></td><td>6px</td><td>查詢區外框、選單項目</td></tr><tr><td><span class="box" style="border-radius:7px"></span></td><td><code>radius-form</code></td><td>7px</td><td>表單輸入框、返回與簽核按鈕、簽核關卡卡片</td></tr><tr><td><span class="box" style="border-radius:10px"></span></td><td><code>radius-card</code></td><td>10px</td><td>表單卡片、總覽區塊、彈窗</td></tr><tr><td><span class="box" style="border-radius:999px"></span></td><td><code>radius-pill</code></td><td>999px</td><td>狀態標籤</td></tr></tbody></table></div><h2>陰影</h2><div class="scroll"><table><thead><tr><th>範例</th><th>名稱</th><th>數值</th><th>用途</th></tr></thead><tbody><tr><td><span class="box" style="border:0;box-shadow:0 4px 6px rgba(0,0,0,0.07), 0 2px 4px rgba(0,0,0,0.05)"></span></td><td><code>shadow-menu</code></td><td>0 4px 6px rgba(0,0,0,0.07), 0 2px 4px rgba(0,0,0,0.05)</td><td>左側選單</td></tr><tr><td><span class="box" style="border:0;box-shadow:0 1px 4px rgba(18,45,71,0.05)"></span></td><td><code>shadow-panel</code></td><td>0 1px 4px rgba(18,45,71,0.05)</td><td>總覽區塊；表單卡片不加陰影</td></tr><tr><td><span class="box" style="border:0;box-shadow:0 24px 64px rgba(16,24,40,0.33)"></span></td><td><code>shadow-dialog</code></td><td>0 24px 64px rgba(16,24,40,0.33)</td><td>彈窗</td></tr></tbody></table></div></section><section id="button" class="page"><h1>按鈕 <small>Button</small></h1><p>按鈕：觸發一個動作，分成列表頁、內容頁上方、簽核三種尺寸。</p><div class="demo"><div class="eip">
 <p class="cap">列表頁</p><div class="row"><button class="eip-btn">＋ 新增</button><button class="eip-btn sm">查詢</button><button class="eip-btn sm light">清除</button><button class="eip-btn sm line">查看</button><button class="eip-btn sm link">進階篩選</button><button class="eip-btn" disabled>停用</button></div>
 <p class="cap">內容頁上方</p><div class="row"><button class="eip-btn head back">← 返回列表</button><button class="eip-btn head back">儲存草稿</button><button class="eip-btn head submit">送出簽核</button><button class="eip-btn link">列印</button><button class="eip-btn link">複製</button><button class="eip-btn link void">作廢</button></div>
 <p class="cap">簽核</p><div class="row"><button class="eip-btn head approve">核准本關</button><button class="eip-btn head reject">退回（重新簽核）</button><button class="eip-btn head partial">退回（僅本關重審）</button></div>
@@ -200,7 +214,7 @@ code{padding:2px 6px;border-radius:4px;background:var(--surface-canvas);font:13p
 </div></div><h2>外觀</h2>
 <ul>
 <li>白底、1px <code class="tk" title="#d8e0e8"><i style="background:#d8e0e8"></i>border-card</code>、圓角 <code class="tk" title="10px">radius-card</code> 10px，不加陰影</li>
-<li>標題 17px／700，下方一條 1px 線</li>
+<li>標題 15px／700，下方一條 1px 線</li>
 <li>內容內距 15px 20px 18px，卡片之間 16px</li>
 </ul>
 <h2>使用規則</h2>
@@ -212,7 +226,8 @@ code{padding:2px 6px;border-radius:4px;background:var(--surface-canvas);font:13p
 <h2>對應 Odoo</h2>
 <p>RD 簽核表單共通樣式 <code>bbn-approval-card-shell</code></p>
 <h2>誰要調整</h2>
-<p>不用改，兩邊一致。</p></section><section id="stickyarea" class="page"><h1>捲動時固定 <small>StickyArea</small></h1><p>捲動時固定：往下捲時，常用的按鈕與欄位名稱留在畫面上。</p><div class="demo"><div class="eip">
+<p>Demo 已改完。</p>
+<p><strong>RD 改</strong>：請款單和採購請購單的標題目前是 17px，等這兩張下次修改時再調。</p></section><section id="stickyarea" class="page"><h1>捲動時固定 <small>StickyArea</small></h1><p>捲動時固定：往下捲時，常用的按鈕與欄位名稱留在畫面上。</p><div class="demo"><div class="eip">
 <p class="cap">桌機內容頁：往下捲時，按鈕列留在上方</p><div class="eip-sticky-demo"><div class="eip-sb"><button class="eip-btn head back">← 返回列表</button><button class="eip-btn head back">儲存草稿</button><button class="eip-btn head submit">送出簽核</button></div><p>內容往下捲，會從按鈕列下方通過</p></div>
 <p class="cap">手機內容頁：主要按鈕固定在底部</p><div class="eip-sticky-demo phone"><p>內容</p><div class="eip-sb bottom"><button class="eip-btn head back">儲存草稿</button><button class="eip-btn head submit">送出簽核</button></div></div>
 </div></div><h2>外觀</h2>
@@ -234,7 +249,21 @@ code{padding:2px 6px;border-radius:4px;background:var(--surface-canvas);font:13p
 <p>RD 共通做法：桌機 <code>bbn_approval_desktop_sticky.scss</code>、手機 <code>bbn_mobile_action_bar</code>、列表表頭在 <code>backend_overrides.scss</code></p>
 <h2>誰要調整</h2>
 <p>Demo 已改完。</p>
-<p><strong>RD 改</strong>：公司印鑑申請與採購請購單的桌機按鈕列還沒有固定，見「RD 待調整清單」RD-12。</p></section><section id="searchpanel" class="page"><h1>查詢區 <small>SearchPanel</small></h1><p>查詢區：列表頁上方的篩選條件。</p><div class="demo"><div class="eip">
+<p>DEV 也已完成，等上正式站。</p></section><section id="breakpoint" class="page"><h1>畫面寬度分界 <small>Breakpoint</small></h1><p>畫面寬度分界：在哪個寬度換版面。</p><div class="demo"><div class="eip">
+<table class="eip-table"><thead><tr><th>畫面寬度</th><th>內容頁欄數</th><th>簽核路線一排</th></tr></thead><tbody><tr><td>1201px 以上</td><td>左右兩欄</td><td>5 關</td></tr><tr><td>901～1200px</td><td>左右兩欄</td><td>3 關</td></tr><tr><td>768～900px</td><td>單欄</td><td>3 關</td></tr><tr><td>767px 以下（手機版）</td><td>單欄</td><td>1 關</td></tr></tbody></table>
+</div></div><h2>外觀</h2>
+<ul>
+<li>小於 768px 是手機版</li>
+<li>內容頁 900px 以下改成單欄；左側選單固定時，1164px 以下就改成單欄</li>
+</ul>
+<h2>使用規則</h2>
+<ul>
+<li>手機版：清單變卡片，主要按鈕固定在底部</li>
+</ul>
+<h2>對應 Odoo</h2>
+<p>RD 簽核表單共通樣式</p>
+<h2>誰要調整</h2>
+<p><strong>Demo 差異</strong>：Demo 的手機分界是 700px，正式系統以 768px 為準。</p></section><section id="searchpanel" class="page"><h1>查詢區 <small>SearchPanel</small></h1><p>查詢區：列表頁上方的篩選條件。</p><div class="demo"><div class="eip">
 <div class="eip-search"><div class="grid"><div><label for="a">簽核狀態</label><select id="a"><option>全部</option></select></div><div><label for="b">支出科目</label><select id="b"><option>全部</option></select></div><div><label for="c">關鍵字</label><div class="kw"><select id="c"><option>全部</option></select><input aria-label="關鍵字內容" placeholder="申請人姓名／請款單號"></div></div></div><div class="foot"><button class="eip-btn sm link">進階篩選</button><div class="row"><button class="eip-btn sm light">清除</button><button class="eip-btn sm">查詢</button></div></div></div>
 </div></div><h2>外觀</h2>
 <ul>
@@ -246,6 +275,7 @@ code{padding:2px 6px;border-radius:4px;background:var(--surface-canvas);font:13p
 <ul>
 <li>桌機一列三欄，手機一欄</li>
 <li>第一列三個條件固定顯示，其他放「進階篩選」，預設收合</li>
+<li>第三個條件從現有條件裡挑，不為了湊數新增；全部不到三個就照實顯示</li>
 <li>收合時若有填寫，顯示「進階篩選 (N)」</li>
 <li>清除在左、查詢在右</li>
 </ul>
@@ -254,7 +284,7 @@ code{padding:2px 6px;border-radius:4px;background:var(--surface-canvas);font:13p
 <h2>誰要調整</h2>
 <p>Demo 已改完。</p></section><section id="formfield" class="page"><h1>表單欄位 <small>FormField</small></h1><p>表單欄位：內容頁的輸入欄位，分編輯與查看兩種呈現。</p><div class="demo"><div class="eip">
 <p class="cap">編輯</p><div class="eip-form"><div><label class="req" for="f1">付款方式</label><select id="f1"><option>匯款</option></select></div><div><label class="req" for="f2">付款條件</label><input id="f2" placeholder="請輸入付款條件"></div><div><label for="f3">備註</label><input id="f3"></div></div>
-<p class="cap" style="margin-top:22px">查看</p><div class="eip-form"><div><label>請款公司</label><div class="value">網家跨境服務股份有限公司</div></div><div><label>申請人</label><div class="value">王小明(T001)</div><small>後勤支援部／人事總務課</small></div><div><label>支出科目</label><div class="value">文具用品</div></div></div>
+<p class="cap" style="margin-top:22px">查看</p><div class="eip-form"><div><label>請款公司</label><div class="value">網家跨境服務股份有限公司</div></div><div><label>申請人</label><div class="value">示範員工甲(T001)</div><small>後勤支援部／人事總務課</small></div><div><label>支出科目</label><div class="value">文具用品</div></div></div>
 </div></div><h2>外觀</h2>
 <ul>
 <li>標籤 13px／700、<code class="tk" title="#475467"><i style="background:#475467"></i>text-label</code>，與欄位間距 6px</li>
@@ -275,14 +305,45 @@ code{padding:2px 6px;border-radius:4px;background:var(--surface-canvas);font:13p
 <h2>誰要調整</h2>
 <p>Demo 已改完。</p>
 <p><strong>RD 改</strong>：請款單與各表單的「申請單位」下拉由 42px 改成 40px，其他表單已經是 40px。</p>
-<p>高度與字級已在 DEV 的「新增雲端服務與資源申請」實測。明細表格內的輸入框高度尚未訂定。</p></section><section id="datatable" class="page"><h1>資料表格 <small>DataTable</small></h1><p>資料表格：列表頁顯示多筆單據，一列一筆。</p><div class="demo"><div class="eip">
-<table class="eip-table"><thead><tr><th>簽核狀態</th><th>操作</th><th>請款單號</th><th>摘要</th><th class="num">請款金額</th><th>申請人</th></tr></thead><tbody><tr><td><span class="eip-status ">草稿</span></td><td><button class="eip-btn sm line">編輯</button></td><td>尚未產生單號</td><td>辦公室用品</td><td class="num">NT$ 1,200</td><td>王小明(T001)</td></tr><tr><td><span class="eip-status applying">申請中</span></td><td><button class="eip-btn sm line">查看</button></td><td>CBS-FRE-2026-00100</td><td>廣告費</td><td class="num">NT$ 10,000</td><td>王小明(T001)</td></tr><tr><td><span class="eip-status approved">已核准</span></td><td><button class="eip-btn sm line">查看</button></td><td>CBS-FRE-2026-00099</td><td>郵資</td><td class="num">NT$ 500</td><td>王小明(T001)</td></tr><tr><td><span class="eip-status voided">已作廢</span></td><td><button class="eip-btn sm line">查看</button></td><td>CBS-FRE-2026-00098</td><td>文具用品</td><td class="num">NT$ 800</td><td>王小明(T001)</td></tr></tbody></table><p class="cap">以上為示意資料</p>
+<p>高度與字級已在 DEV 的「新增雲端服務與資源申請」實測。明細表格內的輸入框高度尚未訂定。</p></section><section id="picker" class="page"><h1>下拉與日期 <small>Picker</small></h1><p>下拉與日期：從選項或日曆選一個值。</p><div class="demo"><div class="eip">
+<div class="eip-form"><div><label for="p1">申請單位</label><select id="p1"><option>後勤支援部／人事總務課</option></select></div><div><label for="p2">需用日期</label><input id="p2" value="2026/12/24" style="max-width:220px"></div></div>
+</div></div><h2>外觀</h2>
+<ul>
+<li>下拉展開後和欄位同寬，每個選項至少高 36px</li>
+<li>日期欄寬 220px，不撐滿整行；手機滿寬</li>
+<li>日曆的選取日用 <code class="tk" title="#0969c7"><i style="background:#0969c7"></i>bbn-link</code> 底、白字</li>
+</ul>
+<h2>使用規則</h2>
+<ul>
+<li>選人可以輸入文字搜尋</li>
+<li>手機的日曆開在欄位下方</li>
+</ul>
+<h2>對應 Odoo</h2>
+<p><code>many2one</code>、<code>date</code></p>
+<h2>誰要調整</h2>
+<p>Demo 已改完日期欄寬。Demo 的日曆是瀏覽器內建的，外觀以 RD 為準。</p></section><section id="attachment" class="page"><h1>附件 <small>Attachment</small></h1><p>附件：上傳與預覽檔案。</p><div class="demo"><div class="eip">
+<div class="eip-file"><span>報價單.pdf</span><button class="eip-btn sm link">預覽</button><button class="eip-btn sm link void">移除</button></div><div class="eip-file"><span>發票.jpg</span><button class="eip-btn sm link">預覽</button><button class="eip-btn sm link void">移除</button></div>
+</div></div><h2>外觀</h2>
+<ul>
+<li>沿用請款單的上傳和預覽樣式</li>
+</ul>
+<h2>使用規則</h2>
+<ul>
+<li>可編輯時移除鈕一直顯示，不要滑鼠移上去才出現，手機會看不到</li>
+<li>查看時只能預覽，不顯示上傳與移除</li>
+<li>手機的上傳按鈕滿寬</li>
+</ul>
+<h2>對應 Odoo</h2>
+<p>RD 請款單的附件元件</p>
+<h2>誰要調整</h2>
+<p>Demo 已改完。</p></section><section id="datatable" class="page"><h1>資料表格 <small>DataTable</small></h1><p>資料表格：列表頁顯示多筆單據，一列一筆。</p><div class="demo"><div class="eip">
+<table class="eip-table"><thead><tr><th>簽核狀態</th><th>操作</th><th>請款單號</th><th>摘要</th><th class="num">請款金額</th><th>申請人</th></tr></thead><tbody><tr><td><span class="eip-status ">草稿</span></td><td><button class="eip-btn sm line">編輯</button></td><td>尚未產生單號</td><td>辦公室用品</td><td class="num">NT$ 1,200</td><td>示範員工甲(T001)</td></tr><tr><td><span class="eip-status applying">申請中</span></td><td><button class="eip-btn sm line">查看</button></td><td>CBS-FRE-2026-00100</td><td>廣告費</td><td class="num">NT$ 10,000</td><td>示範員工甲(T001)</td></tr><tr><td><span class="eip-status approved">已核准</span></td><td><button class="eip-btn sm line">查看</button></td><td>CBS-FRE-2026-00099</td><td>郵資</td><td class="num">NT$ 500</td><td>示範員工甲(T001)</td></tr><tr><td><span class="eip-status voided">已作廢</span></td><td><button class="eip-btn sm line">查看</button></td><td>CBS-FRE-2026-00098</td><td>文具用品</td><td class="num">NT$ 800</td><td>示範員工甲(T001)</td></tr></tbody></table><p class="cap">以上為示意資料</p>
 </div></div><h2>外觀</h2>
 <ul>
 <li>表頭：高 38px，白底，字 14px／500，下方 1px <code class="tk" title="#dee2e6"><i style="background:#dee2e6"></i>border-base</code></li>
 <li>資料列：高 <code class="tk" title="45px">row-list</code> 45px，字 14px／400</li>
 <li>偶數列底色 <code class="tk" title="#f9fafb"><i style="background:#f9fafb"></i>surface-stripe</code>，滑過 <code class="tk" title="#dbeafe"><i style="background:#dbeafe"></i>bbn-primary-light</code></li>
-<li>表單內的明細表不同：表頭底色 <code class="tk" title="#f7f9fb"><i style="background:#f7f9fb"></i>surface-form-head</code>、字 13px／700、內距 12px</li>
+<li>表單內的明細表不同：表頭底色 <code class="tk" title="#f2f5f8"><i style="background:#f2f5f8"></i>surface-form-head</code>、字 13px／700、內距 12px</li>
 </ul>
 <h2>使用規則</h2>
 <ul>
@@ -293,7 +354,42 @@ code{padding:2px 6px;border-radius:4px;background:var(--surface-canvas);font:13p
 <h2>對應 Odoo</h2>
 <p><code>&lt;tree&gt;</code> 列表檢視（<code>o_list_table</code>）</p>
 <h2>誰要調整</h2>
-<p>Demo 已改完。</p></section><section id="statusbadge" class="page"><h1>狀態標籤 <small>StatusBadge</small></h1><p>狀態標籤：在列表顯示單據的簽核狀態或執行狀態。</p><div class="demo"><div class="eip">
+<p>Demo 已改完。</p></section><section id="lineitems" class="page"><h1>明細列 <small>LineItems</small></h1><p>明細列：表單裡可以新增多筆資料的表格。</p><div class="demo"><div class="eip">
+<table class="eip-table form"><thead><tr><th>日期</th><th>摘要</th><th class="num">數量</th><th class="num">單價</th><th class="num">小計（系統計算）</th></tr></thead><tbody><tr><td>2026/12/24</td><td>文具用品</td><td class="num">2</td><td class="num">100</td><td class="num">200</td></tr></tbody></table><button class="eip-addrow">＋ 加入資料列</button>
+</div></div><h2>外觀</h2>
+<ul>
+<li>表頭底色 <code class="tk" title="#f2f5f8"><i style="background:#f2f5f8"></i>surface-form-head</code>、字 13px／700</li>
+<li>「＋ 加入資料列」放在表格下方靠左：虛線框 <code class="tk" title="#77aadd"><i style="background:#77aadd"></i>add-row-border</code>、底色 <code class="tk" title="#f3f8fd"><i style="background:#f3f8fd"></i>add-row-bg</code>、文字 <code class="tk" title="#0969c7"><i style="background:#0969c7"></i>bbn-link</code></li>
+</ul>
+<h2>使用規則</h2>
+<ul>
+<li>一筆資料一列，直接在列上編輯；同一筆不分上下兩層，也不合併儲存格</li>
+<li>建議不超過 6～7 欄，不靠左右捲動看完一筆</li>
+<li>自動計算的欄位標示「系統計算」，不畫成可輸入的框</li>
+<li>手機改成一筆一張卡片，每欄都有標題，一排最多兩欄</li>
+</ul>
+<h2>對應 Odoo</h2>
+<p>Odoo 的明細列表（one2many）</p>
+<h2>誰要調整</h2>
+<p>新表單照這個做。已有的明細表等該表單下次修改時再調整。</p></section><section id="mobilecard" class="page"><h1>手機清單卡片 <small>MobileCard</small></h1><p>手機清單卡片：手機版列表，一張卡片代表一筆單據。</p><div class="demo"><div class="eip">
+<div class="eip-mcard"><div class="h"><span class="eip-status applying">申請中</span><small>待簽核：示範員工乙(T002)</small></div><b class="no">CBS-FRE-2026-00100</b><p>9 月辦公室用品採購</p><p>網家跨境服務股份有限公司</p><div class="m"><span>申請人：示範員工甲(T001)</span><span>申請日期：2026/12/24</span></div><div class="f"><b>NT$ 10,000</b><a href="#x">查看 ›</a></div></div>
+</div></div><h2>外觀</h2>
+<ul>
+<li>單號 16px／700；摘要、公司 14px；申請人、日期 13px；金額 17px／700</li>
+<li>各段之間用一條分隔線</li>
+</ul>
+<h2>使用規則</h2>
+<ul>
+<li>順序：左上狀態、右上待簽核者；接著單號、摘要、公司；再來申請人、日期；最後金額與「查看 ›」</li>
+<li>待簽核者名字太長就換行，不用「…」；沒有待簽核者時不留空位</li>
+<li>摘要最多 20 個字，超過顯示「…」</li>
+<li>不放列印和複製，改在內容頁提供</li>
+<li>新表單的新增按鈕放在清單最上面；已上線的表單維持原位</li>
+</ul>
+<h2>對應 Odoo</h2>
+<p>RD 自製的手機清單卡片</p>
+<h2>誰要調整</h2>
+<p>Demo 已改完（請款單）。其他表單的卡片欄位依各自的規格文件，字級與換行規則相同。</p></section><section id="statusbadge" class="page"><h1>狀態標籤 <small>StatusBadge</small></h1><p>狀態標籤：在列表顯示單據的簽核狀態或執行狀態。</p><div class="demo"><div class="eip">
 <div class="row"><span class="eip-status">草稿</span><span class="eip-status applying">申請中</span><span class="eip-status applying">簽核中</span><span class="eip-status approved">已核准</span><span class="eip-status rejected">已退回</span><span class="eip-status voided">已作廢</span></div><p class="cap">執行狀態</p><span class="eip-status exec">尚未執行</span>
 </div></div><h2>外觀</h2>
 <ul>
@@ -327,7 +423,7 @@ code{padding:2px 6px;border-radius:4px;background:var(--surface-canvas);font:13p
 <h2>誰要調整</h2>
 <p>Demo 已改完。沒有資料時顯示「0 / 0」。</p>
 <p><strong>RD 改</strong>：沒有資料時目前顯示「1-0 / 0」，見「RD 待調整清單」。</p></section><section id="appheader" class="page"><h1>頂部列 <small>AppHeader</small></h1><p>頂部列：固定在畫面最上方，顯示目前模組與使用者。</p><div class="demo"><div class="eip">
-<div class="eip-top"><span style="margin:0" aria-hidden="true">☰</span><strong>表單申請／簽核</strong><span>Hi 王小明(T001)</span></div>
+<div class="eip-top"><span style="margin:0" aria-hidden="true">☰</span><strong>表單申請／簽核</strong><span>Hi 示範員工甲(T001)</span></div>
 </div></div><h2>外觀</h2>
 <ul>
 <li>高 <code class="tk" title="46px">navbar-height</code> 46px，底色 <code class="tk" title="#1e4976"><i style="background:#1e4976"></i>bbn-primary</code>，白字</li>
@@ -383,13 +479,14 @@ code{padding:2px 6px;border-radius:4px;background:var(--surface-canvas);font:13p
 <h2>使用規則</h2>
 <ul>
 <li>頁籤只決定資料範圍，不決定操作權限</li>
-<li>四個頁籤順序固定：我的申請單、待簽核、已簽核、全部</li>
+<li>前四個頁籤順序固定：我的申請單、待簽核、已簽核、全部</li>
+<li>「執行管理」「知會我的」接在後面，只有需要的表單才有</li>
 </ul>
 <h2>對應 Odoo</h2>
 <p><code>nav nav-tabs</code></p>
 <h2>誰要調整</h2>
 <p>Demo 已改完。</p></section><section id="approvalroute" class="page"><h1>簽核路線 <small>ApprovalRoute</small></h1><p>簽核路線：在內容頁上方顯示每一關的狀態與簽核人。</p><div class="demo"><div class="eip">
-<div class="eip-route"><div class="row"><span>簽核路線與關卡</span><a href="#x">簽核歷程</a></div><div class="eip-stages"><div class="eip-stage approved"><div><b>① 課級主管</b><em>已核准</em></div>簽核者：王小明</div><div class="eip-stage pending"><div><b>② 部級主管</b><em>待簽核</em></div>待簽核者：陳小華</div><div class="eip-stage "><div><b>③ 副總經理</b><em>不需簽核</em></div>NT$ 10,001 起需簽核</div><div class="eip-stage "><div><b>④ 總經理</b><em>等待中</em></div>待前序關卡完成</div><div class="eip-stage rejected"><div><b>⑤ 財務</b><em>已退回</em></div>簽核者：林小美</div></div></div><p class="cap">示意：把各種狀態放在一起，實際單據不會同時出現。</p>
+<div class="eip-route"><div class="row"><span>簽核路線與關卡</span><a href="#x">簽核歷程</a></div><div class="eip-stages"><div class="eip-stage approved"><div><b>① 課級主管</b><em>已核准</em></div>簽核者：示範員工甲</div><div class="eip-stage pending"><div><b>② 部級主管</b><em>待簽核</em></div>待簽核者：示範員工乙</div><div class="eip-stage "><div><b>③ 副總經理</b><em>不需簽核</em></div>NT$ 10,001 起需簽核</div><div class="eip-stage "><div><b>④ 總經理</b><em>等待中</em></div>待前序關卡完成</div><div class="eip-stage rejected"><div><b>⑤ 財務</b><em>已退回</em></div>簽核者：林小美</div></div></div><p class="cap">示意：把各種狀態放在一起，實際單據不會同時出現。</p>
 </div></div><h2>外觀</h2>
 <ul>
 <li>關卡卡片：圓角 7px，左側 4px 色條代表狀態，字 13px</li>
@@ -399,13 +496,13 @@ code{padding:2px 6px;border-radius:4px;background:var(--surface-canvas);font:13p
 <h2>使用規則</h2>
 <ul>
 <li>只有目前輪到的關卡用橘色</li>
-<li>桌機一排最多 5 關，平板 3 關，手機 1 關</li>
+<li>一排最多 5 關；1200px 以下 3 關；手機 1 關</li>
 <li>桌機預設展開，手機預設收合</li>
 </ul>
 <h2>對應 Odoo</h2>
 <p>RD 共通樣式 <code>_bbn_approval_route.scss</code></p>
 <h2>誰要調整</h2>
-<p><strong>RD 改</strong>：「簽核歷程」「查看／收合」的連結色由 #0969c7 改 <code class="tk" title="#1574d5"><i style="background:#1574d5"></i>bbn-link</code>。其他不用改。</p></section><section id="notice" class="page"><h1>提示列 <small>Notice</small></h1><p>提示列：列表頁標題下方固定顯示的重要提醒。</p><div class="demo"><div class="eip">
+<p>不用改。</p></section><section id="notice" class="page"><h1>提示列 <small>Notice</small></h1><p>提示列：列表頁標題下方固定顯示的重要提醒。</p><div class="demo"><div class="eip">
 <div class="eip-notice">請於核准後 2 個工作天內，列印請款單並連同單據正本繳交至財務單位，以利後續付款作業。</div>
 </div></div><h2>外觀</h2>
 <ul>
@@ -419,7 +516,23 @@ code{padding:2px 6px;border-radius:4px;background:var(--surface-canvas);font:13p
 <h2>對應 Odoo</h2>
 <p>無原生對應，RD 依 Demo 製作</p>
 <h2>誰要調整</h2>
-<p>兩邊外觀接近。顏色取自 Demo，尚未在 DEV 量測。</p></section><section id="dialog" class="page"><h1>彈窗 <small>Dialog</small></h1><p>彈窗：需要使用者確認或補充資料時使用。</p><div class="demo"><div class="eip">
+<p>不用改，兩邊一致。</p></section><section id="pagenote" class="page"><h1>內容頁提示 <small>PageNote</small></h1><p>內容頁提示：在卡片裡說明注意事項。</p><div class="demo"><div class="eip">
+<div class="eip-note">※ 合約用印申請，請檢附本申請書；如有多份合約請分開申請。</div><div class="eip-note info">此申請核准後，由資訊單位執行開通。</div><div class="eip-note danger">作廢後不能復原。</div>
+</div></div><h2>外觀</h2>
+<ul>
+<li>注意事項：底色 <code class="tk" title="#fff9e8"><i style="background:#fff9e8"></i>note-bg</code>、文字 <code class="tk" title="#6b4e00"><i style="background:#6b4e00"></i>note-text</code>、左側 4px 色條 <code class="tk" title="#e0a000"><i style="background:#e0a000"></i>note-border</code></li>
+<li>一般說明：底色 <code class="tk" title="#e7f1fb"><i style="background:#e7f1fb"></i>info-bg</code>、文字 <code class="tk" title="#1e4976"><i style="background:#1e4976"></i>bbn-primary</code></li>
+<li>不能復原的動作：底色 <code class="tk" title="#fde7e9"><i style="background:#fde7e9"></i>danger-bg</code>、文字 <code class="tk" title="#a61b2b"><i style="background:#a61b2b"></i>danger-text</code></li>
+</ul>
+<h2>使用規則</h2>
+<ul>
+<li>一張卡片最多一則注意事項</li>
+<li>單據作廢後，內容頁標題右邊也顯示「已作廢」：底色 <code class="tk" title="#475467"><i style="background:#475467"></i>status-voided</code>、白字、12px</li>
+</ul>
+<h2>對應 Odoo</h2>
+<p>RD 簽核表單共通樣式</p>
+<h2>誰要調整</h2>
+<p>不用改，兩邊接近。</p></section><section id="dialog" class="page"><h1>彈窗 <small>Dialog</small></h1><p>彈窗：需要使用者確認或補充資料時使用。</p><div class="demo"><div class="eip">
 <div style="background:var(--surface-canvas);padding:24px;margin:-16px"><div class="eip-dialog" role="dialog" aria-label="確認"><h3>確認送出簽核？</h3>送出後將進入簽核流程，如需修改請先撤回。<div class="row"><button class="eip-btn line">返回修改</button><button class="eip-btn">確認送出</button></div></div></div>
 </div></div><h2>外觀</h2>
 <ul>
@@ -431,13 +544,31 @@ code{padding:2px 6px;border-radius:4px;background:var(--surface-canvas);font:13p
 <li>送出、退回、作廢、刪除前要先確認</li>
 <li>按鈕寫出動作，例如「確認送出」，不寫「確定」</li>
 <li>取消（或返回）在左，主要動作在右，整組靠右對齊</li>
+<li>例外：Odoo 內建的確認視窗（例如撤回、刪除）目前是確認在左，先不改，等 RD 評估；自製的彈窗不適用這個例外</li>
 <li>核准與退回的彈窗，按鈕分別寫「確認核准」「確認退回」</li>
 </ul>
 <h2>對應 Odoo</h2>
 <p>Odoo <code>Dialog</code>；自製彈窗見 <code>bbn_void_dialog</code></p>
 <h2>誰要調整</h2>
 <p>取自 RD 簽核歷程彈窗的程式，尚未在 DEV 量測。Odoo 原生彈窗的外觀可能不同，第二版補上。</p>
-<p><strong>RD 改</strong>：核准、退回等彈窗目前是確認在左、取消在右，見「RD 待調整清單」RD-13。</p></section></main></div>
+<p><strong>RD 改</strong>：DEV 已改好順序，桌機靠右對齊還要補，見「RD 待調整清單」RD-13。</p></section><section id="printsheet" class="page"><h1>列印版 <small>PrintSheet</small></h1><p>列印版：系統產生的 PDF，和畫面分開設計。</p><div class="demo"><div class="eip">
+<div class="eip-print"><b class="c">網家跨境服務股份有限公司</b><b class="t">請款單</b><table><tr><th>申請人</th><td>示範員工甲(T001)</td><th>申請日期</th><td>2026/12/24</td></tr></table></div>
+</div></div><h2>外觀</h2>
+<ul>
+<li>A4 直式，四邊留白 7mm</li>
+<li>黑色細框表格，欄位名稱底色 #f5f5f5，內文 14px</li>
+<li>最上面置中：公司名稱 26px、表單名稱 30px／700</li>
+</ul>
+<h2>使用規則</h2>
+<ul>
+<li>不放按鈕、狀態標籤、必填星號、區塊標題</li>
+<li>簽核表固定五欄：核決層級、簽核者、簽核狀態、核准日期、簽核意見</li>
+<li>每張表單的列印版要另外畫一張</li>
+</ul>
+<h2>對應 Odoo</h2>
+<p>RD 的 PDF 報表</p>
+<h2>誰要調整</h2>
+<p>還沒開始。各表單的列印版設計圖之後另外排。</p></section></main></div>
 <script>
 (function(){
   var toc=document.querySelector('.toc'),btn=document.getElementById('menu'),links=[].slice.call(toc.querySelectorAll('a'));
