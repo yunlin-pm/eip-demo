@@ -3,7 +3,7 @@
 .nowrap{white-space:nowrap}
 .title-actions{display:flex;gap:8px}
 .yh-badge{display:inline-block;padding:3px 10px;border-radius:14px;color:#fff;font-size:12px;font-weight:700;white-space:nowrap}
-.yh-badge.st-using,.yh-badge.lg-ok,.mobile-status.st-using{background:#25a557}
+.yh-badge.st-using,.yh-badge.lg-ok,.mobile-status.st-using{background:var(--status-approved)}
 .yh-badge.st-paused,.yh-badge.lg-relogin,.mobile-status.st-paused{background:#e8890c}
 .yh-badge.st-stopped,.mobile-status.st-stopped{background:#7d8792}
 .yh-badge.lg-fail{background:#d9364b}

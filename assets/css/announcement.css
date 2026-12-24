@@ -24,11 +24,6 @@
 .ann-table td.col-summary{color:#5b6b7c}
 .ann-table tr.is-pinned td{background:#fffafa}
 .ann-pager{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:6px;padding:20px 0 4px}
-.ann-pager button{min-width:34px;height:34px;padding:0 8px;border:1px solid #d0d8e2;border-radius:4px;background:#fff;color:#26384b;font:inherit;cursor:pointer}
-.ann-pager button:hover:not(:disabled){border-color:var(--bbn-primary);color:var(--bbn-primary)}
-.ann-pager button.current{border-color:var(--bbn-primary);background:var(--bbn-primary);color:#fff;font-weight:800}
-.ann-pager button:disabled{color:#b8c1cc;cursor:default}
-.ann-pager-info{margin-left:8px;color:#697586;font-size:13px}
 .ann-card{padding-bottom:12px!important}
 .ann-card-head{display:flex;align-items:center;gap:6px;margin-bottom:8px}
 .ann-card strong{display:block;margin-bottom:5px;color:#17324d;font-size:16px;line-height:1.4}

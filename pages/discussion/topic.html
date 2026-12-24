@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>議題｜Bibian EIP Demo</title>
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/shell.css">
+  <link rel="stylesheet" href="../../assets/css/eip-layout.css">
+  <link rel="stylesheet" href="../../assets/css/memo.css">
+  <link rel="stylesheet" href="../../assets/css/claim-list.css">
+  <link rel="stylesheet" href="../../assets/css/list-management.css">
+  <link rel="stylesheet" href="../../assets/css/announcement.css">
+  <link rel="stylesheet" href="../../assets/css/knowledge.css">
+  <link rel="stylesheet" href="../../assets/css/discussion.css">
+</head>
+<body class="eip-shared-layout eip-list-page kb-page ds-page" data-eip-root="../../" data-eip-module="collab" data-eip-sections="" data-eip-l2="discussion" data-eip-l3="">
+  <header class="eip-shell-bar demo-preview-bar"><a class="eip-shell-brand demo-preview-brand" href="../../index.html" aria-label="返回系統功能目錄"><span class="demo-back" aria-hidden="true">‹</span><b class="demo-badge">Demo</b><strong>Bibian EIP</strong></a><span class="kb-sample">內容皆為提案示意</span><label class="demo-scenario">畫面身分<select id="kbRole"></select></label><button class="kb-reset" id="kbReset" type="button">還原範例資料</button></header>
+  <div id="eipAppHeader"></div>
+  <main>
+    <div class="breadcrumb"><a href="../overview.html">總覽</a>　›　知識與協作　›　<a href="list.html">協作討論</a>　›　<a id="crumbBoard" href="list.html"></a>　›　<span id="crumbNow"></span></div>
+    <div id="topic">
+      <div class="kb-toolbar"><a class="btn" id="back" href="list.html">← 返回主板</a><span class="kb-grow"></span><span class="kb-acts" id="acts"></span></div>
+      <div class="ds-cols ds-tcols"><div class="ds-left"><div id="head"></div><div id="concl"></div><aside id="side"></aside></div>
+        <div class="ds-right"><section class="panel ds-panel" id="thread"></section>
+        <form class="panel ds-panel ds-compose" id="compose" hidden><div class="ds-re" id="reTo" hidden><span></span><button type="button" class="kb-linkbtn" id="reCancel">取消回覆</button></div><div class="ds-in"><textarea class="control" id="tx" rows="3" maxlength="2000" aria-label="討論內容" placeholder="輸入內容，用 @ 提及主板成員"></textarea><div class="mgr-menu" id="atMenu" role="listbox" aria-label="主板成員" hidden></div></div><div class="kb-chips" id="pend"></div><div class="ds-crow"><button class="btn" type="button" id="at">@ 提及</button><button class="btn" type="button" id="file">＋ 檔案</button><button class="btn" type="button" id="link">＋ 連結</button><button class="btn primary" type="submit">送出</button></div></form></div></div>
+    </div>
+  </main>
+  <div id="eipAppFooter"></div><script src="../../assets/js/employee-data.js"></script><script src="../../assets/js/department-data.js"></script><script src="../../assets/js/knowledge-data.js"></script><script src="../../assets/js/discussion-data.js"></script><script src="../../assets/js/eip-layout.js"></script><script src="../../assets/js/discussion-topic.js"></script>
+</body>
+</html>

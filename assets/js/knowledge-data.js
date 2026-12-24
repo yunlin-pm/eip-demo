@@ -13,10 +13,10 @@ const KB_DEPTS=departments.map(d=>({id:d.id,company:kbCo(d.company),name:d.name,
 const kbDept=id=>KB_DEPTS.find(d=>d.id===id);
 /* 人員：四位示範身分＋員工管理的帳號＋組織管理的部門主管 */
 const KB_PEOPLE=(function(){
-  const out=[{code:'T038',name:'林家筠',on:true,depts:['26DEP0007']},{code:'T046',name:'李佩珊',on:true,depts:['26DEP0007']},{code:'T021',name:'王曉明',on:true,depts:['26DEP0004']},{code:'A008',name:'陳志明',on:true,depts:['26DEP0023']}];
+  const out=[{code:'T038',name:'示範員工D',on:true,depts:['26DEP0007']},{code:'T046',name:'示範員工E',on:true,depts:['26DEP0007']},{code:'T021',name:'示範員工F',on:true,depts:['26DEP0004']},{code:'A008',name:'示範員工H',on:true,depts:['26DEP0023']}];
   employees.forEach(e=>{if(!out.some(p=>p.code===e.code))out.push({code:e.code,name:e.name,on:e.status==='啟用',email:e.email,depts:e.orgs.map(o=>(KB_DEPTS.find(d=>d.company===kbCo(o.company)&&d.path===o.path)||{}).id).filter(Boolean)})});
   KB_DEPTS.forEach(d=>{const m=d.manager.match(/^(.*?)\s*\(([^)]+)\)$/);if(!m)return;const p=out.find(x=>x.code===m[2]);if(!p)out.push({code:m[2],name:m[1],on:true,depts:[d.id],mgr:true});else if(p.mgr)p.depts.push(d.id)});
-  out.forEach(p=>{p.email=p.email||p.code.toLowerCase()+'@japan-import.com.tw';p.companies=[...new Set(p.depts.map(i=>kbDept(i).company))]});
+  out.forEach(p=>{p.email=p.email||p.code.toLowerCase()+'@example.com';p.companies=[...new Set(p.depts.map(i=>kbDept(i).company))]});
   return out})();
 const KB_ROLES=[
   {id:'viewer',label:'閱覽者',code:'T021'},
@@ -82,17 +82,17 @@ const KB_SEED_ITEMS=[
 /* 各層分類的異動紀錄：{time,who,type 新增／修改／刪除,at 從第一層到該分類的 id,name 異動當下的分類路徑,changes:[[欄位,變更前,變更後]]}，比照組織異動紀錄 */
 const KB_CO3='網家跨境服務股份有限公司、比比昂株式會社、空中補給股份有限公司';
 const KB_SEED_LOG=[
-  {time:'2026/12/14 11:06:27',who:'T038',type:'修改',at:['C3','C31'],name:'產品與資訊系統 › EIP',changes:[['內容維護者','無','李佩珊 (T046)']]},
-  {time:'2026/12/11 15:40:03',who:'T038',type:'修改',at:['C2'],name:'營運與業務知識',changes:[['內容維護者','無','李佩珊 (T046)']]},
+  {time:'2026/12/14 11:06:27',who:'T038',type:'修改',at:['C3','C31'],name:'產品與資訊系統 › EIP',changes:[['內容維護者','無','示範員工E (T046)']]},
+  {time:'2026/12/11 15:40:03',who:'T038',type:'修改',at:['C2'],name:'營運與業務知識',changes:[['內容維護者','無','示範員工E (T046)']]},
   {time:'2026/12/10 14:22:35',who:'T037',type:'修改',at:['C5'],name:'技術與經驗',changes:[['閱覽範圍','網家跨境服務股份有限公司','部門：CBS／總經理 / 技術系統開發部（含下層部門）']]},
-  {time:'2026/12/08 10:05:12',who:'T037',type:'修改',at:['C4'],name:'操作指南',changes:[['分類名稱','系統教學','操作指南'],['分類管理者','陳庭瑋 (T037)','陳志明 (A008)']]},
+  {time:'2026/12/08 10:05:12',who:'T037',type:'修改',at:['C4'],name:'操作指南',changes:[['分類名稱','系統教學','操作指南'],['分類管理者','示範員工A (T037)','示範員工H (A008)']]},
   {time:'2026/12/02 14:18:50',who:'T038',type:'新增',at:['C3','C31'],name:'產品與資訊系統 › EIP',changes:[['分類名稱','','EIP'],['說明','','企業資訊入口平台的現行規格。'],['閱覽範圍','','與上層相同']]},
-  {time:'2026/12/02 10:32:16',who:'B136',type:'新增',at:['C1','C13'],name:'企業制度與行政 › 主管專用',changes:[['分類名稱','','主管專用'],['說明','','僅限指定人員閱覽。'],['閱覽範圍','','指定人員：朱驥瑋 (B136)、林家筠 (T038)']]},
+  {time:'2026/12/02 10:32:16',who:'B136',type:'新增',at:['C1','C13'],name:'企業制度與行政 › 主管專用',changes:[['分類名稱','','主管專用'],['說明','','僅限指定人員閱覽。'],['閱覽範圍','','指定人員：示範員工B (B136)、示範員工D (T038)']]},
   {time:'2026/12/01 09:20:41',who:'T037',type:'新增',at:['C5'],name:'技術與經驗',changes:[['分類名稱','','技術與經驗'],['分類管理者','','王大明 (B999)'],['閱覽範圍','','網家跨境服務股份有限公司']]},
-  {time:'2026/12/01 09:16:08',who:'T037',type:'新增',at:['C4'],name:'系統教學',changes:[['分類名稱','','系統教學'],['分類管理者','','陳庭瑋 (T037)'],['閱覽範圍','',KB_CO3]]},
-  {time:'2026/12/01 09:12:30',who:'T037',type:'新增',at:['C3'],name:'產品與資訊系統',changes:[['分類名稱','','產品與資訊系統'],['分類管理者','','林家筠 (T038)'],['閱覽範圍','',KB_CO3]]},
-  {time:'2026/12/01 09:08:17',who:'T037',type:'新增',at:['C2'],name:'營運與業務知識',changes:[['分類名稱','','營運與業務知識'],['分類管理者','','林家筠 (T038)'],['閱覽範圍','',KB_CO3]]},
-  {time:'2026/12/01 09:03:54',who:'T037',type:'新增',at:['C1'],name:'企業制度與行政',changes:[['分類名稱','','企業制度與行政'],['分類管理者','','朱驥瑋 (B136)'],['閱覽範圍','','網家跨境服務股份有限公司']]}
+  {time:'2026/12/01 09:16:08',who:'T037',type:'新增',at:['C4'],name:'系統教學',changes:[['分類名稱','','系統教學'],['分類管理者','','示範員工A (T037)'],['閱覽範圍','',KB_CO3]]},
+  {time:'2026/12/01 09:12:30',who:'T037',type:'新增',at:['C3'],name:'產品與資訊系統',changes:[['分類名稱','','產品與資訊系統'],['分類管理者','','示範員工D (T038)'],['閱覽範圍','',KB_CO3]]},
+  {time:'2026/12/01 09:08:17',who:'T037',type:'新增',at:['C2'],name:'營運與業務知識',changes:[['分類名稱','','營運與業務知識'],['分類管理者','','示範員工D (T038)'],['閱覽範圍','',KB_CO3]]},
+  {time:'2026/12/01 09:03:54',who:'T037',type:'新增',at:['C1'],name:'企業制度與行政',changes:[['分類名稱','','企業制度與行政'],['分類管理者','','示範員工B (B136)'],['閱覽範圍','','網家跨境服務股份有限公司']]}
 ];
 const KB_KEY='eipKbDemo4',KB_ROLE_KEY='eipKbRole';
 const kb=(function(){let d=null;try{d=JSON.parse(kbStore.get(KB_KEY)||'null')}catch(e){d=null}
@@ -171,7 +171,8 @@ function kbDialog({title,body,ok='確定',cancel='取消',onOk,onOpen,wide,cls})
   m.querySelector('.decision-backdrop').onclick=close;const x=m.querySelector('[data-x]');if(x)x.onclick=close;
   const err=t=>{const p=m.querySelector('.kb-err');p.textContent=t;p.hidden=!t};
   const o=m.querySelector('[data-ok]');if(o)o.onclick=()=>{err('');const r=onOk?onOk(m,err):true;if(r!==false)close()};
-  m.addEventListener('change',()=>err(''));document.addEventListener('keydown',key);document.body.appendChild(m);if(onOpen)onOpen(m);
+  /* 錯誤提示保留到下次按確認才清除，避免提示消失時版面跳動、點不到下一個欄位 */
+  document.addEventListener('keydown',key);document.body.appendChild(m);if(onOpen)onOpen(m);
   const f=m.querySelector('input:not([type=radio]):not([type=checkbox]),select,textarea')||o||x;if(f)f.focus();return{close,el:m}
 }
 /* 分類異動紀錄視窗：比照組織管理的組織異動紀錄（新到舊，即時篩選）。不帶 id＝全部分類（知識庫設定）；帶 id＝該分類與其下層，含已刪除的下層（編輯分類） */

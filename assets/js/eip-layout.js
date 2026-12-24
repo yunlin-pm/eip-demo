@@ -8,7 +8,7 @@
       {id:'delegate',label:'代理人設定',items:[{id:'delegate-settings',label:'人員代理設定',href:'pages/delegates/settings.html'},{id:'my-delegate',label:'我的代理人',href:'pages/delegates/my-delegate.html'}]}
     ]},
     collab:{label:'知識與協作',href:'pages/knowledge/list.html',sections:[
-      {id:'discussion',label:'協作討論',soon:true},
+      {id:'discussion',label:'協作討論',href:'pages/discussion/list.html',always:true},
       {id:'knowledge',label:'知識庫',href:'pages/knowledge/list.html',always:true}
     ]},
     specialist:{label:'專員作業',href:'pages/yahoo-accounts/list.html',sections:[
@@ -140,4 +140,138 @@
   const footer=document.getElementById('eipAppFooter');
   if(footer){footer.className='eip-app-footer';footer.textContent='Copyright © PChome Bibian Inc. All Rights Reserved.'}
   document.addEventListener('click',e=>{const trigger=e.target.closest('.eip-app-profile-trigger');document.querySelectorAll('.eip-app-profile.open').forEach(x=>{if(!trigger||x!==trigger.parentElement)x.classList.remove('open')});if(trigger){trigger.parentElement.classList.toggle('open');e.stopPropagation();}});
+})();
+
+/* 麵包屑：最後一段（目前頁）加粗 */
+(function(){
+  function mark(){
+    document.querySelectorAll('main .breadcrumb,main .crumb').forEach(function(bar){
+      var last=bar.lastChild;
+      if(!last||last.nodeType!==3||bar.querySelector('.crumb-now'))return;
+      var i=last.nodeValue.lastIndexOf('›');if(i<0)return;
+      var m=last.nodeValue.slice(i+1).match(/^(\s*)(.*\S)\s*$/);if(!m)return;
+      var now=document.createElement('span');now.className='crumb-now';now.textContent=m[2];
+      last.nodeValue=last.nodeValue.slice(0,i+1)+m[1];bar.appendChild(now);
+    });
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mark);else mark();
+})();
+/* 查看情境判斷：內容頁的欄位全部停用時，加上 body.eip-viewing，由 eip-layout.css 呈現為純文字 */
+(function(){
+  var FIELD='main .control:is(input,select,textarea):not([type=checkbox],[type=radio],[type=file],[type=hidden])';
+  var queued=false;
+  function update(){
+    queued=false;
+    var on=0,off=0;
+    document.querySelectorAll(FIELD).forEach(function(el){
+      if(el.closest('dialog,[role=dialog]')||!el.getClientRects().length)return;
+      if(el.disabled)off++;else on++;
+      var empty=el.disabled&&!el.value;
+      /* 文字太長被截斷時，滑過可看完整內容 */
+      if(el.disabled&&el.value&&el.scrollWidth>el.clientWidth+1){if(!el.title){el.title=el.value;el.dataset.eipTitle='1'}}
+      else if(el.dataset.eipTitle){el.removeAttribute('title');delete el.dataset.eipTitle}
+      if(el.classList.contains('eip-empty')!==empty)el.classList.toggle('eip-empty',empty);
+    });
+    var viewing=off>0&&on===0;
+    if(document.body.classList.contains('eip-viewing')!==viewing)document.body.classList.toggle('eip-viewing',viewing);
+  }
+  function queue(){if(!queued){queued=true;setTimeout(update,0)}}
+  function start(){
+    var main=document.querySelector('main');if(!main||!main.querySelector('.control'))return;
+    new MutationObserver(queue).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['disabled','hidden','class']});
+    document.addEventListener('change',queue);update();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+
+/* 捲動時固定的元素：桌機內容頁按鈕列、桌機列表表頭、手機底部按鈕列（樣式見 eip-layout.css） */
+(function(){
+  var root=document.documentElement,visible=function(el){return el.getClientRects().length>0},mobile=matchMedia('(max-width:700px)');
+
+  /* 固定位置要在 Demo 預覽列下方，才不會被蓋住 */
+  function stickyTop(){
+    var bar=document.querySelector('.demo-preview-bar');
+    return bar&&getComputedStyle(bar).position==='sticky'?bar.offsetHeight:0;
+  }
+  function measure(){
+    root.style.setProperty('--eip-sticky-top',stickyTop()+'px');
+    root.style.setProperty('--eip-page-bg',getComputedStyle(document.body).backgroundColor);
+  }
+
+  /* 手機底部按鈕列：把上方按鈕列的主要按鈕顯示在底部，點擊時觸發原按鈕。
+     「返回」與列印、複製、作廢（.tool-action）留在上方。 */
+  function actionBar(){
+    var tools=document.querySelector('main .toolbar,.memo-page>.toolbar,body.kb-edit .kb-toolbar'),own=document.querySelector('.v2-form-actions');
+    if(!tools&&!own)return;
+    var bar=document.createElement('div'),queued=false,last='';bar.className='eip-action-bar';bar.hidden=true;document.body.appendChild(bar);
+    function draw(){
+      queued=false;
+      if(own){
+        own.classList.remove('is-empty');
+        own.classList.toggle('is-empty',![].some.call(own.querySelectorAll('button,a'),visible));
+      }
+      if(!tools)return;
+      var all=[].slice.call(tools.querySelectorAll('.btn'));
+      all.forEach(function(b){b.classList.remove('eip-in-bar')});
+      var main=all.filter(function(b){return !b.classList.contains('tool-action')&&!/^←/.test(b.textContent.trim())&&visible(b)});
+      /* 有些頁面用按鈕的 id 設定顏色，所以要把實際顏色帶到底部按鈕 */
+      var look=main.map(function(b){var s=getComputedStyle(b);return [s.backgroundColor,s.borderColor,s.color]});
+      if(mobile.matches)main.forEach(function(b){b.classList.add('eip-in-bar')});
+      var sign=main.map(function(b){return b.className+b.innerHTML+b.disabled}).join('|')+mobile.matches;
+      if(sign===last)return;last=sign;
+      bar.innerHTML='';
+      main.forEach(function(b,i){
+        var c=document.createElement('button');c.type='button';c.className=b.className.replace('eip-in-bar','').trim();c.innerHTML=b.innerHTML;c.disabled=!!b.disabled;
+        c.style.backgroundColor=look[i][0];c.style.borderColor=look[i][1];c.style.color=look[i][2];
+        c.onclick=function(){b.click()};bar.appendChild(c);
+      });
+      bar.hidden=!main.length||!mobile.matches;
+      document.body.classList.toggle('eip-has-action-bar',!bar.hidden);
+      if(!bar.hidden)root.style.setProperty('--eip-bar-h',bar.offsetHeight+'px');
+    }
+    var watch=new MutationObserver(queue);
+    function observe(){[tools,own].forEach(function(el){if(el)watch.observe(el,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['hidden','class','style','disabled']})})}
+    function run(){watch.disconnect();draw();observe()}
+    function queue(){if(!queued){queued=true;setTimeout(run,0)}}
+    run();mobile.addEventListener('change',queue);addEventListener('resize',queue);
+  }
+
+  /* 桌機列表表頭：表格可左右捲動，不能直接用 position:sticky，改在表頭捲出畫面時顯示一份固定的表頭 */
+  function tableHead(wrap){
+    var table=wrap.querySelector('table');if(!table||!table.tHead)return;
+    var box=document.createElement('div'),frame=0;box.hidden=true;box.setAttribute('aria-hidden','true');document.querySelector('main').appendChild(box);
+    function build(){
+      var head=table.tHead,copy=table.cloneNode(false),clone=head.cloneNode(true),from=head.querySelectorAll('th'),to=clone.querySelectorAll('th');
+      box.className=wrap.className+' eip-table-head';copy.removeAttribute('id');
+      clone.querySelectorAll('[id]').forEach(function(el){el.removeAttribute('id')});
+      from.forEach(function(th,i){to[i].style.boxSizing='border-box';to[i].style.width=th.getBoundingClientRect().width+'px'});
+      copy.style.width=copy.style.minWidth=table.getBoundingClientRect().width+'px';
+      copy.appendChild(clone);box.innerHTML='';box.appendChild(copy);
+      var a=head.querySelectorAll('input'),b=clone.querySelectorAll('input');a.forEach(function(el,i){b[i].checked=el.checked;b[i].tabIndex=-1});
+      clone.querySelectorAll('button,a').forEach(function(el){el.tabIndex=-1});
+    }
+    function update(rebuild){
+      frame=0;
+      var top=stickyTop(),r=wrap.getBoundingClientRect(),h=table.tHead.getBoundingClientRect().height,show=!mobile.matches&&visible(wrap)&&r.top<top&&r.bottom>top+h;
+      if(!show){box.hidden=true;return}
+      if(box.hidden||rebuild===true){box.hidden=false;build()}
+      box.style.top=top+'px';box.style.left=r.left+'px';box.style.width=r.width+'px';box.scrollLeft=wrap.scrollLeft;
+    }
+    function later(){if(!frame)frame=requestAnimationFrame(update)}
+    addEventListener('scroll',later,{passive:true});wrap.addEventListener('scroll',later,{passive:true});
+    addEventListener('resize',function(){update(true)});
+    new MutationObserver(function(){if(!box.hidden)update(true)}).observe(wrap,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden','style']});
+    table.addEventListener('change',function(){if(!box.hidden)setTimeout(update,0,true)});
+    /* 固定表頭上的全選、排序等操作，轉給原本的表頭 */
+    box.addEventListener('click',function(e){
+      var i=[].indexOf.call(box.querySelectorAll('thead *'),e.target),el=table.tHead.querySelectorAll('*')[i];
+      if(!el)return;e.preventDefault();el.click();setTimeout(update,0,true);
+    });
+  }
+
+  function start(){
+    measure();addEventListener('resize',measure);actionBar();
+    if(/\/list\.html$/.test(location.pathname))document.querySelectorAll('main .table-wrap').forEach(tableHead);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();

@@ -156,7 +156,7 @@ $('#applicant').onchange=e=>{$('#applicantUnit').textContent=applicantUnits[e.ta
 $('#bizOtherChk').onchange=syncBiz;$('#docCount').addEventListener('input',syncDocs);$('#docCount').addEventListener('change',syncDocs);
 $('#routeToggle').onclick=()=>{const open=$('#routeBody').classList.toggle('route-collapsed');$('#routeToggle').textContent=open?'查看':'收合'};
 $('#historyLink').onclick=()=>$('#historyModal').hidden=false;$$('[data-close-history]').forEach(x=>x.onclick=()=>$('#historyModal').hidden=true);
-function openDecision(type){$('#decisionTitle').textContent=type==='approve'?'核准並批示':'退回原因';$('#decisionOpinion').placeholder=type==='approve'?'可填寫簽核意見（選填），留空可直接核准':'請輸入退回原因（必填）';$('#decisionOpinion').value='';$('#decisionModal').dataset.type=type;$('#decisionModal').hidden=false}
+function openDecision(type){$('#decisionTitle').textContent=type==='approve'?'核准並批示':'退回原因';$('#decisionOpinion').placeholder=type==='approve'?'可填寫簽核意見（選填），留空可直接核准':'請輸入退回原因（必填）';$('#decisionOpinion').value='';$('#decisionModal').dataset.type=type;$('#decisionConfirm').textContent=type==='approve'?'確認核准':'確認退回';$('#decisionConfirm').className='btn '+(type==='approve'?'success':'danger-filled');$('#decisionModal').hidden=false}
 $('#approveBtn').onclick=()=>openDecision('approve');$('#rejectBtn').onclick=()=>openDecision('reject');$$('[data-close-modal]').forEach(x=>x.onclick=()=>$('#decisionModal').hidden=true);
 $('#decisionConfirm').onclick=()=>{const t=$('#decisionModal').dataset.type;if(t==='reject'&&!$('#decisionOpinion').value.trim()){alert('請輸入退回原因');return}alert(t==='reject'?'已退回申請':'本關已核准');$('#decisionModal').hidden=true};
 // 送出簽核驗證

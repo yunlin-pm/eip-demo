@@ -21,7 +21,7 @@
 /* 表頭：移除 Email 欄位後剩公司／申請人兩欄，比照雲端服務與資源申請內容頁的
    .cloud-basic-grid 同列並排作法，改為兩欄並排；窄螢幕收合成單欄。 */
 .permission-head{position:relative}
-.permission-head .head-grid{display:grid;grid-template-columns:repeat(3,minmax(200px,1fr));gap:16px 24px}
+.permission-head .head-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 24px}
 .permission-head .head-note{grid-column:1/-1;margin:0}
 .permission-head .head-grid label{display:flex;flex-direction:column;gap:4px;min-width:0}
 .permission-head .head-grid .control{width:100%!important;max-width:none!important}
@@ -286,3 +286,6 @@
 .execution-dialog textarea.control{height:auto;min-height:112px;line-height:1.6;resize:vertical;white-space:pre-wrap}
 .execution-dialog{width:min(560px,100%)}
 #executionNoteView,.pre-line{white-space:pre-line}
+
+/* 需求權責人的 Email 過長時換行，不超出卡片 */
+#ownerInfo{overflow-wrap:anywhere}

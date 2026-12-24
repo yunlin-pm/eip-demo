@@ -1,10 +1,10 @@
 /* AI工具帳號管理：沿用簽呈單（memo.css）與共用列表（list-management.css）版型，僅補本功能專屬樣式；各表單 CSS 不互相引用 */
 .acct-status{display:inline-block;padding:3px 10px;border-radius:14px;color:#fff;font-size:12px;font-weight:700}
-.acct-status.using{background:#25a557}.acct-status.stopped{background:#7d8792}
+.acct-status.using{background:var(--status-approved)}.acct-status.stopped{background:#7d8792}
 .acct-overdue{margin-left:6px;color:#c62828;font-weight:700;font-size:12px}
 .acct-expire.over{color:#c62828;font-weight:700}
 .title-actions{display:flex;gap:8px}
-.mobile-status.using{background:#25a557}.mobile-status.stopped{background:#7d8792}
+.mobile-status.using{background:var(--status-approved)}.mobile-status.stopped{background:#7d8792}
 .col-acct-account{word-break:break-all}
 
 /* 內容頁 */

@@ -66,4 +66,8 @@
 .eip-dialog{width:480px;max-width:100%;border-radius:var(--radius-card);background:var(--surface);box-shadow:var(--shadow-dialog);padding:16px 20px}
 .eip-dialog h3{margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--route-waiting-bg);color:var(--text-card-title);font-size:16px}
 .eip-dialog .row{justify-content:flex-end;margin-top:16px}
+
+.eip-sticky-demo{border:1px solid var(--border-panel);border-radius:var(--radius-panel);background:var(--surface-canvas);overflow:hidden}
+.eip-sticky-demo .eip-sb{display:flex;flex-wrap:wrap;gap:8px;padding:10px 12px}.eip-sticky-demo>p{margin:0 12px 12px!important;padding:14px;border:1px solid var(--border-card);border-radius:var(--radius-card);background:var(--surface);color:var(--text-muted)}
+.eip-sticky-demo.phone{max-width:360px}.eip-sticky-demo.phone>p{margin-top:12px!important}.eip-sticky-demo .eip-sb.bottom{border-top:1px solid var(--border-panel);background:var(--surface)}.eip-sticky-demo .eip-sb.bottom .eip-btn{flex:1;justify-content:center;text-align:center;height:var(--control-mobile-action);font-size:16px}
 @media(max-width:767.98px){.eip-search .grid,.eip-form,.eip-stages{grid-template-columns:minmax(0,1fr)}.eip-form input,.eip-form select,.eip-form textarea{font-size:16px;min-height:var(--control-touch)}}

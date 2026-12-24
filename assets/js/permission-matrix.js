@@ -24,10 +24,12 @@ const PERM_EDIT_ACTION={key:'edit',label:'編輯'};
 const PERM_DIRECT_ACTION={key:'direct-publish',label:'投稿直接發佈'};
 // 「查看全部案件」：合約審閱管理專用。「查看編輯」所有內部帳號預設具有（僅能新增、編輯自己的案件）；勾選「查看全部案件」可唯讀查詢所有人的案件，放在第二欄。
 const PERM_VIEWALL_ACTION={key:'view-all',label:'查看全部案件'};
+// 協作討論專用：「全部主板－回應」包含閱覽，勾選時一併勾選「全部主板－閱覽」，取消閱覽時一併取消回應。
+const PERM_BOARD_ACTIONS=[{key:'board-create',label:'新增主板'},{key:'board-view',label:'全部主板－閱覽'},{key:'board-reply',label:'全部主板－回應'}];
 // L1＝系統一級功能分類；funcs＝其下的功能列。層級、名稱、順序與左側選單一致（2026-12-07）：
 // L1＝選單 L1，label＝選單 L2（單一 L2 且沒有 L3 的功能，直接就是該列名稱），sub＝選單 L3，顯示時以「－」連接，例如「行政相關表單－所有表單」。
 // 表單類（行政／資訊相關表單）的操作權限（查看編輯、可代他人申請、執行管理）是以整類表單為單位授權，因此 L3 合併成一列「所有表單」。
-// actions＝該功能提供的操作；locked＝所有內部帳號預設具有、不可取消的操作；soon＝選單上尚未開放的項目，只列名稱、不提供勾選；only＝只有該公司可開放、可授權的功能（集團共用設定，例如知識庫設定只在 CBS）；labels＝該功能的操作改用其他顯示名稱（代碼與連動不變）。
+// actions＝該功能提供的操作；locked＝所有內部帳號預設具有、不可取消的操作；soon＝選單上尚未開放的項目，只列名稱、不提供勾選；only＝只有該公司可開放、可授權的功能（集團共用設定，例如知識庫設定只在 CBS）；onlyActs＝該功能中只有某公司可授權的操作；labels＝該功能的操作改用其他顯示名稱（代碼與連動不變）。
 const PERM_CATALOG=[
   {id:'overview',label:'總覽',funcs:[
     {id:'overview',label:'總覽',actions:['view'],locked:['view']}
@@ -40,8 +42,10 @@ const PERM_CATALOG=[
     {id:'delegate-admin',label:'代理人設定',sub:'人員代理設定',actions:['view'],locked:[]},
     {id:'delegate-mine',label:'代理人設定',sub:'我的代理人',actions:['view'],locked:['view']}
   ]},
-  // 知識庫：勾選只代表能進入；看得到、能編輯哪些內容由各分類的設定決定（見《EIP_知識庫.md》3）。協作討論尚未開放，開放後再加。
+  // 知識庫：勾選只代表能進入；看得到、能編輯哪些內容由各分類的設定決定（見《EIP_知識庫.md》3）。
+  // 協作討論：勾選「查看編輯」只代表能進入；看得到哪些主板由主板成員決定（見《EIP_協作討論.md》3）。「全部主板」跨三家公司，只在 CBS 提供。
   {id:'collab',label:'知識與協作',funcs:[
+    {id:'discussion',label:'協作討論',actions:['view','board-create','board-view','board-reply'],locked:['view'],onlyActs:{'board-view':'CBS','board-reply':'CBS'},hints:{'view':'可進入協作討論。看得到哪些主板，由各主板的成員名單決定。','board-create':'可新增主板，並成為該主板的管理者。適合主管、專案負責人。','board-view':'不必加入即可查看三家公司的所有主板，不能回覆。','board-reply':'可查看所有主板並回覆討論；不會因此成為成員，也沒有管理權限。'}},
     {id:'knowledge',label:'知識庫',actions:['view'],locked:['view'],hints:{'view':'可進入知識庫。看得到、可編輯哪些內容，由各分類的閱覽範圍與內容維護者決定。'}}
   ]},
   {id:'specialist',label:'專員作業',funcs:[
@@ -94,7 +98,7 @@ const PERM_CATALOG=[
 // 權限以「功能代碼|操作代碼」字串表示，例如 forms-admin|proxy。系統權限群組的實際內容見 permission-group-data.js。
 // 某公司的「基本權限」＝該公司已開放功能中，標示 locked 的操作（原「所有內部帳號預設具有」的項目）；用於建立預設群組與新增群組的初始勾選。
 function permBasicGrants(code){const out=[];PERM_CATALOG.forEach(l1=>l1.funcs.forEach(f=>{if(typeof companyFuncOpen==='function'&&companyFuncOpen(code,f.id))(f.locked||[]).forEach(a=>out.push(f.id+'|'+a))}));return out}
-function permActionLabel(key){return ([...PERM_ACTIONS,PERM_QUERY_ACTION,PERM_EDIT_ACTION,PERM_MEMBER_ACTION,PERM_DIRECT_ACTION,PERM_VIEWALL_ACTION,...PERM_EXEC_ACTIONS,...PERM_ROOM_ACTIONS].find(a=>a.key===key)||{}).label||key}
+function permActionLabel(key){return ([...PERM_ACTIONS,PERM_QUERY_ACTION,PERM_EDIT_ACTION,PERM_MEMBER_ACTION,PERM_DIRECT_ACTION,PERM_VIEWALL_ACTION,...PERM_EXEC_ACTIONS,...PERM_ROOM_ACTIONS,...PERM_BOARD_ACTIONS].find(a=>a.key===key)||{}).label||key}
 function permEscape(v){return String(v).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;')}
 function permIsLocked(f,key){return (f.locked||[]).includes(key)}
 /* 繪製權限矩陣。
@@ -116,8 +120,9 @@ function renderPermMatrix(container,grants,options){
       const name=`<span>${permEscape(f.sub?f.label+'－'+f.sub:f.label)}</span>`;
       html+=`<div class="pm-row${f.soon?' pm-soon':''}" data-fn="${f.id}"><div class="pm-fn">${name}</div><div class="pm-acts">${f.soon?'<span class="pm-soon-note">尚未開放（選單上為預留項目，規則待補）</span>':''}`;
       // 依序排列：查看編輯｜可代他人申請（或僅可異動成員、投稿直接發佈）｜SRE 執行管理｜AI 工具執行管理；功能沒有提供的操作直接略過，不留空欄。
-      [f.id==='meeting-room'?{key:'view',label:'查詢編輯'}:f.actions.includes('query')?PERM_QUERY_ACTION:PERM_ACTIONS[0],PERM_EDIT_ACTION,f.actions.includes('view-all')?PERM_VIEWALL_ACTION:f.actions.includes('member')?PERM_MEMBER_ACTION:f.actions.includes('direct-publish')?PERM_DIRECT_ACTION:PERM_ACTIONS[1],...PERM_EXEC_ACTIONS,...PERM_ROOM_ACTIONS].forEach(a=>{
+      [f.id==='meeting-room'?{key:'view',label:'查詢編輯'}:f.actions.includes('query')?PERM_QUERY_ACTION:PERM_ACTIONS[0],PERM_EDIT_ACTION,f.actions.includes('view-all')?PERM_VIEWALL_ACTION:f.actions.includes('member')?PERM_MEMBER_ACTION:f.actions.includes('direct-publish')?PERM_DIRECT_ACTION:PERM_ACTIONS[1],...PERM_EXEC_ACTIONS,...PERM_ROOM_ACTIONS,...PERM_BOARD_ACTIONS].forEach(a=>{
         if(!f.actions.includes(a.key))return;
+        const lim=f.onlyActs&&f.onlyActs[a.key];if(lim&&options.company&&options.company!==lim)return;
         const locked=lockedOf(f,a.key);
         const box=`<label class="pm-act${locked?' pm-locked':''}"${locked?' title="所有內部帳號預設具有，不可取消"':''}><input type="checkbox" data-pm-act="${f.id}|${a.key}"${locked?' data-pm-locked':''}${isOn(f,a.key)?' checked':''}${readonly||locked?' disabled':''}> <span>${(f.labels&&f.labels[a.key])||a.label}</span></label>`;
         const hint=(f.hints&&f.hints[a.key])||a.hint;
@@ -133,6 +138,8 @@ function renderPermMatrix(container,grants,options){
   if(!container._pmLink){container._pmLink=true;container.addEventListener('change',e=>{
     const c=e.target.closest('[data-pm-act]');if(!c||c.disabled)return;
     const [fn,act]=c.dataset.pmAct.split('|'),row=c.closest('.pm-row');if(!row)return;
+    const bv=row.querySelector('[data-pm-act="'+fn+'|board-view"]'),br=row.querySelector('[data-pm-act="'+fn+'|board-reply"]');
+    if(bv&&br){if(act==='board-reply'&&c.checked)bv.checked=true;if(act==='board-view'&&!c.checked)br.checked=false}
     const q=row.querySelector('[data-pm-act="'+fn+'|query"]'),ed=row.querySelector('[data-pm-act="'+fn+'|edit"]');
     if(!q||!ed)return;
     if(act==='edit'&&c.checked)q.checked=true;

@@ -1,11 +1,6 @@
 /* 全部表單紀錄（Demo）：版型比照請款單管理（claim-list.css＋list-management.css），只補本頁專屬樣式。
    唯讀查詢頁（權限：查詢），沒有頁籤與新增、編輯功能。 */
 .ar-filters .field.wide{grid-column:auto}
-.ar-filters.is-collapsed .ar-adv{display:none}
-.ar-filter-foot{grid-column:1/-1;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:4px}
-.ar-filter-foot .filter-actions{grid-column:auto}
-.ar-adv-toggle{padding:0 0 0 10px;border:0;background:none;color:var(--bbn-link);font:inherit;font-weight:700;cursor:pointer}
-.ar-adv-toggle:hover{text-decoration:underline}
 body.ar-page table.ar-table{min-width:1280px}
 .ar-table th{position:relative}
 .ar-table th.is-sort{cursor:pointer;user-select:none}
@@ -19,12 +14,6 @@ body.ar-page table.ar-table{min-width:1280px}
 .ar-chooser label:hover{background:#f3f5f7}
 .ar-chooser input{margin:0}
 .ar-table td.col-ar-company{white-space:nowrap}
-.ar-pager button{min-width:32px;height:32px;border:1px solid #b8c4d1;border-radius:3px;background:#fff;color:#23384e;cursor:pointer;font:inherit}
-.ar-pager button.is-cur{background:var(--bbn-primary);border-color:var(--bbn-primary);color:#fff;cursor:default}
-.ar-pager button:disabled{opacity:.45;cursor:default}
 @media(max-width:700px){
-  .ar-filter-foot{flex-direction:column;align-items:stretch}
-  .ar-adv-toggle{align-self:flex-start;padding:4px 0}
-  .ar-filter-foot .filter-actions{width:100%}
   .ar-page .pager{display:flex;padding:14px 0}
 }

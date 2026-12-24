@@ -40,9 +40,8 @@
     $('#rows').innerHTML=rows.map(a=>`<tr><td class="col-edit"><a class="ann-edit" href="${href(a)}">編輯</a></td><td class="col-status">${statusTag(a)}</td><td class="col-pin">${a.pinned?'<span class="ann-pin">置頂</span>':'<span class="ann-dash">—</span>'}</td><td class="col-type">${typeTag(a)}</td><td class="col-title"><a href="${href(a)}" title="${annEsc(a.title)}">${annEsc(a.title)}</a></td><td class="col-company" title="${annEsc(fullCompanies(a))}">${annEsc(companies(a))}</td><td class="col-date">${annFmt(a.date)}</td><td class="col-date">${a.expiry?annFmt(a.expiry):'<span class="ann-dash">不到期</span>'}</td><td class="col-mail">${mailCtl(a)}</td><td class="col-user">${annEsc(a.editor)}</td><td class="col-time">${annFmtTime(a.edited)}</td><td class="col-user">${annEsc(a.creator)}</td><td class="col-time">${annFmtTime(a.created)}</td></tr>`).join('');
     $('#cards').innerHTML=rows.map(a=>`<div class="ann-card-box"><a class="mobile-claim-card ann-card" href="${href(a)}"><div class="ann-card-head">${statusTag(a)}${typeTag(a)}${a.pinned?'<span class="ann-pin">置頂</span>':''}</div><strong>${annEsc(a.title)}</strong><p>${annEsc(companies(a))}</p><time>發佈 ${annFmt(a.date)}　到期 ${a.expiry?annFmt(a.expiry):'不到期'}</time><time class="ann-card-sub">最後編輯：${annEsc(a.editor)} ${annFmtTime(a.edited)}</time></a><div class="ann-card-mail">${mailLabel(a)}${mailCtl(a)}</div></div>`).join('');
     $('#empty').hidden=$('#mobileEmpty').hidden=data.length>0;
-    let html=`<button type="button" data-page="${page-1}" ${page<=1?'disabled':''} aria-label="上一頁">‹</button>`;
-    for(let i=1;i<=pages;i++)html+=`<button type="button" data-page="${i}" class="${i===page?'current':''}" ${i===page?'aria-current="page"':''}>${i}</button>`;
-    html+=`<button type="button" data-page="${page+1}" ${page>=pages?'disabled':''} aria-label="下一頁">›</button><span class="ann-pager-info">第 ${page} / ${pages} 頁</span>`;
+    const from=data.length?(page-1)*PAGE_SIZE+1:0,to=Math.min(page*PAGE_SIZE,data.length);
+    const html=`<span class="pager-count">${from?from+'-'+to:0} / ${data.length}</span><button type="button" data-page="${page-1}" ${page<=1?'disabled':''} aria-label="上一頁">‹</button><button type="button" data-page="${page+1}" ${page>=pages?'disabled':''} aria-label="下一頁">›</button>`;
     $('#pager').innerHTML=html;
   }
   // 發送通知信視窗

@@ -33,7 +33,7 @@ function filtered(){
 }
 function render(){
  const all=filtered(),pages=Math.max(1,Math.ceil(all.length/pageSize));page=Math.min(page,pages);shown=all.slice((page-1)*pageSize,page*pageSize);
- $('#count').textContent=all.length;$('#pageText').textContent=`${page} / ${pages}`;$('#prevPage').disabled=page===1;$('#nextPage').disabled=page===pages;
+ $('#count').textContent=all.length;$('#pageText').textContent=`${all.length?(page-1)*pageSize+1+'-'+Math.min(page*pageSize,all.length):0} / ${all.length}`;$('#prevPage').disabled=page===1;$('#nextPage').disabled=page===pages;
  $('#rows').innerHTML=shown.map(r=>`<tr><td><span class="status ${tone(r.status)}">${r.status}</span></td><td><a class="row-action" href="${link(r)}">${action(r)}</a></td><td>${r.no}</td><td title="${r.company}">${short6(r.company)}</td><td>${r.partner}</td><td>${r.name}</td><td title="${r.description}">${short(r.description,10)}</td><td>${r.owner}</td><td>${r.created}</td><td>${r.closed}</td></tr>`).join('');
  $('#cards').innerHTML=shown.map(r=>`<a class="mobile-claim-card" href="${link(r)}"><div class="mobile-claim-head"><span class="mobile-status ${tone(r.status)}">${r.status}</span>${r.todo?'<span class="mobile-signer">待我審閱</span>':''}</div><strong class="mobile-claim-no">${r.no}</strong><div class="mobile-company">${r.name}</div><div class="mobile-claim-meta"><span>負責人：${r.owner}</span><span>建立日期：${r.created}</span><span class="full">對方簽約公司：${r.partner}</span></div><div class="mobile-claim-foot"><span>${r.closed==='—'?'':'結案：'+r.closed}</span><span>${action(r)} <b>›</b></span></div></a>`).join('');
  $('#empty').hidden=shown.length>0;$('#mobileEmpty').hidden=shown.length>0

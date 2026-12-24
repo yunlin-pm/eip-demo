@@ -8,9 +8,9 @@ function permGroupOf(id,name,company,desc,extra,meta){
 }
 const permissionGroups=[
   permGroupOf('26PMG0001','CBS-行政人員','CBS','可代他人申請行政相關表單。',['forms-admin|proxy'],{edited:'2026/09/20 10:12:00',created:'2026/09/01 09:00:00'}),
-  permGroupOf('26PMG0002','CBS-部門主管','CBS','可代部門同仁申請行政與資訊相關表單。',['forms-admin|proxy','forms-info|proxy'],{edited:'2026/09/18 14:00:00',created:'2026/09/01 09:00:00'}),
+  permGroupOf('26PMG0002','CBS-部門主管','CBS','可代部門同仁申請行政與資訊相關表單，並可新增協作討論的主板。',['forms-admin|proxy','forms-info|proxy','discussion|board-create'],{edited:'2026/09/18 14:00:00',created:'2026/09/01 09:00:00'}),
   permGroupOf('26PMG0003','CBS-系統管理員','CBS','組織員工、群組、公司功能開放與知識庫設定的管理權限。',PERM_GROUP_ADMIN_EXTRA,{edited:'2026/12/22 09:30:00',created:'2026/09/01 09:00:00'}),
-  permGroupOf('26PMG0004','CBS-高階主管','CBS','近期營運動態投稿直接發佈，不需管理者處理。',['recent-ops|direct-publish','industry-news|direct-publish','employee-activity|direct-publish'],{edited:'2026/12/08 10:45:00',created:'2026/12/08 10:45:00'}),
+  permGroupOf('26PMG0004','CBS-高階主管','CBS','近期營運動態投稿直接發佈，不需管理者處理；可新增主板並查看全部主板。',['discussion|board-create','discussion|board-view','recent-ops|direct-publish','industry-news|direct-publish','employee-activity|direct-publish'],{edited:'2026/12/08 10:45:00',created:'2026/12/08 10:45:00'}),
   permGroupOf('26PMG0005','CBS-EIP初始權限','CBS','CBS 預設群組：全體員工的基本功能，新增員工預設帶入。',[],{preset:true,editor:'系統',creator:'系統',edited:'2026/12/22 09:30:00',created:'2026/09/01 09:00:00'}),
   permGroupOf('26PMG0006','CBS-財務窗口','CBS','財務窗口：可代申請行政表單，並維護廠商匯款與員工帳戶資料。',['forms-admin|proxy','vendor|query','vendor|edit','payroll|query','payroll|edit'],{edited:'2026/12/22 09:35:00',created:'2026/12/22 09:35:00'}),
   permGroupOf('26PMG0007','CBS-人資專員','CBS','HR：建立員工、指派各公司群組，不可維護群組內容。',['organization|query','organization|edit','employees|query','employees|edit','delegate-admin|view'],{edited:'2026/12/22 09:40:00',created:'2026/12/22 09:40:00'}),

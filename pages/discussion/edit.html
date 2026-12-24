@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>主板設定｜Bibian EIP Demo</title>
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/shell.css">
+  <link rel="stylesheet" href="../../assets/css/eip-layout.css">
+  <link rel="stylesheet" href="../../assets/css/memo.css">
+  <link rel="stylesheet" href="../../assets/css/claim-list.css">
+  <link rel="stylesheet" href="../../assets/css/list-management.css">
+  <link rel="stylesheet" href="../../assets/css/announcement.css">
+  <link rel="stylesheet" href="../../assets/css/knowledge.css">
+  <link rel="stylesheet" href="../../assets/css/discussion.css">
+</head>
+<body class="eip-shared-layout kb-page kb-edit ds-page" data-eip-root="../../" data-eip-module="collab" data-eip-sections="" data-eip-l2="discussion" data-eip-l3="">
+  <header class="eip-shell-bar demo-preview-bar"><a class="eip-shell-brand demo-preview-brand" href="../../index.html" aria-label="返回系統功能目錄"><span class="demo-back" aria-hidden="true">‹</span><b class="demo-badge">Demo</b><strong>Bibian EIP</strong></a><span class="kb-sample">內容皆為提案示意</span><label class="demo-scenario">畫面身分<select id="kbRole"></select></label><button class="kb-reset" id="kbReset" type="button">還原範例資料</button></header>
+  <div id="eipAppHeader"></div>
+  <main class="kb-doc">
+    <div class="breadcrumb"><a href="../overview.html">總覽</a>　›　知識與協作　›　<a href="list.html">協作討論</a>　›　<span id="crumbNow"></span></div>
+    <div id="denied"></div>
+    <div id="form" class="ds-form" hidden>
+    <div class="kb-toolbar"><a class="btn" id="back" href="list.html">← 返回</a><button class="btn primary" id="save" type="button">儲存</button></div>
+    <section class="panel"><h2><span id="pageTitle"></span></h2><div class="panel-body ann-rows">
+      <div class="ann-row"><span class="label req">主板名稱</span><div class="ann-field"><input class="control" id="name" maxlength="30" aria-label="主板名稱" placeholder="以主題或專案命名，例如：春節出貨安排"><small class="field-note">最多 30 字，不可與其他主板重複</small></div></div>
+      <div class="ann-row"><span class="label req">分類</span><div class="ann-field"><select class="control" id="cat" aria-label="分類"></select></div></div>
+      <div class="ann-row"><span class="label req">背景</span><div class="ann-field"><textarea class="control" id="bg" rows="2" maxlength="200" aria-label="背景" placeholder="為什麼要開這個主板"></textarea></div></div>
+      <div class="ann-row"><span class="label req">目標</span><div class="ann-field"><textarea class="control" id="goal" rows="2" maxlength="100" aria-label="目標" placeholder="希望完成什麼"></textarea><small class="field-note">會顯示在主板列表</small></div></div>
+      <div class="ann-row"><span class="label req">主板管理者</span><div class="ann-field"><div id="managers"></div><small class="field-note">可多位，至少一位啟用中的人員。負責主板設定、成員、關鍵事項與重要文件。</small></div></div>
+      <div class="ann-row"><span class="label">參與成員</span><div class="ann-field"><div id="members"></div><small class="field-note">可發起議題、回覆與加入文件，並看得到加入前的完整內容。除了具「全部主板」權限的人，只有成員看得到此主板。</small></div></div>
+      <div class="ann-row"><span class="label">專案時程</span><div class="ann-field"><div class="ds-plan"><input class="control" id="pname" maxlength="50" aria-label="專案時程顯示名稱" placeholder="顯示名稱"><input class="control" id="purl" aria-label="專案時程網址" placeholder="https://"></div><small class="field-note">選填。專案定案開工後，放時程表的連結；EIP 不另外管理時程。</small></div></div>
+      <div class="ann-row" id="stRow" hidden><span class="label req">主板狀態</span><div class="ann-field"><select class="control" id="st" aria-label="主板狀態"></select><small class="field-note">結案與封存後只能查看；封存的主板不列在列表。</small></div></div>
+    </div></section>
+    </div>
+  </main>
+  <div id="eipAppFooter"></div><script src="../../assets/js/employee-data.js"></script><script src="../../assets/js/department-data.js"></script><script src="../../assets/js/knowledge-data.js"></script><script src="../../assets/js/discussion-data.js"></script><script src="../../assets/js/eip-layout.js"></script><script src="../../assets/js/discussion-edit.js"></script>
+</body>
+</html>

@@ -72,15 +72,13 @@ function render(){
   $('#rows').innerHTML=cur.map(r=>'<tr>'+cols.map(c=>`<td${c.cls?` class="${c.cls}"`:''}>${c.v(r)||''}</td>`).join('')+'<td></td></tr>').join('');
   $('#mobileCards').innerHTML=cur.map(r=>`<div class="mobile-claim-card"><div class="mobile-claim-head"><span>${r.form}</span><span class="ar-m-status">${r.status}</span></div><strong class="mobile-claim-no">${r.no}</strong><div class="mobile-claim-meta"><span>公司：${r.co}</span><span>申請人：${person(r.applicant)}</span><span>待簽核人：${person(r.pending)||'—'}</span><span>送簽人：${person(r.sender)}</span><span>送簽時間：${r.sendAt}</span><span>最近簽核：${r.lastSigner?person(r.lastSigner):'—'}</span></div></div>`).join('');
   $('#empty').hidden=!!shown.length;$('#mobileEmpty').hidden=!!shown.length;
-  let p=`<button type="button" data-p="${page-1}"${page<=1?' disabled':''} aria-label="上一頁">‹</button>`;
-  for(let i=1;i<=pages;i++)p+=`<button type="button" data-p="${i}"${i===page?' class="is-cur" aria-current="page"':''}>${i}</button>`;
-  p+=`<button type="button" data-p="${page+1}"${page>=pages?' disabled':''} aria-label="下一頁">›</button>`;
+  const from=shown.length?(page-1)*PAGE+1:0;
+  const p=`<span class="pager-count">${from?from+'-'+Math.min(page*PAGE,shown.length):0} / ${shown.length}</span><button type="button" data-p="${page-1}"${page<=1?' disabled':''} aria-label="上一頁">‹</button><button type="button" data-p="${page+1}"${page>=pages?' disabled':''} aria-label="下一頁">›</button>`;
   $('#pager').className='pager ar-pager';$('#pager').innerHTML=p;
 }
 $('#search').onclick=()=>{page=1;render()};
 ['keyword','sendFrom','sendTo'].forEach(id=>$('#'+id).addEventListener('keydown',e=>{if(e.key==='Enter'){page=1;render()}}));
 $('#clear').onclick=()=>{['fForm','fStatus','fCompany'].forEach(id=>$('#'+id).value='');$('#keywordType').value='all';['keyword','sendFrom','sendTo'].forEach(id=>$('#'+id).value='');page=1;render()};
-$('#advToggle').onclick=()=>{const c=$('#filters').classList.toggle('is-collapsed');$('#advToggle').textContent=c?'展開進階篩選':'收合進階篩選';$('#advToggle').setAttribute('aria-expanded',String(!c))};
 $('#pager').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b||b.disabled)return;page=+b.dataset.p;render();window.scrollTo({top:0})});
 $('#headRow').addEventListener('click',e=>{
   if(e.target.closest('#chooserBtn')){const c=$('#chooser');c.hidden=!c.hidden;$('#chooserBtn').setAttribute('aria-expanded',String(!c.hidden));return}

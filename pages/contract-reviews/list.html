@@ -18,7 +18,7 @@
   <div id="eipAppHeader"></div>
   <main>
     <div class="breadcrumb"><a href="../overview.html">總覽</a>　›　表單申請／簽核　›　行政相關表單　›　合約審閱管理</div>
-    <div class="title-row"><div><h1>合約審閱管理</h1></div><a class="btn primary" href="detail.html?mode=new">＋ 新增合約審閱</a></div>
+    <div class="title-row"><div><h1>合約審閱管理</h1></div><a class="btn primary" href="detail.html?mode=new">＋ 新增<span class="only-mobile">合約審閱</span></a></div>
     <p class="list-note">本功能用於合約送審前的條文審閱與意見紀錄（財務單位、法務單位每案皆須回覆）。合約審閱完成後，請依合約送審流程另行提出「合約送審申請」。</p>
     <div class="mobile-list-category"><label for="mobileTab">案件分類</label><select id="mobileTab"><option value="mine">我負責的案件</option><option value="todo">待我審閱</option><option value="reviewed">已審閱</option><option value="all" hidden>全部案件</option></select></div>
     <div class="tabs" role="tablist"><button class="tab active" data-tab="mine">我負責的案件</button><button class="tab" data-tab="todo">待我審閱</button><button class="tab" data-tab="reviewed">已審閱</button><button class="tab" data-tab="all" hidden>全部案件</button></div>
@@ -31,8 +31,8 @@
     <div class="resultbar"><span>查詢共 <b id="count">0</b> 筆</span></div>
     <div class="mobile-claim-list" id="cards"></div><div class="mobile-empty" id="mobileEmpty" hidden>查無符合條件的合約審閱案件</div>
     <div class="table-wrap"><table><thead><tr><th>狀態</th><th>操作</th><th>審閱單號</th><th>我方簽約公司</th><th>對方簽約公司</th><th>案件名稱</th><th>案件說明</th><th>負責人</th><th>建立日期</th><th>結案日期</th></tr></thead><tbody id="rows"></tbody></table><div class="empty" id="empty" hidden>查無符合條件的合約審閱案件</div></div>
-    <div class="pager"><button id="prevPage">‹</button><span id="pageText">1 / 1</span><button id="nextPage">›</button></div>
+    <div class="pager"><span class="pager-count" id="pageText">0 / 0</span><button id="prevPage" aria-label="上一頁">‹</button><button id="nextPage" aria-label="下一頁">›</button></div>
   </main>
-  <div id="eipAppFooter"></div><script src="../../assets/js/eip-layout.js"></script><script src="../../assets/js/review-list.js"></script>
+  <div id="eipAppFooter"></div><script src="../../assets/js/eip-layout.js"></script><script src="../../assets/js/review-list.js"></script><script src="../../assets/js/list-ui.js"></script>
 </body>
 </html>

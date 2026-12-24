@@ -31,7 +31,7 @@
 .approval-action-body textarea{display:block;width:100%;min-height:96px;padding:12px 4px;border:0;border-bottom:1px solid var(--bbn-primary);outline:0;resize:vertical;color:#202936;font:inherit;font-size:16px}
 .approval-action-body textarea::placeholder{color:#aeb8c4}
 .approval-action-error{margin-top:8px;color:#d9364b;font-size:13px;font-weight:700}
-.approval-action-dialog>footer{display:flex;gap:7px;padding:18px 20px;border-top:1px solid #d8e0e8}
+.approval-action-dialog>footer{display:flex;justify-content:flex-end;gap:7px;padding:18px 20px;border-top:1px solid #d8e0e8}
 .approval-action-confirm.approve{background:#1faa59;border-color:#1faa59;color:#fff}
 .approval-action-confirm.reject{background:#e63248;border-color:#e63248;color:#fff}
 .approval-action-cancel{background:#e2e6eb}

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>協作討論｜Bibian EIP Demo</title>
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/shell.css">
+  <link rel="stylesheet" href="../../assets/css/eip-layout.css">
+  <link rel="stylesheet" href="../../assets/css/memo.css">
+  <link rel="stylesheet" href="../../assets/css/claim-list.css">
+  <link rel="stylesheet" href="../../assets/css/list-management.css">
+  <link rel="stylesheet" href="../../assets/css/announcement.css">
+  <link rel="stylesheet" href="../../assets/css/knowledge.css">
+  <link rel="stylesheet" href="../../assets/css/discussion.css">
+</head>
+<body class="eip-shared-layout eip-list-page kb-page kb-list ds-page ds-list" data-eip-root="../../" data-eip-module="collab" data-eip-sections="" data-eip-l2="discussion" data-eip-l3="">
+  <header class="eip-shell-bar demo-preview-bar"><a class="eip-shell-brand demo-preview-brand" href="../../index.html" aria-label="返回系統功能目錄"><span class="demo-back" aria-hidden="true">‹</span><b class="demo-badge">Demo</b><strong>Bibian EIP</strong></a><span class="kb-sample">內容皆為提案示意</span><label class="demo-scenario">畫面身分<select id="kbRole"></select></label><button class="kb-reset" id="kbReset" type="button">還原範例資料</button></header>
+  <div id="eipAppHeader"></div>
+  <main>
+    <div class="breadcrumb"><a href="../overview.html">總覽</a>　›　知識與協作　›　協作討論</div>
+    <div class="title-row"><div><h1>協作討論</h1></div><a class="btn primary" id="newBoard" href="edit.html?mode=new" hidden>＋ 新增主板</a></div>
+    <nav class="kb-tabs" id="tabs" aria-label="檢視範圍"></nav>
+    <form class="kb-find" id="find" role="search" aria-label="查詢協作討論"><select id="f" aria-label="查詢欄位"><option value="">全部內容</option><option value="board">主板</option><option value="topic">議題</option><option value="post">討論</option><option value="key">關鍵事項</option><option value="doc">文件</option></select><input id="q" type="search" aria-label="關鍵字" placeholder="查詢主板、議題、討論、關鍵事項或文件"><select id="cat" aria-label="分類"><option value="">全部分類</option><option>企業營運</option><option>專案協作</option><option>一般交流</option></select><select id="st" aria-label="主板狀態"><option value="">全部狀態</option><option>進行中</option><option>暫停</option><option>結案</option><option>封存</option></select><button class="btn" type="button" data-clear>清除</button><button class="btn primary" type="submit">查詢</button></form>
+    <p class="ds-count" id="count" aria-live="polite"></p>
+    <div id="results"></div>
+  </main>
+  <div id="eipAppFooter"></div><script src="../../assets/js/employee-data.js"></script><script src="../../assets/js/department-data.js"></script><script src="../../assets/js/knowledge-data.js"></script><script src="../../assets/js/discussion-data.js"></script><script src="../../assets/js/eip-layout.js"></script><script src="../../assets/js/discussion-list.js"></script>
+</body>
+</html>

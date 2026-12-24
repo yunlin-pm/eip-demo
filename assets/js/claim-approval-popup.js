@@ -1,7 +1,7 @@
 (function(){
   const modal=document.createElement('div');
   modal.className='approval-action-modal view-only';
-  modal.innerHTML='<div class="approval-action-backdrop"></div><section class="approval-action-dialog" role="dialog" aria-modal="true" aria-labelledby="approvalActionTitle"><header><h2 id="approvalActionTitle"></h2><button class="approval-action-close" type="button" aria-label="關閉">×</button></header><div class="approval-action-body"><textarea id="approvalActionComment" rows="4"></textarea><div class="approval-action-error" id="approvalActionError" hidden>請填寫退回原因</div></div><footer><button class="btn approval-action-confirm" type="button"></button><button class="btn approval-action-cancel" type="button">取消</button></footer></section>';
+  modal.innerHTML='<div class="approval-action-backdrop"></div><section class="approval-action-dialog" role="dialog" aria-modal="true" aria-labelledby="approvalActionTitle"><header><h2 id="approvalActionTitle"></h2><button class="approval-action-close" type="button" aria-label="關閉">×</button></header><div class="approval-action-body"><textarea id="approvalActionComment" rows="4"></textarea><div class="approval-action-error" id="approvalActionError" hidden>請填寫退回原因</div></div><footer><button class="btn approval-action-cancel" type="button">取消</button><button class="btn approval-action-confirm" type="button"></button></footer></section>';
   document.body.appendChild(modal);
 
   const title=modal.querySelector('#approvalActionTitle');

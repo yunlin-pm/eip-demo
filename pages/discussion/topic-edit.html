@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>議題｜Bibian EIP Demo</title>
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/shell.css">
+  <link rel="stylesheet" href="../../assets/css/eip-layout.css">
+  <link rel="stylesheet" href="../../assets/css/memo.css">
+  <link rel="stylesheet" href="../../assets/css/claim-list.css">
+  <link rel="stylesheet" href="../../assets/css/list-management.css">
+  <link rel="stylesheet" href="../../assets/css/announcement.css">
+  <link rel="stylesheet" href="../../assets/css/knowledge.css">
+  <link rel="stylesheet" href="../../assets/css/discussion.css">
+</head>
+<body class="eip-shared-layout kb-page kb-edit ds-page" data-eip-root="../../" data-eip-module="collab" data-eip-sections="" data-eip-l2="discussion" data-eip-l3="">
+  <header class="eip-shell-bar demo-preview-bar"><a class="eip-shell-brand demo-preview-brand" href="../../index.html" aria-label="返回系統功能目錄"><span class="demo-back" aria-hidden="true">‹</span><b class="demo-badge">Demo</b><strong>Bibian EIP</strong></a><span class="kb-sample">內容皆為提案示意</span><label class="demo-scenario">畫面身分<select id="kbRole"></select></label><button class="kb-reset" id="kbReset" type="button">還原範例資料</button></header>
+  <div id="eipAppHeader"></div>
+  <main class="kb-doc">
+    <div class="breadcrumb"><a href="../overview.html">總覽</a>　›　知識與協作　›　<a href="list.html">協作討論</a>　›　<a id="crumbBoard" href="list.html"></a>　›　<span id="crumbNow"></span></div>
+    <div id="denied"></div>
+    <div id="form" class="ds-form" hidden>
+    <div class="kb-toolbar"><a class="btn" id="back" href="list.html">← 返回</a><button class="btn primary" id="save" type="button">儲存</button></div>
+    <section class="panel"><h2><span id="pageTitle"></span></h2><div class="panel-body ann-rows">
+      <div class="ann-row"><span class="label">主板</span><div class="ann-field"><b class="kb-static" id="bname"></b></div></div>
+      <div class="ann-row"><span class="label req">議題名稱</span><div class="ann-field"><input class="control" id="name" maxlength="50" aria-label="議題名稱" placeholder="一個議題只討論一件可以獨立處理的事"><small class="field-note">最多 50 字，同一主板不可重複</small></div></div>
+      <div class="ann-row"><span class="label req">背景</span><div class="ann-field"><textarea class="control" id="bg" rows="4" maxlength="500" aria-label="背景" placeholder="說明要討論或處理什麼"></textarea></div></div>
+      <div class="ann-row"><span class="label req">主責人</span><div class="ann-field"><div id="owner"></div><small class="field-note">負責推動這個議題並整理結論，只能選擇主板成員。</small></div></div>
+      <div class="ann-row"><span class="label">預計完成日</span><div class="ann-field"><input class="control" type="date" id="due" aria-label="預計完成日"><small class="field-note">選填</small></div></div>
+    </div></section>
+    </div>
+  </main>
+  <div id="eipAppFooter"></div><script src="../../assets/js/employee-data.js"></script><script src="../../assets/js/department-data.js"></script><script src="../../assets/js/knowledge-data.js"></script><script src="../../assets/js/discussion-data.js"></script><script src="../../assets/js/eip-layout.js"></script><script src="../../assets/js/discussion-edit.js"></script>
+</body>
+</html>
