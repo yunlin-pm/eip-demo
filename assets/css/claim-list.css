@@ -123,6 +123,8 @@ td.summary{white-space:nowrap}
   main .table-wrap tbody tr:hover>td{background:var(--bbn-primary-light)}
   main .table-wrap .status{height:19px;padding:0 10px;font-weight:500;line-height:19px}
   main .table-wrap .row-action{display:inline-flex;align-items:center;height:var(--control-list);padding:0 8px;border-color:var(--border-base);border-radius:var(--radius-sm);color:var(--text-readonly);font-size:13px;font-weight:500}
+  main .table-wrap .row-action.primary{border-color:var(--bbn-primary);background:var(--bbn-primary);color:#fff}
+  main .table-wrap .row-action.danger{border-color:#e3a8a3;color:#b42318}
 }
 
 /* 列表頁操作：進階篩選、頁籤筆數、分頁（程式見 assets/js/list-ui.js） */

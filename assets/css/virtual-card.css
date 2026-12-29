@@ -145,7 +145,7 @@ body.vc-my table{min-width:0}
 .vc-pending-filters{grid-template-columns:repeat(2,minmax(180px,260px)) minmax(260px,1fr)}
 .vc-pending-filters .filter-actions{grid-column:3}
 .vc-row-acts{display:flex;gap:6px;align-items:center}
-.row-action.primary{background:#176aa6;border-color:#176aa6;color:#fff}
+.row-action.primary{background:var(--bbn-primary);border-color:var(--bbn-primary);color:#fff}
 button.row-action{font:inherit;cursor:pointer}
 .vc-wait-long{color:#b54708;font-weight:700}
 .vc-list table.vc-pending-table{min-width:0}
