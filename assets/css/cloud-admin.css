@@ -1,0 +1,74 @@
+/* 雲端服務與資源管理：列表沿用 claim-list.css／list-management.css，這裡只放執行頁、執行紀錄獨有的樣式 */
+.cloud-admin [hidden]{display:none!important}
+/* 查詢區在各頁籤的內容區裡，不是緊接在頁籤後面，另外補上與其他列表相同的間距 */
+@media(min-width:701px){.cloud-admin #viewList .filters{margin-top:16px}}
+.cloud-admin .table-wrap table{min-width:1000px}
+.cloud-admin .table-wrap table.ca-log{min-width:1060px}
+.cloud-admin .ca-log th,.cloud-admin .ca-log td{padding-right:6px;padding-left:6px}
+.cloud-admin .ca-cut{max-width:170px;overflow:hidden;text-overflow:ellipsis}.cloud-admin .ca-memo{max-width:180px}
+.ca-link{color:var(--bbn-link);text-decoration:none}.ca-link:hover{text-decoration:underline}
+.cloud-admin .table-wrap .right{text-align:right}
+.cloud-admin .ca-rid{overflow-wrap:anywhere}
+.ca-act{display:inline-block;padding:2px 10px;border-radius:12px;font-size:12px;font-weight:700;white-space:nowrap}
+.ca-act.a-add{background:var(--route-approved-bg);color:var(--route-approved-text)}.ca-act.a-edit{background:var(--info-bg);color:var(--bbn-primary)}.ca-act.a-del{background:var(--danger-bg);color:var(--danger-text)}
+.ca-state{display:inline-flex;align-items:center;height:19px;padding:0 10px;border-radius:var(--radius-pill);color:#fff;font-size:12px;font-weight:500}
+body.cloud-admin.ca-exec{background:var(--surface-canvas)}
+/* 執行頁 */
+.cloud-admin .toolbar{display:flex;align-items:center;gap:8px;padding:10px 0;margin-bottom:6px}
+.cloud-admin .toolbar .btn{min-height:var(--control-header);border-radius:var(--radius-form);font-weight:700}
+.ca-actions{display:flex;gap:8px}
+.cloud-admin .panel{margin-bottom:16px;border:1px solid var(--border-card);border-radius:var(--radius-card);background:var(--surface);overflow:hidden}
+.cloud-admin .panel>h2{display:flex;align-items:center;gap:12px;margin:0;padding:14px 20px;border-bottom:1px solid var(--border-card);color:var(--text-card-title)}
+.ca-body{padding:15px 20px 18px}
+.ca-info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 18px;margin:0;padding:15px 20px 18px}
+.ca-info dt{margin-bottom:6px;color:var(--text-label);font-size:13px;font-weight:700}
+.ca-info dd{margin:0;color:var(--text-readonly);font-weight:600;overflow-wrap:anywhere}
+.cloud-admin table.ca-edit{min-width:0;table-layout:fixed}
+.cloud-admin .panel th{height:auto;padding:12px;font-size:13px;font-weight:700}.cloud-admin .panel td{padding:12px}
+.cloud-admin .ca-edit td{vertical-align:top}
+.ca-edit th:nth-child(1){width:19%}.ca-edit th:nth-child(2){width:29%}.ca-edit th:nth-child(3){width:13%}.ca-edit th:nth-child(5){width:66px}
+.ca-edit th.req::before{content:"* ";color:var(--required)}
+.ca-edit tbody tr:hover{background:none}
+.ca-edit .control{width:100%;height:var(--control-form);padding:0 10px;border:1px solid var(--border-input);border-radius:var(--radius-form);background:var(--surface);color:var(--text-card-title);font-size:14px}
+.ca-edit textarea.control{display:block;height:auto;min-height:62px;max-height:220px;padding:8px 10px;line-height:1.55;resize:vertical;field-sizing:content}
+.ca-edit .control.is-bad{border-color:var(--required);box-shadow:0 0 0 2px var(--danger-bg)}
+.ca-edit .ca-del{height:var(--control-form);padding:0 10px;border:0;background:none;color:var(--action-void);cursor:pointer}
+.ca-edit .ca-del:disabled{opacity:.35;cursor:not-allowed}
+.cloud-admin .add-line{margin-top:12px;cursor:pointer}
+.ca-err{margin:12px 0 0;padding:10px 12px;border-radius:6px;background:var(--danger-bg);color:var(--danger-text)}
+.ca-ok,.ca-note{margin:0 0 14px;padding:10px 14px;border-radius:6px}
+.ca-ok{background:var(--route-approved-bg);color:var(--route-approved-text)}
+.ca-note{background:var(--info-bg);color:var(--bbn-primary)}
+.ca-ok a{color:inherit;font-weight:700}
+.ca-meta{margin:0 0 12px;color:var(--text-readonly)}
+.ca-result{overflow-x:auto}.cloud-admin .ca-result table{min-width:640px}.ca-result td{vertical-align:top}.ca-result td:last-child{white-space:pre-wrap;overflow-wrap:anywhere}
+/* 確認視窗 */
+.ca-modal{position:fixed;inset:0;z-index:3000;display:grid;place-items:center;padding:20px}
+.ca-backdrop{position:absolute;inset:0;background:rgba(15,31,48,.48)}
+.ca-dialog{position:relative;width:min(520px,100%);max-height:86vh;overflow:auto;padding:20px 22px;border-radius:var(--radius-card);background:var(--surface);box-shadow:var(--shadow-dialog)}
+.ca-dialog h2{margin:0 0 12px;padding-bottom:10px;border-bottom:1px solid var(--border-card);color:var(--text-card-title);font-size:16px;font-weight:700}
+.ca-dialog .btn{min-height:var(--control-button);border-radius:var(--radius-base);font-weight:500;white-space:nowrap}
+.ca-type-add{display:flex;gap:8px}.ca-type-add .control{flex:1;min-width:0;border:1px solid var(--border-input)}.cloud-admin .ca-type-add .btn{min-height:var(--control-form);border-radius:var(--radius-form)}
+.ca-type-list{max-height:46vh;margin-top:14px;overflow:auto;border:1px solid var(--border-base)}.cloud-admin .ca-type-list table{min-width:0}
+.ca-type-list th{position:sticky;top:0;background:var(--surface-form-head);font-size:13px}.ca-type-list td:first-child{width:60%;white-space:normal;overflow-wrap:anywhere}
+.ca-type-list .row-action{font:inherit;font-size:13px;min-height:var(--control-list);border-radius:var(--radius-sm);cursor:pointer}.ca-type-list .row-action:disabled{opacity:.45;cursor:not-allowed}.ca-dialog p{margin:0 0 10px;line-height:1.6}
+.ca-dialog ul{display:grid;gap:8px;margin:0;padding:12px 14px;border-radius:6px;background:var(--surface-panel);list-style:none}
+.ca-dialog li{overflow-wrap:anywhere}
+.ca-dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+@media(max-width:900px){.ca-info{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){
+  .eip-list-page.cloud-admin .ca-pager{display:flex}
+  .cloud-admin #viewExec .toolbar .btn{width:auto}
+  .cloud-admin .resultbar>div:last-child{display:none}
+  .ca-info{grid-template-columns:minmax(0,1fr);gap:12px;padding:14px}
+  .ca-body{padding:14px}
+  .ca-dialog .btn,.cloud-admin .ca-type-add .btn,.ca-type-list .row-action{min-height:var(--control-touch)}
+  .ca-edit,.ca-edit tbody{display:block}.ca-edit thead{display:none}
+  .ca-edit tr{display:grid;gap:10px;margin-bottom:12px;padding:12px;border:1px solid var(--border-card);border-radius:8px}
+  .cloud-admin .ca-edit td{display:block;padding:0;border:0}
+  .ca-edit td[data-l]::before{content:attr(data-l);display:block;margin-bottom:4px;color:var(--text-label);font-size:13px;font-weight:700}
+  .ca-edit .control{height:var(--control-touch);font-size:16px}
+  .ca-edit textarea.control{height:auto}
+  .cloud-admin .ca-note-text{white-space:pre-wrap;overflow-wrap:anywhere}
+  .cloud-admin .add-line{width:100%;min-height:var(--control-touch)}
+}

@@ -43,7 +43,7 @@ function vaExtra(){
     X({no:'CBS-VCL-2026-00036',status:'簽核中',applicant:'示範員工A (D001)',user:'示範員工C (D003)',types:['new'],req:{limit:6000,validTo:'2027/06/30'},purpose:'2027 年度研討會報名與差旅訂房（示範員工C出席）',proofs:[{kind:'form',name:'簽呈單',no:'CBS-GSI-2026-00052'}],submitted:A(-1),stage:'部級主管',signer:'示範員工E (D005)'}),
     X({no:'CBS-VCL-2026-00035',status:'簽核中',applicant:'示範員工B (D002)',types:['raise'],card:'VQ-2026-0002',cur:{limit:30000,validTo:A(5)},req:{limit:45000},purpose:'客服 AI 語音機器人月費',proofs:[{kind:'form',name:'AI工具使用申請',no:'CBS-AIT-2026-00131'},{kind:'file',name:'語音機器人報價.pdf'}],submitted:A(-3),stage:'財務人員',signer:VA_ME}),
     X({no:'CBS-VCL-2026-00037',status:'申請中',applicant:'示範員工D (D004)',types:['extend'],card:'VQ-2026-0003',cur:{limit:20000,validTo:'2027/03/31'},req:{validTo:'2027/12/31'},purpose:'電商平台廣告儲值續用',proofs:[{kind:'form',name:'簽呈單',no:'CBS-GSI-2026-00031'}],submitted:A(0),stage:'課級主管',signer:'示範員工I (D009)'}),
-    X({no:'CBS-VCL-2026-00030',status:'已退回',applicant:'示範員工A (D001)',types:['temp'],card:'VQ-2026-0001',cur:{limit:15000,validTo:'2027/06/30'},req:{temp:{amount:80000,start:A(7),end:A(30)}},purpose:'年度尾牙場地與抽獎品線上訂購',proofs:[],submitted:A(-6),returned:{by:'示範員工C (D003)',stage:'課級主管',reason:'請補上報價單或簽呈單作為佐證'}}),
+    X({no:'CBS-VCL-2026-00030',status:'已退回',applicant:'示範員工A (D001)',types:['temp'],card:'VQ-2026-0001',cur:{limit:15000,validTo:'2027/06/30'},req:{temp:{amount:80000,start:A(7),end:A(30)}},purpose:'年度尾牙場地與抽獎品線上訂購',proofs:[],submitted:A(-6),returned:{by:'示範員工C (D003)',stage:'課級主管',reason:'請補上報價單或簽呈單作為佐證',time:A(-5)+' 10:20'}}),
     X({no:'',draftId:'D1',status:'草稿',applicant:'示範員工A (D001)',types:['raise'],card:'VQ-2026-0001',cur:{limit:15000,validTo:'2027/06/30'},req:{limit:20000},purpose:'新增 Figma 團隊方案',proofs:[]})
   ];
 }

@@ -218,8 +218,8 @@ function buildPrintView(){
   document.getElementById('printCompany').textContent=companySelect?companySelect.selectedOptions[0].text:'';
   const applicantSelect=document.getElementById('applicant');
   document.getElementById('printApplicant').textContent=applicantSelect.selectedOptions[0].text;
-  document.getElementById('printApplicantUnit').textContent=document.getElementById('applicantUnit').textContent;
-  document.getElementById('printApplyDate').textContent=document.getElementById('applyDate').textContent.replace('申請日期：','');
+  document.getElementById('printApplicantUnit').textContent=document.getElementById('applicantUnit').textContent.split('／').pop();
+  document.getElementById('printApplyDate').textContent=document.getElementById('applyDate').textContent.replace('申請日期：','').replace(/.*回寫.*/,'—');
   document.getElementById('printSubject').textContent=document.getElementById('subject').value;
   document.getElementById('printDescription').innerHTML=document.getElementById('description').innerHTML||'（無）';
   const fileEl=document.getElementById('sampleFile');
@@ -238,7 +238,7 @@ function buildPrintView(){
     });
     const last=stageInfo(stages[stages.length-1]);rows.push({level:last.title,signer:last.person,status:last.status,date:last.date,opinion:opinionFor(last.title,last.status)});
   }
-  document.getElementById('printApprovalRows').innerHTML=rows.map(r=>`<tr><td>${r.level}</td><td>${r.signer}</td><td>${r.status}</td><td>${r.date}</td><td>${r.opinion||'—'}</td></tr>`).join('')||'<tr><td colspan="5">尚未送出簽核</td></tr>';
+  document.getElementById('printApprovalRows').innerHTML=rows.map(r=>`<tr><td>${r.level}</td><td>${r.signer}</td><td>${r.status}</td><td>${String(r.date).slice(0,10)}</td><td>${r.opinion||'—'}</td></tr>`).join('')||'<tr><td colspan="5">尚未送出簽核</td></tr>';
 }
 window.addEventListener('beforeprint',buildPrintView);
 document.querySelectorAll('.department-select').forEach(enhanceUnit);

@@ -58,7 +58,7 @@
 .expense-table .row-act button{border:0;background:none;color:var(--bbn-link);cursor:pointer;padding:2px 4px;font-size:13px}
 .expense-table .row-act button.del{color:#b42318}
 .expense-table tfoot td{background:#f7f9fb;font-weight:800;border-bottom:0}
-.expense-total{font-size:17px;color:var(--bbn-primary);text-align:right}
+.expense-total{font-size:18px;font-weight:800;color:var(--amount);text-align:right}
 .expense-add{display:inline-block;margin:10px 0 0;padding:7px 14px;border:1px dashed #8aa4bf;border-radius:5px;background:#fff;color:var(--bbn-link);font-weight:700;cursor:pointer}
 .expense-notes .note-red{color:#d92d20}.expense-notes{margin:10px 0 0;padding:0;list-style:none;color:#667085;font-size:12px;line-height:1.7}
 .expense-full .panel>h2{justify-content:flex-start;flex-wrap:wrap}.expense-full .panel>h2 small{margin-left:10px}
@@ -74,7 +74,7 @@
 @media(max-width:900px){.travel-page .v2-route-wide>.body.route{grid-template-columns:repeat(2,minmax(200px,1fr))}}
 @media(max-width:700px){.travel-page .basic-grid{grid-template-columns:1fr}.travel-page .v2-route-wide>.body.route{grid-template-columns:1fr}.demand-row{grid-template-columns:1fr;gap:6px}.demand-row>.label{padding-top:0}.demand-choices label{white-space:normal}.sub-choices{margin-left:8px}.date-input{width:100%}.travel-page .panel h2{flex-wrap:wrap;gap:4px}}
 /* 列印：簽收欄 */
-@media print{.print-sign td{height:30px}.print-expense th,.print-expense td{font-size:11px;padding:5px 6px}.print-expense .num{text-align:right}}
+@media print{.print-sign td{height:30px}}
 /* 右欄：原出差申請摘要 */
 .htr-dl{display:grid;grid-template-columns:96px minmax(0,1fr);gap:6px 10px;margin:0;font-size:13px}
 .htr-dl dt{color:#667085}.htr-dl dd{margin:0;color:#1f2933;font-weight:700;word-break:break-all}

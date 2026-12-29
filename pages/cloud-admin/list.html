@@ -1,0 +1,44 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>雲端服務與資源管理｜Bibian EIP Demo</title><link rel="stylesheet" href="../../assets/css/tokens.css"><link rel="stylesheet" href="../../assets/css/base.css"><link rel="stylesheet" href="../../assets/css/shell.css"><link rel="stylesheet" href="../../assets/css/claim-list.css"><link rel="stylesheet" href="../../assets/css/eip-layout.css"><link rel="stylesheet" href="../../assets/css/list-management.css"><link rel="stylesheet" href="../../assets/css/cloud-admin.css"></head><body class="eip-shared-layout eip-list-page cloud-admin" data-eip-root="../../" data-eip-module="it-ops" data-eip-l2="sys-resource" data-eip-l3="cloud-admin" data-eip-user="示範員工A (T037)">
+<header class="eip-shell-bar demo-preview-bar"><a class="eip-shell-brand demo-preview-brand" href="../../index.html" aria-label="返回系統功能目錄"><span class="demo-back" aria-hidden="true">‹</span><b class="demo-badge">Demo</b><strong>Bibian EIP</strong></a><label class="demo-scenario">畫面情境<select id="role"><option value="edit">編輯權限（可執行）</option><option value="query">僅查詢權限（只能看）</option></select></label></header><div id="eipAppHeader"></div>
+<main>
+<!-- 列表 -->
+<div id="viewList">
+<div class="breadcrumb"><a href="../overview.html">總覽</a>　›　資訊作業　›　系統資源管理　›　雲端服務與資源管理</div>
+<div class="title-row"><div><h1>雲端服務與資源管理</h1></div><button class="btn primary" id="typeBtn" type="button">資源類型管理</button></div>
+<div class="mobile-list-category"><label for="mobileTab">資料分類</label><select id="mobileTab"><option value="pending">申請待執行</option><option value="logs">全部執行紀錄</option></select></div>
+<div class="tabs" role="tablist"><button class="tab" data-tab="pending" type="button" role="tab">申請待執行<span class="tab-count" id="cntPending">0</span></button><button class="tab" data-tab="logs" type="button" role="tab">全部執行紀錄<span class="tab-count" id="cntLogs">0</span></button></div>
+
+<!-- 申請待執行：雲端服務與資源申請管理中已核准的表單 -->
+<div id="panePending">
+<section class="filters"><div class="field"><label for="pState">執行狀態</label><select id="pState"><option value="尚未執行">尚未執行</option><option value="已執行">已執行</option><option value="">全部</option></select></div><div class="field"><label for="pKeyword">關鍵字</label><div class="keyword"><select id="pKeyType" aria-label="關鍵字欄位"><option value="all">全部</option><option value="no">申請單號</option><option value="owner">資源權責人</option><option value="applicant">申請人</option></select><input id="pKeyword" placeholder="請輸入關鍵字"></div></div><div class="field"><label for="pFrom">核准日期</label><div class="range"><input id="pFrom" placeholder="YYYYMMDD" inputmode="numeric"><span>～</span><input id="pTo" aria-label="核准日期（迄）" placeholder="YYYYMMDD" inputmode="numeric"></div></div><div class="filter-actions"><button class="btn" id="pClear" type="button">清除</button><button class="btn primary" id="pSearch" type="button">查詢</button></div></section>
+<div class="resultbar"><span>查詢共 <b id="pCount">0</b> 筆</span><div><button class="btn compact" data-reset type="button" title="清除這個瀏覽器分頁中的示範操作">重設 Demo 資料</button></div></div>
+<div class="mobile-claim-list" id="pMobile"></div>
+<div class="table-wrap"><table><thead><tr><th>執行狀態</th><th>操作</th><th>申請單號</th><th>申請項目</th><th class="right">預估費用</th><th>資源權責人</th><th>申請人</th><th>申請日期</th><th>核准日期</th></tr></thead><tbody id="pRows"></tbody></table></div>
+<div class="empty" id="pEmpty" hidden>查無符合條件的申請單</div>
+<div class="pager ca-pager" id="pPager"></div>
+</div>
+
+<!-- 全部執行紀錄：一列一個資源 -->
+<div id="paneLogs" hidden>
+<section class="filters" id="lFilters"><div class="field"><label for="lKeyword">關鍵字</label><div class="keyword"><select id="lKeyType" aria-label="關鍵字欄位"><option value="all">全部</option><option value="xno">執行編號</option><option value="rid">資源ID</option><option value="note">備註</option><option value="no">申請單號</option><option value="by">執行者</option></select><input id="lKeyword" placeholder="請輸入關鍵字"></div></div><div class="field"><label for="lType">資源類型</label><select id="lType"></select></div><div class="field"><label for="lAct">操作</label><select id="lAct"></select></div><div class="field is-adv"><label for="lFrom">異動時間</label><div class="range"><input id="lFrom" placeholder="YYYYMMDD" inputmode="numeric"><span>～</span><input id="lTo" aria-label="異動時間（迄）" placeholder="YYYYMMDD" inputmode="numeric"></div></div><div class="filter-actions has-adv"><button class="adv-toggle" id="lAdv" type="button"></button><button class="btn" id="lClear" type="button">清除</button><button class="btn primary" id="lSearch" type="button">查詢</button></div></section>
+<div class="resultbar"><span>查詢共 <b id="lCount">0</b> 筆</span><div><button class="btn compact" data-reset type="button">重設 Demo 資料</button></div></div>
+<div class="mobile-claim-list" id="lMobile"></div>
+<div class="table-wrap"><table class="ca-log"><thead><tr><th>異動時間</th><th>執行編號</th><th>申請單號</th><th>操作</th><th>資源類型</th><th>資源ID</th><th>備註</th><th>執行者</th></tr></thead><tbody id="lRows"></tbody></table></div>
+<div class="empty" id="lEmpty" hidden>查無符合條件的執行紀錄</div>
+<div class="pager ca-pager" id="lPager"></div>
+</div>
+</div>
+
+<!-- 執行頁：#exec-申請單號 -->
+<div id="viewExec" hidden>
+<div class="breadcrumb"><a href="../overview.html">總覽</a>　›　資訊作業　›　系統資源管理　›　<a href="#pending">雲端服務與資源管理</a>　›　<span class="crumb-now" id="crumbLast"></span></div>
+<div class="toolbar"><a class="btn" href="#pending">← 返回</a><div class="ca-actions" id="actions"></div></div>
+<div id="flash" role="status"></div>
+<section class="panel"><h2><span id="xTitle"></span><span id="xBadge"></span></h2><dl class="ca-info" id="xInfo"></dl></section>
+<section class="panel" id="xFormPanel"><h2>執行內容</h2><div class="ca-body"><table class="ca-edit"><thead><tr><th class="req">資源類型</th><th class="req">資源ID</th><th class="req">操作</th><th>備註</th><th>刪除</th></tr></thead><tbody id="xRows"></tbody></table><button class="add-line" id="addRow" type="button">＋ 新增一列</button><p class="ca-err" id="xErr" role="alert" hidden></p></div></section>
+<section class="panel" id="xResultPanel"><h2>執行結果</h2><div class="ca-body" id="xResult"></div></section>
+</div>
+</main>
+<div class="ca-modal" id="confirmModal" hidden><div class="ca-backdrop" data-close></div><div class="ca-dialog" role="dialog" aria-modal="true" aria-labelledby="cfTitle"><h2 id="cfTitle">確認執行完成？</h2><p id="cfText"></p><ul id="cfList"></ul><div class="ca-dialog-actions"><button class="btn" data-close type="button">返回修改</button><button class="btn primary" id="cfOk" type="button">確認執行完成</button></div></div></div>
+<div class="ca-modal" id="typeModal" hidden><div class="ca-backdrop" data-close></div><div class="ca-dialog" role="dialog" aria-modal="true" aria-labelledby="tyTitle"><h2 id="tyTitle">資源類型管理</h2><p>停用後，執行時的選單不再顯示；已儲存的執行紀錄不受影響。</p><form class="ca-type-add" id="tyForm"><input class="control" id="tyName" maxlength="30" placeholder="請輸入資源類型名稱" aria-label="資源類型名稱"><button class="btn primary" type="submit">新增</button></form><p class="ca-err" id="tyErr" role="alert" hidden></p><div class="ca-type-list"><table><thead><tr><th>資源類型</th><th>狀態</th><th>操作</th></tr></thead><tbody id="tyRows"></tbody></table></div><div class="ca-dialog-actions"><button class="btn" data-close type="button">關閉</button></div></div></div>
+<script src="../../assets/js/cloud-admin-data.js"></script><script src="../../assets/js/cloud-admin.js"></script><div id="eipAppFooter"></div><script src="../../assets/js/eip-layout.js"></script></body></html>

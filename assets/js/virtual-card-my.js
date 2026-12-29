@@ -2,7 +2,7 @@
    卡片頁：查看期限內可多次查看完整卡號、效期、CVV（60 秒自動遮回、切換視窗立即遮回）；期限過後只顯示遮罩卡號；
    顯示這張卡的刷卡紀錄；已發卡時提示「如需停卡請直接聯絡設定者」（不提供線上申請停卡）。完整卡號與 CVV 不寫入任何紀錄。 */
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const ME=document.body.dataset.eipUser||'示範員工A (D001)';
+const ME=document.body.dataset.eipUser||'示範員工甲 (D001)';
 let cards=vcLoad();
 const esc=s=>String(s??'').replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
 /* 只列出已發卡（含之後的停卡處理中、已停卡、已到期）的卡；申請中、申請失敗不列出。依發卡日期由新到舊。 */

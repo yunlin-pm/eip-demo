@@ -127,7 +127,7 @@ function applyMode(){
   $$('#newActions,#editActions,#approveActions,#viewActions').forEach(x=>x.hidden=x.id!==box);
   $('#currentBtn').hidden=m!=='approveHR';
   $('#routePanel').hidden=m==='new';$('#returnAlert').hidden=!(m==='edit'||m==='editHR');
-  $('#returnReason').textContent=retOp(m);$('#returnResubmit').textContent=m==='editHR'?'人事單位退回（僅本關重審）：僅能修改實際開始日、結束日，其餘欄位鎖定；重新送出後直接回到人事單位關，不必重跑前面關卡':'需重新簽核（從第一關開始）';
+  $('#returnReason').textContent=retOp(m);$('#returnResubmit').innerHTML=m==='editHR'?'僅人事單位重審<small class="return-note">僅能修改實際開始日、結束日，修正後直接回到人事單位關卡；已核准的主管不用重簽。</small>':'需重新簽核（從第一關開始）';
   $('#opinionSummary').hidden=!read;
   document.body.classList.toggle('readonly',read);document.body.classList.toggle('locked-hr',m==='editHR');
   $('#pageTitle').textContent=m==='new'?'新增國外出差請款單（尚未產生單號）':`${/^approve(HR|Fin|GM)?$/.test(m)?'簽核':m==='edit'||m==='editHR'?'編輯':'查看'}國外出差請款單（${docNo()}）`;
@@ -190,11 +190,11 @@ const dash=v=>String(v||'').trim()||'—',br=v=>esc(dash(v)).replace(/\n/g,'<br>
 function buildPrint(){
   const m=mode.value,mm=$('#pageTitle').textContent.match(/（(CBS-[^）]+)）/);
   $('#pCompany').textContent=$('#company').value;$('#pDocNo').textContent=mm?mm[1]:'—';
-  $('#pApplicant').textContent=$('#applicant').selectedOptions[0].textContent;$('#pUnit').textContent=dash($('#applicantUnit').textContent);
+  $('#pApplicant').textContent=$('#applicant').selectedOptions[0].textContent;$('#pUnit').textContent=dash($('#applicantUnit').textContent).split('／').pop();
   $('#pHtr').textContent=dash($('#htrNo').value);$('#pDate').textContent=/回寫/.test($('#applyDate').textContent)?'—':$('#applyDate').textContent.replace('申請日期：','');
   $('#pReason').innerHTML=br($('#reason').value);$('#pPlace').textContent=dash($('#place').value);
   $('#pPeriod').textContent=$('#startDate').value&&$('#endDate').value?`${ymdSlash($('#startDate').value)} ～ ${ymdSlash($('#endDate').value)}（共 ${days()} 天）`:'—';
-  $('#pRows').innerHTML=$$('#expenseRows tr').map(tr=>{const g=s=>tr.querySelector(s),cur=g('.f-cur').value;return`<tr><td>${esc(dash(g('.f-type').value))}</td><td>${esc(dash(g('.f-desc').value))}</td><td>${esc(cur==='其他'?'其他：'+dash(g('.f-cur-other').value):cur)}</td><td class="num">${dash(g('.f-total').value)}</td><td class="num">${cur==='新台幣'?'—':dash(g('.f-rate').value)}</td><td class="num">${dash(g('.f-twd').value)}</td></tr>`}).join('')+`<tr><th colspan="5" style="text-align:right">請款金額合計</th><th class="num">${$('#expenseTotal').textContent}</th></tr><tr><th colspan="5" style="text-align:right">出差前預支費用</th><th class="num">${esc($('#advancePaid').textContent)}</th></tr>`;
+  $('#pRows').innerHTML=$$('#expenseRows tr').map(tr=>{const g=s=>tr.querySelector(s),cur=g('.f-cur').value;return`<tr><td>${esc(dash(g('.f-type').value))}</td><td>${esc(dash(g('.f-desc').value))}</td><td>${esc(cur==='其他'?'其他：'+dash(g('.f-cur-other').value):cur)}</td><td class="num">${dash(g('.f-total').value)}</td><td class="num">${cur==='新台幣'?'—':dash(g('.f-rate').value)}</td><td class="num">${dash(g('.f-twd').value)}</td></tr>`}).join('')+`<tr class="print-total"><th colspan="5">請款金額合計</th><th class="num">${$('#expenseTotal').textContent}</th></tr><tr class="print-total"><th colspan="5">出差前預支費用</th><th class="num">${esc($('#advancePaid').textContent)}</th></tr>`;
   {const names=[...$('#claimAttach').querySelectorAll('.file-name')].map(x=>x.textContent);$('#pClaimAttach').textContent=names.length?`已附 ${names.length} 份：${names.join('、')}`:'未附資料'}
   $('#pVoucher').textContent=$('#voucher').value?$('#voucher').value+' 張':'—';$('#pRemark').innerHTML=br($('#remark').value);
   $('#pSummary').innerHTML=br($('#summary').value);$('#pAdvice').innerHTML=br($('#advice').value);$('#pAttach').textContent=$('#sampleFile').hidden?'未附資料':'已附 1 份：'+$('#sampleFile .file-name').textContent;

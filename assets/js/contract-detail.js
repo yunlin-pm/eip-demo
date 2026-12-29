@@ -182,7 +182,7 @@ const dash=v=>String(v||'').trim()||'—';
 function buildPrint(){
   const m=mode.value,title=$('#pageTitle').textContent,mm=title.match(/（(CBS-[^）]+)）/);
   $('#pCompany').textContent=$('#company').value;$('#pDocNo').textContent=mm?mm[1]:'—';
-  $('#pApplicant').textContent=$('#applicant').selectedOptions[0].textContent;$('#pUnit').textContent=dash($('#applicantUnit').textContent);
+  $('#pApplicant').textContent=$('#applicant').selectedOptions[0].textContent;$('#pUnit').textContent=dash($('#applicantUnit').textContent).split('／').pop();
   $('#pDate').textContent=m==='new'||/回寫/.test($('#applyDate').textContent)?'—':$('#applyDate').textContent.replace('申請日期：','');
   $('#pItem').textContent=dash($('input[name=item]:checked')?.value?'合約'+$('input[name=item]:checked').value:'');
   $('#pOur').textContent=dash($('#company').value);$('#pPartner').textContent=dash($('#partner').value);
@@ -191,7 +191,7 @@ function buildPrint(){
   $('#pAttach').textContent=$('#sampleFile').hidden?'未附附件':'已附 1 份：'+$('#sampleFile .file-name').textContent;
   $('#pClause').innerHTML=$$('[data-clause]').map(el=>{const row=el.closest('[data-clause-row]'),pick=row&&row.querySelector('[data-clause-radio]:checked'),v=!row?dash(el.value):!pick?'—':pick.value==='none'?'未約定':dash(el.value);return`<tr><th>${esc(el.dataset.clause)}</th><td>${esc(v).replace(/\n/g,'<br>')}</td></tr>`}).join('');
   let total=0;const rows=$$('#docCount .doc-count-row').filter(r=>r.querySelector('[data-doc]').checked).map(r=>{const name=r.querySelector('[data-doc]').dataset.doc,n=Number(r.querySelector('input[type=number]').value)||0;total+=n;return`<tr><td>${esc(name==='其他'?'其他：'+dash($('#docOtherName').value):name)}</td><td>${n||'—'}</td></tr>`});
-  $('#pDocs').innerHTML=(rows.join('')||'<tr><td colspan="2">—</td></tr>')+`<tr><th>合計</th><th>${rows.length?total+' 張':'—'}</th></tr>`;
+  $('#pDocs').innerHTML=(rows.join('')||'<tr><td colspan="2">—</td></tr>')+`<tr class="print-total"><th>合計</th><td>${rows.length?total+' 張':'—'}</td></tr>`;
   const ops={'部級主管':'同意送審，請法務確認解約條款。','會簽單位':'建議補充違約金上限，已於合約中確認。'};
   $('#pApproval').innerHTML=m==='new'?'<tr><td colspan="5">尚未送出簽核</td></tr>':$$('.approval-stage:not([hidden])').map(st=>{const lv=st.querySelector('.stage-title').textContent.replace(/^[①-⑩]\s*/,''),t=st.querySelector('time').textContent.trim();return`<tr><td>${esc(lv)}</td><td>${esc(st.querySelector('.stage-person').textContent.trim())}</td><td>${esc(st.querySelector('.stage-status').textContent.trim())}</td><td>${esc(t==='—'?'—':t.slice(0,10))}</td><td>${esc(ops[lv]||'—')}</td></tr>`}).join('')+(m!=='new'&&csNoneNow()?'<tr><td colspan="5">會簽單位：不需要會簽（申請人聲明）</td></tr>':'');
 }

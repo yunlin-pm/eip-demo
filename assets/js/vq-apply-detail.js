@@ -164,7 +164,7 @@ function opinions(){
 
 /* 組合 */
 function reqObj(){const r={};if(has('new')||has('raise')||has('lower'))r.limit=num(st.limit)||null;if(has('temp'))r.temp={amount:num(st.tAmt),start:slash(st.tStart),end:slash(st.tEnd)};if(has('new')||has('extend'))r.validTo=slash(st.validTo);return r}
-function returnAlert(){if(!src||!src.returned||MODE!=='edit')return'';const r=src.returned;return`<section class="return-alert"><div class="icon">!</div><div><h3>虛擬卡額度申請已退回</h3><div class="return-info"><div><span>退回者：</span><b>${r.by}（${r.stage}）</b></div><div><span>退回原因：</span><b>${vqEsc(r.reason)}</b></div><div><span>重新送審：</span><b>需重新簽核（從第一關開始）</b></div></div></div></section>`}
+function returnAlert(){if(!src||!src.returned||MODE!=='edit')return'';const r=src.returned;return`<section class="return-alert"><div class="icon">!</div><div><h3>申請已退回</h3><dl class="return-info"><dt>退回原因</dt><dd>${vqEsc(r.reason)}</dd><dt>重新送審</dt><dd>需重新簽核（從第一關開始）</dd><dt>退回者</dt><dd>${r.stage}　${r.by}${r.time?"　"+r.time:""}</dd></dl></div></section>`}
 function render(){
   const main=editable?header()+contentEdit()+proofEdit():header()+contentView()+proofView();
   const side=execPanel()+opinions();

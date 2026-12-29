@@ -52,6 +52,7 @@ const PERM_CATALOG=[
     {id:'yahoo-api',label:'Yahoo API 帳號管理',actions:['query','edit'],locked:[]}
   ]},
   {id:'it-ops',label:'資訊作業',funcs:[
+    {id:'cloud-admin',label:'系統資源管理',sub:'雲端服務與資源管理',actions:['query','edit'],locked:[]},
     {id:'ai-accounts',label:'AI工具帳號管理',actions:['query','edit'],locked:[]}
   ]},
   {id:'finance',label:'財務作業',funcs:[

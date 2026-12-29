@@ -1,0 +1,7 @@
+@import url("form-print.css");
+/* 請款單明細欄寬 */
+@media print{
+  .print-sheet .print-claim th:nth-child(1){width:8%}
+  .print-sheet .print-claim th:nth-child(3){width:22%}
+  .print-sheet .print-claim td:first-child{text-align:center}
+}

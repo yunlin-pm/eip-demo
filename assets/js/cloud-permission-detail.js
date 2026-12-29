@@ -102,7 +102,7 @@ function buildPermissionPrintView(){
   $('#permissionPrintDocNo').textContent=printText($('#docNo').textContent);
   $('#permissionPrintApplicant').textContent=printText(applicant);
   $('#permissionPrintDate').textContent=dateText.includes('系統回寫')?'—':printText(dateText);
-  $('#permissionPrintApplicantUnit').textContent=printText($('#applicantUnit').textContent);
+  $('#permissionPrintApplicantUnit').textContent=printText($('#applicantUnit').textContent).split('／').pop();
 
   const platformInput=$('input[name="platform"]:checked');
   let platform=selectedLabel('input[name="platform"]:checked');

@@ -179,8 +179,7 @@ if(params.get('copy')&&params.get('copy')!=='0'){mode.value='new';applyMode();$(
 /* 內容頁列印：比照《雲端服務與資源申請》cloud-resource-detail.js 的 buildPrintView() 既有作法，
    於 beforeprint 時把畫面上目前的欄位值帶入畫面外的 #printSheet（定義在 ai-tool-print.css，
    僅列印時顯示），輸出單欄報表版面；版面依使用者提供之《AI工具使用申請表》（表單編號 ITF-4）
-   列印樣式參考製作。不含表單附件及簽核意見彙整，比照雲端服務與資源申請 ICS-019 的既有決定
-   （使用者確認「簽核意見」與「簽核意見彙整」是同一件事，列印本就不含）。「執行紀錄」已比照
+   列印樣式參考製作。簽核表依設計規範「列印版」固定五欄，含簽核意見（2026-12-28 起，取代 ICS-019 不列簽核意見的做法）。「執行紀錄」已比照
    雲端服務與資源申請 ICS-014 的「執行時間／執行內容／執行者」三欄慣例調整資料模型（見下方
    executionRecord／executionModal），故列印表格三欄皆有實際資料可帶入，不再是固定「—」。 */
 function radioLabelText(name){
@@ -206,8 +205,8 @@ function buildPrintView(){
   $('#printCompany').textContent=$('#companySelect').selectedOptions[0].text;
   $('#printDocNo').textContent=$('#docNo').textContent;
   $('#printApplicantName').textContent=$('#applicant').selectedOptions[0].text.trim();
-  $('#printApplyDate').textContent=$('#submitDate').textContent.replace(/^申請日期：/,'');
-  $('#printApplicantUnit').textContent=textOrDash($('#applicantUnit'));
+  {const d=$('#submitDate').textContent.replace(/^申請日期：/,'');$('#printApplyDate').textContent=/回寫/.test(d)?'—':d}
+  $('#printApplicantUnit').textContent=textOrDash($('#applicantUnit')).split('／').pop();
   $('#printAiAccount').textContent=currentAiAccount()||'—';
   $('#printApplyItem').textContent=radioLabelText('applyItem');
   $('#printPlan').textContent=planText();
@@ -224,12 +223,13 @@ function buildPrintView(){
   const riskField=$('#riskNoteField');
   $('#printRiskNote').textContent=riskField.classList.contains('hidden')?'—':textOrDash($('#riskNote'));
   const stages=[...document.querySelectorAll('.approval-stage')];
-  $('#printApprovalRows').innerHTML=stages.map(el=>{
-    const title=(el.querySelector('.stage-title').textContent||'').replace(/^[①-⑩]\s*/,'');
+  const opinionByStage=Object.fromEntries(approvalOpinions.map(item=>[item.stage,item.opinion]));
+  $('#printApprovalRows').innerHTML=stages.filter(el=>el.querySelector('.stage-status').textContent.trim()!=='不需簽核').map(el=>{
+    const title=(el.querySelector('.stage-title').childNodes[0]?.textContent||'').replace(/^[①-⑩]\s*/,'').trim();
     const status=el.querySelector('.stage-status').textContent.trim();
     const person=(el.querySelector('.stage-person').textContent||'').replace(/^簽核者：/,'').trim()||'—';
-    return`<tr><td>${title}</td><td>${person}</td><td>${status}</td><td>—</td></tr>`;
-  }).join('')||'<tr><td colspan="4">尚未送出簽核</td></tr>';
+    return`<tr><td>${title}</td><td>${person}</td><td>${status}</td><td>${(el.querySelector('time')?.textContent.match(/\d{4}[/-]\d{2}[/-]\d{2}/)||['—'])[0].replace(/-/g,'/')}</td><td>${status==='已核准'&&opinionByStage[title]||'—'}</td></tr>`;
+  }).join('')||'<tr><td colspan="5">尚未送出簽核</td></tr>';
   const executed=['view','done'].includes(mode.value);
   $('#printExecDate').textContent=executed?executionRecord.date:'—';
   $('#printExecutor').textContent=executed?executionRecord.executor:'—';

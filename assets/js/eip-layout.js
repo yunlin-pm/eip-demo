@@ -15,6 +15,7 @@
       {id:'yahoo-account',label:'Yahoo API 帳號管理',href:'pages/yahoo-accounts/list.html'}
     ]},
     'it-ops':{label:'資訊作業',href:'pages/ai-accounts/list.html',sections:[
+      {id:'sys-resource',label:'系統資源管理',items:[{id:'cloud-admin',label:'雲端服務與資源管理',href:'pages/cloud-admin/list.html'}]},
       {id:'ai-account',label:'AI工具帳號管理',href:'pages/ai-accounts/list.html'}
     ]},
     finance:{label:'財務作業',href:'pages/remittance/vendor-list.html',sections:[
@@ -275,3 +276,10 @@
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
+// 列印版：已作廢的單據在最上方印出紅框（版面規則見設計規範「列印版」）
+window.addEventListener('beforeprint',()=>{
+  const sheet=document.querySelector('.print-sheet'),role=document.querySelector('.demo-scenario select');if(!sheet)return;
+  let box=sheet.querySelector('.print-void');
+  if(role?.value!=='voided'){box?.remove();return}
+  if(!box){box=document.createElement('div');box.className='print-void';box.textContent='已作廢（本單已由申請人作廢，簽核流程終止）';sheet.prepend(box)}
+});

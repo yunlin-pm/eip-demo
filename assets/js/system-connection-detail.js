@@ -146,10 +146,11 @@ function buildConnectionPrintView(){
   $('#connectionPrintCompany').textContent=printText($('#companySelect').selectedOptions[0]?.textContent);
   $('#connectionPrintDocNo').textContent=printText($('#docNo').textContent);
   $('#connectionPrintApplicant').textContent=printText($('#applicant').selectedOptions[0]?.textContent);
-  $('#connectionPrintApplicantUnit').textContent=printText($('#applicantUnit').textContent);
+  $('#connectionPrintApplicantUnit').textContent=printText($('#applicantUnit').textContent).split('／').pop();
+  {const d=$('#submitDate').textContent.replace(/^申請日期：\s*/,'');$('#connectionPrintDate').textContent=/回寫/.test(d)?'—':printText(d)}
   const ownerCode=$('#owner').value,owner=directory[ownerCode]||{};
   $('#connectionPrintOwner').textContent=printText($('#owner').selectedOptions[0]?.value?$('#owner').selectedOptions[0].textContent:'');
-  $('#connectionPrintOwnerDept').textContent=printText(owner.dept);
+  $('#connectionPrintOwnerDept').textContent=printText(owner.dept).split('／').pop();
 
   const platformInput=$('input[name="platform"]:checked');
   let platform=platformInput?labelText(platformInput):'—';

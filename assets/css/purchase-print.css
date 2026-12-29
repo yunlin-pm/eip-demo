@@ -1,28 +1,19 @@
-/* 採購請購單正式列印模擬；沿用簽呈單列印表格語言。 */
-.print-sheet{display:none}
+@import url("form-print.css");
+/* 採購請購單專屬欄寬 */
 @media print{
-  @page{margin:0}
-  body *{visibility:hidden}
-  #purchasePrintSheet,#purchasePrintSheet *{visibility:visible}
-  #purchasePrintSheet{display:block;position:absolute;top:0;left:0;width:100%;padding:14mm 12mm;color:#17202a;font-size:13px;box-sizing:border-box}
-  .print-header{margin-bottom:16px;text-align:center}
-  .print-header h1{margin:0;font-size:20px}
-  .print-header h2{margin:4px 0;font-size:16px}
-  .print-header .print-docno{color:#526275;font-size:13px}
-  .print-table{width:100%;border-collapse:collapse;margin-bottom:14px;break-inside:avoid}
-  .print-table.print-inner{margin:0;break-inside:auto}
-  .print-table caption{caption-side:top;text-align:left;font-weight:700;padding:6px 0}
-  .print-caption-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
-  .print-caption-row .print-docno{color:#526275;font-size:13px;font-weight:400;white-space:nowrap}
-  .print-table th,.print-table td{border:1px solid #b9c5d1;padding:8px 10px;text-align:left;vertical-align:top;white-space:normal;overflow-wrap:anywhere}
-  .print-table>tbody>tr>th:first-child,.print-table>tbody>tr>th[colspan],.print-table thead th{background:#f5f7f9;font-weight:700}
-  .print-table th{width:110px}
-  .print-items th:first-child,.print-items td:first-child{width:34px;text-align:center}
-  .print-vendor th{width:20%}
-  .print-nested{padding:0!important}
-  .print-required{color:#c62828}
-  .print-reason{white-space:pre-wrap!important}
-  .print-approval th{width:auto}
-  .print-record td{height:22px}
-  .print-record td.print-note{height:90px}
+  .print-sheet .print-items th:first-child{width:7%}
+  .print-sheet .print-items td:first-child{text-align:center}
+  .print-sheet .print-record{break-inside:avoid}
+  .print-sheet .print-record td{height:22px}
+  .print-sheet .print-record td.print-note{height:52px}
+  /* 盡量印在一頁：說明的段落不留空行，商品與詢價欄寬依內容分配 */
+  .print-sheet .print-table .print-reason p,.print-sheet .print-table #printReason p,.print-sheet .print-vendor td p{margin:0 0 2px}
+  .print-sheet .print-vendor th{width:18%}
+  .print-sheet .print-items:not(#printInquiryTable) th:nth-child(4),.print-sheet .print-items:not(#printInquiryTable) th:nth-child(5){width:8%}
+  .print-sheet .print-items:not(#printInquiryTable) th:nth-child(6){width:34%}
+  .print-sheet #printInquiryTable th:nth-child(2){width:26%}
+  .print-sheet #printInquiryTable th:nth-child(5){width:35%}
+  .print-sheet .print-table th,.print-sheet .print-table td{padding:4px 6px}
+  .print-sheet .print-section{padding:4px 6px}
+  .print-sheet .print-joined{margin-top:-9px}
 }

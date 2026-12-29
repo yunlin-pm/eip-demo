@@ -96,7 +96,7 @@ function applyMode(){
   $$('#newActions,#editActions,#approveActions,#viewActions').forEach(x=>x.hidden=x.id!==box);
   $('#currentBtn').hidden=m!=='approveHR';
   $('#routePanel').hidden=m==='new';$('#returnAlert').hidden=!(m==='edit'||m==='editHR');
-  $('#returnReason').textContent=retOp(m);$('#returnResubmit').textContent=m==='editHR'?'人事單位退回（僅本關重審）：僅能修改預計開始日、結束日（天數），其餘欄位鎖定；重新送出後直接回到人事單位關，不必重跑前面關卡':'需重新簽核（從第一關開始）';
+  $('#returnReason').textContent=retOp(m);$('#returnResubmit').innerHTML=m==='editHR'?'僅人事單位重審<small class="return-note">僅能修改預計開始日、結束日，修正後直接回到人事單位關卡；已核准的主管與財務單位不用重簽。</small>':'需重新簽核（從第一關開始）';$('#returnBy').textContent=m==='editHR'?'人事單位　示範簽核者 (D000)　2026/11/21 16:30':'財務單位　示範簽核者 (D000)　2026/11/21 10:05';
   $('#opinionSummary').hidden=!read;$('.detail-grid').classList.toggle('no-side',!read);
   document.body.classList.toggle('readonly',read);
   $('#pageTitle').textContent=m==='new'?'新增國外出差申請（尚未產生單號）':`${m==='approve'||m==='approveHR'||m==='approveGM'?'簽核':m==='edit'||m==='editHR'?'編輯':'查看'}國外出差申請（${docNo()}）`;
@@ -156,7 +156,7 @@ function trafficText(){const a=$('input[name=traffic]:checked');if(!a)return'—
 function buildPrint(){
   const m=mode.value,mm=$('#pageTitle').textContent.match(/（(CBS-[^）]+)）/);
   $('#pCompany').textContent=$('#company').value;$('#pDocNo').textContent=mm?mm[1]:'—';
-  $('#pApplicant').textContent=$('#applicant').selectedOptions[0].textContent;$('#pUnit').textContent=dash($('#applicantUnit').textContent);
+  $('#pApplicant').textContent=$('#applicant').selectedOptions[0].textContent;$('#pUnit').textContent=dash($('#applicantUnit').textContent).split('／').pop();
   $('#pAgent').textContent=$('#agent').value?$('#agent').selectedOptions[0].textContent:'—';
   $('#pDate').textContent=/回寫/.test($('#applyDate').textContent)?'—':$('#applyDate').textContent.replace('申請日期：','');
   $('#pReason').innerHTML=br($('#reason').value);$('#pPlace').textContent=dash($('#place').value);

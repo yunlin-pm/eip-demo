@@ -126,3 +126,6 @@ body .crumb-now{color:var(--text-title);font-weight:600}
 }
 /* 查看時不能上傳或移除附件 */
 body.eip-viewing main .file-card .file-remove,body.eip-viewing main .upload-btn{display:none!important}
+
+/* 明細的新增按鈕：虛線框（依設計規範「明細列」） */
+body main :is(.add-line,.add-unit,.add-document,.expense-add,#addInquiry,#addUserRow,#addConnRow){padding:7px 14px;border:1px dashed var(--add-row-border);border-radius:var(--radius-form);background:var(--add-row-bg);color:var(--bbn-link);font-weight:700}

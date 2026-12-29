@@ -111,7 +111,7 @@ function syncCostFields(){
         amountWrap=$('#costAmount').closest('.cost-amount'),amount=$('#costAmount'),
         note=$('#costNote');
   amountWrap.classList.toggle('hidden',!amountShow);
-  amount.disabled=!amountShow;amount.required=amountShow;
+  amount.disabled=!amountShow||['view','viewOwn','voided','approve','execute','done'].includes(mode.value);amount.required=amountShow;
   if(!amountShow)amount.value='';
   note.required=noteRequired;
 }
@@ -168,9 +168,10 @@ function buildPrintView(){
   $('#printCompany').textContent=$('#companySelect').selectedOptions[0].text;
   $('#printDocNo').textContent=$('#docNo').textContent;
   $('#printApplicantName').textContent=applicantOption.text.trim();
-  $('#printApplicantUnit').textContent=textOrDash($('#applicantUnit'));
+  $('#printApplicantUnit').textContent=textOrDash($('#applicantUnit')).split('／').pop();
   $('#printOwnerName').textContent=ownerOption.text.trim();
-  $('#printOwnerUnit').textContent=textOrDash($('#ownerUnit'));
+  $('#printOwnerUnit').textContent=textOrDash($('#ownerUnit')).split('／').pop();
+  {const d=$('#submitDate')?.textContent.replace(/^申請日期：\s*/,'')||'';$('#printApplyDate').textContent=/回寫/.test(d)||!d?'—':d}
   $('#printRequestType').textContent=radioLabelText('request');
   $('#printPlatform').textContent=radioLabelText('platform');
   $('#printSpecLink').textContent=textOrDash($('#specLink'));
@@ -186,12 +187,13 @@ function buildPrintView(){
   const riskField=$('#riskDescription');
   $('#printRiskNote').textContent=riskField.classList.contains('hidden')?'—':textOrDash(riskField.querySelector('textarea'));
   const stages=[...document.querySelectorAll('.approval-stage')];
-  $('#printApprovalRows').innerHTML=stages.map(el=>{
-    const title=(el.querySelector('.stage-title').textContent||'').replace(/^[①-⑩]\s*/,'');
+  const opinionByStage=Object.fromEntries(approvalOpinions.map(item=>[item.stage,item.opinion]));
+  $('#printApprovalRows').innerHTML=stages.filter(el=>el.querySelector('.stage-status').textContent.trim()!=='不需簽核').map(el=>{
+    const title=(el.querySelector('.stage-title').childNodes[0]?.textContent||'').replace(/^[①-⑩]\s*/,'').trim();
     const status=el.querySelector('.stage-status').textContent.trim();
     const person=stagePersonText(el.querySelector('.stage-person'));
-    return`<tr><td>${title}</td><td>${person}</td><td>${status}</td><td>—</td></tr>`;
-  }).join('')||'<tr><td colspan="4">尚未送出簽核</td></tr>';
+    return`<tr><td>${title}</td><td>${person}</td><td>${status}</td><td>${(el.querySelector('time')?.textContent.match(/\d{4}[/-]\d{2}[/-]\d{2}/)||['—'])[0].replace(/-/g,'/')}</td><td>${status==='已核准'&&opinionByStage[title]||'—'}</td></tr>`;
+  }).join('')||'<tr><td colspan="5">尚未送出簽核</td></tr>';
   const executed=['view','done'].includes(mode.value);
   $('#printExecDate').textContent=executed?executionRecord.date:'—';
   $('#printExecNote').textContent=executed?executionRecord.note:'—';

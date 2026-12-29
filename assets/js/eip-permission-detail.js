@@ -233,7 +233,8 @@ function buildPrintView(){
   $('#epPrintCompany').textContent=printText($('#companySelect').selectedOptions[0]?.textContent);
   $('#epPrintDocNo').textContent=printText($('#docNo').textContent);
   $('#epPrintApplicant').textContent=printText($('#applicant').selectedOptions[0]?.textContent);
-  $('#epPrintApplicantUnit').textContent=printText($('#applicantUnit').textContent);
+  $('#epPrintApplicantUnit').textContent=printText($('#applicantUnit').textContent).split('／').pop();
+  {const d=$('#submitDate').textContent.replace(/^申請日期：\s*/,'');$('#epPrintDate').textContent=/回寫/.test(d)?'—':printText(d)}
   const envs=$$('#envList input[type="checkbox"]:checked').map(i=>{const base=labelText(i),t=i.dataset.target&&document.getElementById(i.dataset.target),v=t?.value.trim();return v?`${base}（${v}）`:base});
   $('#epPrintEnvironment').textContent=envs.length?envs.join('、'):'—';
   ReasonEditor.fillPrint($('#epPrintReason'));

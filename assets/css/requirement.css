@@ -35,7 +35,6 @@
 .readonly .req-page textarea.control:disabled{resize:none;color:#1f2933;-webkit-text-fill-color:#1f2933;opacity:1}
 .readonly .req-page ::placeholder{color:transparent}
 
-.print-caption-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.print-docno{font-weight:400;font-size:12px}
 @media(max-width:1100px){.req-page .v2-route-wide>.body.route{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){.req-page .basic-grid.req-basic{grid-template-columns:1fr}}
 @media(max-width:700px){
@@ -44,18 +43,4 @@
   .req-page .v2-route-wide>.body.route{grid-template-columns:1fr}
   .req-date{width:100%}
   .req-modal-actions .btn{flex:1 1 0}
-}
-/* 列印：表格固定版面，長文字自動換行，避免「系統需求」表格超出頁面右側 */
-@media print{
-  body>*:not(main){display:none!important}
-  main>*:not(#printSheet){display:none!important}
-  main{display:block;margin:0;padding:0;border:0;min-height:0}
-  #printSheet{position:static}
-  #printSheet .print-table{table-layout:fixed;width:100%}
-  #printSheet .print-table th,#printSheet .print-table td{overflow-wrap:anywhere;word-break:break-word;white-space:normal}
-  #printSheet #pBackground,#printSheet #pDetail{white-space:pre-wrap}
-  #printSheet .print-table th{width:130px}
-  #printSheet .print-approval th{width:auto}
-  #printSheet .print-approval{break-inside:avoid}
-  #printSheet .print-table tr{break-inside:avoid}
 }

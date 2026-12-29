@@ -4,3 +4,19 @@ body { margin: 0; font-family: var(--eip-font); color: var(--eip-ink); backgroun
 button, input, select, textarea { font: inherit; }
 a { color: inherit; }
 .view-only { display: none !important; }
+
+/* 退回提示：所有表單共用，規則見設計規範「退回提示」 */
+.return-alert { display: flex; gap: 12px; align-items: flex-start; margin: 0 0 12px; padding: 12px 14px; border: 1px solid #f1b4bb; border-left: 5px solid #d9364b; border-radius: 8px; background: #fff1f2; }
+.return-alert[hidden] { display: none !important; }
+.return-alert .icon { flex: 0 0 26px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: #d9364b; color: #fff; font-weight: 900; }
+.return-alert > div:nth-child(2) { flex: 1; min-width: 0; }
+.return-alert h3 { margin: 0 0 4px; font-size: 16px; line-height: 26px; color: #7f1d2d; }
+.return-info { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 16px; margin: 0; font-size: 14px; line-height: 1.6; }
+.return-info dt { color: #8f3b48; }
+.return-info dd { margin: 0; color: var(--eip-ink); overflow-wrap: anywhere; }
+.return-note { display: block; font-size: 13px; color: #475467; }
+@media (max-width: 700px) {
+  .return-info { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .return-info dd { margin-bottom: 6px; }
+  .return-info dd:last-child { margin-bottom: 0; }
+}

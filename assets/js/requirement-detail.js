@@ -147,16 +147,17 @@ $('#decisionConfirm').onclick=()=>{const t=$('#decisionModal').dataset.type;if(t
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;['decisionModal','historyModal'].forEach(id=>$('#'+id).hidden=true)});
 
 /* 列印 */
+function printOpinion(level){const a=$$('#opinionSummary article').find(x=>x.querySelector('b').textContent.trim()===level);return a?a.querySelector('p').textContent.trim():'—'}
 function units(id){return $$(`#${id} tr`).map(tr=>{const s=tr.querySelector('.department-select');return s.value?`${esc(s.selectedOptions[0].text)}（${esc(tr.querySelector('.manager-cell').textContent)}）`:''}).filter(Boolean).join('<br>')||'—'}
 function checked(name,other){return $$(`input[name=${name}]:checked`).map(x=>x.value==='其他'?'其他：'+dash($(other).value):x.value).join('、')||'—'}
 addEventListener('beforeprint',()=>{
   const m=$('#pageTitle').textContent.match(/（(CBS-[^）]+)）/);$('#pDocNo').textContent=m?m[1]:'尚未產生單號';
-  $('#pApplicant').textContent=$('#applicant').selectedOptions[0].textContent;$('#pUnit').textContent=$('#applicantUnit').textContent;
+  $('#pApplicant').textContent=$('#applicant').selectedOptions[0].textContent;$('#pUnit').textContent=$('#applicantUnit').textContent.split('／').pop();
   $('#pDate').textContent=/回寫/.test($('#applyDate').textContent)?'—':$('#applyDate').textContent.replace('申請日期：','');$('#pExpect').textContent=$('#expectDate').value?$('#expectDate').value.replace(/-/g,'/'):'—';
   $('#pTitle').textContent=dash($('#title').value);$('#pType').textContent=$('input[name=type]:checked')?($('input[name=type]:checked').value==='其他'?'其他：'+dash($('#typeOther').value):$('input[name=type]:checked').value):'—';
   $('#pSystem').textContent=checked('system','#systemOther');$('#pBackground').textContent=dash($('#background').value);$('#pBenefit').textContent=checked('benefit','#benefitOther');{const ef=$('input[name=effort]:checked');$('#pEffort').textContent=!ef?'—':ef.value==='unknown'?'無法預估':'預估工時：'+($('#effortHours').value||'—')+' 小時'}
   $('#pDetail').innerHTML=$('#detailText').innerHTML||'—';$('#pCountersign').innerHTML=units('countersignRows');$('#pNotify').innerHTML=units('notifyRows');
-  $('#pApproval').innerHTML=mode.value==='new'?'<tr><td colspan="4">尚未送出簽核</td></tr>':$$('.approval-stage').map(s=>`<tr><td>${esc(s.querySelector('.stage-title').textContent.slice(2))}</td><td>${esc(s.querySelector('.stage-person').textContent)}</td><td>${esc(s.querySelector('.stage-status').textContent)}</td><td>${esc(s.querySelector('time').textContent.slice(0,10))}</td></tr>`).join('');
+  $('#pApproval').innerHTML=mode.value==='new'?'<tr><td colspan="5">尚未送出簽核</td></tr>':$$('.approval-stage').map(s=>`<tr><td>${esc(s.querySelector('.stage-title').textContent.slice(2))}</td><td>${esc(s.querySelector('.stage-person').textContent)}</td><td>${esc(s.querySelector('.stage-status').textContent)}</td><td>${esc(s.querySelector('time').textContent.slice(0,10))}</td><td>${esc(printOpinion(s.querySelector('.stage-title').textContent.slice(2).trim()))}</td></tr>`).join('');
 });
 applyMode();
 // 作廢（Demo，規則尚未寫入規格）：申請人可在「申請中、簽核中、已退回、已核准」時作廢（沒有執行階段，已核准也可作廢）。
