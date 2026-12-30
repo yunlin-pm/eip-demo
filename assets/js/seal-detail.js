@@ -111,34 +111,35 @@ docTable.addEventListener('click',e=>{const t=e.target;
 $('.add-unit').onclick=()=>{const row=document.createElement('tr');row.innerHTML='<td><select class="control department-select">'+CS_OPTS+'</select></td><td class="manager-cell">—</td><td><button class="link-btn" type="button">刪除</button></td>';csRows.appendChild(row)};
 // 回填執行紀錄／編輯：彈窗，執行者固定帶登入帳號
 let execKind='';
-// 實際借出／歸還／蓋印時間：YYYY/MM/DD HH:MM（文字輸入，輸入數字自動補斜線、空白與冒號；「現在」帶入目前時間）
+// 實際借出／歸還／蓋印時間：日期選擇器＋時、分下拉＋「現在」；組合後的值（YYYY/MM/DD HH:MM）存在隱藏欄位
 const DT_RE=/^(\d{4})\/(\d{2})\/(\d{2}) (\d{2}):(\d{2})$/;
-function maskDt(v){const d=v.replace(/\D/g,'').slice(0,12);let o=d.slice(0,4);if(d.length>4)o+='/'+d.slice(4,6);if(d.length>6)o+='/'+d.slice(6,8);if(d.length>8)o+=' '+d.slice(8,10);if(d.length>10)o+=':'+d.slice(10,12);return o}
 function validDt(v){const m=DT_RE.exec(v);if(!m)return false;const[,y,mo,da,h,mi]=m.map(Number),d=new Date(y,mo-1,da,h,mi);return d.getFullYear()===y&&d.getMonth()===mo-1&&d.getDate()===da&&h<24&&mi<60}
 function nowDt(){return nowText().slice(0,16)}
-['#execDt','#execDt2'].forEach(id=>$(id).addEventListener('input',e=>{e.target.value=maskDt(e.target.value)}));
-$$('[data-now]').forEach(b=>b.onclick=()=>{$('#'+b.dataset.now).value=nowDt()});
-const slashToDash=v=>v?v.replace(/\//g,'-'):'';
+const dtParts=id=>$$('[data-dt="'+id+'"]');
+function setDt(id,v){const m=DT_RE.exec(v||''),p=dtParts(id);$('#'+id).value=m?v:'';p[0].value=m?`${m[1]}-${m[2]}-${m[3]}`:'';p[1].value=m?m[4]:'';p[2].value=m?m[5]:'';p[0].max=nowDt().slice(0,10).replace(/\//g,'-')}
+// 三格都選才有值；只選一部分時回傳 true，用來提示「請選擇完整的日期與時間」
+const dtPartial=id=>{const f=[...dtParts(id)].filter(x=>x.value).length;return f>0&&f<3};
+$$('[data-dt]').forEach(x=>x.addEventListener('change',()=>{const id=x.dataset.dt,p=dtParts(id);$('#'+id).value=[...p].every(y=>y.value)?`${p[0].value.replace(/-/g,'/')} ${p[1].value}:${p[2].value}`:''}));
+$$('[data-now]').forEach(b=>b.onclick=()=>setDt(b.dataset.now,nowDt()));
 function openExec(kind){execKind=kind;const borrow=need()==='borrow',step=handlingStep[borrow?'borrow':'stamp'],edit=kind==='edit';
-  const lbl={lend:'實際借出時間',return:'實際歸還時間',stamp:'實際蓋印時間'},useDt=true;
+  const lbl={lend:'實際借出時間',return:'實際歸還時間',stamp:'實際蓋印時間'};
   $('#execTitle').textContent=edit?'編輯借出／歸還紀錄':'回填執行紀錄';
   $('#execDateLabel').textContent=edit?(borrow?'實際借出時間':'實際蓋印時間'):lbl[kind];
-  $('#execDate').hidden=useDt;$('#execDtBox').hidden=!useDt;
-  $('#execDate').value=useDt?'':slashToDash(edit?rec.stamp:'');$('#execDt').value=edit?(borrow?rec.lend:rec.stamp):'';;
-  $('#execField2').hidden=!(edit&&borrow&&step>=2);$('#execDt2').value=edit&&borrow?rec.ret:'';
-  $('#execBy').value=KEEPER;$('#execConfirm').textContent=edit?'儲存':'確認執行完成';$('#execModal').hidden=false;requestAnimationFrame(()=>(useDt?$('#execDt'):$('#execDate')).focus())}
+  setDt('execDt',edit?(borrow?rec.lend:rec.stamp):'');
+  $('#execField2').hidden=!(edit&&borrow&&step>=2);setDt('execDt2',edit&&borrow?rec.ret:'');
+  $('#execBy').value=KEEPER;$('#execConfirm').textContent=edit?'儲存':'確認執行完成';$('#execModal').hidden=false;requestAnimationFrame(()=>dtParts('execDt')[0].focus())}
 $$('[data-close-exec]').forEach(x=>x.onclick=()=>$('#execModal').hidden=true);
 $('#completeAction').onclick=()=>{const borrow=need()==='borrow',step=handlingStep[borrow?'borrow':'stamp'];openExec(borrow?(step===0?'lend':'return'):'stamp')};
 $('#editHandling').onclick=()=>openExec('edit');
 $('#execConfirm').onclick=()=>{if(params.get('voided')==='1'){alert('此單已作廢，無法回填。');$('#execModal').hidden=true;return}
- const borrow=need()==='borrow',key=borrow?'borrow':'stamp',edit=execKind==='edit',useDt=true;
+ const borrow=need()==='borrow',key=borrow?'borrow':'stamp',edit=execKind==='edit';
   const name=edit?(borrow?'實際借出時間':'實際蓋印時間'):{lend:'實際借出時間',return:'實際歸還時間',stamp:'實際蓋印時間'}[execKind];
-  const v1=useDt?$('#execDt').value.trim():$('#execDate').value,v2=$('#execDt2').value.trim(),need2=edit&&!$('#execField2').hidden;
-  if(!v1){alert(`請填寫${name}。`);return}
-  if(useDt&&!validDt(v1)){alert(`${name}格式須為 YYYY/MM/DD HH:MM，請輸入正確的日期與時間。`);return}
-  if(useDt&&validDt(v1)&&v1>nowDt()){alert(`${name}不得晚於目前時間。`);return}
-  if(need2&&!v2){alert('請填寫實際歸還時間。');return}
-  if(need2&&!validDt(v2)){alert('實際歸還時間格式須為 YYYY/MM/DD HH:MM，請輸入正確的日期與時間。');return}
+  const v1=$('#execDt').value,v2=$('#execDt2').value,need2=edit&&!$('#execField2').hidden;
+  if(dtPartial('execDt')){alert(`請選擇完整的${name}（日期、時、分）。`);return}
+  if(!v1||!validDt(v1)){alert(`請填寫${name}。`);return}
+  if(v1>nowDt()){alert(`${name}不得晚於目前時間。`);return}
+  if(need2&&dtPartial('execDt2')){alert('請選擇完整的實際歸還時間（日期、時、分）。');return}
+  if(need2&&(!v2||!validDt(v2))){alert('請填寫實際歸還時間。');return}
   if(need2&&v2>nowDt()){alert('實際歸還時間不得晚於目前時間。');return}
   if(need2&&v2<v1){alert('實際歸還時間不得早於實際借出時間。');return}
   if(execKind==='return'&&rec.lend&&v1<rec.lend){alert('實際歸還時間不得早於實際借出時間。');return}

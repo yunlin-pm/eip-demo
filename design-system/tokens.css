@@ -31,6 +31,14 @@
   --status-rejected: #dc3545;
   --status-voided: #475467;
   --status-exec-pending: #f59a23;
+  --tag-gray-bg: #eceff2;
+  --tag-gray-text: #515c68;
+  --tag-yellow-bg: #fff3cd;
+  --tag-yellow-text: #8a5a00;
+  --tag-green-bg: #dff3e6;
+  --tag-green-text: #1d6b3b;
+  --tag-red-bg: #fde4e4;
+  --tag-red-text: #b42318;
   --action-approve: #168a45;
   --action-reject: #d9364b;
   --action-partial: #f6a800;

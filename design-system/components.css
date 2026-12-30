@@ -36,6 +36,8 @@
 .eip-table .num{text-align:right}
 .eip-status{display:inline-flex;align-items:center;height:19px;padding:0 10px;border-radius:var(--radius-pill);background:var(--status-draft);color:var(--surface);font-size:12px;font-weight:500;line-height:1}
 .eip-status.applying{background:var(--status-applying)}.eip-status.approved{background:var(--status-approved)}.eip-status.rejected{background:var(--status-rejected)}.eip-status.voided{background:var(--status-voided)}.eip-status.exec{background:var(--status-exec-pending)}
+.eip-tag{display:inline-flex;align-items:center;height:23px;padding:0 10px;border-radius:var(--radius-pill);font-size:12px;font-weight:700;line-height:1;white-space:nowrap}
+.eip-tag.gray{background:var(--tag-gray-bg);color:var(--tag-gray-text)}.eip-tag.yellow{background:var(--tag-yellow-bg);color:var(--tag-yellow-text)}.eip-tag.green{background:var(--tag-green-bg);color:var(--tag-green-text)}.eip-tag.red{background:var(--tag-red-bg);color:var(--tag-red-text)}
 .eip-crumb{font-size:13px;color:var(--text-crumb)}.eip-crumb a{color:inherit;text-decoration:none}.eip-crumb i{margin:0 8px;font-size:12px;font-style:normal}.eip-crumb b{color:var(--text-title);font-weight:600}
 .eip-top{display:flex;align-items:center;gap:12px;height:var(--navbar-height);padding:0 16px;background:var(--bbn-primary);color:var(--surface)}
 .eip-top strong{font-size:16px;font-weight:600}.eip-top span{margin-left:auto}
