@@ -1,4 +1,33 @@
-const companies=['網家跨境服務股份有限公司','比比昂株式會社','空中補給股份有限公司'];
+// 公司選項只列「登入帳號所屬的公司」（規格 2.1、3.2）。Demo 以預覽列的「登入帳號」切換，列表與內容頁共用同一個選擇。
+const LOGIN_SCENARIOS={
+  single:{label:'只屬於網家跨境',companies:['網家跨境服務股份有限公司']},
+  multi:{label:'屬於網家跨境、比比昂',companies:['網家跨境服務股份有限公司','比比昂株式會社']}
+};
+const LOGIN_KEY='empDemoLogin1';
+let loginScenario='single';
+try{const v=sessionStorage.getItem(LOGIN_KEY);if(LOGIN_SCENARIOS[v])loginScenario=v}catch(e){}
+function loginCompanies(){return LOGIN_SCENARIOS[loginScenario].companies}
+function renderCompanyFilter(){
+  const sel=document.getElementById('companyFilter');if(!sel)return;
+  const cur=sel.value;
+  sel.innerHTML='<option value="">全部</option>'+loginCompanies().map(c=>`<option>${c}</option>`).join('');
+  if(loginCompanies().includes(cur))sel.value=cur;
+}
+function initLoginScenario(){
+  const sel=document.getElementById('loginScenario');if(!sel)return;
+  sel.innerHTML=Object.keys(LOGIN_SCENARIOS).map(k=>`<option value="${k}">${LOGIN_SCENARIOS[k].label}</option>`).join('');
+  sel.value=loginScenario;
+  sel.addEventListener('change',()=>{
+    loginScenario=sel.value;
+    try{sessionStorage.setItem(LOGIN_KEY,loginScenario)}catch(e){}
+    renderCompanyFilter();renderEmployees();
+    // 內容頁：關閉新增區塊，並依新的登入帳號重畫既有歸屬能否刪除；畫面上已加入的資料保留
+    if(document.getElementById('empOrgEditRows')){
+      closeOrgAddPanel();
+      document.querySelectorAll('#empOrgEditRows [data-org-row]').forEach(r=>{r.lastElementChild.innerHTML=orgDeleteCell(r.dataset.company)});
+    }
+  });
+}
 // 簽核資格群組摘要：員工內容頁僅供查看，實際成員關係由「簽核資格群組管理」維護。
 const signoffGroupCatalog={
   'CBS-總經理':{id:'26SQG0001',desc:'公司層級最終決行，對應各表單的總經理／代表關卡。'},
@@ -18,7 +47,7 @@ function renderEmployees(){
   const company=document.getElementById('companyFilter').value;
   const status=document.getElementById('statusFilter').value;
   const rows=employees.filter(e=>{
-    const companyOk=(!company||e.orgs.some(o=>o.company===company))&&(!status||e.status===status);
+    const companyOk=(company?e.orgs.some(o=>o.company===company):e.orgs.some(o=>loginCompanies().includes(o.company)))&&(!status||e.status===status);
     if(!key)return companyOk;
     const keywordTargets={
       code:e.code,
@@ -70,15 +99,17 @@ function toggleStatus(id){
   });
 }
 
+// 登入帳號不屬於的公司：既有歸屬只能查看、不可刪除（EMP-Q07 暫定做法）
+function orgDeleteCell(company){return loginCompanies().includes(company)?'<button class="link-button" type="button" onclick="deleteOrgRow(this)">刪除</button>':'<span title="登入帳號不屬於這家公司，不可刪除">—</span>'}
 function orgRowHtml(company,path,deptId){
-  return `<tr data-org-row data-company="${company}" data-path="${path}"${deptId?` data-dept-id="${deptId}"`:''}><td>${company}</td><td>${path}</td><td><button class="link-button" type="button" onclick="deleteOrgRow(this)">刪除</button></td></tr>`;
+  return `<tr data-org-row data-company="${company}" data-path="${path}"${deptId?` data-dept-id="${deptId}"`:''}><td>${company}</td><td>${path}</td><td>${orgDeleteCell(company)}</td></tr>`;
 }
 function emptyOrgRowHtml(){return '<tr data-org-empty><td colspan="3" class="empty">尚未新增公司組織</td></tr>'}
 function renderOrgRows(rows){document.getElementById('empOrgEditRows').innerHTML=rows.length?rows.map(o=>orgRowHtml(o.company,o.path)).join(''):emptyOrgRowHtml();renderSysPerms()}
 function deleteOrgRow(button){button.closest('tr').remove();const body=document.getElementById('empOrgEditRows');if(!body.querySelector('[data-org-row]'))body.innerHTML=emptyOrgRowHtml();renderSysPerms()}
 function openOrgAddPanel(){
   const panel=document.getElementById('empOrgAddPanel');
-  document.getElementById('empOrgAddCompany').innerHTML=companies.map(c=>`<option>${c}</option>`).join('');
+  document.getElementById('empOrgAddCompany').innerHTML=loginCompanies().map(c=>`<option>${c}</option>`).join('');
   setEmpDept('');
   panel.hidden=false;
 }
@@ -306,6 +337,7 @@ function saveEmployee(){
   showToast('Demo：員工資料已儲存')
 }
 document.addEventListener('DOMContentLoaded',()=>{
+  initLoginScenario();renderCompanyFilter();
   renderEmployees();
   document.querySelectorAll('[data-close-signoff]').forEach(el=>el.addEventListener('click',closeSignoff));
   document.addEventListener('click',ev=>{if(ev.target.closest&&ev.target.closest('[data-close-deactivate]'))closeDeactivate()});
