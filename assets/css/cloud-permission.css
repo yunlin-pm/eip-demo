@@ -253,3 +253,22 @@
 .execution-dialog textarea.control{height:auto;min-height:112px;line-height:1.6;resize:vertical;white-space:pre-wrap}
 .execution-modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:4px}
 @media(max-width:700px){.execution-modal-actions .btn{flex:1 1 0}}
+
+/* 2026-12-30 GA／GTM 與外部使用者 */
+.route-stages{display:contents}
+.route-exec-note{flex-basis:100%;grid-column:1/-1;margin:0;color:#667085;font-size:13px}
+.route-collapsed .route-exec-note{display:none}
+.unit-panel .user-group-title{margin:0;padding:10px 16px 6px;color:#344054;font-size:14px}
+.unit-panel .add-unit+.user-group-title{border-top:1px solid #e2e8f0}
+.unit-panel .mail-display{display:block;color:#667085;font-size:12px;overflow-wrap:anywhere}
+.unit-panel #externalTable th:nth-child(2),.unit-panel #externalTable td:nth-child(2){width:50%}
+.unit-panel #externalTable .control{width:100%;min-width:0}
+.unit-panel .external-empty{margin:0 16px;color:#667085;font-size:13px}
+.is-readonly .external-empty{margin-bottom:14px}
+.is-readonly .add-unit,.is-readonly .add-line,.is-readonly [data-remove-row]{display:none}
+.control.is-fixed{background:#f5f7f9;color:#475467}
+.cloud-demand-grid>.cloud-question[hidden]{display:none!important}
+#accessRequirementPanel .detail-table{table-layout:fixed}
+#accessRequirementPanel .detail-table th:nth-child(1){width:104px}
+#accessRequirementPanel .detail-table th:nth-child(2){width:36%}
+#accessRequirementPanel .detail-table th:last-child{width:62px}

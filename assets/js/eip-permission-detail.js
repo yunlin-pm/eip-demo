@@ -34,7 +34,7 @@ let executionRecord={executor:'示範人員13 (DEMO_A008)',date:'2026/09/25',not
 function fillPersonInfo(){const person=people[$('#applicant').value],company=$('#companySelect'),current=company.value;$('#applicantUnit').textContent=person?.unit||'';company.innerHTML=(person?.companies||[]).map(name=>'<option>'+name+'</option>').join('');if((person?.companies||[]).includes(current))company.value=current}
 $('#applicant').onchange=fillPersonInfo;
 function renderExecutionSummary(r){$('#executorView').textContent=r.executor;$('#executionDateView').textContent=r.date||'—';$('#executionNoteView').textContent=r.note||'—'}
-const approvalOpinions=[{stage:'上級主管',person:'示範人員12 (DEMO_B019)',status:'approved',statusText:'已核准',opinion:'請 EIP 管理人員確認員工是否已具備帳號，避免重複建立。'}];
+const approvalOpinions=[{stage:'申請單位主管',person:'示範人員12 (DEMO_B019)',status:'approved',statusText:'已核准',opinion:'請 EIP 管理人員確認員工是否已具備帳號，避免重複建立。'}];
 function renderOpinionSummary(){
   const withOpinion=approvalOpinions.filter(o=>o.opinion&&o.opinion.trim()),rows=$('#opinionRows'),empty=$('#opinionEmpty');
   if(withOpinion.length){rows.hidden=false;empty.hidden=true;rows.innerHTML=withOpinion.map(o=>`<article><div><b>${o.stage}</b><span>${o.person}</span><span class="stage-status ${o.status}">${o.statusText}</span></div><p>${o.opinion}</p></article>`).join('')}
@@ -244,7 +244,7 @@ function buildPrintView(){
   $('#epPrintPermNote').textContent=needPerm?printText($('#permNote').value):'—';
   const users=$$('#userRows .ep-user-row').map((row,i)=>{const r=rosterByCode[row.dataset.code];return`<tr><td>${i+1}</td><td>${printEscape(r?r.path:'')}</td><td>${printEscape(r?r.name+'('+r.code+')':'')}</td></tr>`});
   $('#epPrintUsers').innerHTML=users.join('')||'<tr><td colspan="3">—</td></tr>';
-  const approvedDates={'上級主管':'2026/09/17','EIP 管理人員':'2026/09/18','技術副部長':'2026/09/19','技術部長':'2026/09/20'};
+  const approvedDates={'申請單位主管':'2026/09/17','EIP 管理人員':'2026/09/18','技術副部長':'2026/09/19','技術部長':'2026/09/20'};
   const opinionByStage=Object.fromEntries(approvalOpinions.map(item=>[item.stage,item.opinion]));
   const approvalRows=$$('.approval-stage').map(stage=>{
     const level=stage.querySelector('.stage-title').textContent.replace(/^[①-⑩]\s*/,''),person=stage.querySelector('.stage-person').textContent.replace(/^簽核者：/,'').trim(),status=stage.querySelector('.stage-status').textContent.trim();
