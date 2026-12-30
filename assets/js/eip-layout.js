@@ -285,7 +285,7 @@ window.addEventListener('beforeprint',()=>{
 });
 
 /* Header 公司選單（規則照 RD 的 Odoo 公司切換）
-   一家公司：只顯示文字。多家：可勾選；深色底為主要公司；預設全勾，選擇保留 1 天。
+   一家公司：不顯示。多家：可勾選；深色底為主要公司；預設全勾，選擇保留 1 天。
    Demo 只做 Header 的外觀與操作，各頁列表不跟著篩選。
    Demo 以預覽列的「登入帳號」切換兩種情況，員工管理的公司選項共用同一個設定（window.EIP_LOGIN）。 */
 (function(){
@@ -307,7 +307,7 @@ window.addEventListener('beforeprint',()=>{
   function draw(open){
     if(!box)return;
     var all=window.EIP_LOGIN.companies();
-    if(all.length<2){box.innerHTML='<span class="eip-app-company-text">'+all[0]+'</span>';return}
+    if(all.length<2){box.innerHTML='';return}
     box.innerHTML='<button class="eip-app-company-trigger" type="button" aria-haspopup="true" aria-expanded="'+!!open+'">'+picked[0]+' <span class="eip-app-caret">▼</span></button><div class="eip-app-company-menu"'+(open?'':' hidden')+'>'+all.map(function(c,i){
       var on=picked.indexOf(c)>=0,main=c===picked[0];
       return '<div class="eip-app-company-row'+(main?' is-main':'')+'"><label><input type="checkbox" data-i="'+i+'"'+(on?' checked':'')+(on&&picked.length===1?' disabled title="至少保留一家公司"':'')+' aria-label="顯示'+c+'的資料"></label><button type="button" data-main="'+i+'"'+(main?' aria-current="true"':'')+'>'+c+'</button></div>'}).join('')+'</div>';
@@ -318,7 +318,8 @@ window.addEventListener('beforeprint',()=>{
       if(e.target.closest('.eip-app-company-trigger')){draw(!isOpen());box.querySelector('.eip-app-company-trigger').focus();return}
       var b=e.target.closest('[data-main]');if(!b)return;
       var c=window.EIP_LOGIN.companies()[b.dataset.main];
-      picked=[c].concat(picked.filter(function(x){return x!==c}));save();draw(false);
+      /* 只勾一家時點別家＝換過去；勾多家時＝改成主要公司，其他保留 */
+      picked=picked.length===1?[c]:[c].concat(picked.filter(function(x){return x!==c}));save();draw(false);
     });
     box.addEventListener('change',function(e){
       var i=e.target.dataset.i;if(i===undefined)return;
