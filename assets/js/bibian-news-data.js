@@ -96,7 +96,7 @@ var NEWS=[
    content:'<p>叮叮噹～聖誕節快到啦！🎅 福委會來揪大家一起過聖誕！</p><ul><li><b>時間</b>：2025/12/24（三）15:30</li><li><b>地點</b>：六樓大門前</li><li>當天會有餐盒跟小遊戲唷！</li></ul>'},
   {id:'ACT-2026-0012',cat:'activity',event:'2025/11/11',pub:'2025/11/05',title:'\\ 加碼 / 雙11福委加碼即享券',summary:'大家一起在雙11並肩作戰！福委為大家加油打氣～',author:'福委會',cover:'assets/img/activities/2025-double11-coupon.jpg',icon:'🎟️',tone:'red',photos:1,
    content:'<p>大家一起在雙11並肩作戰！福委為大家加油打氣～</p>'},
-  {id:'ACT-2026-0011',cat:'activity',event:'2026/09/23',title:'中秋活動｜剝柚子大賽',summary:'同仁一起挑戰剝柚子速度，看看本次活動的精彩紀錄。',author:'示範員工G(D007)',cover:'assets/img/activities/2026-pomelo-event.jpg',icon:'🍊',tone:'yellow',photos:24,
+  {id:'ACT-2026-0011',cat:'activity',event:'2026/09/23',title:'中秋活動｜剝柚子大賽',summary:'同仁一起挑戰剝柚子速度，看看本次活動的精彩紀錄。',author:'示範員工G(D007)',cover:'assets/img/activities/2026-pomelo-event.svg',icon:'🍊',tone:'yellow',photos:24,
    content:'<p>中秋節前夕，各部門同仁齊聚一堂挑戰剝柚子速度，現場笑聲不斷。</p><p>感謝大家熱情參與，更多照片請見下方活動相簿。</p>'},
   {id:'ACT-2026-0010',cat:'activity',event:'2025/10/15',title:'新進同仁教育訓練',summary:'說明公司制度、資訊安全與常用系統操作，課程簡報已放在共用資料夾。',author:'示範員工A(D001)',cover:null,icon:'📚',tone:'blue',photos:8,
    content:'<p>本次新進同仁教育訓練說明公司制度、資訊安全規範與常用系統操作。</p><p>課程簡報已放在共用資料夾，歡迎同仁複習。</p>'},

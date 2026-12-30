@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-label="中秋剝柚子活動示意圖">
+<rect width="1200" height="900" fill="#1e4976"/>
+<circle cx="900" cy="240" r="140" fill="#ffe9a8"/>
+<g fill="#fff" opacity=".75"><circle cx="160" cy="130" r="5"/><circle cx="330" cy="230" r="4"/><circle cx="560" cy="110" r="5"/><circle cx="690" cy="300" r="4"/><circle cx="1090" cy="100" r="5"/><circle cx="1110" cy="410" r="4"/><circle cx="210" cy="360" r="4"/></g>
+<rect y="660" width="1200" height="240" fill="#c98b52"/><rect y="660" width="1200" height="16" fill="#b27641"/>
+<g transform="translate(330 560)"><ellipse cy="165" rx="150" ry="20" fill="#8f5c2e" opacity=".4"/><path d="M0-190C45-190 60-120 105-70C175 10 165 165 0 165S-175 10-105-70C-60-120-45-190 0-190Z" fill="#d9d45a"/><path d="M-70-40C-115 10-115 70-95 105" fill="none" stroke="#f1eea0" stroke-width="16" stroke-linecap="round"/><path d="M0-188V-222" stroke="#6b4a2b" stroke-width="12" stroke-linecap="round"/><path d="M4-212C40-262 100-258 122-232C92-198 40-190 4-212Z" fill="#4f9a55"/></g>
+<g transform="translate(740 620)"><ellipse cy="112" rx="200" ry="20" fill="#8f5c2e" opacity=".4"/><path d="M-190 20C-230 90-120 118-60 108L60 108C120 118 230 90 190 20C120 60-120 60-190 20Z" fill="#d9d45a"/><path d="M-170 26C-190 76-110 98-50 92L50 92C110 98 190 76 170 26C110 56-110 56-170 26Z" fill="#fbf7e4"/><circle cy="-25" r="112" fill="#fff6d6"/><g fill="#f7dc8a"><path d="M0-32L-34-118A98 98 0 0 1 34-118Z"/><path d="M8-28L48-111A98 98 0 0 1 90-64Z"/><path d="M10-18L96-50A98 98 0 0 1 92 12Z"/><path d="M6-10L84 26A98 98 0 0 1 36 66Z"/><path d="M-6-10L-84 26A98 98 0 0 0-36 66Z"/><path d="M-10-18L-96-50A98 98 0 0 0-92 12Z"/><path d="M-8-28L-48-111A98 98 0 0 0-90-64Z"/><path d="M0-8L26 71A98 98 0 0 1-26 71Z"/></g></g>
+<g transform="translate(1040 725)" fill="#f7dc8a" stroke="#fff6d6" stroke-width="7"><path d="M-70 20A72 72 0 0 1 70 20Q0 50-70 20Z"/></g>
+<text x="600" y="830" text-anchor="middle" font-family="'Noto Sans TC','Microsoft JhengHei',sans-serif" font-size="44" font-weight="700" fill="#fff">中秋剝柚子活動（示意圖）</text>
+</svg>
