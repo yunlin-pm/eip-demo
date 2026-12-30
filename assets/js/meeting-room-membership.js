@@ -1,7 +1,7 @@
 /* Shared Demo account identity and invited-meeting fixture. */
 const MeetingDemoMembership = (() => {
   const owner = '示範使用者';
-  const email = 'test01@japan-import.com.tw';
+  const email = 'test01@example.com';
   const marker = 'eipMeetingRoomDemo1-invited-v1';
   const isOwner = booking => booking.owner === owner;
   const isParticipant = booking => String(booking.attendees || '').split(/\n|,/).some(value => {
@@ -22,7 +22,7 @@ const MeetingDemoMembership = (() => {
       const end = String(endDate.getHours()).padStart(2,'0')+':'+String(endDate.getMinutes()).padStart(2,'0');
       const room = rooms.find(r => !bookings.some(b => !b.cancelledAt && b.room===r && b.date===day && b.start<end && b.end>start));
       if (!room) continue;
-      bookings.push({id:'invited-demo-1',series:'invited-demo-1',title:'跨部門協作會議',room,date:day,start,end,owner:'林家筠',repeat:'none',attendees:'陳庭瑋 ('+email+')',description:'跨部門工作協調'});
+      bookings.push({id:'invited-demo-1',series:'invited-demo-1',title:'跨部門協作會議',room,date:day,start,end,owner:'示範員工C',repeat:'none',attendees:'示範員工A ('+email+')',description:'跨部門工作協調'});
       return true;
     }
     return false;

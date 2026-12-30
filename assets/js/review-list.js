@@ -1,24 +1,24 @@
-const me='陳庭瑋 (T037)',pageSize=20;
+const me='示範員工A (T037)',pageSize=20;
 // mode 對應內容頁畫面情境；progress＝本輪已確認／全部審閱人數
 const data=[
 {status:'未結案',no:'尚未產生單號',company:'網家跨境服務股份有限公司',description:'年度廣告刊登服務，確認刊登版位、費用與違約責任。',name:'新創廣告年度廣告刊登合約',partner:'新創廣告股份有限公司',owner:me,round:'—',progress:'—',created:'2026/12/17',closed:'—',mode:'edit',todo:false},
 {status:'未結案',no:'CBS-GRV-2026-00006',company:'網家跨境服務股份有限公司',description:'洽談日本倉儲與配送服務合作，確認服務範圍、付款條件、解約及損害賠償等約定。',name:'大和物流倉儲與配送服務合約',partner:'大和物流股份有限公司',owner:me,round:'第 2 輪',progress:'4／4',created:'2026/12/10',closed:'—',mode:'owner',todo:false},
 {status:'未結案',no:'CBS-GRV-2026-00005',company:'網家跨境服務股份有限公司',description:'2027 年度跨境物流服務，確認服務費率、時效承諾與賠償責任。',name:'雲端物流 2027 年度跨境物流服務合約',partner:'雲端物流股份有限公司',owner:me,round:'第 2 輪',progress:'4／4',created:'2026/12/08',closed:'—',mode:'ownerReady',todo:false},
-{status:'未結案',no:'CBS-GRV-2026-00004',company:'網家跨境服務股份有限公司',description:'資訊系統年度維運服務，確認服務水準與資安責任。',name:'宏達資訊系統維運服務合約',partner:'宏達資訊股份有限公司',owner:'王曉明 (T021)',round:'第 1 輪',progress:'1／3',created:'2026/12/18',closed:'—',mode:'part',todo:true},
-{status:'未結案',no:'CBS-GRV-2026-00003',company:'網家跨境服務股份有限公司',description:'日本運輸合作，確認運送範圍、費用及責任分擔。',name:'日本通運運輸合作合約',partner:'日本通運株式會社',owner:'林家筠 (T038)',round:'第 1 輪',progress:'2／3',created:'2026/12/17',closed:'—',mode:'partOp',todo:false,reviewed:true},
-{status:'未結案',no:'CBS-GRV-2026-00002',company:'網家跨境服務股份有限公司',description:'倉庫租約續約，確認租期、租金調整與退租條件。',name:'遠東倉儲倉租續約',partner:'遠東倉儲股份有限公司',owner:'王曉明 (T021)',round:'第 1 輪',progress:'2／3',created:'2026/12/15',closed:'—',mode:'partOk',todo:false,reviewed:true},
+{status:'未結案',no:'CBS-GRV-2026-00004',company:'網家跨境服務股份有限公司',description:'資訊系統年度維運服務，確認服務水準與資安責任。',name:'宏達資訊系統維運服務合約',partner:'宏達資訊股份有限公司',owner:'示範員工B (T021)',round:'第 1 輪',progress:'1／3',created:'2026/12/18',closed:'—',mode:'part',todo:true},
+{status:'未結案',no:'CBS-GRV-2026-00003',company:'網家跨境服務股份有限公司',description:'日本運輸合作，確認運送範圍、費用及責任分擔。',name:'日本通運運輸合作合約',partner:'日本通運株式會社',owner:'示範員工C (T038)',round:'第 1 輪',progress:'2／3',created:'2026/12/17',closed:'—',mode:'partOp',todo:false,reviewed:true},
+{status:'未結案',no:'CBS-GRV-2026-00002',company:'網家跨境服務股份有限公司',description:'倉庫租約續約，確認租期、租金調整與退租條件。',name:'遠東倉儲倉租續約',partner:'遠東倉儲股份有限公司',owner:'示範員工B (T021)',round:'第 1 輪',progress:'2／3',created:'2026/12/15',closed:'—',mode:'partOk',todo:false,reviewed:true},
 {status:'已結案',no:'CBS-GRV-2026-00001',company:'網家跨境服務股份有限公司',description:'委託會計師事務所提供年度財務簽證服務。',name:'永信會計師事務所財務簽證服務合約',partner:'永信會計師事務所',owner:me,round:'第 2 輪',progress:'4／4',created:'2026/12/01',closed:'2026/12/16',mode:'closed',todo:false}
 ];
 data.push({status:'未結案',no:'CBS-GRV-2026-00009',company:'網家跨境服務股份有限公司',description:'年度物流保險，確認保險範圍、保額與理賠流程。',name:'年度物流保險合約',partner:'示範保險股份有限公司',owner:me,round:'第 1 輪',progress:'1／3',created:'2026/12/18',closed:'—',mode:'ownerWait',todo:false});
 data.push({status:'終止審閱',no:'CBS-GRV-2026-00010',company:'網家跨境服務股份有限公司',description:'倉儲系統導入服務，確認交付項目、驗收與維護責任。',name:'倉儲系統導入服務合約',partner:'示範系統股份有限公司',owner:me,round:'第 1 輪',progress:'1／3',created:'2026/12/16',closed:'—',mode:'ownerAborted',todo:false,reason:'客戶取消合作，不再需要審閱此合約。'});
-data.push({status:'未結案',no:'CBS-GRV-2026-00007',company:'網家跨境服務股份有限公司',description:'年度設備維護服務，確認維護範圍與回應時效。',name:'年度設備維護服務合約',partner:'示範設備股份有限公司',owner:'林家筠 (T038)',round:'第 1 輪',progress:'1／2',created:'2026/12/18',closed:'—',mode:'allView',todo:false});
+data.push({status:'未結案',no:'CBS-GRV-2026-00007',company:'網家跨境服務股份有限公司',description:'年度設備維護服務，確認維護範圍與回應時效。',name:'年度設備維護服務合約',partner:'示範設備股份有限公司',owner:'示範員工C (T038)',round:'第 1 輪',progress:'1／2',created:'2026/12/18',closed:'—',mode:'allView',todo:false});
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 let tab='mine',page=1,shown=[];
 const ymd=v=>(v||'').replace(/\D/g,'').slice(0,8),rowDate=v=>v==='—'?'':ymd(v);
 const tone=s=>s==='已結案'?'approved':s==='終止審閱'?'stopped':'signing';
 const esc=v=>String(v==null?'':v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const short=(v,n)=>v.length>n?v.slice(0,n)+'…':v,short6=v=>short(v,6);
-data.push({status:'未結案',no:'CBS-GRV-2026-00011',company:'網家跨境服務股份有限公司',description:'年度客服外包服務，確認服務範圍、品質指標與資料保護責任。',name:'年度客服外包服務合約',partner:'示範客服股份有限公司',owner:'王曉明 (T021)',round:'第 2 輪',progress:'3／4',created:'2026/12/10',closed:'—',mode:'partAgain',todo:true});
+data.push({status:'未結案',no:'CBS-GRV-2026-00011',company:'網家跨境服務股份有限公司',description:'年度客服外包服務，確認服務範圍、品質指標與資料保護責任。',name:'年度客服外包服務合約',partner:'示範客服股份有限公司',owner:'示範員工B (T021)',round:'第 2 輪',progress:'3／4',created:'2026/12/10',closed:'—',mode:'partAgain',todo:true});
 const action=r=>r.mode==='edit'||r.todo?'編輯':'查看';
 const canViewAll=()=>$('#reviewRole').value==='all';
 const link=r=>`detail.html?mode=${r.mode}&no=${encodeURIComponent(r.no)}&name=${encodeURIComponent(r.name)}&partner=${encodeURIComponent(r.partner)}&owner=${encodeURIComponent(r.owner)}${(r.todo||r.reviewed)&&r.mode!=='partAgain'?'&round=1':''}${r.reason?'&reason='+encodeURIComponent(r.reason):''}`;

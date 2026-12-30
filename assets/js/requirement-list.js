@@ -1,17 +1,17 @@
 /* 系統需求單管理（Demo）：頁籤 我的申請單／待簽核表單／已簽核表單／知會我的／全部表單（沒有執行管理）。 */
 const rows=[
-{status:'草稿',signer:'',no:'尚未產生單號',title:'客服回覆範本管理',type:'新功能開發',systems:['EIP'],applicant:'陳庭瑋(T037)',dept:'人事總務課',expect:'2027/01/31',hours:16,date:'—',approved:'—'},
-{status:'申請中',signer:'林家筠(T038)',no:'CBS-ISR-2026-00007',title:'ERP 請款單匯出欄位調整',type:'既有功能調整',systems:['ERP'],applicant:'陳庭瑋(T037)',dept:'人事總務課',expect:'2026/12/20',hours:8,date:'2026/11/10',approved:'—'},
-{status:'簽核中',signer:'陳庭瑋(T037)',no:'CBS-ISR-2026-00006',title:'186 商品頁載入過慢',type:'問題修復',systems:['186'],applicant:'王曉明(T021)',dept:'客戶服務部',expect:'2026/11/30',hours:4,date:'2026/11/06',approved:'—'},
-{status:'已退回',signer:'',no:'CBS-ISR-2026-00005',title:'會員點數到期提醒',type:'新功能開發',systems:['185','186'],applicant:'陳庭瑋(T037)',dept:'人事總務課',expect:'2027/02/15',hours:null,date:'2026/11/02',approved:'—'},
-{status:'已作廢',signer:'',no:'CBS-ISR-2026-00008',title:'客服工單自動分派',type:'新功能開發',systems:['EIP'],applicant:'陳庭瑋(T037)',dept:'人事總務課',expect:'2027/01/15',hours:null,date:'2026/11/12',approved:'—',voidedFrom:'簽核中',voidReason:'改列入明年度專案整體規劃，不單獨申請。',voidAt:'2026/11/13 14:20'},
-{status:'已作廢',signer:'',no:'CBS-ISR-2026-00009',title:'ERP 採購單簽核通知',type:'既有功能調整',systems:['ERP'],applicant:'王曉明(T021)',dept:'客戶服務部',expect:'2026/12/10',hours:24,date:'2026/10/20',approved:'2026/10/27',voidedFrom:'已核准',voidReason:'此需求已由其他專案一併處理。',voidAt:'2026/11/04 09:50'},
-{status:'已核准',signer:'',no:'CBS-ISR-2026-00004',title:'EIP 公告管理功能',type:'新功能開發',systems:['EIP'],applicant:'陳庭瑋(T037)',dept:'人事總務課',expect:'2026/12/31',hours:120,date:'2026/10/28',approved:'2026/11/05'},
-{status:'已核准',signer:'',no:'CBS-ISR-2026-00001',title:'行銷活動抽獎功能',type:'新功能開發',systems:['185','EIP'],applicant:'陳庭瑋(T037)',dept:'人事總務課',expect:'2026/12/15',hours:40,date:'2026/11/03',approved:'2026/11/08'},
-{status:'已核准',signer:'',no:'CBS-ISR-2026-00002',title:'ERP 庫存報表新增倉別篩選',type:'既有功能調整',systems:['ERP'],applicant:'王曉明(T021)',dept:'客戶服務部',expect:'2026/10/31',hours:16,date:'2026/09/22',approved:'2026/09/30',notifiedTo:['陳庭瑋(T037)']},
-{status:'已核准',signer:'',no:'CBS-ISR-2026-00003',title:'舊版會員中心改版',type:'其他',systems:['185'],applicant:'林家筠(T038)',dept:'資訊部／SRE',expect:'2026/12/01',hours:null,date:'2026/10/01',approved:'2026/10/12',notifiedTo:['陳庭瑋(T037)']}];
+{status:'草稿',signer:'',no:'尚未產生單號',title:'客服回覆範本管理',type:'新功能開發',systems:['EIP'],applicant:'示範員工A(T037)',dept:'人事總務課',expect:'2027/01/31',hours:16,date:'—',approved:'—'},
+{status:'申請中',signer:'示範員工C(T038)',no:'CBS-ISR-2026-00007',title:'ERP 請款單匯出欄位調整',type:'既有功能調整',systems:['ERP'],applicant:'示範員工A(T037)',dept:'人事總務課',expect:'2026/12/20',hours:8,date:'2026/11/10',approved:'—'},
+{status:'簽核中',signer:'示範員工A(T037)',no:'CBS-ISR-2026-00006',title:'186 商品頁載入過慢',type:'問題修復',systems:['186'],applicant:'示範員工B(T021)',dept:'客戶服務部',expect:'2026/11/30',hours:4,date:'2026/11/06',approved:'—'},
+{status:'已退回',signer:'',no:'CBS-ISR-2026-00005',title:'會員點數到期提醒',type:'新功能開發',systems:['185','186'],applicant:'示範員工A(T037)',dept:'人事總務課',expect:'2027/02/15',hours:null,date:'2026/11/02',approved:'—'},
+{status:'已作廢',signer:'',no:'CBS-ISR-2026-00008',title:'客服工單自動分派',type:'新功能開發',systems:['EIP'],applicant:'示範員工A(T037)',dept:'人事總務課',expect:'2027/01/15',hours:null,date:'2026/11/12',approved:'—',voidedFrom:'簽核中',voidReason:'改列入明年度專案整體規劃，不單獨申請。',voidAt:'2026/11/13 14:20'},
+{status:'已作廢',signer:'',no:'CBS-ISR-2026-00009',title:'ERP 採購單簽核通知',type:'既有功能調整',systems:['ERP'],applicant:'示範員工B(T021)',dept:'客戶服務部',expect:'2026/12/10',hours:24,date:'2026/10/20',approved:'2026/10/27',voidedFrom:'已核准',voidReason:'此需求已由其他專案一併處理。',voidAt:'2026/11/04 09:50'},
+{status:'已核准',signer:'',no:'CBS-ISR-2026-00004',title:'EIP 公告管理功能',type:'新功能開發',systems:['EIP'],applicant:'示範員工A(T037)',dept:'人事總務課',expect:'2026/12/31',hours:120,date:'2026/10/28',approved:'2026/11/05'},
+{status:'已核准',signer:'',no:'CBS-ISR-2026-00001',title:'行銷活動抽獎功能',type:'新功能開發',systems:['185','EIP'],applicant:'示範員工A(T037)',dept:'人事總務課',expect:'2026/12/15',hours:40,date:'2026/11/03',approved:'2026/11/08'},
+{status:'已核准',signer:'',no:'CBS-ISR-2026-00002',title:'ERP 庫存報表新增倉別篩選',type:'既有功能調整',systems:['ERP'],applicant:'示範員工B(T021)',dept:'客戶服務部',expect:'2026/10/31',hours:16,date:'2026/09/22',approved:'2026/09/30',notifiedTo:['示範員工A(T037)']},
+{status:'已核准',signer:'',no:'CBS-ISR-2026-00003',title:'舊版會員中心改版',type:'其他',systems:['185'],applicant:'示範員工C(T038)',dept:'資訊部／SRE',expect:'2026/12/01',hours:null,date:'2026/10/01',approved:'2026/10/12',notifiedTo:['示範員工A(T037)']}];
 rows.forEach(x=>{if(!x.creator)x.creator=x.applicant});
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],me='陳庭瑋(T037)';let tab='mine',view=[];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],me='示範員工A(T037)';let tab='mine',view=[];
 function mine(x){return x.applicant===me||x.creator===me}
 function ymd(v){return(v||'').replace(/\D/g,'').slice(0,8)}
 function rowDate(v){return(v||'').slice(0,10).replace(/\D/g,'')}

@@ -3,11 +3,11 @@ const people={T037:{unit:'總經理室／後勤支援部／人事總務課',comp
 const unitEmployeeDept={T037:'人事總務課',T021:'客戶服務部',T038:'資訊部／SRE',B019:'代購部',A008:'資訊部／SRE'};
 function syncUnitDept(select){const cell=select.closest('tr')?.querySelector('.dept-display');if(!cell)return;cell.textContent=unitEmployeeDept[select.value]||'—'}
 $$('.unit-panel .employee-select').forEach(x=>{x.addEventListener('change',()=>syncUnitDept(x));syncUnitDept(x)});
-let executionRecord={executor:'林家筠 (T038)',date:'2026/09/16',note:'已完成權限設定並通知申請人，請於下次登入時確認可正常使用。'};
+let executionRecord={executor:'示範員工C (T038)',date:'2026/09/16',note:'已完成權限設定並通知申請人，請於下次登入時確認可正常使用。'};
 function fillPersonInfo(){const person=people[$('#applicant').value],company=$('#companySelect'),current=company.value;$('#applicantUnit').textContent=person?.unit||'';company.innerHTML=(person?.companies||[]).map(name=>'<option>'+name+'</option>').join('');if((person?.companies||[]).includes(current))company.value=current}
 $('#applicant').onchange=fillPersonInfo;
 function renderExecutionSummary(record){$('#executorView').textContent=record.executor;$('#executionDateView').textContent=record.date;$('#executionNoteView').textContent=record.note;$('#disableDateView').textContent=record.disable||'—'}
-const approvalOpinions=[{stage:'上級主管',person:'羅弘奕 (B019)',status:'approved',statusText:'已核准',opinion:'請 SRE 確認資源存取範圍是否符合最小權限原則。'}];
+const approvalOpinions=[{stage:'上級主管',person:'示範員工E (B019)',status:'approved',statusText:'已核准',opinion:'請 SRE 確認資源存取範圍是否符合最小權限原則。'}];
 function renderOpinionSummary(){
   const withOpinion=approvalOpinions.filter(o=>o.opinion&&o.opinion.trim()),rows=$('#opinionRows'),empty=$('#opinionEmpty');
   if(withOpinion.length){
@@ -52,7 +52,7 @@ mode.onchange=applyMode;mode.value=params.get('mode')||'new';if(![...mode.option
 $('#historyLink').onclick=()=>{historyModal.hidden=false};
 $$('[data-close-history]').forEach(x=>x.onclick=()=>{historyModal.hidden=true});
 function openExecutionModal(prefill){
-  $('#executorInput').value=prefill?prefill.executor:'林家筠 (T038)';
+  $('#executorInput').value=prefill?prefill.executor:'示範員工C (T038)';
   $('#executionDateInput').value=prefill?prefill.date.replace(/\//g,'-'):'';
   $('#executionNoteInput').value=prefill?prefill.note:'';
   $('#disableDateInput').value=prefill&&prefill.disable?prefill.disable.replace(/\//g,'-'):'';
@@ -151,7 +151,7 @@ window.addEventListener('beforeprint',buildPermissionPrintView);
 // 作廢（比照雲端服務與資源申請）：申請人可在「申請中、簽核中、已退回、已核准且 SRE 尚未執行」時作廢；已執行不可作廢。
 (function(){
   if(!window.ClaimVoid)return;
-  const ME='陳庭瑋 (T037)',viewBox=$('#viewActions'),editBox=$('#editActions'),routeHead=$('#roundBadge');
+  const ME='示範員工A (T037)',viewBox=$('#viewActions'),editBox=$('#editActions'),routeHead=$('#roundBadge');
   const st=()=>params.get('st')||'簽核中',docNo=()=>params.get('no')||'CBS-ICP-2026-00006';
   const mk=()=>{const b=document.createElement('button');b.type='button';b.className='btn tool-action void-action';b.hidden=true;b.innerHTML='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>作廢';return b};
   const btn=mk(),btn2=mk();viewBox.appendChild(btn);editBox.appendChild(btn2);

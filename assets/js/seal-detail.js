@@ -1,7 +1,7 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],params=new URLSearchParams(location.search),mode=$('#mode');
 /* 會簽單位：申請人須選「需要會簽／不需要會簽」才能送出；簽核端顯示申請人的選擇（不需填原因）。與簽呈單同一做法 */
 const csBody=$('#csBody'),csRows=$('#countersignRows'),csError=$('#csError'),csState=$('#csState'),csPanel=$('#csPanel'),csStash=document.createDocumentFragment(),csRadios=$$('input[name="csNeed"]'),CIRCLED='①②③④⑤⑥⑦⑧⑨⑩';
-const CS_MGR={'法務部':'李東海 (B125)','財務部':'羅薇琳 (B207)'},CS_OPTS='<option value="">請選擇部門單位</option><option>法務部</option><option>財務部</option>';
+const CS_MGR={'法務部':'李東海 (B125)','財務部':'示範員工10 (B207)'},CS_OPTS='<option value="">請選擇部門單位</option><option>法務部</option><option>財務部</option>';
 const csValue=()=>{const r=csRadios.find(x=>x.checked);return r?r.value:''};
 const csNoneNow=()=>document.body.classList.contains('readonly')&&csValue()==='none';
 function csClear(){csError.hidden=true;csError.textContent='';csPanel.classList.remove('cs-invalid')}
@@ -43,7 +43,7 @@ const DONE={'done-cancel':{need:null,step:0},'done-stamp':{need:'stamp',step:1},
 // 執行回報分兩種情境，依單據的用印需求：蓋用單＝執行人員—印鑑蓋印（按「確認已蓋印」）；借用單＝執行人員—印鑑借出（按「確認已借出」，回壓後按鈕接著變「確認已歸還」）。
 const EXEC={'execute-stamp':'stamp','execute-borrow':'borrow'},isExec=m=>m in EXEC;
 function nowText(){const d=new Date(),p=n=>String(n).padStart(2,'0');return `${d.getFullYear()}/${p(d.getMonth()+1)}/${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`}
-const KEEPER='呂金蓮 (B218)',fmt=v=>v?v.replace(/-/g,'/'):'—';let rec={},cancelRec=null;  // Demo：執行者＝登入帳號，以印章保管者示意
+const KEEPER='示範員工23 (B218)',fmt=v=>v?v.replace(/-/g,'/'):'—';let rec={},cancelRec=null;  // Demo：執行者＝登入帳號，以印章保管者示意
 function resetHandling(){const m=cur();if(isDone(m)){if(DONE[m].need)$(`input[name=need][value=${DONE[m].need}]`).checked=true}else if(isExec(m))$(`input[name=need][value=${EXEC[m]}]`).checked=true;
   const key=need()==='borrow'?'borrow':'stamp';let st=0;if(isDone(m))st=DONE[m].step;else if(!isExec(m)&&!paramStepUsed)st=+params.get('step')||0;
   if(m==='view'||m==='approve'||isExec(m)||isDone(m))paramStepUsed=true;
@@ -162,7 +162,7 @@ applyMode();
 // 作廢（比照請款單、簽呈單、採購請購單）：申請人可在「申請中、簽核中、已退回、已核准（尚未借出／尚未蓋印）」作廢；已借出、已歸還、已蓋印、取消執行者不可作廢。
 (function(){
   if(!window.ClaimVoid)return;
-  const ME='陳庭瑋 (T037)',viewBox=$('#viewActions'),editBox=$('#editActions'),titleEl=$('#pageTitle'),routeHead=$('#routePanel .round-badge');
+  const ME='示範員工A (T037)',viewBox=$('#viewActions'),editBox=$('#editActions'),titleEl=$('#pageTitle'),routeHead=$('#routePanel .round-badge');
   const NO_DEFAULT={'申請中':'CBS-CSI-2026-00006','簽核中':'CBS-CSI-2026-00006','尚未執行':'CBS-CSI-2026-00007','已借出':'CBS-CSI-2026-00003','已歸還':'CBS-CSI-2026-00008'};
   const BLOCK={'已借出':'印章保管者已確認借出印鑑，無法作廢。','已歸還':'印鑑已歸還，本單已結案，無法作廢。','已蓋印':'印章保管者已確認蓋印，本單已結案，無法作廢。','取消執行':'印章保管者已取消執行，本單已結案，無法作廢。'};
   const APPROVED=['尚未執行','已借出','已歸還','已蓋印','取消執行'];

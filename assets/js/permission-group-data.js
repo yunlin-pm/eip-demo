@@ -4,7 +4,7 @@
    由 RD 在公司上線時建立（Demo 寫死於此），員工管理新增公司歸屬時預設帶入。群組名稱建議以公司代碼開頭。 */
 const PERM_GROUP_ADMIN_EXTRA=['forms-all-records|query','delegate-admin|view','organization|query','organization|edit','employees|query','employees|edit','permission-groups|query','permission-groups|edit','signoff-groups|query','signoff-groups|edit','signoff-groups|member','company-features|query','company-features|edit','knowledge-admin|query','knowledge-admin|edit'];
 function permGroupOf(id,name,company,desc,extra,meta){
-  return Object.assign({id,name,company,desc,preset:false,perms:[...permBasicGrants(company),...extra],editor:'陳庭瑋',creator:'陳庭瑋'},meta)
+  return Object.assign({id,name,company,desc,preset:false,perms:[...permBasicGrants(company),...extra],editor:'示範員工A',creator:'示範員工A'},meta)
 }
 const permissionGroups=[
   permGroupOf('26PMG0001','CBS-行政人員','CBS','可代他人申請行政相關表單。',['forms-admin|proxy'],{edited:'2026/09/20 10:12:00',created:'2026/09/01 09:00:00'}),

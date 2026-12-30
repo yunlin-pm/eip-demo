@@ -101,7 +101,7 @@ const loginUser=document.body.dataset.eipUser||'—';
 let executionRecord={executor:loginUser,date:'2026/09/22',note:'已完成 AI 工具帳號開通，並通知申請人。'};
 function renderExecutionSummary(record){$('#executorView').textContent=record.executor;$('#executionDateView').textContent=record.date;$('#executionNoteView').textContent=record.note}
 
-const approvalOpinions=[{stage:'課級主管',person:'林于婷 (T045)',status:'approved',statusText:'已核准',opinion:''},{stage:'部級主管',person:'陳大華 (B123)',status:'approved',statusText:'已核准',opinion:'請確認資料使用範圍是否涉及客戶個資。'}];
+const approvalOpinions=[{stage:'課級主管',person:'示範員工06 (T045)',status:'approved',statusText:'已核准',opinion:''},{stage:'部級主管',person:'陳大華 (B123)',status:'approved',statusText:'已核准',opinion:'請確認資料使用範圍是否涉及客戶個資。'}];
 function renderOpinionSummary(){
   const withOpinion=approvalOpinions.filter(o=>o.opinion&&o.opinion.trim()),rows=$('#opinionRows'),empty=$('#opinionEmpty');
   if(withOpinion.length){
@@ -239,7 +239,7 @@ window.addEventListener('beforeprint',buildPrintView);
 // 作廢（比照雲端服務與資源申請、系統連線申請）：申請人可在「申請中、簽核中、已退回、已核准且 MIS 尚未執行」時作廢；已執行不可作廢。
 (function(){
   if(!window.ClaimVoid)return;
-  const ME='陳庭瑋 (T037)',viewBox=$('#viewActions'),editBox=$('#editActions'),routeHead=$('#roundBadge');
+  const ME='示範員工A (T037)',viewBox=$('#viewActions'),editBox=$('#editActions'),routeHead=$('#roundBadge');
   const st=()=>params.get('st')||'簽核中',docNo=()=>params.get('no')||'CBS-IAI-2026-00006';
   const mk=()=>{const b=document.createElement('button');b.type='button';b.className='btn tool-action void-action';b.hidden=true;b.innerHTML='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>作廢';return b};
   const btn=mk(),btn2=mk();viewBox.appendChild(btn);editBox.appendChild(btn2);

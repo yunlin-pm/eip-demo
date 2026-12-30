@@ -19,7 +19,7 @@ const SAMPLE={expect:'2026-12-15',title:'行銷活動抽獎功能',type:'新功�
   countersign:[{name:'代購部',status:'approved'}],notify:[{name:'代購部／訂單服務課'},{name:'代購部／活動企劃課'}]};
 const blank=()=>({expect:'',title:'',type:'',typeOther:'',systems:[],systemOther:'',background:'',benefits:[],benefitOther:'',effort:'',effortHours:'',detail:'',files:[],countersign:[],notify:[]});
 /* 路線：依情境決定目前停在哪一關 */
-const STAGES=[['申請人課長','林家筠 (T038)'],['申請人部長','羅弘奕 (B019)'],['會簽單位','依設定逐一簽核'],['產品課課長','陳志豪 (B188)'],['產品規劃部長','黃少佑 (B206)'],['技術副部長','王俊凱 (B204)'],['技術部長','陳贊元 (B201)'],['副總經理','尤耀慶 (M003)'],['總經理','曾啟浩 (M001)']];
+const STAGES=[['申請人課長','示範員工C (T038)'],['申請人部長','示範員工E (B019)'],['會簽單位','依設定逐一簽核'],['產品課課長','陳志豪 (B188)'],['產品規劃部長','示範員工12 (B206)'],['技術副部長','王俊凱 (B204)'],['技術部長','示範員工08 (B201)'],['副總經理','示範員工09 (M003)'],['總經理','示範員工15 (M001)']];
 function stageDone(){const m=mode.value;if(m==='viewOwn'||m==='voided'){const s=m==='voided'?voidFrom():(params.get('st')||'簽核中');return /已核准/.test(s)?9:s==='申請中'?0:2}return{approve:2,'approve-pm':3,view:9,edit:0,new:0}[m]}
 const voidFrom=()=>(window.__voidInfo&&window.__voidInfo.from)||params.get('from')||'簽核中';
 
@@ -163,7 +163,7 @@ applyMode();
 // 作廢（Demo，規則尚未寫入規格）：申請人可在「申請中、簽核中、已退回、已核准」時作廢（沒有執行階段，已核准也可作廢）。
 (function(){
   if(!window.ClaimVoid)return;
-  const ME='陳庭瑋 (T037)',viewBox=$('#viewActions'),editBox=$('#editActions'),titleEl=$('#pageTitle');
+  const ME='示範員工A (T037)',viewBox=$('#viewActions'),editBox=$('#editActions'),titleEl=$('#pageTitle');
   const st=()=>params.get('st')||'簽核中',docNo=()=>params.get('no')||DOC_NO;
   const mkBtn=()=>{const b=document.createElement('button');b.type='button';b.className='btn tool-action void-action';b.hidden=true;b.innerHTML='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>作廢';return b};
   const btn=mkBtn(),btn2=mkBtn();viewBox.appendChild(btn);editBox.appendChild(btn2);

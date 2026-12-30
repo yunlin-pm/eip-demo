@@ -57,7 +57,7 @@
   const activeL2=document.body.dataset.eipL2||'';
   const activeL3=document.body.dataset.eipL3||'';
   const allowed=(document.body.dataset.eipSections||'').split(',').map(x=>x.trim()).filter(Boolean);
-  const user=document.body.dataset.eipUser||'陳庭瑋 (T037)';
+  const user=document.body.dataset.eipUser||'示範員工A (T037)';
   const current=modules[moduleId]||modules.overview;
   /* Logo 與平台名稱列只在總覽首頁（pages/overview.html 及 overview-*.html 各版本）顯示，其他頁面不顯示 */
   const isHome=/\/overview(-[\w-]+)?(\.html)?$/.test(location.pathname);

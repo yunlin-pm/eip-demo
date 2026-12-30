@@ -1,16 +1,16 @@
 // 國外出差請款單管理列表
 const data=[
-{status:'簽核中',signer:'朱驥瑋 (B136)',no:'CBS-HTE-2026-00006',htr:'CBS-HTR-2026-00002',place:'日本 東京',start:'2026/08/17',end:'2026/08/21',total:42557,company:'網家跨境服務股份有限公司',unit:'人事總務課',applicant:'陳庭瑋 (T037)',apply:'2026/08/24',approved:'—',signedByMe:false},
-{status:'已退回',signer:'',no:'CBS-HTE-2026-00005',htr:'CBS-HTR-2026-00003',place:'香港',start:'2026/07/06',end:'2026/07/07',total:12400,company:'網家跨境服務股份有限公司',unit:'人事總務課',applicant:'陳庭瑋 (T037)',apply:'2026/07/15',approved:'—',signedByMe:false},
-{status:'簽核中',signer:'陳庭瑋 (T037)',no:'CBS-HTE-2026-00004',htr:'CBS-HTR-2026-00004',place:'日本 東京',start:'2026/09/08',end:'2026/09/12',total:42557,company:'網家跨境服務股份有限公司',unit:'客服部',applicant:'王曉明 (T021)',apply:'2026/09/16',approved:'—',signedByMe:false},
-{status:'已核准',signer:'',no:'CBS-HTE-2026-00003',htr:'CBS-HTR-2026-00010',place:'韓國 首爾',start:'2026/11/03',end:'2026/11/04',total:20385,company:'網家跨境服務股份有限公司',unit:'人事總務課',applicant:'陳庭瑋 (T037)',apply:'2026/11/10',approved:'2026/11/14',signedByMe:false},
-{status:'已核准',signer:'',no:'CBS-HTE-2026-00002',htr:'CBS-HTR-2026-00006',place:'日本 名古屋',start:'2026/10/06',end:'2026/10/09',total:96420,company:'網家跨境服務股份有限公司',unit:'客服部',applicant:'王曉明 (T021)',apply:'2026/10/14',approved:'2026/10/20',signedByMe:true},
-{status:'草稿',signer:'',no:'尚未產生單號',htr:'CBS-HTR-2026-00001',place:'新加坡',start:'2026/06/22',end:'2026/06/24',total:15200,company:'網家跨境服務股份有限公司',unit:'人事總務課',applicant:'陳庭瑋 (T037)',apply:'—',approved:'—',signedByMe:false},
-{status:'已作廢',signer:'',no:'CBS-HTE-2026-00001',htr:'CBS-HTR-2026-00001',place:'新加坡',start:'2026/06/22',end:'2026/06/24',total:15200,company:'網家跨境服務股份有限公司',unit:'人事總務課',applicant:'陳庭瑋 (T037)',apply:'2026/06/30',approved:'—',signedByMe:false,voidedFrom:'簽核中',voidReason:'出差申請單號選錯，作廢後重新建立。',voidAt:'2026/07/02 09:15'}
+{status:'簽核中',signer:'示範員工01 (B136)',no:'CBS-HTE-2026-00006',htr:'CBS-HTR-2026-00002',place:'日本 東京',start:'2026/08/17',end:'2026/08/21',total:42557,company:'網家跨境服務股份有限公司',unit:'人事總務課',applicant:'示範員工A (T037)',apply:'2026/08/24',approved:'—',signedByMe:false},
+{status:'已退回',signer:'',no:'CBS-HTE-2026-00005',htr:'CBS-HTR-2026-00003',place:'香港',start:'2026/07/06',end:'2026/07/07',total:12400,company:'網家跨境服務股份有限公司',unit:'人事總務課',applicant:'示範員工A (T037)',apply:'2026/07/15',approved:'—',signedByMe:false},
+{status:'簽核中',signer:'示範員工A (T037)',no:'CBS-HTE-2026-00004',htr:'CBS-HTR-2026-00004',place:'日本 東京',start:'2026/09/08',end:'2026/09/12',total:42557,company:'網家跨境服務股份有限公司',unit:'客服部',applicant:'示範員工B (T021)',apply:'2026/09/16',approved:'—',signedByMe:false},
+{status:'已核准',signer:'',no:'CBS-HTE-2026-00003',htr:'CBS-HTR-2026-00010',place:'韓國 首爾',start:'2026/11/03',end:'2026/11/04',total:20385,company:'網家跨境服務股份有限公司',unit:'人事總務課',applicant:'示範員工A (T037)',apply:'2026/11/10',approved:'2026/11/14',signedByMe:false},
+{status:'已核准',signer:'',no:'CBS-HTE-2026-00002',htr:'CBS-HTR-2026-00006',place:'日本 名古屋',start:'2026/10/06',end:'2026/10/09',total:96420,company:'網家跨境服務股份有限公司',unit:'客服部',applicant:'示範員工B (T021)',apply:'2026/10/14',approved:'2026/10/20',signedByMe:true},
+{status:'草稿',signer:'',no:'尚未產生單號',htr:'CBS-HTR-2026-00001',place:'新加坡',start:'2026/06/22',end:'2026/06/24',total:15200,company:'網家跨境服務股份有限公司',unit:'人事總務課',applicant:'示範員工A (T037)',apply:'—',approved:'—',signedByMe:false},
+{status:'已作廢',signer:'',no:'CBS-HTE-2026-00001',htr:'CBS-HTR-2026-00001',place:'新加坡',start:'2026/06/22',end:'2026/06/24',total:15200,company:'網家跨境服務股份有限公司',unit:'人事總務課',applicant:'示範員工A (T037)',apply:'2026/06/30',approved:'—',signedByMe:false,voidedFrom:'簽核中',voidReason:'出差申請單號選錯，作廢後重新建立。',voidAt:'2026/07/02 09:15'}
 ];
 data.forEach(r=>{if(!r.creator)r.creator=r.applicant});
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const me='陳庭瑋 (T037)',pageSize=20;let tab='mine',page=1,shown=[];
+const me='示範員工A (T037)',pageSize=20;let tab='mine',page=1,shown=[];
 const tripDays=r=>Math.round((new Date(r.end)-new Date(r.start))/864e5)+1;
 function mine(r){return r.applicant===me||r.creator===me}
 const ymd=v=>(v||'').replace(/\D/g,'').slice(0,8),rowDate=v=>v==='—'?'':ymd(v);

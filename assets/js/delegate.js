@@ -1,12 +1,12 @@
 const delegateCompanies=[
-  {key:'cbs',name:'網家跨境服務股份有限公司',employees:['羅弘奕 (B019)','朱驥瑋 (B136)','黃少佑 (B206)']},
+  {key:'cbs',name:'網家跨境服務股份有限公司',employees:['示範員工E (B019)','示範員工01 (B136)','示範員工12 (B206)']},
   {key:'bb',name:'比比昂株式會社',employees:['李東海 (B125)','曹圭賢 (B126)','金厲旭 (B127)']},
-  {key:'air',name:'空中補給股份有限公司',employees:['王曉明 (A123)','張專員 (A089)','陳小華 (A156)']}
+  {key:'air',name:'空中補給股份有限公司',employees:['示範員工B (A123)','張專員 (A089)','陳小華 (A156)']}
 ];
 const delegatePeriods={
   cbs:[
-    {id:1,proxy:'羅弘奕 (B019)',start:'2026-09-23',end:'2026-09-30',status:'有效'},
-    {id:2,proxy:'朱驥瑋 (B136)',start:'2026-10-05',end:'2026-10-09',status:'排程中'}
+    {id:1,proxy:'示範員工E (B019)',start:'2026-09-23',end:'2026-09-30',status:'有效'},
+    {id:2,proxy:'示範員工01 (B136)',start:'2026-10-05',end:'2026-10-09',status:'排程中'}
   ],
   bb:[{id:3,proxy:'李東海 (B125)',start:'2026-10-12',end:'2026-10-16',status:'排程中'}],
   air:[]

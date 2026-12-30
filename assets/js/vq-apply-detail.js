@@ -158,7 +158,7 @@ function execPanel(){
 }
 function opinions(){
   if(editable||!src)return'';
-  const op=src.status==='已核准'?[['財務人員','王美玲 (F012)','預算內，同意。'],['部級主管','羅弘奕 (B019)','同意，請依用途使用。']]:[];
+  const op=src.status==='已核准'?[['財務人員','王美玲 (F012)','預算內，同意。'],['部級主管','示範員工E (B019)','同意，請依用途使用。']]:[];
   return`<section class="panel unit-panel opinion-summary"><h2>簽核意見彙整</h2>${op.length?`<div class="opinion-list">${op.map(o=>`<article><div><b>${o[0]}</b><span>${o[1]}</span><span class="stage-status approved">已核准</span></div><p>${o[2]}</p></article>`).join('')}</div>`:'<p class="note">目前沒有簽核意見。</p>'}</section>`;
 }
 

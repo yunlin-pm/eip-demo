@@ -9,7 +9,7 @@
   const roomEnabled=r=>roomInfo[r]?.enabled!==false;
   const filterLabel=r=>r.replace(/\((?:大|小)\)$/,"")+" ("+roomInfo[r]?.capacity+"人)";
   const ME = '示範使用者';
-  const loginName=document.body.dataset.eipUser||'陳庭瑋 (T037)';
+  const loginName=document.body.dataset.eipUser||'示範員工A (T037)';
   const employeeCode=loginName.match(/\(([A-Z]\d+)\)/)?.[1];
   const employee=employees.find(e=>e.code===employeeCode && e.status==='啟用');
   const accountCompanies=[...new Set((employee?.orgs||[]).map(org=>org.company).filter(Boolean))];
@@ -52,7 +52,7 @@
   }
   const discussion=bookings.find(b=>b.date==='2026-12-18'&&b.title==='需求討論'&&b.owner===ME);
   if(!localStorage.getItem(key+'-discussion-participants')){
-    const participants=['林家筠 (test02@japan-import.com.tw)','王曉明 (test03@japan-import.com.tw)','李東海 (test04@japan-import.com.tw)'].join('\n');
+    const participants=['示範員工C (test02@example.com)','示範員工B (test03@example.com)','李東海 (test04@example.com)'].join('\n');
     if(discussion)discussion.attendees=participants;
     else if(!bookings.some(b=>b.date==='2026-12-18'&&b.room==='9F-1'&&b.start<'16:30'&&b.end>'15:30'))bookings.push({id:'discussion-1218',series:'discussion-1218',title:'需求討論',room:'9F-1',date:'2026-12-18',start:'15:30',end:'16:30',owner:ME,repeat:'none',attendees:participants,description:'會議室預約需求與操作流程討論'});
     try{localStorage.setItem(key+'-discussion-participants','1');localStorage.setItem(key,JSON.stringify(bookings));}catch{}
@@ -62,7 +62,7 @@
   if(!localStorage.getItem(key+'-cancelled-v1')){
     const sampleRows=[
       {id:'cancelled-demo-own',title:'教育訓練討論',date:shift(today,1),room:rooms[0],start:'14:00',end:'15:00',cancelledByOwner:true,cancelledBy:loginName.split(' (')[0],cancelReason:'會議改期'},
-      {id:'cancelled-demo-other',title:'行政作業確認',date:shift(today,2),room:rooms[1],start:'10:00',end:'11:00',cancelledByOwner:false,cancelledBy:'林家筠',cancelReason:'會議室臨時調度'}
+      {id:'cancelled-demo-other',title:'行政作業確認',date:shift(today,2),room:rooms[1],start:'10:00',end:'11:00',cancelledByOwner:false,cancelledBy:'示範員工C',cancelReason:'會議室臨時調度'}
     ];
     sampleRows.filter(b=>b.room&&!bookings.some(existing=>existing.id===b.id)).forEach(b=>bookings.push({...b,series:b.id,owner:ME,repeat:'none',cancelledAt:new Date().toISOString()}));
     try{localStorage.setItem(key+'-cancelled-v1','1');localStorage.setItem(key,JSON.stringify(bookings));}catch{}
@@ -226,7 +226,7 @@
     toast(other?'已取消預約，已模擬通知原預約者及取消人員。':'已取消預約，未額外寄送通知信。');
   };
   $('viewDelete').onclick=()=>{if(canCancel(viewed))requestCancellation(new Set([viewed.id]));};
-  const people=[{name:'陳庭瑋',email:'test01@japan-import.com.tw'},{name:'林家筠',email:'test02@japan-import.com.tw'},{name:'王曉明',email:'test03@japan-import.com.tw'},{name:'李東海',email:'test04@japan-import.com.tw'},{name:'曹圭賢',email:'test05@japan-import.com.tw'},{name:'李赫宰',email:'test06@japan-import.com.tw'}];
+  const people=[{name:'示範員工A',email:'test01@example.com'},{name:'示範員工C',email:'test02@example.com'},{name:'示範員工B',email:'test03@example.com'},{name:'李東海',email:'test04@example.com'},{name:'曹圭賢',email:'test05@example.com'},{name:'李赫宰',email:'test06@example.com'}];
   let attendees=[];
   function attendeeLabel(p){return p.name+' ('+p.email+')';}
   function renderAttendees(){

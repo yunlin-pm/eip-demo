@@ -211,7 +211,7 @@
    讓多出的 1px 直接被裁掉而不觸發捲軸。 */
 .unit-panel .table-scroll{overflow-x:hidden}
 /* 「員工」下拉選單原本用 .control 預設的 width:100%，會被撐成跟欄位一樣寬，而選項文字
-   （如「陳庭瑋(T037)」）其實不需要太寬，使用者反映這欄看起來過長；這裡改成 width:auto
+   （如「示範員工A(T037)」）其實不需要太寬，使用者反映這欄看起來過長；這裡改成 width:auto
    讓選單依文字內容縮放，搭配下面表格欄寬 nth-child(2) 給一個夠用但不過寬的固定寬度。 */
 .unit-panel .employee-select{width:auto;max-width:100%}
 .unit-panel .detail-table th:nth-child(2),.unit-panel .detail-table td:nth-child(2){width:140px}

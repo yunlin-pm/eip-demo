@@ -3,7 +3,7 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const PAGE=20;
 const CO=['網家跨境服務股份有限公司','比比昂株式會社','空中補給股份有限公司'];
-const P={示範員工G:'B325',示範員工B:'B268',鄭玉麟:'B222',曾啓浩:'B014',示範員工A:'T037',林家筠:'T038',王曉明:'T021',示範員工C:'B019',楊雅婷:'B207',張志豪:'B156',黃子晴:'T052',吳建宏:'B088'};
+const P={示範員工G:'B325',示範員工24:'B268',示範員工03:'B222',示範員工15:'B014',示範員工A:'T037',示範員工C:'T038',示範員工B:'T021',示範員工E:'B019',楊雅婷:'B207',張志豪:'B156',黃子晴:'T052',吳建宏:'B088'};
 const NAMES=Object.keys(P);
 const person=n=>n?n+'('+P[n]+')':'';
 // [表單名稱, 單號代碼, 權重]
@@ -15,8 +15,8 @@ const pad=(n,l=2)=>String(n).padStart(l,'0');
 const fmt=d=>d.getFullYear()+'/'+pad(d.getMonth()+1)+'/'+pad(d.getDate())+' '+pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());
 const rows=[];
 // 前兩筆沿用畫面截圖
-rows.push({co:CO[0],form:'請款單',no:'CBS-FRE-2026-00076',applicant:'示範員工G',pending:'示範員工B',status:'簽核中',sendAt:'2026/12/07 14:36:02',sender:'示範員工G',lastSigner:'',lastAt:''});
-rows.push({co:CO[0],form:'請款單',no:'CBS-FRE-2026-00081',applicant:'鄭玉麟',pending:'曾啓浩',status:'簽核中',sendAt:'2026/12/07 10:42:05',sender:'鄭玉麟',lastSigner:'',lastAt:''});
+rows.push({co:CO[0],form:'請款單',no:'CBS-FRE-2026-00076',applicant:'示範員工G',pending:'示範員工24',status:'簽核中',sendAt:'2026/12/07 14:36:02',sender:'示範員工G',lastSigner:'',lastAt:''});
+rows.push({co:CO[0],form:'請款單',no:'CBS-FRE-2026-00081',applicant:'示範員工03',pending:'示範員工15',status:'簽核中',sendAt:'2026/12/07 10:42:05',sender:'示範員工03',lastSigner:'',lastAt:''});
 const total=FORMS.reduce((n,f)=>n+f[2],0),counters={};
 let t=new Date(2026,11,7,10,42,5).getTime();
 while(rows.length<109){

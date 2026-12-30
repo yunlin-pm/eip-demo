@@ -1,24 +1,24 @@
 const data=[
-{status:'草稿',signer:'',no:'尚未產生單號',company:'網家跨境服務股份有限公司',summary:'9月辦公室租金',subject:'租金支出',amount:0,applicant:'陳庭瑋',apply:'2026/08/14',approved:'—'},
-{status:'已退回',signer:'',no:'CBS-FRE-2026-00033',company:'網家跨境服務股份有限公司',summary:'文具用品採購',subject:'文具用品',amount:100,applicant:'陳庭瑋',apply:'2026/08/13',approved:'—'},
-{status:'已核准',signer:'',no:'CBS-FRE-2026-00030',company:'網家跨境服務股份有限公司',summary:'8月份郵資及掛號費用',subject:'郵資',amount:10000000,applicant:'陳庭瑋',apply:'2026/08/12',approved:'2026/08/14 15:20',printedAt:'2026/12/15 10:20'},
-{status:'已退回',signer:'',no:'CBS-FRE-2026-00029',company:'網家跨境服務股份有限公司',summary:'7月電話費',subject:'郵電費',amount:68000,applicant:'陳庭瑋',apply:'2026/08/12',approved:'—'},
-{status:'已退回',signer:'',no:'CBS-FRE-2026-00028',company:'網家跨境服務股份有限公司',summary:'台北至高雄出差高鐵票',subject:'旅費',amount:579,applicant:'陳庭瑋',apply:'2026/08/12',approved:'—'},
-{status:'已作廢',signer:'',no:'CBS-FRE-2026-00021',company:'網家跨境服務股份有限公司',summary:'客戶禮品費',subject:'交際費',amount:3200,applicant:'陳庭瑋',apply:'2026/08/05',approved:'—',voidReason:'金額填寫錯誤，已另開新單重新申請。',voidAt:'2026/08/06 09:41'},
-{status:'申請中',signer:'陳庭瑋',no:'CBS-FRE-2026-00016',company:'網家跨境服務股份有限公司',summary:'辦公室冷氣維修費用',subject:'修繕費',amount:2300,applicant:'王曉明',creator:'陳庭瑋',apply:'2026/08/03',approved:'—'},
-{status:'申請中',signer:'羅弘奕',no:'CBS-FRE-2026-00015',company:'網家跨境服務股份有限公司',summary:'Facebook 廣告費',subject:'廣告費',amount:100,applicant:'陳庭瑋',apply:'2026/07/31',approved:'—'},
-{status:'草稿',signer:'',no:'尚未產生單號',company:'網家跨境服務股份有限公司',summary:'公司財產保險費',subject:'保險費',amount:0,applicant:'陳庭瑋',apply:'2026/07/29',approved:'—'},
-{status:'申請中',signer:'羅弘奕',no:'CBS-FRE-2026-00014',company:'網家跨境服務股份有限公司',summary:'客戶餐敘',subject:'交際費',amount:100,applicant:'陳庭瑋',apply:'2026/07/29',approved:'—'},
-{status:'申請中',signer:'羅弘奕',no:'CBS-FRE-2026-00013',company:'網家跨境服務股份有限公司',summary:'部門聚餐',subject:'職工福利',amount:100,applicant:'陳庭瑋',apply:'2026/07/29',approved:'—'},
-{status:'申請中',signer:'羅弘奕',no:'CBS-FRE-2026-00012',company:'網家跨境服務股份有限公司',summary:'颱風天計程車費用(上班)',subject:'交通費',amount:150,applicant:'陳庭瑋',apply:'2026/07/29',approved:'—'},
-{status:'已作廢',signer:'',no:'CBS-FRE-2026-00010',company:'網家跨境服務股份有限公司',summary:'雲端協作軟體年費',subject:'雜項購置',amount:45000,applicant:'陳庭瑋',apply:'2026/07/28',approved:'2026/07/30 11:02',voidReason:'供應商改以信用卡請款，不需走請款單。',voidAt:'2026/08/10 14:25'},
-{status:'申請中',signer:'羅弘奕',no:'CBS-FRE-2026-00006',company:'網家跨境服務股份有限公司',summary:'打印機碳粉匣',subject:'雜項費用',amount:100,applicant:'陳庭瑋',apply:'2026/07/27',approved:'—'},
-{status:'申請中',signer:'羅弘奕',no:'CBS-FRE-2026-00005',company:'網家跨境服務股份有限公司',summary:'8月辦公室租金',subject:'租金支出',amount:150,applicant:'陳庭瑋',apply:'2026/07/27',approved:'—'},
-{status:'已核准',signer:'',no:'CBS-FRE-2026-00004',company:'網家跨境服務股份有限公司',summary:'影印紙',subject:'文具用品',amount:300,applicant:'陳庭瑋',apply:'2026/07/23',approved:'2026/07/25 10:08',printedAt:'2026/07/28 15:42'},
-{status:'簽核中',signer:'Carlson',no:'CBS-FRE-2026-00003',company:'網家跨境服務股份有限公司',summary:'國際快遞郵資',subject:'郵資',amount:200000,applicant:'陳庭瑋',apply:'2026/07/23',approved:'—'}
+{status:'草稿',signer:'',no:'尚未產生單號',company:'網家跨境服務股份有限公司',summary:'9月辦公室租金',subject:'租金支出',amount:0,applicant:'示範員工A',apply:'2026/08/14',approved:'—'},
+{status:'已退回',signer:'',no:'CBS-FRE-2026-00033',company:'網家跨境服務股份有限公司',summary:'文具用品採購',subject:'文具用品',amount:100,applicant:'示範員工A',apply:'2026/08/13',approved:'—'},
+{status:'已核准',signer:'',no:'CBS-FRE-2026-00030',company:'網家跨境服務股份有限公司',summary:'8月份郵資及掛號費用',subject:'郵資',amount:10000000,applicant:'示範員工A',apply:'2026/08/12',approved:'2026/08/14 15:20',printedAt:'2026/12/15 10:20'},
+{status:'已退回',signer:'',no:'CBS-FRE-2026-00029',company:'網家跨境服務股份有限公司',summary:'7月電話費',subject:'郵電費',amount:68000,applicant:'示範員工A',apply:'2026/08/12',approved:'—'},
+{status:'已退回',signer:'',no:'CBS-FRE-2026-00028',company:'網家跨境服務股份有限公司',summary:'台北至高雄出差高鐵票',subject:'旅費',amount:579,applicant:'示範員工A',apply:'2026/08/12',approved:'—'},
+{status:'已作廢',signer:'',no:'CBS-FRE-2026-00021',company:'網家跨境服務股份有限公司',summary:'客戶禮品費',subject:'交際費',amount:3200,applicant:'示範員工A',apply:'2026/08/05',approved:'—',voidReason:'金額填寫錯誤，已另開新單重新申請。',voidAt:'2026/08/06 09:41'},
+{status:'申請中',signer:'示範員工A',no:'CBS-FRE-2026-00016',company:'網家跨境服務股份有限公司',summary:'辦公室冷氣維修費用',subject:'修繕費',amount:2300,applicant:'示範員工B',creator:'示範員工A',apply:'2026/08/03',approved:'—'},
+{status:'申請中',signer:'示範員工E',no:'CBS-FRE-2026-00015',company:'網家跨境服務股份有限公司',summary:'Facebook 廣告費',subject:'廣告費',amount:100,applicant:'示範員工A',apply:'2026/07/31',approved:'—'},
+{status:'草稿',signer:'',no:'尚未產生單號',company:'網家跨境服務股份有限公司',summary:'公司財產保險費',subject:'保險費',amount:0,applicant:'示範員工A',apply:'2026/07/29',approved:'—'},
+{status:'申請中',signer:'示範員工E',no:'CBS-FRE-2026-00014',company:'網家跨境服務股份有限公司',summary:'客戶餐敘',subject:'交際費',amount:100,applicant:'示範員工A',apply:'2026/07/29',approved:'—'},
+{status:'申請中',signer:'示範員工E',no:'CBS-FRE-2026-00013',company:'網家跨境服務股份有限公司',summary:'部門聚餐',subject:'職工福利',amount:100,applicant:'示範員工A',apply:'2026/07/29',approved:'—'},
+{status:'申請中',signer:'示範員工E',no:'CBS-FRE-2026-00012',company:'網家跨境服務股份有限公司',summary:'颱風天計程車費用(上班)',subject:'交通費',amount:150,applicant:'示範員工A',apply:'2026/07/29',approved:'—'},
+{status:'已作廢',signer:'',no:'CBS-FRE-2026-00010',company:'網家跨境服務股份有限公司',summary:'雲端協作軟體年費',subject:'雜項購置',amount:45000,applicant:'示範員工A',apply:'2026/07/28',approved:'2026/07/30 11:02',voidReason:'供應商改以信用卡請款，不需走請款單。',voidAt:'2026/08/10 14:25'},
+{status:'申請中',signer:'示範員工E',no:'CBS-FRE-2026-00006',company:'網家跨境服務股份有限公司',summary:'打印機碳粉匣',subject:'雜項費用',amount:100,applicant:'示範員工A',apply:'2026/07/27',approved:'—'},
+{status:'申請中',signer:'示範員工E',no:'CBS-FRE-2026-00005',company:'網家跨境服務股份有限公司',summary:'8月辦公室租金',subject:'租金支出',amount:150,applicant:'示範員工A',apply:'2026/07/27',approved:'—'},
+{status:'已核准',signer:'',no:'CBS-FRE-2026-00004',company:'網家跨境服務股份有限公司',summary:'影印紙',subject:'文具用品',amount:300,applicant:'示範員工A',apply:'2026/07/23',approved:'2026/07/25 10:08',printedAt:'2026/07/28 15:42'},
+{status:'簽核中',signer:'示範員工01',no:'CBS-FRE-2026-00003',company:'網家跨境服務股份有限公司',summary:'國際快遞郵資',subject:'郵資',amount:200000,applicant:'示範員工A',apply:'2026/07/23',approved:'—'}
 ];
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];const currentUser='陳庭瑋';let tab='mine',shown=[];
-const personIds={'陳庭瑋':'T037','王曉明':'T021','羅弘奕':'B019','Carlson':'B136'};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];const currentUser='示範員工A';let tab='mine',shown=[];
+const personIds={'示範員工A':'T037','示範員工B':'T021','示範員工E':'B019','示範員工01':'B136'};
 data.forEach((r,i)=>{if(!r.creator)r.creator=r.applicant;r.applicantId=personIds[r.applicant]||'';r.payee=i%3===0?'網家跨境服務股份有限公司':i%3===1?'示範員工甲':'台灣雲端服務股份有限公司';r.signedByCurrentUser=['已核准','簽核中'].includes(r.status)&&r.signer!==currentUser;if(r.status==='草稿')r.apply='—';if(r.subject==='旅費')r.subject='旅費（不含海外出差）';if(r.subject==='雜項費用')r.subject='雜項購置'});
 function mine(r){return r.applicant===currentUser||r.creator===currentUser}
 function ymd(v){return(v||'').replace(/\D/g,'').slice(0,8)}function rowDate(v){return(v||'').slice(0,10).replace(/\D/g,'')}

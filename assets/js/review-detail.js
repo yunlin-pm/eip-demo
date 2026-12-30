@@ -1,9 +1,9 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const me='陳庭瑋 (T037)',TODAY='2026/12/18';
+const me='示範員工A (T037)',TODAY='2026/12/18';
 const STATES=['內部檢視OK','需法務審閱','需內部討論','需詢問對方'];
-const DEPTS=[{unit:'代標代購事業本部／代購部',boss:'羅弘奕 (B019)'},{unit:'代標代購事業本部／訂單服務課',boss:'黃少佑 (B136)'},{unit:'代標代購事業本部／客服部',boss:'林家筠 (T038)'}];
-const EMPS=[{n:'陳庭瑋 (T037)',u:'人事總務課'},{n:'王曉明 (T021)',u:'客服部'},{n:'林家筠 (T038)',u:'客服部'},{n:'黃少佑 (B136)',u:'訂單服務課'},{n:'羅弘奕 (B019)',u:'代購部'}];
-const EMP_ALL=[...EMPS,...[['張淑芬 (T010)','財務部'],['蔡雅婷 (F011)','財務部'],['李東海 (B125)','法務部'],['吳家豪 (T052)','客服部'],['周怡君 (T063)','客服部'],['鄭宇軒 (T071)','人事總務課'],['許雅雯 (A008)','資訊部'],['劉冠宏 (A015)','資訊部'],['郭佩珊 (B041)','代購部'],['邱建國 (B077)','代購部'],['曾詩涵 (F023)','財務部'],['蕭志明 (F030)','財務部']].map(([n,u])=>({n,u}))].map(e=>{const m=e.n.match(/^(.+) \((.+)\)$/);return {...e,name:m[1],code:m[2],email:(typeof employees!=='undefined'&&employees.find(x=>x.code===m[2])?.email)||m[2].toLowerCase()+'@japan-import.com.tw'}});
+const DEPTS=[{unit:'代標代購事業本部／代購部',boss:'示範員工E (B019)'},{unit:'代標代購事業本部／訂單服務課',boss:'示範員工12 (B136)'},{unit:'代標代購事業本部／客服部',boss:'示範員工C (T038)'}];
+const EMPS=[{n:'示範員工A (T037)',u:'人事總務課'},{n:'示範員工B (T021)',u:'客服部'},{n:'示範員工C (T038)',u:'客服部'},{n:'示範員工12 (B136)',u:'訂單服務課'},{n:'示範員工E (B019)',u:'代購部'}];
+const EMP_ALL=[...EMPS,...[['張淑芬 (T010)','財務部'],['蔡雅婷 (F011)','財務部'],['李東海 (B125)','法務部'],['吳家豪 (T052)','客服部'],['周怡君 (T063)','客服部'],['鄭宇軒 (T071)','人事總務課'],['許雅雯 (A008)','資訊部'],['劉冠宏 (A015)','資訊部'],['郭佩珊 (B041)','代購部'],['邱建國 (B077)','代購部'],['曾詩涵 (F023)','財務部'],['蕭志明 (F030)','財務部']].map(([n,u])=>({n,u}))].map(e=>{const m=e.n.match(/^(.+) \((.+)\)$/);return {...e,name:m[1],code:m[2],email:(typeof employees!=='undefined'&&employees.find(x=>x.code===m[2])?.email)||m[2].toLowerCase()+'@example.com'}});
 const FIXED_MEMBERS={fin:['蔡雅婷 (F011)','張淑芬 (T010)'],law:['李東海 (B125)']},FIXED_NAME={fin:'財務單位',law:'法務單位'};
 const fmtEmp=n=>n.replace(' (','('),memberText=t=>{const l=FIXED_MEMBERS[t];return fmtEmp(l[0])+(l.length>1?'等 '+l.length+' 人':'')};
 const esc=v=>String(v==null?'':v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -46,25 +46,25 @@ function respOf(R,p){const sts=R.clauses.map(c=>(c.st||{})[p.name]);return sts.i
 function build0(m){
  const R=base();
  if(m==='new'){R.language='zh';R.no='尚未產生單號';R.status='草稿';R.name='';R.partner='';R.description='';R.created='—';R.clauses=[{title:'',text:'',zh:'',state:'',ops:[]}];return R}
- if(m==='edit'){R.no=q.get('no')||'尚未產生單號';R.status='草稿';R.created='2026/12/17';R.name=q.get('name')||'新創廣告年度廣告刊登合約';R.partner=q.get('partner')||'新創廣告股份有限公司';R.description='洽談年度廣告刊登合作，確認刊登內容、費用與雙方責任。';R.parts.push({type:'dept',name:'羅弘奕 (B019)',unit:'代購部 主管',resp:'none'});R.clauses.forEach(c=>c.state='');R.log=[{at:'2026/12/17 16:20',t:'建立草稿　'+me}];return R}
+ if(m==='edit'){R.no=q.get('no')||'尚未產生單號';R.status='草稿';R.created='2026/12/17';R.name=q.get('name')||'新創廣告年度廣告刊登合約';R.partner=q.get('partner')||'新創廣告股份有限公司';R.description='洽談年度廣告刊登合作，確認刊登內容、費用與雙方責任。';R.parts.push({type:'dept',name:'示範員工E (B019)',unit:'代購部 主管',resp:'none'});R.clauses.forEach(c=>c.state='');R.log=[{at:'2026/12/17 16:20',t:'建立草稿　'+me}];return R}
  const L=R.clauses;
  if(m==='owner'||m==='ownerReady'||m==='closed'||m==='partAgain'){
-  R.round=2;R.parts[0].by='蔡雅婷 (F011)';R.parts[1].by='李東海 (B125)';R.parts.push({type:'dept',name:'羅弘奕 (B019)',unit:'代購部 主管',resp:'none'},{type:'emp',name:'黃少佑 (B136)',unit:'訂單服務課',resp:'ok'});
+  R.round=2;R.parts[0].by='蔡雅婷 (F011)';R.parts[1].by='李東海 (B125)';R.parts.push({type:'dept',name:'示範員工E (B019)',unit:'代購部 主管',resp:'none'},{type:'emp',name:'示範員工12 (B136)',unit:'訂單服務課',resp:'ok'});
   L[0].ops=[op(1,'財務單位','蔡雅婷 (F011)','2026/12/11 10:20','付款期限 60 日偏長，建議與對方協議縮短為 45 日。'),op(2,'財務單位','蔡雅婷 (F011)','2026/12/15 09:40','改為 45 日後無意見。')];
   L[1].ops=[op(1,'法務單位','李東海 (B125)','2026/12/11 14:30','「無須說明理由」之單方終止權對我方不利，建議改為雙方皆須 60 日前通知並載明事由。'),op(2,'法務單位','李東海 (B125)','2026/12/15 11:10','事由欄建議以「重大違約」為限，請再與對方確認。')];
-  L[2].ops=[op(1,'公司員工','黃少佑 (B136)','2026/12/11 17:02','賠償上限是否可提高為二十四個月服務費？')];
+  L[2].ops=[op(1,'公司員工','示範員工12 (B136)','2026/12/11 17:02','賠償上限是否可提高為二十四個月服務費？')];
   L[0].text=L[0].text.replace('60 日','45 日');L[1].text=L[1].text.replace('30 日前以書面通知終止本契約，無須說明理由','60 日前以書面通知終止本契約，並載明事由');L[0].revision='付款期限由 60 日縮短為 45 日（已與對方簽約公司確認）。';L[1].revision='終止通知期間改為 60 日，雙方皆須以書面通知並載明事由（已與對方簽約公司確認）。';L[0].state='內部檢視OK';L[1].state='需詢問對方';L[2].state='內部檢視OK';
   R.parts[0].resp='ok';R.parts[0].at='2026/12/15 09:40';R.parts[1].resp='opinion';R.parts[1].agreeRest=true;R.parts[1].at='2026/12/15 11:10';R.parts[2].only=[0,1,2,3];R.parts[2].at='2026/12/15 13:00';R.parts[3].at='2026/12/15 14:20';
-  if(m==='owner'||m==='partAgain'){L[1].ops.push(op(2,'代購部','羅弘奕 (B019)','2026/12/15 13:00','終止通知期間 60 日對代購部的訂單作業週期偏短，建議改為 90 日。'));R.parts[2].resp='opinion';R.parts[2].agreeRest=true;delete R.parts[2].only;
-   if(m==='owner'){L[1].ops.push(op(2,'公司員工','黃少佑 (B136)','2026/12/15 14:20','建議載明終止後尚未完成訂單的處理方式。'));L[2].ops.push(op(2,'公司員工','黃少佑 (B136)','2026/12/15 14:20','賠償上限仍建議再評估，是否可比照業界提高。'));R.parts[3].resp='opinion';R.parts[3].agreeRest=true}}
+  if(m==='owner'||m==='partAgain'){L[1].ops.push(op(2,'代購部','示範員工E (B019)','2026/12/15 13:00','終止通知期間 60 日對代購部的訂單作業週期偏短，建議改為 90 日。'));R.parts[2].resp='opinion';R.parts[2].agreeRest=true;delete R.parts[2].only;
+   if(m==='owner'){L[1].ops.push(op(2,'公司員工','示範員工12 (B136)','2026/12/15 14:20','建議載明終止後尚未完成訂單的處理方式。'));L[2].ops.push(op(2,'公司員工','示範員工12 (B136)','2026/12/15 14:20','賠償上限仍建議再評估，是否可比照業界提高。'));R.parts[3].resp='opinion';R.parts[3].agreeRest=true}}
   R.log=[{at:'2026/12/10 09:00',t:'建立案件　'+me},{at:'2026/12/10 09:30',t:'發送審閱（第 1 輪），共 4 位審閱單位與人員'},{at:'2026/12/11 14:30',t:'法務單位 提出意見（第 8 條）'},{at:'2026/12/14 09:00',t:'發送第 2 輪審閱　'+me}];
-  if(m==='partAgain'){R.owner='王曉明 (T021)';R.parts[3]={type:'emp',name:me,unit:'人事總務課',resp:'none',only:[4]};L[2].ops=[op(1,'公司員工',me,'2026/12/11 17:02','賠償上限是否可提高為二十四個月服務費？')];L[2].text=L[2].text.replace('十二個月','十八個月');L[2].revision='賠償上限由十二個月調整為十八個月服務費用（已與對方簽約公司確認）。';L[2].state='需詢問對方';L[0].change=L[1].change=L[2].change='edit';L[3].change='none';
+  if(m==='partAgain'){R.owner='示範員工B (T021)';R.parts[3]={type:'emp',name:me,unit:'人事總務課',resp:'none',only:[4]};L[2].ops=[op(1,'公司員工',me,'2026/12/11 17:02','賠償上限是否可提高為二十四個月服務費？')];L[2].text=L[2].text.replace('十二個月','十八個月');L[2].revision='賠償上限由十二個月調整為十八個月服務費用（已與對方簽約公司確認）。';L[2].state='需詢問對方';L[0].change=L[1].change=L[2].change='edit';L[3].change='none';
    L.push({title:'第 13 條　通知與送達',text:'本契約所定之通知，應以書面送達對方於本契約首頁所載之地址或電子郵件信箱。',zh:'',state:'',ops:[],change:'delete',revision:'通知方式已併入第 8 條契約期間與解約之書面通知規定，不另設專條（已與對方簽約公司確認）。'},{title:'第 16 條　準據法與管轄',text:'本契約以中華民國法律為準據法，雙方同意以臺灣臺北地方法院為第一審管轄法院。',zh:'',state:'需法務審閱',ops:[],change:'new',revision:'新增準據法與管轄條款（依法務單位建議，已與對方簽約公司確認）。'});L.splice(3,0,L.splice(4,1)[0])}
   if(m!=='owner'&&m!=='partAgain'){R.parts[1].resp='ok';R.parts[1].at='2026/12/16 09:50';R.parts[0].resp='ok';R.parts[2].resp='ok';R.parts[2].at='2026/12/16 10:10';R.log.push({at:'2026/12/16 10:30',t:'全部審閱單位與人員確認無誤（第 2 輪）'})}
   if(m==='closed'){R.status='已結案';R.closed='2026/12/16';R.log.push({at:'2026/12/16 11:00',t:'結案　'+me});R.name=q.get('name')||'永信會計師事務所財務簽證服務合約';R.partner=q.get('partner')||'永信會計師事務所';R.description='委託會計師事務所提供年度財務簽證服務。'}
   return R}
- R.owner=q.get('owner')||(m==='ownerWait'||m==='ownerStopped'||m==='ownerAborted'?me:m==='partOp'||m==='allView'?'林家筠 (T038)':'王曉明 (T021)');R.parts[0].by='蔡雅婷 (F011)';R.parts[0].resp='ok';R.parts[0].at='2026/12/18 09:15';
- if(m==='ownerWait'||m==='ownerStopped'||m==='ownerAborted')R.parts.push({type:'dept',name:'羅弘奕 (B019)',unit:'代購部 主管',resp:'none'});else if(m!=='allView')R.parts.push({type:'emp',name:me,unit:'人事總務課',resp:'none'});
+ R.owner=q.get('owner')||(m==='ownerWait'||m==='ownerStopped'||m==='ownerAborted'?me:m==='partOp'||m==='allView'?'示範員工C (T038)':'示範員工B (T021)');R.parts[0].by='蔡雅婷 (F011)';R.parts[0].resp='ok';R.parts[0].at='2026/12/18 09:15';
+ if(m==='ownerWait'||m==='ownerStopped'||m==='ownerAborted')R.parts.push({type:'dept',name:'示範員工E (B019)',unit:'代購部 主管',resp:'none'});else if(m!=='allView')R.parts.push({type:'emp',name:me,unit:'人事總務課',resp:'none'});
  R.clauses[0].ops=[op(1,'財務單位','蔡雅婷 (F011)','2026/12/18 09:15','付款條件無意見。')];
  R.log=[{at:'2026/12/18 09:00',t:'建立案件　'+R.owner},{at:'2026/12/18 09:02',t:'發送審閱（第 1 輪），共 '+R.parts.length+' 位審閱單位與人員'}];
  if(m==='partOp'){R.parts[2].resp='opinion';R.parts[2].agreeRest=true;R.parts[2].at='2026/12/18 10:05';R.clauses[1].ops.push(op(1,'公司員工',me,'2026/12/18 10:05','建議確認終止後之資料返還與刪除責任。'));R.log.push({at:'2026/12/18 10:05',t:me+' 提出意見（第 8 條）'})}
@@ -109,7 +109,7 @@ if(caseData.status==='草稿'){
  if(caseData.round>1){
   const first=copyData(caseData);first.round=1;first.status='審閱中';
   const source=clauses();if(mode==='partAgain')source.splice(3,0,{title:'第 13 條　通知與送達',text:'本契約所定之通知，應以書面送達對方於本契約首頁所載之地址、或電子郵件信箱，並以送達之日起算。',zh:'',state:'內部檢視OK',ops:[]});
-  first.clauses=source.map((c,i)=>({...c,id:caseData.clauses[i].id,ops:caseData.clauses[i].ops.filter(o=>o.round===1),st:Object.fromEntries(first.parts.map(p=>[p.name,p.name==='財務單位'&&i===0||p.name==='法務單位'&&i===1||(p.name==='黃少佑 (B136)'||mode==='partAgain'&&p.name===me)&&i===2?'opinion':'agree']))}));
+  first.clauses=source.map((c,i)=>({...c,id:caseData.clauses[i].id,ops:caseData.clauses[i].ops.filter(o=>o.round===1),st:Object.fromEntries(first.parts.map(p=>[p.name,p.name==='財務單位'&&i===0||p.name==='法務單位'&&i===1||(p.name==='示範員工12 (B136)'||mode==='partAgain'&&p.name===me)&&i===2?'opinion':'agree']))}));
   first.parts.forEach(p=>p.resp=respOf(first,p));
   roundRecords.push({number:1,data:first,file:sampleContractFile(first,1),sentAt:'2026/12/10 09:30:00',completedAt:'2026/12/12 16:30:00'});
  }

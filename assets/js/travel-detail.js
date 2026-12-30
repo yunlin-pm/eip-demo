@@ -1,7 +1,7 @@
 // 國外出差申請內容頁（HTR）
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],params=new URLSearchParams(location.search),mode=$('#mode');
-const PEOPLE={F003:{name:'李志遠 (F003)',unit:'總經理室'},B019:{name:'羅弘奕 (B019)',unit:'總經理室／後勤支援部'},T037:{name:'陳庭瑋 (T037)',unit:'總經理室／後勤支援部／人事總務課'},T021:{name:'王曉明 (T021)',unit:'代標代購事業本部／客服部'},T038:{name:'林家筠 (T038)',unit:'總經理室／後勤支援部／人事總務課'}};
-const ME='陳庭瑋 (T037)';
+const PEOPLE={F003:{name:'李志遠 (F003)',unit:'總經理室'},B019:{name:'示範員工E (B019)',unit:'總經理室／後勤支援部'},T037:{name:'示範員工A (T037)',unit:'總經理室／後勤支援部／人事總務課'},T021:{name:'示範員工B (T021)',unit:'代標代購事業本部／客服部'},T038:{name:'示範員工C (T038)',unit:'總經理室／後勤支援部／人事總務課'}};
+const ME='示範員工A (T037)';
 // 申請人角色（Demo 示意：依組織判定）：一般員工、課長（課級主管）、部長（部級主管）、副總經理（F003 為 Demo 示意人員）；路線依角色決定，見 stages()
 const ROLE={T037:'一般員工',T021:'一般員工',T038:'課長',B019:'部長',F003:'副總經理'};
 const DOC_NO={view:'CBS-HTR-2026-00012',viewOwn:'CBS-HTR-2026-00012',approve:'CBS-HTR-2026-00008',approveHR:'CBS-HTR-2026-00012',approveGM:'CBS-HTR-2026-00012',editHR:'CBS-HTR-2026-00009',viewMgr:'CBS-HTR-2026-00012',viewDir:'CBS-HTR-2026-00012',viewVP:'CBS-HTR-2026-00012',approved:'CBS-HTR-2026-00011',edit:'CBS-HTR-2026-00009',voided:'CBS-HTR-2026-00005'};
@@ -12,7 +12,7 @@ const SAMPLE={applicant:'T037',agent:'T021',reason:'拜訪日本合作倉儲，�
  hotel:'company',hotelNote:'東京 12/07～12/09 共 2 晚、大阪 12/09～12/11 共 2 晚，希望靠近車站。',
  itinerary:'12/07 抵達東京，下午拜訪合作倉儲\n12/08 倉儲作業流程盤點與 SLA 會議\n12/09 移動至大阪，拜訪關西物流業者\n12/10 旺季班次洽談\n12/11 返台',remark:''};
 const APPROVED_SAMPLE=Object.assign({},SAMPLE,{reason:'參加東京國際電子商務展，蒐集日本跨境電商與物流服務資訊。',place:'日本 東京',start:'2026-10-14',end:'2026-10-18',advance:'no',amount:'',hotelNote:'東京 10/14～10/18 共 4 晚，展館附近。',itinerary:'10/14 抵達東京\n10/15～10/17 參展與廠商拜訪\n10/18 返台'});
-const STAGE_DEF=[{lv:'課級主管',person:'林家筠 (T038)',time:'2026/11/20 14:10',op:'同意出差，請留意預支費用金額。'},{lv:'部級主管',person:'羅弘奕 (B019)',time:'2026/11/20 17:30',op:''},{lv:'財務單位',person:'財務單位群組　羅薇琳 (B207)',grp:'財務單位（簽核資格群組成員，任一人簽核）',time:'2026/11/21 10:05',op:'已確認預支金額。'},{lv:'人事單位',person:'人事單位群組　朱驥瑋 (B136)',grp:'人事單位（簽核資格群組成員，任一人簽核）',time:'2026/11/21 16:30',op:''},{lv:'總經理',person:'總經理（簽核資格群組成員）',grp:'總經理（簽核資格群組成員）',time:'2026/11/22 09:20',op:'同意。'}];
+const STAGE_DEF=[{lv:'課級主管',person:'示範員工C (T038)',time:'2026/11/20 14:10',op:'同意出差，請留意預支費用金額。'},{lv:'部級主管',person:'示範員工E (B019)',time:'2026/11/20 17:30',op:''},{lv:'財務單位',person:'財務單位群組　示範員工10 (B207)',grp:'財務單位（簽核資格群組成員，任一人簽核）',time:'2026/11/21 10:05',op:'已確認預支金額。'},{lv:'人事單位',person:'人事單位群組　示範員工01 (B136)',grp:'人事單位（簽核資格群組成員，任一人簽核）',time:'2026/11/21 16:30',op:''},{lv:'總經理',person:'總經理（簽核資格群組成員）',grp:'總經理（簽核資格群組成員）',time:'2026/11/22 09:20',op:'同意。'}];
 const RETURN_OP='預支費用金額請重新評估，並補充住宿需求說明。',RETURN_OP_HR='出差期間需調整，請修改預計出差日期（天數）後重新送出。';
 const retOp=m=>m==='editHR'?RETURN_OP_HR:RETURN_OP,retLv=m=>m==='editHR'?'人事單位':'財務單位';
 const isRead=m=>!['new','edit','editHR'].includes(m);

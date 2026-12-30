@@ -137,7 +137,7 @@ function openUnitPop(select,trigger){
 document.addEventListener('mousedown',e=>{if(unitPop&&!unitPop.contains(e.target)&&!e.target.closest('.unit-trigger'))closeUnitPop()});
 window.addEventListener('resize',()=>{if(unitPopCtx&&unitPopCtx.place)unitPopCtx.place()});
 window.addEventListener('scroll',e=>{if(unitPop&&!unitPop.contains(e.target)&&!unitPop.classList.contains('is-sheet'))closeUnitPop()},true);
-const managerMap={'部':'羅弘奕 (B019)','課':'黃少佑 (B136)','活動課':'羅弘奕 (B019)'};
+const managerMap={'部':'示範員工E (B019)','課':'示範員工12 (B136)','活動課':'示範員工E (B019)'};
 const unitOptions='<option value="">請選擇部門單位</option><option value="部">代標代購事業本部／代購部</option><option value="課">代標代購事業本部／代購部／訂單服務課</option><option value="活動課">代標代購事業本部／代購部／活動企劃課</option>';
 document.querySelectorAll('.add-unit').forEach(button=>button.onclick=()=>{const body=document.getElementById(button.dataset.target),row=document.createElement('tr'),approval=button.dataset.target==='countersignRows';row.innerHTML='<td><select class="control department-select">'+unitOptions+'</select></td><td class="manager-cell">請選擇部門後帶入</td>'+(approval?'<td class="approval-only"><span class="stage-status pending">尚未送出</span></td>':'')+'<td><button class="link-btn" type="button">刪除</button></td>';body.appendChild(row);enhanceUnit(row.querySelector('.department-select'))});
 document.addEventListener('change',event=>{if(!event.target.classList.contains('department-select'))return;event.target.closest('tr').querySelector('.manager-cell').textContent=managerMap[event.target.value]||'請選擇部門後帶入'});
@@ -247,7 +247,7 @@ applyMode();
 // 作廢（簽呈單）：申請人可在「申請中、簽核中、已核准、已退回」作廢，須填作廢原因；被請款單等單據引用者不可作廢；作廢後為「已作廢」唯讀。
 (function(){
   if(!window.ClaimVoid)return;
-  const ME='陳庭瑋 (T037)',$=id=>document.getElementById(id);
+  const ME='示範員工A (T037)',$=id=>document.getElementById(id);
   const titleEl=$('pageTitle'),alertEl=$('voidAlert'),viewBox=$('viewActions'),editBox=$('editActions');
   const histEl=document.querySelector('#historyModal .audit-content');
   const stageOrig=[...routeBody.querySelectorAll('.approval-stage')].map(el=>[el,el.className,el.innerHTML]);

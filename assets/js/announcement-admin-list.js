@@ -79,7 +79,7 @@
     }
     if(e.target.closest('#mailBack')&&mailAnn){openMail(mailAnn,lastFocus);return}
     if(e.target.closest('#mailSend2')&&mailAnn&&!mailAnn.sentAt){
-      mailAnn.sentAt=new Date();mailAnn.sentBy='陳庭瑋';const t=mailAnn.title;modal.hidden=true;lastFocus=null;render();toast(`已發送通知信：${t}`);
+      mailAnn.sentAt=new Date();mailAnn.sentBy='示範員工A';const t=mailAnn.title;modal.hidden=true;lastFocus=null;render();toast(`已發送通知信：${t}`);
     }
   });
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)closeMail()});

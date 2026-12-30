@@ -1,19 +1,19 @@
 const data=[
-{status:'申請中',need:'蓋用',no:'CBS-CSI-2026-00006',reason:'申請銀行授信額度，需於文件加蓋公司印鑑。',seal:'印鑑大小章',applicant:'陳庭瑋 (T037)',unit:'人事總務課',apply:'2026/09/23',progress:'待簽核',signer:'羅弘奕 (B019)',signed:false},
-{status:'簽核中',need:'借用',no:'CBS-CSI-2026-00005',reason:'辦公室租賃契約續約，需加蓋公司大小章。',seal:'便章大小章',applicant:'王曉明 (T021)',unit:'總務部',apply:'2026/09/22',progress:'待簽核',signer:'陳庭瑋 (T037)',signed:false},
-{status:'草稿',need:'蓋用',no:'尚未產生單號',reason:'辦理年度保險投保，需於投保文件用印。',seal:'大章',applicant:'陳庭瑋 (T037)',unit:'人事總務課',apply:'—',progress:'—',signer:'',signed:false},
-{status:'已核准',need:'借用',no:'CBS-CSI-2026-00003',approve:'2026/09/19',lend:'2026/09/19 09:30',plan:'2026/09/25',reason:'與物流夥伴簽訂合作合約，借用印鑑供對方簽署。',seal:'印鑑大小章',applicant:'陳庭瑋 (T037)',unit:'訂單服務課',apply:'2026/09/18',progress:'已借出（待歸還）',overdue:true,signer:'',signed:true},
-{status:'已核准',need:'蓋用',no:'CBS-CSI-2026-00002',approve:'2026/09/18',stamp:'2026/09/18 11:00',reason:'供應商合作契約用印。',seal:'便章大小章',applicant:'林家筠 (T038)',unit:'人事總務課',apply:'2026/09/17',progress:'已用印',signer:'',signed:true},
-{status:'已核准',need:'借用',no:'CBS-CSI-2026-00007',approve:'2026/09/26',plan:'2026/10/30',reason:'辦理分公司設立登記，借用印鑑用於登記文件正本。',seal:'印鑑大小章',applicant:'陳庭瑋 (T037)',unit:'人事總務課',apply:'2026/09/25',progress:'待借出',signer:'',signed:false},
-{status:'已核准',need:'蓋用',no:'CBS-CSI-2026-00004',approve:'2026/09/21',reason:'員工在職證明用印。',seal:'印鑑大小章',applicant:'林家筠 (T038)',unit:'人事總務課',apply:'2026/09/20',progress:'待用印',signer:'',signed:false},
-{status:'已核准',need:'借用',no:'CBS-CSI-2026-00008',approve:'2026/09/11',lend:'2026/09/11 10:00',ret:'2026/09/15 16:30',plan:'2026/09/15',reason:'申請退還租賃保證金，借用印鑑用於申請書。',seal:'便章大小章',applicant:'陳庭瑋 (T037)',unit:'人事總務課',apply:'2026/09/10',progress:'已歸還',signer:'',signed:true},
-{status:'已核准',need:'蓋用',no:'CBS-CSI-2026-00009',approve:'2026/09/24',reason:'客戶合約內容變更，原用印文件作廢。',seal:'便章大小章',applicant:'王曉明 (T021)',unit:'總務部',apply:'2026/09/23',progress:'取消執行',signer:'',signed:true},
-{status:'已作廢',need:'借用',no:'CBS-CSI-2026-00010',approve:'2026/09/28',plan:'2026/10/05',reason:'與合作夥伴洽談簽署，借用印鑑；後續改期，另行申請。',seal:'便章大小章',applicant:'陳庭瑋 (T037)',unit:'人事總務課',apply:'2026/09/27',progress:'—',voidedFrom:'已核准',voidReason:'簽署對象改期，原借用需求取消，另行申請。',voidAt:'2026/09/29 10:15',signer:'',signed:false},
-{status:'已作廢',need:'蓋用',no:'CBS-CSI-2026-00011',reason:'客戶保證書用印。',seal:'印鑑大小章',applicant:'陳庭瑋 (T037)',unit:'人事總務課',apply:'2026/09/28',progress:'—',voidedFrom:'簽核中',voidReason:'保證書內容需修改，作廢後重新申請。',voidAt:'2026/09/28 16:40',signer:'',signed:false},
-{status:'已作廢',need:'蓋用',no:'CBS-CSI-2026-00012',approve:'2026/09/28',reason:'員工保險文件用印。',seal:'大章',applicant:'林家筠 (T038)',unit:'人事總務課',apply:'2026/09/27',progress:'—',voidedFrom:'已核准',voidReason:'保險公司改採電子文件，不需用印。',voidAt:'2026/09/29 09:20',signer:'',signed:false},
-{status:'已退回',need:'借用',no:'CBS-CSI-2026-00001',reason:'海外倉儲租賃契約簽署，借用印鑑。',seal:'大章、小章',applicant:'陳庭瑋 (T037)',unit:'跨境營運部',apply:'2026/09/16',progress:'—',signer:'',signed:false}
+{status:'申請中',need:'蓋用',no:'CBS-CSI-2026-00006',reason:'申請銀行授信額度，需於文件加蓋公司印鑑。',seal:'印鑑大小章',applicant:'示範員工A (T037)',unit:'人事總務課',apply:'2026/09/23',progress:'待簽核',signer:'示範員工E (B019)',signed:false},
+{status:'簽核中',need:'借用',no:'CBS-CSI-2026-00005',reason:'辦公室租賃契約續約，需加蓋公司大小章。',seal:'便章大小章',applicant:'示範員工B (T021)',unit:'總務部',apply:'2026/09/22',progress:'待簽核',signer:'示範員工A (T037)',signed:false},
+{status:'草稿',need:'蓋用',no:'尚未產生單號',reason:'辦理年度保險投保，需於投保文件用印。',seal:'大章',applicant:'示範員工A (T037)',unit:'人事總務課',apply:'—',progress:'—',signer:'',signed:false},
+{status:'已核准',need:'借用',no:'CBS-CSI-2026-00003',approve:'2026/09/19',lend:'2026/09/19 09:30',plan:'2026/09/25',reason:'與物流夥伴簽訂合作合約，借用印鑑供對方簽署。',seal:'印鑑大小章',applicant:'示範員工A (T037)',unit:'訂單服務課',apply:'2026/09/18',progress:'已借出（待歸還）',overdue:true,signer:'',signed:true},
+{status:'已核准',need:'蓋用',no:'CBS-CSI-2026-00002',approve:'2026/09/18',stamp:'2026/09/18 11:00',reason:'供應商合作契約用印。',seal:'便章大小章',applicant:'示範員工C (T038)',unit:'人事總務課',apply:'2026/09/17',progress:'已用印',signer:'',signed:true},
+{status:'已核准',need:'借用',no:'CBS-CSI-2026-00007',approve:'2026/09/26',plan:'2026/10/30',reason:'辦理分公司設立登記，借用印鑑用於登記文件正本。',seal:'印鑑大小章',applicant:'示範員工A (T037)',unit:'人事總務課',apply:'2026/09/25',progress:'待借出',signer:'',signed:false},
+{status:'已核准',need:'蓋用',no:'CBS-CSI-2026-00004',approve:'2026/09/21',reason:'員工在職證明用印。',seal:'印鑑大小章',applicant:'示範員工C (T038)',unit:'人事總務課',apply:'2026/09/20',progress:'待用印',signer:'',signed:false},
+{status:'已核准',need:'借用',no:'CBS-CSI-2026-00008',approve:'2026/09/11',lend:'2026/09/11 10:00',ret:'2026/09/15 16:30',plan:'2026/09/15',reason:'申請退還租賃保證金，借用印鑑用於申請書。',seal:'便章大小章',applicant:'示範員工A (T037)',unit:'人事總務課',apply:'2026/09/10',progress:'已歸還',signer:'',signed:true},
+{status:'已核准',need:'蓋用',no:'CBS-CSI-2026-00009',approve:'2026/09/24',reason:'客戶合約內容變更，原用印文件作廢。',seal:'便章大小章',applicant:'示範員工B (T021)',unit:'總務部',apply:'2026/09/23',progress:'取消執行',signer:'',signed:true},
+{status:'已作廢',need:'借用',no:'CBS-CSI-2026-00010',approve:'2026/09/28',plan:'2026/10/05',reason:'與合作夥伴洽談簽署，借用印鑑；後續改期，另行申請。',seal:'便章大小章',applicant:'示範員工A (T037)',unit:'人事總務課',apply:'2026/09/27',progress:'—',voidedFrom:'已核准',voidReason:'簽署對象改期，原借用需求取消，另行申請。',voidAt:'2026/09/29 10:15',signer:'',signed:false},
+{status:'已作廢',need:'蓋用',no:'CBS-CSI-2026-00011',reason:'客戶保證書用印。',seal:'印鑑大小章',applicant:'示範員工A (T037)',unit:'人事總務課',apply:'2026/09/28',progress:'—',voidedFrom:'簽核中',voidReason:'保證書內容需修改，作廢後重新申請。',voidAt:'2026/09/28 16:40',signer:'',signed:false},
+{status:'已作廢',need:'蓋用',no:'CBS-CSI-2026-00012',approve:'2026/09/28',reason:'員工保險文件用印。',seal:'大章',applicant:'示範員工C (T038)',unit:'人事總務課',apply:'2026/09/27',progress:'—',voidedFrom:'已核准',voidReason:'保險公司改採電子文件，不需用印。',voidAt:'2026/09/29 09:20',signer:'',signed:false},
+{status:'已退回',need:'借用',no:'CBS-CSI-2026-00001',reason:'海外倉儲租賃契約簽署，借用印鑑。',seal:'大章、小章',applicant:'示範員工A (T037)',unit:'跨境營運部',apply:'2026/09/16',progress:'—',signer:'',signed:false}
 ];
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],me='陳庭瑋 (T037)';let tab='mine',shown=[];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],me='示範員工A (T037)';let tab='mine',shown=[];
 const plainText=v=>String(v||'').replace(/<br\s*\/?>|<\/(p|div|li)>/gi,' ').replace(/<[^>]*>/g,'').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim(),brief=t=>{t=plainText(t);return t?(t.length>10?t.slice(0,10)+'…':t):'—'},mine=r=>r.applicant===me, tone=s=>s==='已作廢'?'voided':s==='草稿'?'draft':s==='已核准'?'approved':s==='已退回'?'rejected':s==='申請中'?'applying':'signing';
 const PENDING=['待借出','已借出（待歸還）','待用印'],STEP={'待借出':0,'已借出（待歸還）':1,'已歸還':2,'待用印':0,'已用印':1};
 const canHandle=r=>tab==='execution'&&r.status==='已核准'&&PENDING.includes(r.progress);

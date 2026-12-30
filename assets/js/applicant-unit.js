@@ -2,7 +2,7 @@
    申請人在所選公司只有 1 個歸屬部門：維持各表單原本的文字顯示；有 2 個以上：於申請人欄位旁出現「申請單位」下拉
    （預設第一個＝部門系統編號較小者，可改選；簽核依所選單位的主管）。查看／簽核等唯讀情境（申請人欄位停用）只顯示文字。
    做法：各表單原本的 #applicantUnit 文字視為「預設（第一個）單位」，本檔把其他歸屬部門加在後面；所選單位會寫回 #applicantUnit，
-   讓各表單的列印版、摘要沿用。Demo 以申請人陳庭瑋（T037）示範：網家跨境另有「代標代購事業本部／代購部」。 */
+   讓各表單的列印版、摘要沿用。Demo 以申請人示範員工A（T037）示範：網家跨境另有「代標代購事業本部／代購部」。 */
 (function(){
   const applicant=document.getElementById('applicant'),unitEl=document.getElementById('applicantUnit');
   if(!applicant||!unitEl)return;
@@ -20,7 +20,7 @@
   const grid=host.parentElement;
   const rowLayout=on=>{if(!grid)return;const n=[...grid.children].filter(e=>e.tagName==='LABEL'&&!e.hidden&&e!==field&&!e.classList.contains('full')&&!e.classList.contains('reason-field')&&!e.classList.contains('head-row')).length;grid.classList.toggle('au-row',on&&n<=2)};
   let base=unitEl.textContent.trim(),writing=false;const chosen={};
-  // 申請人代碼：option 的 value（如 T037）或文字中的員工編號（如「陳庭瑋 (T037)」）
+  // 申請人代碼：option 的 value（如 T037）或文字中的員工編號（如「示範員工A (T037)」）
   const code=()=>{const m=(applicant.value+' '+(applicant.selectedOptions[0]?applicant.selectedOptions[0].textContent:'')).match(/[A-Z]\d{3}/);return m?m[0]:''};
   const key=()=>code()+'|'+(companyEl?companyEl.value:'');
   function units(){

@@ -1,5 +1,5 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],params=new URLSearchParams(location.search),mode=$('#mode');
-const DEPTS={'法務部':'李東海 (B125)','財務部':'周怡君 (F002)','代標代購事業本部／代購部':'羅弘奕 (B019)','代標代購事業本部／代購部／訂單服務課':'黃少佑 (B136)'};
+const DEPTS={'法務部':'李東海 (B125)','財務部':'周怡君 (F002)','代標代購事業本部／代購部':'示範員工E (B019)','代標代購事業本部／代購部／訂單服務課':'示範員工12 (B136)'};
 const applicantUnits={T037:'總經理室／後勤支援部／人事總務課',T021:'代標代購事業本部／客服部'};
 const DOC_NO='CBS-GCN-2026-00005';
 // 範例資料：新增為空白；修改／查看／簽核載入範例；複製（?copy=1）帶入範例但清除單號與簽核資料
@@ -200,7 +200,7 @@ applyMode();
 // 作廢（比照請款單、簽呈單、採購請購單）：申請人可在「申請中、簽核中、已退回、已核准」作廢；被其他單據（請款單）引用者不可作廢。
 (function(){
   if(!window.ClaimVoid)return;
-  const ME='陳庭瑋 (T037)',viewBox=$('#viewActions'),editBox=$('#editActions'),titleEl=$('#pageTitle'),routeHead=$('#routePanel .round-badge');
+  const ME='示範員工A (T037)',viewBox=$('#viewActions'),editBox=$('#editActions'),titleEl=$('#pageTitle'),routeHead=$('#routePanel .round-badge');
   const NO_DEFAULT={'申請中':'CBS-GCN-2026-00005','簽核中':'CBS-GCN-2026-00005','已核准':'CBS-GCN-2026-00009'};
   const st=()=>params.get('st')||'簽核中',docNo=()=>params.get('no')||NO_DEFAULT[st()]||DOC_NO;
   const mk=()=>{const b=document.createElement('button');b.type='button';b.className='btn tool-action void-action';b.hidden=true;b.innerHTML='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>作廢';return b};

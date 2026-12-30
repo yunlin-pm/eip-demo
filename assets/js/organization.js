@@ -42,11 +42,11 @@ function openMembers(id){
 function closeMembers(){document.getElementById('memberModal').hidden=true}
 // ---- 組織異動紀錄（Demo 範例資料）：新增／修改／刪除各為一筆；修改的每個欄位列出「變更前 → 變更後」；
 // 部門欄位保存異動當下的完整部門路徑，之後部門改名或搬移也不影響舊紀錄的呈現。
-const ORG_LOG_MANAGER_POOL=['羅弘奕 (B019)','黃少佑 (B206)','韓蕙蓮 (B209)','程弘瑋 (B208)','王彥偉 (B210)'];
+const ORG_LOG_MANAGER_POOL=['示範員工E (B019)','示範員工12 (B206)','示範員工13 (B209)','示範員工11 (B208)','示範員工14 (B210)'];
 const ORG_LOG_SPECIAL={
   '26DEP0006':{create:{name:'活動組'},mods:[['部門名稱','活動組','活動企劃課']]},
   '26DEP0007':{create:{path:'總經理 / 代標代購事業本部 / 代標部'},mods:[['上級部門','總經理 / 代標代購事業本部 / 代標部','總經理 / 代標代購事業本部']]},
-  '26DEP0012':{create:{name:'跨境業務課',manager:'邱筱妤 (B212)'},mods:[['部門名稱','跨境業務課','跨境課'],['部門主管','邱筱妤 (B212)','溫浩文 (B211)']]}
+  '26DEP0012':{create:{name:'跨境業務課',manager:'示範員工17 (B212)'},mods:[['部門名稱','跨境業務課','跨境課'],['部門主管','示範員工17 (B212)','示範員工16 (B211)']]}
 };
 let orgLogCache=null;
 function orgLogs(){
@@ -60,8 +60,8 @@ function orgLogs(){
     logs.push({time:d.created,actor:d.creator,type:'新增',id:d.id,company:d.company,path:initPath,changes:[['部門名稱','',init.name],['上級部門','',init.path],['部門主管','',init.manager]]});
     logs.push({time:d.edited,actor:d.editor,type:'修改',id:d.id,company:d.company,path:orgFullPath(d),changes:sp?sp.mods:[['部門主管',prev,d.manager]]});
   });
-  [['26DEP0034','測試課','總經理 / 後勤支援部','朱驥瑋 (B136)','2026/09/24 15:10:00','陳庭瑋','2026/09/25 16:40:12','洪榆瑄'],
-   ['26DEP0035','臨時專案組','總經理 / 技術系統開發部','陳贊元 (B201)','2026/09/24 15:12:00','陳庭瑋','2026/09/25 11:20:45','陳庭瑋']].forEach(([id,name,path,mgr,ct,ca,dt,da])=>{
+  [['26DEP0034','測試課','總經理 / 後勤支援部','示範員工01 (B136)','2026/09/24 15:10:00','示範員工A','2026/09/25 16:40:12','示範員工02'],
+   ['26DEP0035','臨時專案組','總經理 / 技術系統開發部','示範員工08 (B201)','2026/09/24 15:12:00','示範員工A','2026/09/25 11:20:45','示範員工A']].forEach(([id,name,path,mgr,ct,ca,dt,da])=>{
     const full=`${path} / ${name}`;
     logs.push({time:ct,actor:ca,type:'新增',id,company:'網家跨境服務股份有限公司',path:full,changes:[['部門名稱','',name],['上級部門','',path],['部門主管','',mgr]]});
     logs.push({time:dt,actor:da,type:'刪除',id,company:'網家跨境服務股份有限公司',path:full,changes:[['部門名稱',name,''],['上級部門',path,''],['部門主管',mgr,'']]});

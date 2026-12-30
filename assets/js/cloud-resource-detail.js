@@ -1,7 +1,7 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],params=new URLSearchParams(location.search),mode=$('#mode'),form=$('#form'),routePanel=$('#routePanel'),routeBody=$('#routeBody'),routeToggle=$('#routeToggle'),historyModal=$('#historyModal'),returnAlert=$('#returnAlert'),roundSummary=$('#roundSummary'),roundBadge=$('#roundBadge'),executionModal=$('#executionModal'),executionPanel=$('#executionPanel'),executionSummary=$('#executionSummary'),editExecutionBtn=$('#editExecutionBtn'),copyBtn=$('#copyBtn'),editPrintBtn=$('#editPrintBtn'),viewActions=$('#viewActions'),opinionSummary=$('#opinionSummary');
 const people={T037:{unit:'總經理室／後勤支援部／人事總務課',email:'t037@example.com'},T021:{unit:'營運本部／客戶服務部',email:'t021@example.com'},T038:{unit:'技術本部／資訊部／SRE',email:'t038@example.com'}};
 const loginUser=document.body.dataset.eipUser||'—';
-let executionRecord={executor:'林家筠 (T038)',date:'2026/09/16',note:'已完成雲端資源建立與權限設定，並通知申請人。\n服務已部署至 asia-east1，防火牆規則已同步開通。'};
+let executionRecord={executor:'示範員工C (T038)',date:'2026/09/16',note:'已完成雲端資源建立與權限設定，並通知申請人。\n服務已部署至 asia-east1，防火牆規則已同步開通。'};
 
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function isReadonlyMode(){return['view','viewOwn','voided','approve','execute','done'].includes(mode.value)}
@@ -20,7 +20,7 @@ $('#applicant').onchange=()=>fillPersonUnit('#applicant','#applicantUnit');$('#o
 function renderExecutionSummary(record){
   $('#executorView').textContent=record.executor;$('#executionDateView').textContent=record.date;$('#executionNoteView').textContent=record.note;$('#disableDateView').textContent=record.disable||'—';
 }
-const approvalOpinions=[{stage:'課級主管',person:'林家筠 (T038)',status:'approved',statusText:'已核准',opinion:'已確認申請內容合理，同意受理。'},{stage:'部級主管',person:'王曉明 (B122)',status:'approved',statusText:'已核准',opinion:'請留意雲端資源到期後的續約與資料保存規範，執行前請再次確認申請人已知悉相關政策。'}];
+const approvalOpinions=[{stage:'課級主管',person:'示範員工C (T038)',status:'approved',statusText:'已核准',opinion:'已確認申請內容合理，同意受理。'},{stage:'部級主管',person:'示範員工B (B122)',status:'approved',statusText:'已核准',opinion:'請留意雲端資源到期後的續約與資料保存規範，執行前請再次確認申請人已知悉相關政策。'}];
 function renderOpinionSummary(){
   const withOpinion=approvalOpinions.filter(o=>o.opinion&&o.opinion.trim()),rows=$('#opinionRows'),empty=$('#opinionEmpty');
   if(withOpinion.length){
@@ -204,7 +204,7 @@ window.addEventListener('beforeprint',buildPrintView);
 // 作廢（比照請款單、簽呈單、採購請購單、公司印鑑、合約送審）：申請人可在「申請中、簽核中、已退回、已核准且 SRE 尚未執行」時作廢；已執行不可作廢。
 (function(){
   if(!window.ClaimVoid)return;
-  const ME='陳庭瑋 (T037)',viewBox=$('#viewActions'),editBox=$('#editActions'),routeHead=$('#roundBadge');
+  const ME='示範員工A (T037)',viewBox=$('#viewActions'),editBox=$('#editActions'),routeHead=$('#roundBadge');
   const st=()=>params.get('st')||'簽核中',docNo=()=>params.get('no')||'CBS-ICS-2026-00003';
   const mk=()=>{const b=document.createElement('button');b.type='button';b.className='btn tool-action void-action';b.hidden=true;b.innerHTML='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>作廢';return b};
   const btn=mk(),btn2=mk();viewBox.appendChild(btn);editBox.appendChild(btn2);

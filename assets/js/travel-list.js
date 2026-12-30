@@ -3,7 +3,7 @@ const advText=r=>String(r.advance||'').replace(/^需要（(.*)）$/,'$1');
 const data=window.TRAVEL_APPS;
 data.forEach(r=>{if(!r.creator)r.creator=r.applicant});
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const me='陳庭瑋 (T037)',pageSize=20;let tab='mine',page=1,shown=[];
+const me='示範員工A (T037)',pageSize=20;let tab='mine',page=1,shown=[];
 const tripDays=r=>Math.round((new Date(r.end)-new Date(r.start))/864e5)+1;
 function mine(r){return r.applicant===me||r.creator===me}
 const ymd=v=>(v||'').replace(/\D/g,'').slice(0,8),rowDate=v=>v==='—'?'':ymd(v);

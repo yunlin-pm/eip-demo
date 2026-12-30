@@ -1,22 +1,22 @@
 const rows=[
-{status:'草稿',execution:'尚未執行',signer:'',no:'尚未產生單號',item:'首次使用',plan:'ChatGPT Business－Premium seat',applicant:'陳庭瑋(T037)',dept:'人事總務課',duration:'3 個月',date:'—',approved:'—',completed:'—'},
-{status:'申請中',execution:'尚未執行',signer:'林于婷(T045)',no:'CBS-IAI-2026-00006',item:'首次使用',plan:'ChatGPT Business－Standard seat',applicant:'陳庭瑋(T037)',dept:'人事總務課',duration:'3 個月',date:'2026/09/19',approved:'—',completed:'—'},
-{status:'簽核中',execution:'尚未執行',signer:'蘇柏宇(M010)',no:'CBS-IAI-2026-00004',item:'續用',plan:'ChatGPT Business－Standard seat',applicant:'王曉明(T021)',creator:'陳庭瑋(T037)',dept:'客戶服務部',duration:'12 個月',date:'2026/09/15',approved:'—',completed:'—'},
-{status:'已退回',execution:'尚未執行',signer:'',no:'CBS-IAI-2026-00002',item:'首次使用',plan:'其他（Claude Team）',applicant:'陳庭瑋(T037)',dept:'人事總務課',duration:'3 個月',date:'2026/09/10',approved:'—',completed:'—'},
-{status:'已作廢',execution:'—',signer:'',no:'CBS-IAI-2026-00007',item:'首次使用',plan:'ChatGPT Business－Standard seat',applicant:'陳庭瑋(T037)',dept:'人事總務課',duration:'3 個月',date:'2026/09/20',approved:'—',completed:'—',voidedFrom:'簽核中',voidReason:'改由部門共用帳號使用，不需要個人帳號。',voidAt:'2026/09/22 14:20'},
-{status:'已作廢',execution:'—',signer:'',no:'CBS-IAI-2026-00009',item:'升級',plan:'ChatGPT Business－Premium seat',applicant:'王曉明(T021)',dept:'客戶服務部',duration:'6 個月',date:'2026/09/11',approved:'2026/09/14',completed:'—',voidedFrom:'已核准',voidReason:'專案取消，不再需要升級方案。',voidAt:'2026/09/18 09:50'},
-{status:'已核准',execution:'尚未執行',signer:'',no:'CBS-IAI-2026-00008',item:'續用',plan:'ChatGPT Business－Standard seat',applicant:'陳庭瑋(T037)',dept:'人事總務課',duration:'12 個月',date:'2026/09/21',approved:'2026/09/24',completed:'—'},
-{status:'已核准',execution:'尚未執行',signer:'',no:'CBS-IAI-2026-00005',item:'升級',plan:'ChatGPT Business－Premium seat',applicant:'林家筠(T038)',dept:'資訊部／SRE',duration:'12 個月',date:'2026/09/08',approved:'2026/09/12',completed:'—'},
-{status:'已核准',execution:'已執行',signer:'',no:'CBS-IAI-2026-00001',item:'續用',plan:'ChatGPT Business－Standard seat',applicant:'王曉明(T021)',dept:'客戶服務部',duration:'12 個月',date:'2026/09/01',approved:'2026/09/03',completed:'2026/09/16'},
-{status:'已核准',execution:'已執行',signer:'',no:'CBS-IAI-2026-00003',item:'首次使用',plan:'ChatGPT Business－Standard seat',applicant:'王曉明(T021)',dept:'客戶服務部',duration:'3 個月',date:'2026/08/05',approved:'2026/08/08',completed:'2026/08/10'},
-{status:'已核准',execution:'已執行',signer:'',no:'CBS-IAI-2026-00010',item:'停用',plan:'ChatGPT Business－Standard seat',applicant:'林家筠(T038)',dept:'資訊部／SRE',duration:'—',date:'2026/11/02',approved:'2026/11/04',completed:'2026/11/05'},
-{status:'已核准',execution:'已執行',signer:'',no:'CBS-IAI-2026-00011',item:'首次使用',plan:'ChatGPT Business－Premium seat',applicant:'陳庭瑋(T037)',dept:'人事總務課',duration:'3 個月',date:'2026/11/10',approved:'2026/11/12',completed:'2026/11/16'},
-{status:'已核准',execution:'已執行',signer:'',no:'CBS-IAI-2026-00012',item:'首次使用',plan:'ChatGPT Business－Standard seat',applicant:'朱驥瑋(B136)',dept:'代購部',duration:'3 個月',date:'2026/11/16',approved:'2026/11/18',completed:'2026/11/20'},
-{status:'已核准',execution:'已執行',signer:'',no:'CBS-IAI-2026-00013',item:'升級',plan:'ChatGPT Business－Premium seat',applicant:'王曉明(T021)',dept:'客戶服務部',duration:'6 個月',date:'2026/11/16',approved:'2026/11/18',completed:'2026/11/20'},
-{status:'已核准',execution:'已執行',signer:'',no:'CBS-IAI-2026-00014',item:'停用',plan:'其他（Claude Team）',applicant:'林家筠(T038)',dept:'資訊部／SRE',duration:'—',date:'2026/11/18',approved:'2026/11/20',completed:'2026/11/21'}];
+{status:'草稿',execution:'尚未執行',signer:'',no:'尚未產生單號',item:'首次使用',plan:'ChatGPT Business－Premium seat',applicant:'示範員工A(T037)',dept:'人事總務課',duration:'3 個月',date:'—',approved:'—',completed:'—'},
+{status:'申請中',execution:'尚未執行',signer:'示範員工06(T045)',no:'CBS-IAI-2026-00006',item:'首次使用',plan:'ChatGPT Business－Standard seat',applicant:'示範員工A(T037)',dept:'人事總務課',duration:'3 個月',date:'2026/09/19',approved:'—',completed:'—'},
+{status:'簽核中',execution:'尚未執行',signer:'示範員工05(M010)',no:'CBS-IAI-2026-00004',item:'續用',plan:'ChatGPT Business－Standard seat',applicant:'示範員工B(T021)',creator:'示範員工A(T037)',dept:'客戶服務部',duration:'12 個月',date:'2026/09/15',approved:'—',completed:'—'},
+{status:'已退回',execution:'尚未執行',signer:'',no:'CBS-IAI-2026-00002',item:'首次使用',plan:'其他（Claude Team）',applicant:'示範員工A(T037)',dept:'人事總務課',duration:'3 個月',date:'2026/09/10',approved:'—',completed:'—'},
+{status:'已作廢',execution:'—',signer:'',no:'CBS-IAI-2026-00007',item:'首次使用',plan:'ChatGPT Business－Standard seat',applicant:'示範員工A(T037)',dept:'人事總務課',duration:'3 個月',date:'2026/09/20',approved:'—',completed:'—',voidedFrom:'簽核中',voidReason:'改由部門共用帳號使用，不需要個人帳號。',voidAt:'2026/09/22 14:20'},
+{status:'已作廢',execution:'—',signer:'',no:'CBS-IAI-2026-00009',item:'升級',plan:'ChatGPT Business－Premium seat',applicant:'示範員工B(T021)',dept:'客戶服務部',duration:'6 個月',date:'2026/09/11',approved:'2026/09/14',completed:'—',voidedFrom:'已核准',voidReason:'專案取消，不再需要升級方案。',voidAt:'2026/09/18 09:50'},
+{status:'已核准',execution:'尚未執行',signer:'',no:'CBS-IAI-2026-00008',item:'續用',plan:'ChatGPT Business－Standard seat',applicant:'示範員工A(T037)',dept:'人事總務課',duration:'12 個月',date:'2026/09/21',approved:'2026/09/24',completed:'—'},
+{status:'已核准',execution:'尚未執行',signer:'',no:'CBS-IAI-2026-00005',item:'升級',plan:'ChatGPT Business－Premium seat',applicant:'示範員工C(T038)',dept:'資訊部／SRE',duration:'12 個月',date:'2026/09/08',approved:'2026/09/12',completed:'—'},
+{status:'已核准',execution:'已執行',signer:'',no:'CBS-IAI-2026-00001',item:'續用',plan:'ChatGPT Business－Standard seat',applicant:'示範員工B(T021)',dept:'客戶服務部',duration:'12 個月',date:'2026/09/01',approved:'2026/09/03',completed:'2026/09/16'},
+{status:'已核准',execution:'已執行',signer:'',no:'CBS-IAI-2026-00003',item:'首次使用',plan:'ChatGPT Business－Standard seat',applicant:'示範員工B(T021)',dept:'客戶服務部',duration:'3 個月',date:'2026/08/05',approved:'2026/08/08',completed:'2026/08/10'},
+{status:'已核准',execution:'已執行',signer:'',no:'CBS-IAI-2026-00010',item:'停用',plan:'ChatGPT Business－Standard seat',applicant:'示範員工C(T038)',dept:'資訊部／SRE',duration:'—',date:'2026/11/02',approved:'2026/11/04',completed:'2026/11/05'},
+{status:'已核准',execution:'已執行',signer:'',no:'CBS-IAI-2026-00011',item:'首次使用',plan:'ChatGPT Business－Premium seat',applicant:'示範員工A(T037)',dept:'人事總務課',duration:'3 個月',date:'2026/11/10',approved:'2026/11/12',completed:'2026/11/16'},
+{status:'已核准',execution:'已執行',signer:'',no:'CBS-IAI-2026-00012',item:'首次使用',plan:'ChatGPT Business－Standard seat',applicant:'示範員工01(B136)',dept:'代購部',duration:'3 個月',date:'2026/11/16',approved:'2026/11/18',completed:'2026/11/20'},
+{status:'已核准',execution:'已執行',signer:'',no:'CBS-IAI-2026-00013',item:'升級',plan:'ChatGPT Business－Premium seat',applicant:'示範員工B(T021)',dept:'客戶服務部',duration:'6 個月',date:'2026/11/16',approved:'2026/11/18',completed:'2026/11/20'},
+{status:'已核准',execution:'已執行',signer:'',no:'CBS-IAI-2026-00014',item:'停用',plan:'其他（Claude Team）',applicant:'示範員工C(T038)',dept:'資訊部／SRE',duration:'—',date:'2026/11/18',approved:'2026/11/20',completed:'2026/11/21'}];
 rows.forEach(x=>{if(!x.creator)x.creator=x.applicant});
 const itemLabel={new:'首次使用',renew:'續用',upgrade:'升級',stop:'停用'};
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],me='陳庭瑋(T037)';let tab='mine',view=[];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],me='示範員工A(T037)';let tab='mine',view=[];
 function mine(x){return x.applicant===me||x.creator===me}
 function ymd(v){return(v||'').replace(/\D/g,'').slice(0,8)}
 function rowDate(v){return(v||'').slice(0,10).replace(/\D/g,'')}

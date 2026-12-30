@@ -1,9 +1,9 @@
 // 國外出差請款單內容頁（HTE）
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],params=new URLSearchParams(location.search),mode=$('#mode');
-const PEOPLE={F003:{name:'李志遠 (F003)',unit:'總經理室'},B019:{name:'羅弘奕 (B019)',unit:'總經理室／後勤支援部'},T037:{name:'陳庭瑋 (T037)',unit:'總經理室／後勤支援部／人事總務課'},T021:{name:'王曉明 (T021)',unit:'代標代購事業本部／客服部'},T038:{name:'林家筠 (T038)',unit:'總經理室／後勤支援部／人事總務課'}};
+const PEOPLE={F003:{name:'李志遠 (F003)',unit:'總經理室'},B019:{name:'示範員工E (B019)',unit:'總經理室／後勤支援部'},T037:{name:'示範員工A (T037)',unit:'總經理室／後勤支援部／人事總務課'},T021:{name:'示範員工B (T021)',unit:'代標代購事業本部／客服部'},T038:{name:'示範員工C (T038)',unit:'總經理室／後勤支援部／人事總務課'}};
 // 申請人角色（Demo 示意：依組織判定）；簽核路線依角色決定，見 stages()
 const ROLE={T037:'一般員工',T021:'一般員工',T038:'課長',B019:'部長',F003:'副總經理'};
-const ME='陳庭瑋 (T037)';
+const ME='示範員工A (T037)';
 const DOC_NO={view:'CBS-HTE-2026-00006',viewOwn:'CBS-HTE-2026-00006',viewMgr:'CBS-HTE-2026-00006',viewDir:'CBS-HTE-2026-00006',viewVP:'CBS-HTE-2026-00006',approveHR:'CBS-HTE-2026-00006',approveFin:'CBS-HTE-2026-00006',approveGM:'CBS-HTE-2026-00006',approve:'CBS-HTE-2026-00004',approved:'CBS-HTE-2026-00003',edit:'CBS-HTE-2026-00005',editHR:'CBS-HTE-2026-00005',voided:'CBS-HTE-2026-00001'};
 const TYPES=['住宿費','膳雜費','交通費','機票費用','其他費用'];
 const DESC_PH={'住宿費':'住宿費項目說明 (如：住宿地點)','膳雜費':'膳雜費項目說明 (如：用餐地點)','交通費':'交通費項目說明 (如：交通形式、起訖地點)','機票費用':'機票費項目說明 (如：起訖地點)','其他費用':'請輸入支出項目說明'};// 費用說明提示文字依費用類別顯示
@@ -17,7 +17,7 @@ const TOKYO={htr:'CBS-HTR-2026-00002',applicant:'T037',reason:'拜訪日本合�
 const SEOUL={htr:'CBS-HTR-2026-00010',applicant:'T037',reason:'與韓國合作夥伴洽談代購服務合作方案。',place:'韓國 首爾',start:'2026-11-03',end:'2026-11-04',voucher:'5',remark:'',
  rows:[['住宿費','首爾','其他',150000,0.0235,'韓元'],['膳雜費','首爾','其他',120000,0.0235,'韓元'],['交通費','首爾','其他',40000,0.0235,'韓元'],['機票費用','台北－首爾（來回）','新台幣',12800],['其他費用','eSIM 漫遊','新台幣',300]],
  summary:'與韓國合作夥伴確認代購服務合作範圍、報價方式與上線時程。',advice:'建議先以美妝類商品試行 3 個月，再評估擴大品類。',attach:false};
-const STAGE_DEF=[{lv:'課級主管',person:'林家筠 (T038)',time:'2026/08/25 10:20',op:''},{lv:'部級主管',person:'羅弘奕 (B019)',time:'2026/08/25 15:40',op:''},{lv:'人事單位',person:'人事單位群組　朱驥瑋 (B136)',grp:'人事單位（簽核資格群組成員，任一人簽核）',time:'2026/08/26 14:05',op:'出差報告已確認。'},{lv:'財務單位',person:'財務單位群組　羅薇琳 (B207)',grp:'財務單位（簽核資格群組成員，任一人簽核）',time:'2026/08/27 11:30',op:'憑證已核對。'},{lv:'總經理',person:'總經理（簽核資格群組成員）',grp:'總經理（簽核資格群組成員）',time:'2026/08/28 09:40',op:'同意，依最近付款日匯款。'}];
+const STAGE_DEF=[{lv:'課級主管',person:'示範員工C (T038)',time:'2026/08/25 10:20',op:''},{lv:'部級主管',person:'示範員工E (B019)',time:'2026/08/25 15:40',op:''},{lv:'人事單位',person:'人事單位群組　示範員工01 (B136)',grp:'人事單位（簽核資格群組成員，任一人簽核）',time:'2026/08/26 14:05',op:'出差報告已確認。'},{lv:'財務單位',person:'財務單位群組　示範員工10 (B207)',grp:'財務單位（簽核資格群組成員，任一人簽核）',time:'2026/08/27 11:30',op:'憑證已核對。'},{lv:'總經理',person:'總經理（簽核資格群組成員）',grp:'總經理（簽核資格群組成員）',time:'2026/08/28 09:40',op:'同意，依最近付款日匯款。'}];
 const RETURN_OP='住宿費金額與收據不符，請修正並補附住宿收據。',RETURN_OP_HR='實際出差日期與出差申請不符，請修正實際開始日、結束日後重新送出。';
 const retOp=m=>m==='editHR'?RETURN_OP_HR:RETURN_OP;
 const LABEL={approved:'已核准',pending:'待簽核',waiting:'待簽核',returned:'已退回',voided:'已作廢'};

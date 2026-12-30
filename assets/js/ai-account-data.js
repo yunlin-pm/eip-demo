@@ -3,39 +3,39 @@
    狀態、目前使用方案、預計結束日期、最後一次停用日皆由 records 推算，不另外存。停用紀錄的 start 為停用日期。 */
 const AIA_TODAY='2026/11/24';
 const AIA_EMPLOYEES=[
-  {code:'T037',name:'陳庭瑋',dept:'人事總務課',depts:['人事總務課','代購部']},
-  {code:'T038',name:'林家筠',dept:'資訊部／SRE',depts:['資訊部／SRE']},
-  {code:'T021',name:'王曉明',dept:'客戶服務部',depts:['客戶服務部']},
-  {code:'B136',name:'朱驥瑋',dept:'代購部',depts:['代購部']}
+  {code:'T037',name:'示範員工A',dept:'人事總務課',depts:['人事總務課','代購部']},
+  {code:'T038',name:'示範員工C',dept:'資訊部／SRE',depts:['資訊部／SRE']},
+  {code:'T021',name:'示範員工B',dept:'客戶服務部',depts:['客戶服務部']},
+  {code:'B136',name:'示範員工01',dept:'代購部',depts:['代購部']}
 ];
 const AIA_PLANS=['ChatGPT Business－Standard seat','ChatGPT Business－Premium seat','其他'];
 /* 申請單範例（對應 AI 工具使用申請管理）：供「輸入單號帶入」查詢使用 */
 const AIA_FORMS=[
-  {no:'CBS-IAI-2026-00001',item:'續用',account:'xiaoming.wang@japan-import.com.tw',shared:false,plan:'ChatGPT Business－Standard seat',applicant:'王曉明(T021)',dept:'客戶服務部',months:12,approved:'2026/09/03',completed:'2026/09/16',status:'已核准',execution:'已執行'},
-  {no:'CBS-IAI-2026-00003',item:'首次使用',account:'xiaoming.wang@japan-import.com.tw',shared:false,plan:'ChatGPT Business－Standard seat',applicant:'王曉明(T021)',dept:'客戶服務部',months:3,approved:'2026/08/08',completed:'2026/08/10',status:'已核准',execution:'已執行'},
-  {no:'CBS-IAI-2026-00010',item:'停用',account:'jiayun.lin@japan-import.com.tw',shared:false,plan:'ChatGPT Business－Standard seat',applicant:'林家筠(T038)',dept:'資訊部／SRE',months:0,approved:'2026/11/04',completed:'2026/11/05',status:'已核准',execution:'已執行'},
-  {no:'CBS-IAI-2026-00011',item:'首次使用',account:'tingwei.chen@japan-import.com.tw',shared:false,plan:'ChatGPT Business－Premium seat',applicant:'陳庭瑋(T037)',dept:'代購部',months:3,approved:'2026/11/12',completed:'2026/11/16',status:'已核准',execution:'已執行'},
-  {no:'CBS-IAI-2026-00012',item:'首次使用',account:'jiwei.zhu@japan-import.com.tw',shared:false,plan:'ChatGPT Business－Standard seat',applicant:'朱驥瑋(B136)',dept:'代購部',months:3,approved:'2026/11/18',completed:'2026/11/20',status:'已核准',execution:'已執行'},
-  {no:'CBS-IAI-2026-00013',item:'升級',account:'xiaoming.wang@japan-import.com.tw',shared:false,plan:'ChatGPT Business－Premium seat',applicant:'王曉明(T021)',dept:'客戶服務部',months:6,approved:'2026/11/18',completed:'2026/11/20',status:'已核准',execution:'已執行'},
-  {no:'CBS-IAI-2026-00014',item:'停用',account:'ops-claude@japan-import.com.tw',shared:false,plan:'其他',applicant:'林家筠(T038)',dept:'資訊部／SRE',months:0,approved:'2026/11/20',completed:'2026/11/21',status:'已核准',execution:'已執行'},
-  {no:'CBS-IAI-2026-00005',item:'升級',account:'jiayun.lin@japan-import.com.tw',shared:false,plan:'ChatGPT Business－Premium seat',applicant:'林家筠(T038)',dept:'資訊部／SRE',months:12,approved:'2026/09/12',completed:'',status:'已核准',execution:'尚未執行'},
-  {no:'CBS-IAI-2026-00008',item:'續用',account:'tingwei.chen@japan-import.com.tw',shared:false,plan:'ChatGPT Business－Standard seat',applicant:'陳庭瑋(T037)',dept:'人事總務課',months:12,approved:'2026/09/24',completed:'',status:'已核准',execution:'尚未執行'},
-  {no:'CBS-IAI-2026-00006',item:'首次使用',account:'tingwei.chen@japan-import.com.tw',shared:false,plan:'ChatGPT Business－Standard seat',applicant:'陳庭瑋(T037)',dept:'人事總務課',months:3,approved:'',completed:'',status:'申請中',execution:'尚未執行'},
-  {no:'CBS-IAI-2026-00009',item:'升級',account:'xiaoming.wang@japan-import.com.tw',shared:false,plan:'ChatGPT Business－Premium seat',applicant:'王曉明(T021)',dept:'客戶服務部',months:6,approved:'2026/09/14',completed:'',status:'已作廢',execution:'—'}
+  {no:'CBS-IAI-2026-00001',item:'續用',account:'demo-b@example.com',shared:false,plan:'ChatGPT Business－Standard seat',applicant:'示範員工B(T021)',dept:'客戶服務部',months:12,approved:'2026/09/03',completed:'2026/09/16',status:'已核准',execution:'已執行'},
+  {no:'CBS-IAI-2026-00003',item:'首次使用',account:'demo-b@example.com',shared:false,plan:'ChatGPT Business－Standard seat',applicant:'示範員工B(T021)',dept:'客戶服務部',months:3,approved:'2026/08/08',completed:'2026/08/10',status:'已核准',execution:'已執行'},
+  {no:'CBS-IAI-2026-00010',item:'停用',account:'demo-c@example.com',shared:false,plan:'ChatGPT Business－Standard seat',applicant:'示範員工C(T038)',dept:'資訊部／SRE',months:0,approved:'2026/11/04',completed:'2026/11/05',status:'已核准',execution:'已執行'},
+  {no:'CBS-IAI-2026-00011',item:'首次使用',account:'demo02@example.com',shared:false,plan:'ChatGPT Business－Premium seat',applicant:'示範員工A(T037)',dept:'代購部',months:3,approved:'2026/11/12',completed:'2026/11/16',status:'已核准',execution:'已執行'},
+  {no:'CBS-IAI-2026-00012',item:'首次使用',account:'demo-01@example.com',shared:false,plan:'ChatGPT Business－Standard seat',applicant:'示範員工01(B136)',dept:'代購部',months:3,approved:'2026/11/18',completed:'2026/11/20',status:'已核准',execution:'已執行'},
+  {no:'CBS-IAI-2026-00013',item:'升級',account:'demo-b@example.com',shared:false,plan:'ChatGPT Business－Premium seat',applicant:'示範員工B(T021)',dept:'客戶服務部',months:6,approved:'2026/11/18',completed:'2026/11/20',status:'已核准',execution:'已執行'},
+  {no:'CBS-IAI-2026-00014',item:'停用',account:'ops-claude@example.com',shared:false,plan:'其他',applicant:'示範員工C(T038)',dept:'資訊部／SRE',months:0,approved:'2026/11/20',completed:'2026/11/21',status:'已核准',execution:'已執行'},
+  {no:'CBS-IAI-2026-00005',item:'升級',account:'demo-c@example.com',shared:false,plan:'ChatGPT Business－Premium seat',applicant:'示範員工C(T038)',dept:'資訊部／SRE',months:12,approved:'2026/09/12',completed:'',status:'已核准',execution:'尚未執行'},
+  {no:'CBS-IAI-2026-00008',item:'續用',account:'demo02@example.com',shared:false,plan:'ChatGPT Business－Standard seat',applicant:'示範員工A(T037)',dept:'人事總務課',months:12,approved:'2026/09/24',completed:'',status:'已核准',execution:'尚未執行'},
+  {no:'CBS-IAI-2026-00006',item:'首次使用',account:'demo02@example.com',shared:false,plan:'ChatGPT Business－Standard seat',applicant:'示範員工A(T037)',dept:'人事總務課',months:3,approved:'',completed:'',status:'申請中',execution:'尚未執行'},
+  {no:'CBS-IAI-2026-00009',item:'升級',account:'demo-b@example.com',shared:false,plan:'ChatGPT Business－Premium seat',applicant:'示範員工B(T021)',dept:'客戶服務部',months:6,approved:'2026/09/14',completed:'',status:'已作廢',execution:'—'}
 ];
 /* 帳號清冊範例（records 為使用紀錄；type：首次使用／續用／升級／停用） */
 const AIA_ACCOUNTS=[
-  {id:'A001',account:'xiaoming.wang@japan-import.com.tw',user:'王曉明(T021)',dept:'客戶服務部',usage:'個人使用',remark:'',records:[
+  {id:'A001',account:'demo-b@example.com',user:'示範員工B(T021)',dept:'客戶服務部',usage:'個人使用',remark:'',records:[
     {type:'首次使用',plan:'ChatGPT Business－Standard seat',planNote:'',start:'2026/08/10',end:'2026/11/10',formNo:'CBS-IAI-2026-00003',note:''},
     {type:'續用',plan:'ChatGPT Business－Standard seat',planNote:'',start:'2026/11/10',end:'2027/11/10',formNo:'CBS-IAI-2026-00001',note:'接續上一期，自 11/10 起算 12 個月'}]},
-  {id:'A002',account:'jiayun.lin@japan-import.com.tw',user:'林家筠(T038)',dept:'資訊部／SRE',usage:'個人使用',remark:'2026/11 已改用公司其他方案',records:[
+  {id:'A002',account:'demo-c@example.com',user:'示範員工C(T038)',dept:'資訊部／SRE',usage:'個人使用',remark:'2026/11 已改用公司其他方案',records:[
     {type:'首次使用',plan:'ChatGPT Business－Standard seat',planNote:'',start:'2026/03/10',end:'2026/12/10',formNo:'',note:'上線前已開通，由 RD 匯入'},
     {type:'停用',plan:'',planNote:'',start:'2026/11/05',end:'',formNo:'CBS-IAI-2026-00010',note:''}]},
-  {id:'A003',account:'ai-service@japan-import.com.tw',user:'朱驥瑋(B136)',dept:'代購部',usage:'多人共用',remark:'代購部共用帳號，負責人為朱驥瑋',records:[
+  {id:'A003',account:'ai-service@example.com',user:'示範員工01(B136)',dept:'代購部',usage:'多人共用',remark:'代購部共用帳號，負責人為示範員工01',records:[
     {type:'首次使用',plan:'ChatGPT Business－Premium seat',planNote:'',start:'2026/06/01',end:'2026/11/10',formNo:'',note:''}]},
-  {id:'A004',account:'ops-claude@japan-import.com.tw',user:'林家筠(T038)',dept:'資訊部／SRE',usage:'個人使用',remark:'',records:[
+  {id:'A004',account:'ops-claude@example.com',user:'示範員工C(T038)',dept:'資訊部／SRE',usage:'個人使用',remark:'',records:[
     {type:'首次使用',plan:'其他',planNote:'Claude Team',start:'2026/10/01',end:'',formNo:'',note:''}]},
-  {id:'A005',account:'tingwei.chen@japan-import.com.tw',user:'陳庭瑋(T037)',dept:'代購部',usage:'個人使用',remark:'',records:[
+  {id:'A005',account:'demo02@example.com',user:'示範員工A(T037)',dept:'代購部',usage:'個人使用',remark:'',records:[
     {type:'首次使用',plan:'ChatGPT Business－Standard seat',planNote:'',start:'2026/02/16',end:'2026/05/16',formNo:'',note:''},
     {type:'停用',plan:'',planNote:'',start:'2026/05/20',end:'',formNo:'',note:'專案結束'},
     {type:'首次使用',plan:'ChatGPT Business－Premium seat',planNote:'',start:'2026/11/16',end:'2027/02/16',formNo:'CBS-IAI-2026-00011',note:'重新啟用'}]}

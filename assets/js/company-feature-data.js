@@ -13,8 +13,8 @@ const COMPANY_FEATURES={
   ASL:[]
 };
 const COMPANY_META={
-  CBS:{opened:'2026/09/01 09:00:00',editor:'陳庭瑋',edited:'2026/12/18 16:20:00'},
-  BBN:{opened:'2026/11/02 10:00:00',editor:'陳庭瑋',edited:'2026/12/10 11:05:00'},
+  CBS:{opened:'2026/09/01 09:00:00',editor:'示範員工A',edited:'2026/12/18 16:20:00'},
+  BBN:{opened:'2026/11/02 10:00:00',editor:'示範員工A',edited:'2026/12/10 11:05:00'},
   ASL:{opened:'',editor:'—',edited:'—'}
 };
 function companyByCode(code){return COMPANY_DEFS.find(c=>c.code===code)||null}

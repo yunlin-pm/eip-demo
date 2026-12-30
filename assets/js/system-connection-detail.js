@@ -2,15 +2,15 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],par
 const loginUser=document.body.dataset.eipUser||'—';
 // 申請人（可選公司與所屬單位）、權責人（部門、Email）範例資料
 const people={T037:{unit:'總經理室／後勤支援部／人事總務課',companies:['網家跨境服務股份有限公司','空中補給股份有限公司','比比昂株式會社']},T021:{unit:'營運本部／客戶服務部',companies:['網家跨境服務股份有限公司']},T038:{unit:'技術本部／資訊部／SRE',companies:['網家跨境服務股份有限公司','比比昂株式會社']}};
-const directory={T037:{name:'陳庭瑋',dept:'人事總務課',email:'user02@example.com'},T021:{name:'王曉明',dept:'客戶服務部',email:'user04@example.com'},T038:{name:'林家筠',dept:'資訊部／SRE',email:'user05@example.com'},B019:{name:'羅弘奕',dept:'代購部',email:'user03@example.com'},A008:{name:'陳志明',dept:'資訊部／SRE',email:'user06@example.com'}};
-let executionRecord={executor:'林家筠 (T038)',date:'2026/09/25',note:'已於防火牆新增連線規則並完成連通測試，已通知申請人與需求權責人。'};
+const directory={T037:{name:'示範員工A',dept:'人事總務課',email:'user02@example.com'},T021:{name:'示範員工B',dept:'客戶服務部',email:'user04@example.com'},T038:{name:'示範員工C',dept:'資訊部／SRE',email:'user05@example.com'},B019:{name:'示範員工E',dept:'代購部',email:'user03@example.com'},A008:{name:'陳志明',dept:'資訊部／SRE',email:'user06@example.com'}};
+let executionRecord={executor:'示範員工C (T038)',date:'2026/09/25',note:'已於防火牆新增連線規則並完成連通測試，已通知申請人與需求權責人。'};
 function fillPersonInfo(){const person=people[$('#applicant').value],company=$('#companySelect'),current=company.value;$('#applicantUnit').textContent=person?.unit||'';company.innerHTML=(person?.companies||[]).map(name=>'<option>'+name+'</option>').join('');if((person?.companies||[]).includes(current))company.value=current}
 $('#applicant').onchange=fillPersonInfo;
 // 需求權責人：選員工後，部門與 Email 由系統帶出（唯讀文字）
 function syncOwner(){const d=directory[$('#owner').value];$('#ownerInfo').innerHTML=d?d.dept+'<br>'+d.email:'—'}
 $('#owner').onchange=syncOwner;
 function renderExecutionSummary(record){$('#executorView').textContent=record.executor;$('#executionDateView').textContent=record.date;$('#executionNoteView').textContent=record.note||'—';$('#disableDateView').textContent=record.disable||'—'}
-const approvalOpinions=[{stage:'直屬主管',person:'羅弘奕 (B019)',status:'approved',statusText:'已核准',opinion:'請 SRE 確認來源端與目的端範圍是否符合最小開放原則。'}];
+const approvalOpinions=[{stage:'直屬主管',person:'示範員工E (B019)',status:'approved',statusText:'已核准',opinion:'請 SRE 確認來源端與目的端範圍是否符合最小開放原則。'}];
 function renderOpinionSummary(){
   const withOpinion=approvalOpinions.filter(o=>o.opinion&&o.opinion.trim()),rows=$('#opinionRows'),empty=$('#opinionEmpty');
   if(withOpinion.length){
@@ -190,7 +190,7 @@ window.addEventListener('beforeprint',buildConnectionPrintView);
 // 作廢（比照雲端服務與資源申請、雲端權限申請）：申請人可在「申請中、簽核中、已退回、已核准且 SRE 尚未執行」時作廢；已執行不可作廢。
 (function(){
   if(!window.ClaimVoid)return;
-  const ME='陳庭瑋 (T037)',viewBox=$('#viewActions'),editBox=$('#editActions'),routeHead=$('#roundBadge');
+  const ME='示範員工A (T037)',viewBox=$('#viewActions'),editBox=$('#editActions'),routeHead=$('#roundBadge');
   const st=()=>params.get('st')||'簽核中',docNo=()=>params.get('no')||'CBS-ISC-2026-00006';
   const mk=()=>{const b=document.createElement('button');b.type='button';b.className='btn tool-action void-action';b.hidden=true;b.innerHTML='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>作廢';return b};
   const btn=mk(),btn2=mk();viewBox.appendChild(btn);editBox.appendChild(btn2);

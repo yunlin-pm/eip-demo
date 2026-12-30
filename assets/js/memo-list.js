@@ -1,18 +1,18 @@
 const data=[
-{status:'申請中',signer:'陳庭瑋 (T037)',no:'CBS-GSI-2026-00006',subject:'2027 年度員工健康檢查方案',company:'網家跨境服務股份有限公司',unit:'人事總務課',applicant:'林家筠 (T038)',apply:'2026/09/17',approved:'—',signedByMe:false},
-{status:'簽核中',signer:'陳庭瑋 (T037)',no:'CBS-GSI-2026-00005',subject:'客服設備汰換申請',company:'網家跨境服務股份有限公司',unit:'客服部',applicant:'王曉明 (T021)',apply:'2026/09/17',approved:'—',signedByMe:false},
-{status:'草稿',signer:'',no:'尚未產生單號',subject:'辦公空間調整提案',company:'網家跨境服務股份有限公司',unit:'人事總務課',applicant:'陳庭瑋 (T037)',apply:'—',approved:'—',signedByMe:false},
-{status:'申請中',signer:'羅弘奕 (B019)',no:'CBS-GSI-2026-00003',subject:'年度教育訓練計畫',company:'網家跨境服務股份有限公司',unit:'人事總務課',applicant:'陳庭瑋 (T037)',apply:'2026/09/16',approved:'—',signedByMe:false},
-{status:'簽核中',signer:'黃少佑 (B136)',no:'CBS-GSI-2026-00002',subject:'跨部門作業流程調整',company:'網家跨境服務股份有限公司',unit:'訂單服務課',applicant:'王曉明 (T021)',creator:'陳庭瑋 (T037)',apply:'2026/09/15',approved:'—',signedByMe:true},
-{status:'已作廢',signer:'',no:'CBS-GSI-2026-00010',subject:'員工旅遊補助調整',company:'網家跨境服務股份有限公司',unit:'人事總務課',applicant:'陳庭瑋 (T037)',apply:'2026/09/12',approved:'—',signedByMe:false,voidReason:'活動取消，不需再簽呈。',voidAt:'2026/09/18 09:41'},
-{status:'已核准',signer:'',no:'CBS-GSI-2026-00008',subject:'年度尾牙活動預算',company:'網家跨境服務股份有限公司',unit:'人事總務課',applicant:'陳庭瑋 (T037)',apply:'2026/09/05',approved:'2026/09/09',signedByMe:true,notifiedTo:[]},
-{status:'已核准',signer:'',no:'CBS-GSI-2026-00007',subject:'客服品質改善方案',company:'網家跨境服務股份有限公司',unit:'客服部',applicant:'王曉明 (T021)',apply:'2026/09/11',approved:'2026/09/17',signedByMe:false,notifiedTo:['陳庭瑋 (T037)']},
-{status:'已核准',signer:'',no:'CBS-GSI-2026-00001',subject:'員工活動辦理',company:'網家跨境服務股份有限公司',unit:'人事總務課',applicant:'陳庭瑋 (T037)',apply:'2026/09/10',approved:'2026/09/12',signedByMe:true,notifiedTo:[]},
-{status:'已退回',signer:'',no:'CBS-GSI-2026-00004',subject:'辦公設備配置調整',company:'網家跨境服務股份有限公司',unit:'人事總務課',applicant:'陳庭瑋 (T037)',apply:'2026/09/16',approved:'—',signedByMe:false}
+{status:'申請中',signer:'示範員工A (T037)',no:'CBS-GSI-2026-00006',subject:'2027 年度員工健康檢查方案',company:'網家跨境服務股份有限公司',unit:'人事總務課',applicant:'示範員工C (T038)',apply:'2026/09/17',approved:'—',signedByMe:false},
+{status:'簽核中',signer:'示範員工A (T037)',no:'CBS-GSI-2026-00005',subject:'客服設備汰換申請',company:'網家跨境服務股份有限公司',unit:'客服部',applicant:'示範員工B (T021)',apply:'2026/09/17',approved:'—',signedByMe:false},
+{status:'草稿',signer:'',no:'尚未產生單號',subject:'辦公空間調整提案',company:'網家跨境服務股份有限公司',unit:'人事總務課',applicant:'示範員工A (T037)',apply:'—',approved:'—',signedByMe:false},
+{status:'申請中',signer:'示範員工E (B019)',no:'CBS-GSI-2026-00003',subject:'年度教育訓練計畫',company:'網家跨境服務股份有限公司',unit:'人事總務課',applicant:'示範員工A (T037)',apply:'2026/09/16',approved:'—',signedByMe:false},
+{status:'簽核中',signer:'示範員工12 (B136)',no:'CBS-GSI-2026-00002',subject:'跨部門作業流程調整',company:'網家跨境服務股份有限公司',unit:'訂單服務課',applicant:'示範員工B (T021)',creator:'示範員工A (T037)',apply:'2026/09/15',approved:'—',signedByMe:true},
+{status:'已作廢',signer:'',no:'CBS-GSI-2026-00010',subject:'員工旅遊補助調整',company:'網家跨境服務股份有限公司',unit:'人事總務課',applicant:'示範員工A (T037)',apply:'2026/09/12',approved:'—',signedByMe:false,voidReason:'活動取消，不需再簽呈。',voidAt:'2026/09/18 09:41'},
+{status:'已核准',signer:'',no:'CBS-GSI-2026-00008',subject:'年度尾牙活動預算',company:'網家跨境服務股份有限公司',unit:'人事總務課',applicant:'示範員工A (T037)',apply:'2026/09/05',approved:'2026/09/09',signedByMe:true,notifiedTo:[]},
+{status:'已核准',signer:'',no:'CBS-GSI-2026-00007',subject:'客服品質改善方案',company:'網家跨境服務股份有限公司',unit:'客服部',applicant:'示範員工B (T021)',apply:'2026/09/11',approved:'2026/09/17',signedByMe:false,notifiedTo:['示範員工A (T037)']},
+{status:'已核准',signer:'',no:'CBS-GSI-2026-00001',subject:'員工活動辦理',company:'網家跨境服務股份有限公司',unit:'人事總務課',applicant:'示範員工A (T037)',apply:'2026/09/10',approved:'2026/09/12',signedByMe:true,notifiedTo:[]},
+{status:'已退回',signer:'',no:'CBS-GSI-2026-00004',subject:'辦公設備配置調整',company:'網家跨境服務股份有限公司',unit:'人事總務課',applicant:'示範員工A (T037)',apply:'2026/09/16',approved:'—',signedByMe:false}
 ];
 data.forEach(r=>{if(!r.creator)r.creator=r.applicant});
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const me='陳庭瑋 (T037)',pageSize=20;let tab='mine',page=1,shown=[];
+const me='示範員工A (T037)',pageSize=20;let tab='mine',page=1,shown=[];
 function mine(r){return r.applicant===me||r.creator===me}
 const ymd=v=>(v||'').replace(/\D/g,'').slice(0,8),rowDate=v=>v==='—'?'':ymd(v);
 function selectedStatuses(){return $$('#statusFilter input:checked').map(x=>x.value)}
