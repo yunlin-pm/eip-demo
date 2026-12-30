@@ -62,3 +62,21 @@
 .eip-list-page .table-wrap:not(.is-exec) .col-req-exec{display:none}
 .eip-list-page .table-wrap.is-exec table.req-table{min-width:100%}
 .summary-cell{max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* 手機卡片：由 list-mobile-cards.js 依表格自動產生 */
+.auto-cards{display:none}
+@media(max-width:700px){
+  .auto-cards{display:grid;gap:9px}
+  .auto-card{padding:14px 14px 0;border:1px solid var(--border-panel);border-radius:var(--radius-card);background:#fff;color:var(--text-readonly);font-size:14px}
+  .auto-card header{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-bottom:10px}
+  .auto-card header b{min-width:0;color:var(--text-card-title);font-size:16px;overflow-wrap:anywhere}
+  .auto-card header small{color:var(--text-muted);font-size:13px}
+  .auto-card header .status{margin-left:auto}
+  .auto-card dl{display:grid;gap:6px;margin:0 0 12px}
+  .auto-card dl>div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:8px}
+  .auto-card dt{color:var(--text-muted);font-size:13px;line-height:20px}
+  .auto-card dd{margin:0;line-height:20px;overflow-wrap:anywhere}
+  .auto-card footer{display:flex;flex-wrap:wrap;gap:0 24px;margin:0 -6px;border-top:1px solid var(--border-panel)}
+  .auto-card footer a,.auto-card footer button{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;color:var(--bbn-link);font-size:14px;font-weight:600;text-decoration:none}
+  .auto-card-empty{margin:0;padding:24px 14px;border:1px solid var(--border-panel);border-radius:var(--radius-card);background:#fff;color:var(--text-muted);text-align:center}
+}
