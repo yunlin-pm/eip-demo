@@ -1,14 +1,15 @@
 /* 雲端服務與資源管理：Demo 示意資料（非真實資源）。
    apps＝「雲端服務與資源申請管理」已核准的表單；00001、00005、00009 與該頁的範例資料一致。
-   logs＝執行紀錄，一列一個資源；xno＝執行編號（一張申請單執行一次一個，該次多列共用）、no＝申請單號、by＝執行者；類型存當時的名稱，之後停用類型不影響紀錄。
+   logs＝執行紀錄，一列一個資源；xno＝執行編號（每儲存一次一個，該次多列共用）、no＝申請單號、by＝執行者；類型存當時的名稱，之後停用類型不影響紀錄。
+   apps[].saves＝這張單每次儲存的紀錄：xno（沒有新增資源時為空）、at、by、state（儲存後的狀態）、reason（已執行改回分次時的原因）。
    types＝資源類型選項，on=false 為已停用。 */
 const CA_TYPES=['虛擬主機','資料庫','儲存空間','網路','網域／DNS','憑證','其他']; /* 預設選項（暫定），由「資源類型管理」維護 */
 const CA_ACTS=['新增','異動','移除'];
-const CA_KEY='eipCloudAdminDemo3';
+const CA_KEY='eipCloudAdminDemo4';
 const caExecNo=n=>'CBS-ICM-2026-'+String(n).padStart(5,'0'); /* 格式見《EIP_通用_文件編碼規則》4.4 */
 function caSeed(){
   const A='示範員工A(T037)',B='示範員工B(T021)',C='示範員工C(T038)';
-  const app=(no,request,platform,fee,owner,applicant,date,approved)=>({no:'CBS-ICS-2026-'+no,request,platform,fee,owner,applicant,date,approved,exec:'尚未執行'});
+  const app=(no,request,platform,fee,owner,applicant,date,approved)=>({no:'CBS-ICS-2026-'+no,request,platform,fee,owner,applicant,date,approved,exec:'尚未執行',saves:[]});
   const apps=[
     app('00005','新增','AWS','NT$ 60,000',C,B,'2026/09/05','2026/09/08'),
     app('00009','變更','GCP','NT$ 15,000',A,A,'2026/09/20','2026/09/23'),
@@ -33,9 +34,11 @@ function caSeed(){
     ['00021','變更','GCP','NT$ 1,500',A,C,'2026/12/02','2026/12/07','2026/12/08 14:02:31',[[4,'eip-demo.example.com',1,'改指向新的負載平衡'],[3,'demo-lb-eip',1,'啟用 HTTPS 轉址'],[5,'demo-cert-eip',1,'憑證更新']]],
     ['00022','停用','AWS','預期不產生額外費用',B,B,'2026/12/09','2026/12/14','2026/12/15 16:39:12',[[0,'demo-ec2-web-02',2,'流量下降，縮減為一台'],[2,'demo-s3-web-old',2,'舊版靜態檔']]],
     ['00023','新增','GCP','NT$ 7,600',C,C,'2026/12/11','2026/12/16','2026/12/18 11:47:55',[[0,'demo-gce-wiki-01',0,'知識庫全文檢索'],[1,'demo-sql-wiki-01',0,''],[2,'demo-gcs-wiki',0,'知識庫附件']]]];
-  const logs=[];
-  done.forEach(([no,rq,pf,fee,ow,ap,d,av,at,rs],n)=>{const a=app(no,rq,pf,fee,ow,ap,d,av);a.exec='已執行';a.at=at;a.xno=caExecNo(n+1);a.by='示範員工E(B019)';apps.push(a);
-    rs.forEach(([t,rid,o,note])=>logs.push({xno:a.xno,at,type:CA_TYPES[t],rid,act:CA_ACTS[o],note,no:a.no,by:a.by}))});
+  const logs=[],SRE='示範員工E(B019)';
+  const caAdd=(a,xno,at,state,rs)=>{a.exec=state;a.saves.push({xno,at,by:SRE,state,reason:''});rs.forEach(([t,rid,o,note])=>logs.push({xno,at,type:CA_TYPES[t],rid,act:CA_ACTS[o],note,no:a.no,by:SRE}))};
+  done.forEach(([no,rq,pf,fee,ow,ap,d,av,at,rs],n)=>{const a=app(no,rq,pf,fee,ow,ap,d,av);apps.push(a);caAdd(a,caExecNo(n+1),at,'已執行',rs)});
+  /* 分次執行中的範例：已登記一次，還沒做完 */
+  caAdd(apps[2],caExecNo(done.length+1),'2026/12/22 10:36:14','分次執行中',[[0,'demo-gce-coupon-01',0,'折價券服務主機'],[3,'demo-fw-coupon',0,'']]);
   return{apps,logs,types:CA_TYPES.map(name=>({name,on:true}))};
 }
 function caLoad(){try{return JSON.parse(sessionStorage.getItem(CA_KEY))||caSeed()}catch(e){return caSeed()}}
