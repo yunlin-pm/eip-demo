@@ -1,12 +1,5 @@
-// 公司選項只列「登入帳號所屬的公司」（規格 2.1、3.2）。Demo 以預覽列的「登入帳號」切換，列表與內容頁共用同一個選擇。
-const LOGIN_SCENARIOS={
-  single:{label:'只屬於網家跨境',companies:['網家跨境服務股份有限公司']},
-  multi:{label:'屬於網家跨境、比比昂',companies:['網家跨境服務股份有限公司','比比昂株式會社']}
-};
-const LOGIN_KEY='empDemoLogin1';
-let loginScenario='single';
-try{const v=sessionStorage.getItem(LOGIN_KEY);if(LOGIN_SCENARIOS[v])loginScenario=v}catch(e){}
-function loginCompanies(){return LOGIN_SCENARIOS[loginScenario].companies}
+// 公司選項只列「登入帳號所屬的公司」（規格 2.1、3.2）。登入帳號由 eip-layout.js 提供（window.EIP_LOGIN），預覽列可切換。
+function loginCompanies(){return window.EIP_LOGIN.companies()}
 function renderCompanyFilter(){
   const sel=document.getElementById('companyFilter');if(!sel)return;
   const cur=sel.value;
@@ -14,12 +7,7 @@ function renderCompanyFilter(){
   if(loginCompanies().includes(cur))sel.value=cur;
 }
 function initLoginScenario(){
-  const sel=document.getElementById('loginScenario');if(!sel)return;
-  sel.innerHTML=Object.keys(LOGIN_SCENARIOS).map(k=>`<option value="${k}">${LOGIN_SCENARIOS[k].label}</option>`).join('');
-  sel.value=loginScenario;
-  sel.addEventListener('change',()=>{
-    loginScenario=sel.value;
-    try{sessionStorage.setItem(LOGIN_KEY,loginScenario)}catch(e){}
+  document.addEventListener('eip-login-change',()=>{
     renderCompanyFilter();renderEmployees();
     // 內容頁：關閉新增區塊，並依新的登入帳號重畫既有歸屬能否刪除；畫面上已加入的資料保留
     if(document.getElementById('empOrgEditRows')){

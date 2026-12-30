@@ -7,7 +7,22 @@
 .eip-app-navbtn:hover{background:rgba(255,255,255,.12)}
 .eip-app-navbtn[hidden]{display:none}
 .eip-app-module{font-size:16px;font-weight:600;white-space:nowrap}
+.eip-app-company{position:relative;align-self:stretch;display:flex;align-items:center;margin-left:auto;font-size:13px}
 .eip-app-profile{position:relative;align-self:stretch;display:flex;align-items:center;margin-left:auto}
+.eip-app-company-trigger{height:100%;padding:4px 2px;border:0;background:transparent;color:#fff;font:inherit;cursor:pointer}
+.eip-app-company-menu{position:absolute;z-index:200;top:100%;right:0;min-width:270px;padding:6px 0;border-radius:4px;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.eip-app-company-menu[hidden]{display:none}
+.eip-app-company-row{display:flex;align-items:stretch;min-height:44px}
+.eip-app-company-row label{display:flex;align-items:center;justify-content:center;width:44px;border-right:1px solid #dee2e6;cursor:pointer}
+.eip-app-company-row input{width:16px;height:16px;margin:0;accent-color:var(--bbn-primary);cursor:pointer}
+.eip-app-company-row button{flex:1;padding:0 16px;border:0;background:transparent;color:#2b2b2b;font:inherit;font-size:14px;text-align:left;white-space:nowrap;cursor:pointer}
+.eip-app-company-row:hover{background:#eef0f2}
+.eip-app-company-row.is-main{background:var(--bbn-primary-light)}
+.eip-app-company-row.is-main label{border-right-color:var(--bbn-primary)}
+.eip-app-company-row.is-main button{color:var(--bbn-primary);font-weight:600}
+.eip-app-company+.eip-app-profile{margin-left:0}
+.demo-preview-bar .demo-scenario+.demo-scenario{margin-left:16px}
+@media(max-width:700px){.demo-preview-bar .demo-scenario+.demo-scenario{display:none}}
 .eip-app-profile-trigger{height:100%;padding:4px 2px;border:0;background:transparent;color:#fff;font:inherit;font-size:13px;cursor:pointer}
 .eip-app-caret{color:rgba(255,255,255,.7);font-size:9px}
 .eip-app-dropdown{position:absolute;z-index:200;top:100%;left:-2px;display:none;min-width:190px;border-radius:4px;overflow:hidden;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.18)}
@@ -58,7 +73,7 @@ body.eip-nav-open .eip-nav-backdrop{display:block}
   body.eip-nav-pinned main{min-width:calc(1120px - var(--eip-nav-w))}
 }
 @media(max-width:900px){.eip-app-topbar{gap:12px;overflow:visible}.eip-app-brandbar{min-height:58px;padding:10px 16px}.eip-app-brand-name{font-size:17px}}
-@media(max-width:700px){.eip-app-header{z-index:220}.eip-side-nav{z-index:240}.eip-nav-backdrop{z-index:230}.eip-app-topbar{overflow:visible}.eip-app-module{font-size:15px}.eip-app-profile{display:none}.eip-app-brand-name{white-space:normal}}
+@media(max-width:700px){.eip-app-header{z-index:220}.eip-side-nav{z-index:240}.eip-nav-backdrop{z-index:230}.eip-app-topbar{overflow:visible}.eip-app-module{font-size:15px}.eip-app-profile,.eip-app-company{display:none}.eip-app-brand-name{white-space:normal}}
 @media print{.eip-side-nav,.eip-nav-backdrop,.eip-app-navbtn{display:none!important}body.eip-nav-pinned{padding-left:0!important}body.eip-nav-pinned>.demo-preview-bar{margin-left:0!important}}
 /* 麵包屑：有網頁連結者為灰字加底線；無連結者（目前頁、純文字層級）不加底線 */
 body .crumb a,body .breadcrumb a,body .breadcrumb-bar a{color:inherit}

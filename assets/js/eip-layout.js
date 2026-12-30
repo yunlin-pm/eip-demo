@@ -88,7 +88,7 @@
   }
   if(header){
     header.className='eip-app-header';
-    header.innerHTML='<div class="eip-app-topbar"><button class="eip-app-navbtn" type="button" aria-label="開啟選單" aria-controls="eipSideNav">'+ICON_MENU+'</button><div class="eip-app-module">'+current.label+'</div><div class="eip-app-profile"><button class="eip-app-profile-trigger" type="button">Hi '+user+' <span class="eip-app-caret">▼</span></button><div class="eip-app-dropdown align-right"><a href="'+href('pages/meeting-rooms/index.html')+'">會議室預約</a><a href="'+href('pages/settings/profile.html')+'">個人資料維護</a><a href="'+href('pages/login.html')+'">登出</a></div></div></div>'+(isHome?'<div class="eip-app-brandbar"><img class="eip-app-brand-logo" src="'+href('assets/img/bibian-logo.svg')+'" alt="Bibian"><strong class="eip-app-brand-name">Bibian EIP 比比昂企業資訊入口平台</strong></div>':'');
+    header.innerHTML='<div class="eip-app-topbar"><button class="eip-app-navbtn" type="button" aria-label="開啟選單" aria-controls="eipSideNav">'+ICON_MENU+'</button><div class="eip-app-module">'+current.label+'</div><div class="eip-app-company" id="eipCompany"></div><div class="eip-app-profile"><button class="eip-app-profile-trigger" type="button">Hi '+user+' <span class="eip-app-caret">▼</span></button><div class="eip-app-dropdown align-right"><a href="'+href('pages/meeting-rooms/index.html')+'">會議室預約</a><a href="'+href('pages/settings/profile.html')+'">個人資料維護</a><a href="'+href('pages/login.html')+'">登出</a></div></div></div>'+(isHome?'<div class="eip-app-brandbar"><img class="eip-app-brand-logo" src="'+href('assets/img/bibian-logo.svg')+'" alt="Bibian"><strong class="eip-app-brand-name">Bibian EIP 比比昂企業資訊入口平台</strong></div>':'');
     const nav=document.createElement('aside');
     nav.id='eipSideNav';nav.className='eip-side-nav';nav.setAttribute('aria-label','功能選單');
     nav.innerHTML='<div class="eip-side-head"><strong>選單</strong><span class="eip-side-tools"><button class="eip-side-pin" type="button" aria-label="釘選選單" aria-pressed="false" title="釘選選單">'+ICON_PIN+'</button><button class="eip-side-close" type="button" aria-label="關閉選單" title="關閉選單">'+ICON_CLOSE+'</button></span></div><nav class="eip-side-tree">'+treeHtml()+'</nav>';
@@ -283,3 +283,59 @@ window.addEventListener('beforeprint',()=>{
   if(role?.value!=='voided'){box?.remove();return}
   if(!box){box=document.createElement('div');box.className='print-void';box.textContent='已作廢（本單已由申請人作廢，簽核流程終止）';sheet.prepend(box)}
 });
+
+/* Header 公司選單（規則照 RD 的 Odoo 公司切換）
+   一家公司：只顯示文字。多家：可勾選；深色底為主要公司；預設全勾，選擇保留 1 天。
+   Demo 只做 Header 的外觀與操作，各頁列表不跟著篩選。
+   Demo 以預覽列的「登入帳號」切換兩種情況，員工管理的公司選項共用同一個設定（window.EIP_LOGIN）。 */
+(function(){
+  var CBS='網家跨境服務股份有限公司',BBN='比比昂株式會社';
+  var SCENARIOS={single:{label:'只屬於網家跨境',companies:[CBS]},multi:{label:'屬於網家跨境、比比昂',companies:[CBS,BBN]}};
+  var KEY='eipDemoLogin1',PREF='eipDemoCompany1',DAY=24*60*60*1000;
+  function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  var scenario=SCENARIOS[get(KEY)]?get(KEY):'single';
+  window.EIP_LOGIN={companies:function(){return SCENARIOS[scenario].companies.slice()}};
+  var box=document.getElementById('eipCompany'),picked=[];
+  function load(){
+    var all=window.EIP_LOGIN.companies(),p=null;
+    try{p=JSON.parse(get(PREF)||'null')}catch(e){}
+    var kept=p&&Array.isArray(p.list)&&Date.now()-p.ts<DAY?p.list.filter(function(c){return all.indexOf(c)>=0}):[];
+    picked=kept.length?kept:all;
+  }
+  function save(){set(PREF,JSON.stringify({list:picked,ts:Date.now()}))}
+  function draw(open){
+    if(!box)return;
+    var all=window.EIP_LOGIN.companies();
+    if(all.length<2){box.innerHTML='<span class="eip-app-company-text">'+all[0]+'</span>';return}
+    box.innerHTML='<button class="eip-app-company-trigger" type="button" aria-haspopup="true" aria-expanded="'+!!open+'">'+picked[0]+' <span class="eip-app-caret">▼</span></button><div class="eip-app-company-menu"'+(open?'':' hidden')+'>'+all.map(function(c,i){
+      var on=picked.indexOf(c)>=0,main=c===picked[0];
+      return '<div class="eip-app-company-row'+(main?' is-main':'')+'"><label><input type="checkbox" data-i="'+i+'"'+(on?' checked':'')+(on&&picked.length===1?' disabled title="至少保留一家公司"':'')+' aria-label="顯示'+c+'的資料"></label><button type="button" data-main="'+i+'"'+(main?' aria-current="true"':'')+'>'+c+'</button></div>'}).join('')+'</div>';
+  }
+  function isOpen(){var m=box&&box.querySelector('.eip-app-company-menu');return !!m&&!m.hidden}
+  if(box){
+    box.addEventListener('click',function(e){
+      if(e.target.closest('.eip-app-company-trigger')){draw(!isOpen());box.querySelector('.eip-app-company-trigger').focus();return}
+      var b=e.target.closest('[data-main]');if(!b)return;
+      var c=window.EIP_LOGIN.companies()[b.dataset.main];
+      picked=[c].concat(picked.filter(function(x){return x!==c}));save();draw(false);
+    });
+    box.addEventListener('change',function(e){
+      var i=e.target.dataset.i;if(i===undefined)return;
+      var c=window.EIP_LOGIN.companies()[i];
+      if(e.target.checked)picked.push(c);else picked=picked.filter(function(x){return x!==c});
+      save();draw(true);var n=box.querySelector('input[data-i="'+i+'"]');if(n)n.focus();
+    });
+    document.addEventListener('click',function(e){if(isOpen()&&!e.composedPath().includes(box))draw(false)});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&isOpen()){draw(false);box.querySelector('.eip-app-company-trigger').focus()}});
+  }
+  var bar=document.querySelector('.demo-preview-bar');
+  /* 內容頁已有自己的情境選單，不再加；總覽是入口，兩個都放 */
+  if(box&&bar&&(!bar.querySelector('.demo-scenario')||/\/overview\.html$/.test(location.pathname))){
+    var lab=document.createElement('label');lab.className='demo-scenario';
+    lab.innerHTML='登入帳號<select id="loginScenario">'+Object.keys(SCENARIOS).map(function(k){return '<option value="'+k+'">'+SCENARIOS[k].label+'</option>'}).join('')+'</select>';
+    bar.appendChild(lab);var sel=lab.querySelector('select');sel.value=scenario;
+    sel.addEventListener('change',function(){scenario=sel.value;set(KEY,scenario);load();draw(false);document.dispatchEvent(new CustomEvent('eip-login-change'))});
+  }
+  load();draw(false);
+})();
