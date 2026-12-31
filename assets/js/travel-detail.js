@@ -65,7 +65,7 @@ function syncDays(){
 }
 function advAmt(){return Number(($('#advanceAmount').value||'').replace(/[^\d]/g,''))||0}
 function syncAdvance(){
-  const ro=lockForm(mode.value),yes=$('input[name=advance][value=yes]').checked,box=$('#advanceAmount');
+  const ro=lockForm(mode.value),yes=$('input[name=advance][value=yes]').checked,box=$('#advanceAmount');$('#advanceField').hidden=!yes;
   box.disabled=ro||!yes;if(!yes)box.value='';
 }
 function syncTraffic(){
