@@ -67,6 +67,18 @@ function applyMode(){const m=cur(),read=m!=='new'&&m!=='edit',no=params.get('no'
   $$('input,select,textarea').forEach(el=>{if(el===mode||el.closest('#execModal,#decisionModal,#cancelModal,.cv-modal'))return;if(el.name==='need'){el.disabled=isDone(m)||isExec(m);return}el.disabled=read});if(window.syncSealReason)window.syncSealReason(read);syncSealOther();syncNeed();applyCs(m)}
 // 舊連結 mode=execute／manage 依 need 參數轉成對應的執行回報情境
 // 新增情境用印類別預設不選（其他情境保留範例資料的勾選）
+// 新增情境（非複製）是空白表單，只留預設值：用印需求＝蓋用、一列空白文件、份數 1；切到其他情境時還原範例資料
+let formSample=null;
+function syncFormSample(){
+  const blank=mode.value==='new'&&!params.has('copy'),table=$('.document-table'),add=$('.add-document'),reason=$('#sealReason');
+  if(blank&&!formSample){
+    formSample={types:$$('input[name=sealType]').map(x=>x.checked),dates:$$('#borrowFields input[type=date]').map(x=>x.value),reason:reason.innerHTML,docs:$$('.document-row')};
+    formSample.docs.forEach(x=>x.remove());reason.innerHTML='';table.insertBefore(newDocRow(),add);renumberDocs();$('input[name=need][value=stamp]').checked=true;clearSealTypes();
+  }else if(!blank&&formSample){
+    const s=formSample;formSample=null;$$('.document-row').forEach(x=>x.remove());s.docs.forEach(x=>table.insertBefore(x,add));reason.innerHTML=s.reason;renumberDocs();
+    $$('input[name=sealType]').forEach((x,i)=>x.checked=s.types[i]);$$('#borrowFields input[type=date]').forEach((x,i)=>x.value=s.dates[i]);
+  }
+}
 function clearSealTypes(){$$('input[name=sealType]').forEach(x=>x.checked=false);$$('#borrowFields input[type=date]').forEach(x=>x.value='');planMin()}
 // 預計借出／歸還日檢核（GSE-029）：預計借出日不得早於今天；預計歸還日不得早於預計借出日
 const todayStr=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`};
@@ -84,7 +96,7 @@ planMin();
 $$('#newActions .btn.primary,#editActions .btn.primary').forEach(x=>x.addEventListener('click',()=>{{const re=window.sealReasonError&&window.sealReasonError();if(re){alert(re);return}}const miss=$$('.document-row').findIndex(r=>!r.querySelector('.row-file'));if(miss>=0){alert(`第 ${miss+1} 列用印文件尚未上傳附件檔案，每一列用印文件都須上傳附件。`);return}if(need()==='borrow'){const[b,r]=planInputs();
   if(!b.value||!r.value){alert('請填寫預計借出日與預計歸還日。');return}const m=planCheck();if(m){alert(m);return}}
   if(!csCheck())return;if(window.ClaimVoid)ClaimVoid.toast('公司印鑑申請已送出簽核（Demo 示意）。')}));
-let startMode=params.get('mode')==='manage'?'execute':params.get('mode')||'new';if(startMode==='execute')startMode=params.get('need')==='borrow'?'execute-borrow':'execute-stamp';mode.value=startMode;if(mode.value!==startMode)mode.value='new';if(mode.value==='new')clearSealTypes();if(params.get('need')==='borrow')$('input[name=need][value=borrow]').checked=true;mode.onchange=()=>{if(mode.value==='new')clearSealTypes();resetHandling();history.replaceState(null,'',`?mode=${mode.value}&need=${need()}`);applyMode()};$$('input[name=need]').forEach(x=>x.onchange=()=>{if(isExec(mode.value))resetHandling();syncNeed()});$('#routeToggle').onclick=()=>{const open=$('#routeBody').classList.toggle('route-collapsed');$('#routeToggle').textContent=open?'查看':'收合'};$('#historyLink').onclick=()=>$('#historyModal').hidden=false;$$('[data-close-history]').forEach(x=>x.onclick=()=>$('#historyModal').hidden=true);
+let startMode=params.get('mode')==='manage'?'execute':params.get('mode')||'new';if(startMode==='execute')startMode=params.get('need')==='borrow'?'execute-borrow':'execute-stamp';mode.value=startMode;if(mode.value!==startMode)mode.value='new';syncFormSample();if(mode.value==='new')clearSealTypes();if(params.get('need')==='borrow')$('input[name=need][value=borrow]').checked=true;mode.onchange=()=>{syncFormSample();if(mode.value==='new')clearSealTypes();resetHandling();history.replaceState(null,'',`?mode=${mode.value}&need=${need()}`);applyMode()};$$('input[name=need]').forEach(x=>x.onchange=()=>{if(isExec(mode.value))resetHandling();syncNeed()});$('#routeToggle').onclick=()=>{const open=$('#routeBody').classList.toggle('route-collapsed');$('#routeToggle').textContent=open?'查看':'收合'};$('#historyLink').onclick=()=>$('#historyModal').hidden=false;$$('[data-close-history]').forEach(x=>x.onclick=()=>$('#historyModal').hidden=true);
 function openDecision(type){$('#decisionTitle').textContent=type==='approve'?'核准並批示':'退回原因';$('#decisionOpinion').placeholder=type==='approve'?'可填寫簽核意見（選填），留空可直接核准':'請輸入退回原因（必填）';$('#decisionModal').dataset.type=type;$('#decisionConfirm').textContent=type==='approve'?'確認核准':'確認退回';$('#decisionConfirm').className='btn '+(type==='approve'?'success':'danger-filled');$('#decisionModal').hidden=false}$('#approveBtn').onclick=()=>openDecision('approve');$('#rejectBtn').onclick=()=>openDecision('reject');$$('[data-close-modal]').forEach(x=>x.onclick=()=>$('#decisionModal').hidden=true);$('#decisionConfirm').onclick=()=>{if($('#decisionModal').dataset.type==='reject'&&!$('#decisionOpinion').value.trim()){alert('請輸入退回原因');return}alert($('#decisionModal').dataset.type==='reject'?'已退回申請':'本關已核准');$('#decisionModal').hidden=true};
 const docTable=$('.document-table');
 // 用印類別：「其他」勾選後才可輸入文字
@@ -102,12 +114,12 @@ function buildPrintRecords(){const borrow=need()==='borrow',v=x=>escH(x||''),pla
 window.addEventListener('beforeprint',()=>{buildPrint();buildPrintRecords()});
 function renumberDocs(){$$('.document-row .row-no').forEach((el,i)=>el.textContent=i+1)}
 function syncRowAttach(row){const has=!!row.querySelector('.row-file');row.querySelector('.upload-btn').hidden=has}
-function newDocRow(){const row=document.createElement('div');row.className='document-row';row.innerHTML='<span class="row-no"></span><span class="m-label req">用印文件名稱</span><input class="control doc-name" type="text" maxlength="50" placeholder="請輸入用印文件名稱" aria-label="用印文件名稱"><span class="m-label req">用印份數</span><input class="control doc-copies" type="number" min="1" placeholder="份數" aria-label="用印份數" value="1"><span class="m-label req">附件檔案</span><div class="row-attach"><button class="upload-btn" type="button">📎 選擇上傳附件</button></div><button class="link-btn" type="button">刪除</button>';return row}
+function newDocRow(){const row=document.createElement('div');row.className='document-row';row.innerHTML='<span class="row-no"></span><span class="m-label req">用印文件名稱</span><textarea class="control doc-name auto-grow" rows="1" maxlength="50" placeholder="請輸入用印文件名稱" aria-label="用印文件名稱"></textarea><span class="m-label req">用印份數</span><input class="control doc-copies" type="number" min="1" placeholder="份數" aria-label="用印份數" value="1"><span class="m-label req">附件檔案</span><div class="row-attach"><button class="upload-btn" type="button">📎 選擇上傳附件</button></div><button class="link-btn" type="button">刪除</button>';return row}
 docTable.addEventListener('click',e=>{const t=e.target;
   if(t.classList.contains('add-document')){docTable.insertBefore(newDocRow(),t);renumberDocs();return}
   if(t.classList.contains('link-btn')){const rows=$$('.document-row');if(rows.length<=1){alert('至少需保留一列用印文件。');return}t.closest('.document-row').remove();renumberDocs();return}
   if(t.classList.contains('row-file-remove')){const row=t.closest('.document-row');row.querySelector('.row-file').remove();row.querySelector('.upload-btn').hidden=false;return}
-  if(t.classList.contains('upload-btn')){const row=t.closest('.document-row'),box=row.querySelector('.row-attach');if(!row.querySelector('.row-file')){const f=document.createElement('div');f.className='row-file';f.innerHTML='<span class="file-thumb">PDF</span><b title="用印文件.pdf">用印文件.pdf</b><button class="row-file-remove" type="button" title="移除附件">×</button>';box.prepend(f);t.hidden=true}}});
+  if(t.classList.contains('upload-btn')){const row=t.closest('.document-row'),box=row.querySelector('.row-attach');if(!row.querySelector('.row-file')){const f=document.createElement('div');f.className='row-file';f.innerHTML='<b title="用印文件.pdf">用印文件.pdf</b><button class="row-file-remove" type="button" title="移除附件">×</button>';box.prepend(f);t.hidden=true}}});
 $('.add-unit').onclick=()=>{const row=document.createElement('tr');row.innerHTML='<td><select class="control department-select">'+CS_OPTS+'</select></td><td class="manager-cell">—</td><td><button class="link-btn" type="button">刪除</button></td>';csRows.appendChild(row)};
 // 回填執行紀錄／編輯：彈窗，執行者固定帶登入帳號
 let execKind='';

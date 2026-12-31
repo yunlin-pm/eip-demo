@@ -146,3 +146,9 @@ main :is(.pager,.ann-pager) button:disabled{opacity:.5;cursor:default}
   main .filter-actions.has-adv{flex-wrap:wrap}
   .adv-toggle{flex:0 0 100%;min-height:36px;text-align:left}
 }
+
+/* 執行狀態一律用淺色標籤（設計規範「狀態標籤」）；簽核狀態維持深色 */
+.status.exec-pending,.mobile-status.exec-pending,.status.exec-partial,.mobile-status.exec-partial,.status.exec-done,.mobile-status.exec-done{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:auto!important;min-width:0!important;height:23px!important;min-height:0!important;padding:0 10px!important;border-radius:999px!important;font-size:12px!important;font-weight:700!important;line-height:1!important;white-space:nowrap!important}
+.status.exec-pending,.mobile-status.exec-pending{background:#eceff2!important;color:#515c68!important}
+.status.exec-partial,.mobile-status.exec-partial{background:#fff3cd!important;color:#8a5a00!important}
+.status.exec-done,.mobile-status.exec-done{background:#dff3e6!important;color:#1d6b3b!important}

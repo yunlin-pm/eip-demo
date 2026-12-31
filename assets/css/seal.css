@@ -65,3 +65,9 @@
 .readonly .editor-toolbar{display:none}.readonly .editor{border:0;background:transparent}
 .readonly .seal-page #sealReason.rich-editor.control{min-height:0;padding:0!important;background:transparent}
 .print-rich{white-space:normal!important}.print-rich img{max-width:100%;height:auto}.print-rich ul{margin:4px 0;padding-left:22px}
+/* 用印文件明細：文件名稱自動加高、附件只留檔名與刪除（GSE-044）；一列有多行時對齊第一行 */
+body .document-row textarea.doc-name.auto-grow{field-sizing:content;width:100%;height:auto!important;min-height:40px!important;max-height:none!important;padding:9px 10px!important;line-height:20px;resize:none;overflow:hidden;overflow-wrap:anywhere}
+body.readonly .document-row textarea.doc-name.auto-grow,body.eip-viewing .document-row textarea.doc-name.auto-grow{min-height:24px!important;padding:2px 0!important}
+.document-row .row-file{min-height:32px}.document-row .row-file b{white-space:normal;overflow:visible;overflow-wrap:anywhere}
+@media(min-width:701px){.document-head,.document-row{grid-template-columns:36px minmax(140px,1.6fr) 84px minmax(150px,1.4fr) 48px}.document-row{align-items:start}.document-row>.row-no,.document-row>.link-btn{min-height:40px;line-height:40px;padding-top:0;padding-bottom:0}.document-row .row-attach{min-height:40px;display:flex;align-items:center}body.readonly .document-row>.row-no,body.eip-viewing .document-row>.row-no{min-height:24px;line-height:24px}body.readonly .document-row .row-attach,body.eip-viewing .document-row .row-attach{min-height:24px}}
+@media(max-width:700px){body .document-row textarea.doc-name.auto-grow{min-height:44px!important;padding:9px 10px!important;line-height:24px}}

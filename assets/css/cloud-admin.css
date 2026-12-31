@@ -40,7 +40,7 @@ body.cloud-admin.ca-exec{background:var(--surface-canvas)}
 .ca-ok{background:var(--route-approved-bg);color:var(--route-approved-text)}
 .ca-note{background:var(--info-bg);color:var(--bbn-primary)}
 .ca-ok a{color:inherit;font-weight:700}
-.cloud-admin .status.exec-partial,.cloud-admin .mobile-status.exec-partial{background:var(--status-applying)}
+.cloud-admin .status.exec-partial,.cloud-admin .mobile-status.exec-partial{background:#fff3cd!important;color:#8a5a00!important}
 .ca-meta{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 10px;color:var(--text-readonly)}
 .cloud-admin .ca-result table{table-layout:fixed}.ca-result th:nth-child(1){width:18%}.ca-result th:nth-child(2){width:30%}.ca-result th:nth-child(3){width:13%}.ca-result td:nth-child(2){white-space:normal;overflow-wrap:anywhere}
 .ca-save+.ca-save{margin-top:18px;padding-top:16px;border-top:1px solid var(--border-card)}
