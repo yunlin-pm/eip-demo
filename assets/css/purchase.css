@@ -76,7 +76,21 @@
 @media(max-width:700px){.inquiry-table thead{display:none}.inquiry-table,.inquiry-table tbody,.inquiry-table tr,.inquiry-table td{display:block;width:100%!important}.inquiry-table tr{border:1px solid #d7dee7;border-radius:6px;margin-bottom:8px;padding:6px}.inquiry-table td{border:0;padding:4px 2px;text-align:left!important}.inquiry-table td.iq-no{font-weight:700}.inquiry-table td.iq-no::before{content:'詢價 '}.inquiry-table td[data-label]::before{content:attr(data-label);display:block;font-size:12px;color:#667085;margin-bottom:2px}.inquiry-scroll{max-height:none}.inquiry-view th,.inquiry-view td{padding:4px}}
 #executionModal>section{max-height:calc(100vh - 24px);display:flex;flex-direction:column}#executionModal .decision-body{overflow-y:auto;min-height:0}#executionModal>section>header,#executionModal>section>footer{flex:none}
 @media(max-width:700px){.inquiry-table td[data-label=刪除]::before{display:none}.inquiry-table td[data-label=刪除]{text-align:right!important}}
-.inquiry-table input.iq-note{height:32px!important}
+/* 長文字欄：預設一行，內容超過時自動加高、完整顯示（FPL-10） */
+body .purchase-detail textarea.control.auto-grow{field-sizing:content;height:auto!important;min-height:32px!important;max-height:none!important;padding:5px 10px!important;line-height:20px;resize:none;overflow:hidden;overflow-wrap:anywhere}
+/* 預計採購金額：查看與簽核時整串紅色粗體 */
+body .purchase-detail .currency-total:has(>input:disabled){height:auto!important;min-height:24px;border-color:transparent!important;background:transparent!important;align-items:baseline}
+body .purchase-detail .currency-total:has(>#quoteTotal:disabled)>*{height:auto!important;min-height:0!important;padding:0 6px 0 0!important;border:0!important;background:transparent!important;color:var(--amount,#c6283d)!important;-webkit-text-fill-color:var(--amount,#c6283d)!important;opacity:1;font-size:16px!important;font-weight:700!important;line-height:24px}
+/* 詢價單價、金額：照 RD，NT$ 在框外左側、間距 8px，數字與標題靠右；手機標題改為「單價（NT$）」 */
+.inquiry-table thead th:nth-child(3),.inquiry-table thead th:nth-child(4){text-align:right}
+body .purchase-detail .inquiry-table .currency-field{gap:8px;width:100%;max-width:none;height:auto!important;min-height:0;border:0!important;background:none!important;overflow:visible}
+body .purchase-detail .inquiry-table .currency-field>span{padding:0;color:#667085;font-weight:400}
+body:not(.readonly) .purchase-detail .inquiry-table .currency-field>input.control{height:32px!important;min-height:32px!important;padding:0 10px!important;border:1px solid #cbd5e1!important;border-radius:6px;background:#fff;text-align:right}
+body.readonly .purchase-detail .inquiry-table .currency-field>input.control{text-align:right;padding-right:0!important}
+@media(max-width:767.98px){.inquiry-table td[data-label=單價]::before{content:"單價（NT$）"!important}.inquiry-table td[data-label=金額]::before{content:"金額（NT$）"!important}body .purchase-detail .inquiry-table .currency-field>span{display:none}body:not(.readonly) .purchase-detail .inquiry-table .currency-field>input.control{height:44px!important;min-height:44px!important;text-align:left}body.readonly .purchase-detail .inquiry-table .currency-field>input.control{text-align:left}}
+/* 一列有多行時全部靠上，項次、刪除對齊輸入框第一行 */
+@media(min-width:768px){.demand-block .detail-table[data-line-cards] tbody td{vertical-align:top}.demand-block .detail-table[data-line-cards] tbody td:first-child,.inquiry-table td.iq-no{line-height:32px}.demand-block .detail-table[data-line-cards] tbody td:last-child button,.inquiry-table td[data-label=刪除] button{height:32px;min-height:0;margin:0;padding-top:0;padding-bottom:0;line-height:32px;vertical-align:top}body.readonly .demand-block .detail-table[data-line-cards] tbody td:first-child,body.readonly .inquiry-table td.iq-no{line-height:31px}}
+@media(max-width:767.98px){body .purchase-detail textarea.control.auto-grow{min-height:44px!important;padding:9px 10px!important;line-height:24px}}
 #executionModal>section>footer{display:flex;justify-content:flex-end;gap:10px}
 .purchase-detail input.control.vendor-line{width:100%;max-width:none}
 .form-head .head-grid>.head-row{grid-column:1/-1;display:grid;grid-template-columns:140px minmax(0,1fr);column-gap:24px;align-items:start;margin-top:4px;padding-top:14px;border-top:1px solid #e4e8ed}
@@ -146,7 +160,7 @@ body.readonly .log-table th:last-child,body.readonly .log-table td:last-child{di
 .content-side .opinion-list article>div>span{display:inline-block}
 .content-side .opinion-list article>div>em{position:absolute;top:1px;right:0;margin:0;white-space:nowrap}
 body.readonly .iq-text{display:block;padding:5px 0;line-height:1.5;overflow-wrap:anywhere}
-body.readonly input:has(+.iq-text){display:none!important}
+body.readonly .control:has(+.iq-text){display:none!important}
 @media(min-width:701px){
 body.readonly .inquiry-table{table-layout:fixed}
 body.readonly .inquiry-table th:nth-child(1){width:48px}
