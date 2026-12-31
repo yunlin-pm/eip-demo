@@ -29,9 +29,9 @@ code{padding:2px 6px;border-radius:4px;background:var(--surface-canvas);font:13p
 @media(max-width:900px){#menu{display:block}.bar-top span{display:none}.wrap{display:block}.toc{display:none;position:fixed;z-index:4;inset:var(--navbar-height) 0 0;height:auto;background:#fff}.toc.open{display:block}main{padding:20px 16px 60px}.scroll td{min-width:64px}.scroll td:last-child{min-width:200px}}
 @media print{.bar-top,.toc{display:none}.wrap{display:block}.page{display:block;break-after:page}}
 </style></head><body>
-<header class="bar-top"><button id="menu" type="button" aria-expanded="false">目錄</button><b>Bibian EIP 設計規範</b><span>v0.17，2026-12-31 更新</span><a href="../index.html">系統功能目錄</a></header>
+<header class="bar-top"><button id="menu" type="button" aria-expanded="false">目錄</button><b>Bibian EIP 設計規範</b><span>v0.18，2026-12-31 更新</span><a href="../index.html">系統功能目錄</a></header>
 <div class="wrap"><nav class="toc" aria-label="目錄"><h2>開始</h2><a href="#intro">說明</a><a href="#changelog">變更紀錄</a><h2>基礎</h2><a href="#color">顏色</a><a href="#type">字級</a><a href="#size">尺寸與間距</a><a href="#radius">圓角與陰影</a><h2>基本</h2><a href="#button">按鈕 <small>Button</small></a><h2>版面</h2><a href="#card">卡片 <small>Card</small></a><a href="#stickyarea">捲動時固定 <small>StickyArea</small></a><a href="#breakpoint">畫面寬度分界 <small>Breakpoint</small></a><h2>表單</h2><a href="#searchpanel">查詢區 <small>SearchPanel</small></a><a href="#formfield">表單欄位 <small>FormField</small></a><a href="#picker">下拉與日期 <small>Picker</small></a><a href="#attachment">附件 <small>Attachment</small></a><h2>資料</h2><a href="#datatable">資料表格 <small>DataTable</small></a><a href="#lineitems">明細列 <small>LineItems</small></a><a href="#mobilecard">手機清單卡片 <small>MobileCard</small></a><a href="#statusbadge">狀態標籤 <small>StatusBadge</small></a><a href="#pagination">分頁 <small>Pagination</small></a><h2>導覽</h2><a href="#appheader">頂部列 <small>AppHeader</small></a><a href="#sidemenu">左側選單 <small>SideMenu</small></a><a href="#breadcrumb">麵包屑 <small>Breadcrumb</small></a><a href="#tabs">頁籤 <small>Tabs</small></a><h2>簽核</h2><a href="#approvalroute">簽核路線 <small>ApprovalRoute</small></a><h2>回饋</h2><a href="#notice">提示列 <small>Notice</small></a><a href="#pagenote">內容頁提示 <small>PageNote</small></a><a href="#returnalert">退回提示 <small>ReturnAlert</small></a><a href="#dialog">彈窗 <small>Dialog</small></a><h2>其他</h2><a href="#printsheet">列印版 <small>PrintSheet</small></a></nav><main><section id="intro" class="page"><h1>Bibian EIP 設計規範</h1><p>這是 Bibian EIP 的畫面風格說明書，給 PM、設計與 RD 共用。畫面上的顏色、字級、間距、圓角與元件外觀，都以這份為準。</p>
-<p>目前是 <strong>v0.17</strong>。RD 已確認採用，之後顏色、尺寸、按鈕位置都以這份為準。</p>
+<p>目前是 <strong>v0.18</strong>。RD 已確認採用，之後顏色、尺寸、按鈕位置都以這份為準。</p>
 <h2>適用範圍</h2>
 <p>以新版表單為準，目前 11 張：請款單、簽呈單、雲端服務與資源申請、雲端權限申請、系統連線申請、公司印鑑申請、採購請購單、AI 工具使用申請、合約送審申請、國外出差申請、國外出差請款單。之後新做的表單也適用。</p>
 <p>還沒轉換的舊表單不納入，也不要拿來量數值；轉換時再照規範做。</p>
@@ -145,6 +145,11 @@ code{padding:2px 6px;border-radius:4px;background:var(--surface-canvas);font:13p
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>v0.18</td>
+<td>2026-12-31</td>
+<td>「明細列」新增長文字自動加高、項次與刪除的對齊、NT$ 與金額框的間距</td>
+</tr>
 <tr>
 <td>v0.17</td>
 <td>2026-12-31</td>
@@ -432,6 +437,9 @@ code{padding:2px 6px;border-radius:4px;background:var(--surface-canvas);font:13p
 <li>可以編輯時，每一列都要看得出能填，不能只有正在編輯的那一列像輸入框：輸入框有框線，空的欄位有提示文字，還沒上傳的顯示上傳按鈕。不能改的欄位和查看時才顯示純文字</li>
 <li>不需要排序的明細，不顯示拖曳圖示</li>
 <li>自動計算的欄位標示「系統計算」，不畫成可輸入的框</li>
+<li>可自由輸入文字的欄位（例如商品名稱、品名規格、單位、廠商、詢價過程）：預設一行，內容超過時自動換行並加高，完整顯示，不用拖拉或捲動。數字、金額、日期、下拉、連結維持一行</li>
+<li>電腦版：項次和刪除要和輸入框對齊；一列有多行時，全部對齊第一行</li>
+<li>「NT$」和金額框之間留 8px；NT$ 放在框內的不用</li>
 <li>手機改成一筆一張卡片，每欄都有標題，一排最多兩欄，不左右拖拉</li>
 <li>手機卡片：必填的標題前標星號；查看時是純文字，沒有輸入框、星號和刪除，沒有資料顯示「—」；項次可以不顯示</li>
 </ul>
