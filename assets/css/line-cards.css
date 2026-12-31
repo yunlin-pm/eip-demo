@@ -1,0 +1,47 @@
+/* 手機明細卡片（設計規範「明細列」）：一筆一張、每欄有標題、一排最多兩欄，不左右拖拉；電腦版不變。
+   分界照規範 768px。!important 用來蓋掉各表單原本的欄寬與最小寬度。 */
+@media(max-width:767.98px){
+  .table-scroll:has(>table[data-line-cards]),.expense-table-wrap:has(>table[data-line-cards]){overflow:visible;border:0}
+  .demand-grid:has(table[data-line-cards]){grid-template-columns:minmax(0,1fr)!important}
+  table[data-line-cards],table[data-line-cards]>tbody,table[data-line-cards]>tfoot{display:block!important;width:100%!important;min-width:0!important}
+  table[data-line-cards]>thead{display:none!important}
+  table[data-line-cards]>tbody>tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 8px;margin:0 0 10px;padding:12px;border:1px solid #d7dee7;border-radius:7px;background:#fff}
+  table[data-line-cards]>tbody>tr>td{display:block!important;grid-column:1/-1;width:auto!important;min-width:0!important;max-width:none!important;padding:0!important;border:0!important;text-align:left;white-space:normal!important;overflow-wrap:anywhere}
+  table[data-line-cards] td[data-card-label]::before{content:attr(data-card-label);display:block;margin-bottom:4px;color:#667085;font-size:12px;font-weight:700;line-height:1.4}
+  /* 可填寫時必填欄標紅星；查看時不標 */
+  table[data-line-cards] td[data-card-req]:has(.control:not(:disabled))::before{content:'* ' attr(data-card-label);color:transparent;background:linear-gradient(90deg,#dc3545 0 .6em,#667085 .6em);-webkit-background-clip:text;background-clip:text;width:fit-content}
+  table[data-line-cards] td .control{width:100%!important;min-width:0!important;max-width:none!important;height:44px!important;min-height:44px!important;font-size:16px}
+  table[data-line-cards] td textarea.control{height:auto!important;min-height:66px!important;field-sizing:content}
+  /* 查看時是純文字，不畫框 */
+  table[data-line-cards] td .control:disabled{height:auto!important;min-height:24px!important;padding:0!important;border-color:transparent!important;background:transparent!important;color:#202936!important;-webkit-text-fill-color:#202936;opacity:1;-webkit-appearance:none;appearance:none;resize:none;text-align:left}
+  table[data-line-cards] td .control:disabled::placeholder{color:transparent;-webkit-text-fill-color:transparent}
+  /* 沒有資料的欄位顯示「—」 */
+  table[data-line-cards] td:has(>input.control:disabled:placeholder-shown:not([hidden]))>input.control{display:none}
+  table[data-line-cards] td[data-card-label]:has(>input.control:disabled:placeholder-shown:not([hidden]))::after,
+  table[data-line-cards] td[data-card-label]:not(:has(.control:not([hidden]),.calc,.na))::after{content:'—';display:block;line-height:24px;color:#667085}
+  /* 兩欄並排的欄位 */
+  table[data-line-cards=access]>tbody>tr>td:nth-child(1),
+  table[data-line-cards=access]>tbody>tr>td:nth-child(2),
+  table[data-line-cards=connection]>tbody>tr>td:nth-child(5),
+  table[data-line-cards=connection]>tbody>tr>td:nth-child(6),
+  table[data-line-cards=product]>tbody>tr>td:nth-child(4),
+  table[data-line-cards=product]>tbody>tr>td:nth-child(5),
+  table[data-line-cards=expense]>tbody>tr>td:nth-child(3),
+  table[data-line-cards=expense]>tbody>tr>td:nth-child(4),
+  table[data-line-cards=expense]>tbody>tr>td:nth-child(5),
+  table[data-line-cards=expense]>tbody>tr>td:nth-child(6){grid-column:auto}
+  /* 項次在卡片不顯示 */
+  table[data-line-cards=connection]>tbody>tr>td:nth-child(1),
+  table[data-line-cards=product]>tbody>tr>td:nth-child(1){display:none!important}
+  /* 複製、刪除：卡片右下，好按的高度 */
+  table[data-line-cards]>tbody>tr>td:last-child{display:flex!important;justify-content:flex-end;margin:-4px 0 -8px}
+  table[data-line-cards]>tbody>tr>td:last-child button{min-height:44px;padding:0 8px;font-size:14px}
+  table[data-line-cards]>tbody>tr>td:last-child:not(:has(button)),
+  table[data-line-cards]>tbody>tr:not(:has(.control:not(:disabled)))>td:last-child{display:none!important}
+  /* 出差旅費合計 */
+  table[data-line-cards=expense]>tfoot{border:1px solid #d7dee7;border-radius:7px;background:#f7f9fb;overflow:hidden}
+  table[data-line-cards=expense]>tfoot>tr{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px}
+  table[data-line-cards=expense]>tfoot>tr+tr{border-top:1px dashed #d5dde6}
+  table[data-line-cards=expense]>tfoot>tr>td{padding:0!important;border:0!important;background:none;white-space:normal}
+  table[data-line-cards=expense]>tfoot>tr>td:last-child{display:none}
+}
